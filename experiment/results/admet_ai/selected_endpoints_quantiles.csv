@@ -1,0 +1,15 @@
+endpoint,p25,median,p75,minimum,maximum,meaning,notes
+AMES,0.1460,0.2490,0.4052,0.0029,0.9587,classification_score,Prediction only; do not infer experimental mutagenicity
+hERG,0.6175,0.8397,0.9290,0.2357,0.9956,classification_score,Prediction only; do not infer experimental cardiotoxicity
+ClinTox,0.1326,0.2769,0.3684,0.0240,0.8717,classification_score,Prediction only; do not infer clinical trial toxicity
+DILI,0.9670,0.9832,0.9916,0.0897,0.9988,classification_score,Prediction only; do not infer confirmed liver injury
+HIA_Hou,0.9991,0.9997,0.9999,0.9539,1.0000,classification_score,Positive direction differs by endpoint
+Pgp_Broccatelli,0.5906,0.8182,0.9491,0.0490,0.9998,classification_score,Positive direction differs by endpoint
+Bioavailability_Ma,0.7398,0.7968,0.8622,0.3884,0.9688,classification_score,Positive direction differs by endpoint
+Caco2_Wang,-5.3538,-5.1918,-5.0232,-6.0805,-4.5196,regression_value,Not a probability
+Solubility_AqSolDB,-5.6995,-5.3885,-4.7819,-7.1122,-2.5705,regression_value,Not same as ESOL-trained MLP output
+QED,0.2656,0.3441,0.4292,0.0171,0.7627,descriptor,QED score not a learned toxicity endpoint
+logP,3.8075,4.6603,5.6486,1.4884,10.0404,descriptor,Computed physicochemical descriptor
+PAINS_alert,0,0,0,0,1,structural_alert_count,5 of 469 had one alert
+BRENK_alert,0,0,1,0,3,structural_alert_count,Do not treat as probability
+ESOL_MLP_predicted_logS,-6.6427,-5.9027,-5.2697,-11.9264,-3.6239,model_prediction,ESOL-based BRAF prediction not measured
