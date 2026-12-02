@@ -4,7 +4,7 @@ BRAF V600E mutation-positive melanoma: reproducible computational virtual screen
 
 **Course submission:** `experiment/` holds real calculation results and plotting data; `skill/` holds the report reproduction instructions; `report/` will hold the final **Solar Pro4** report (DOCX/PDF, <=20 pages, body 11pt).
 
-**Status (2026-12-02):** Target and database metadata research prepared. **No live ChEMBL assay rows downloaded; no ML model, docking, or REINVENT run yet.** No results have been invented.
+**Status (2026-12-02):** Official ChEMBL `CHEMBL5145` activity retrieval has **completed** for an initial broad audit (`experiment/data/download_status.json`). The broad preliminary filter yields **3,528 activity rows / 2,755 unique molecules**, **not** a finalized V600E training set. Independently, a Codex stage-1 stricter dataset was reviewed from a user-provided ZIP: **499 V600E activity rows / 472 unique chemical structures**, based on stronger assay/variant criteria. Its raw CSV is not yet in this repository; details in [Codex stage-1 review](docs/CODEX_STAGE1_REVIEW.md). **No final GNN/MLP/ADMET/GNINA/REINVENT results have been validated.**
 
 ## Quick start
 
@@ -34,3 +34,8 @@ The downloader paginates official ChEMBL assay + IC50 records for target `CHEMBL
 6. Plot true results, then ask Solar Pro4 to read `skill/screening-report/SKILL.md` and generate `report/final.docx`. On missing outputs, report generation MUST stop.
 
 See `CHEMBL_RESEARCH_SUMMARY.md`, `skill/screening-report/references/target_profile.md` and `OPEN_CODE_START.md`.
+
+
+## Strict Codex data — Colab without Drive connection
+
+For the manually reviewed strict V600E source, use [Colab 05: scaffold-held-out RF baseline](colab/05_codex_strict_rf_baseline.ipynb) and its small stage-1 ZIP supplied in the project chat. See [Colab instructions](colab/README.md). Older 03/04 experiments use the wider preliminary dataset and must not be mixed with the stricter definition. The RF model is an exploratory non-deep-learning comparator, not the required final GNN.
