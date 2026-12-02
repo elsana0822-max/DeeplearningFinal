@@ -1,0 +1,52 @@
+{
+  "status": "EXPLORATORY_ESOL_MLP_NOT_MEASURED_BRAF_SOLUBILITY",
+  "download_url": "https://raw.githubusercontent.com/deepchem/deepchem/master/datasets/delaney-processed.csv",
+  "esol_sha256": "8c06a76f0c6487d29ab0f903e6a7a7139f189ab3c1178f159c8be8964602f189",
+  "braf_GNN_predictions_sha256": "de2183d17827432f3157f90263ddb8aec40f3612c2897d4e3552450c692cf8c9",
+  "esol_raw_rows": 1128,
+  "esol_unique_qc_rows": 1116,
+  "excluded_invalid_esol_rows": 0,
+  "excluded_discordant_duplicate_smiles": 1,
+  "feature_names": [
+    "MolWt",
+    "MolLogP",
+    "HBD",
+    "HBA",
+    "TPSA",
+    "RotBonds"
+  ],
+  "mlp_architecture": "6-32-16-1 ReLU",
+  "best_epoch": 11,
+  "seed": 42,
+  "metrics": {
+    "train": {
+      "n": 1020,
+      "mae": 0.631483256816864,
+      "rmse": 0.8170986980671093,
+      "r2": 0.8487038016319275,
+      "train_mean_baseline_mae": 1.671122261578692
+    },
+    "validation": {
+      "n": 60,
+      "mae": 0.7845828533172607,
+      "rmse": 0.9444696436275319,
+      "r2": 0.6952676773071289,
+      "train_mean_baseline_mae": 1.3705381393432616
+    },
+    "test": {
+      "n": 36,
+      "mae": 0.8729214072227478,
+      "rmse": 1.0781146615679864,
+      "r2": 0.7606165409088135,
+      "train_mean_baseline_mae": 1.6373783234092925
+    }
+  },
+  "braf_structures_predicted": 469,
+  "braf_esol_overlap_compounds": 0,
+  "versions": {
+    "torch": "2.14.1+cpu",
+    "rdkit": "2026.09.3",
+    "sklearn": "1.6.1"
+  },
+  "limitation": "ESOL logS test performance is not a validated uncertainty guarantee for BRAF compounds; BRAF logS are in-silico predictions, not measured."
+}
