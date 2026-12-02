@@ -1,3 +1,13 @@
+## ADMET-AI 완료 및 GNINA 사전 검증 단계
+
+사용자 업로드 `DeeplearningFinal_ADMET_Result.zip`은 469개 고유 SMILES를 15개 배치(32개 × 14 + 21개 × 1)로 예측한 실제 결과입니다. 배치 원본과 병합 CSV를 대조했고 **104개 출력 속성 전부 결측값 0, 중복 SMILES 0, 수치 무한대 0**입니다. ADMET-AI 버전은 **2.0.1**입니다. 결과 확인: [experiment/results/admet_ai](../experiment/results/admet_ai/RESULT_PROVENANCE.md)
+
+**[09. GNINA 7P3V / 5I4 재도킹 사전 검증](https://colab.research.google.com/github/elsana0822-max/DeeplearningFinal/blob/main/colab/09_gnina_reference_redocking.ipynb)** — Colab **호스팅 GPU**를 권장합니다. **파일 업로드는 필요 없습니다**. 구조 `7P3V`와 실제 결합 리간드 `5I4`를 RCSB에서 자동 가져오고, 공식 GNINA 릴리스 실행파일을 Colab 임시 디스크에 다운로드한 후 **원래 리간드를 먼저 재도킹**합니다. 기본 기준은 최고 순위 pose RMSD ≤2.0 Å입니다. 오류 또는 검증 실패 시 합격으로 처리하지 않습니다.
+
+**중요:** GNINA 실행파일은 대용량일 수 있고 Colab의 CUDA/cuDNN 환경과 맞지 않을 수도 있습니다. 다운로드/실행 시 Colab 자원 부족, 패키지 호환 문제 발생 가능성이 있습니다. 처음에는 **469개 전체 도킹을 하지 않습니다.** 마지막 셀에서 참조 리간드 재도킹 결과 ZIP을 직접 다운로드합니다(Drive 연결 불필요). 이 노트북은 **GitHub 업로드 완료, 실제 Colab 실행·재도킹 성공 여부는 아직 확인하지 않음**.
+
+---
+
 ## ESOL MLP 검산 완료 → 다음 단계 ADMET-AI
 
 사용자 업로드 `DeeplearningFinal_ESOL_MLP_Result.zip`를 열어 1,116개 ESOL 고유 분자와 **469개 BRAF 용해도 예측 결과**를 검산했습니다.
