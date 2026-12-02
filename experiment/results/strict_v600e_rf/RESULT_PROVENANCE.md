@@ -11,6 +11,6 @@ This directory is based on a **user-uploaded** `DeeplearningFinal_RF_Colab_Resul
 - Test MAE (pIC50): 0.831796; RMSE 0.995891; R² 0.344664
 - Training-mean comparator test MAE: 1.013620
 
-**Important storage detail:** `rf_baseline_metrics.json` and `RUN_SOURCE_COMMIT.txt` are committed here; **the full 469-row prediction CSV, 3-row exclusions CSV, and PNG are in the user's original result ZIP and are not yet checked into this repository.** Reproduction is therefore **not complete from a fresh clone**. To restore all data, copy the corresponding files from the ZIP into this directory. Do not treat these metrics alone as a finished report-ready experiment.
+**Important storage detail:** `rf_baseline_metrics.json`, `RUN_SOURCE_COMMIT.txt` and `excluded_structures.csv` are committed here. **The full 469-row prediction CSV and PNG are in the user's original result ZIP and are not yet checked into this repository.** Reproduction is therefore **not complete from a fresh clone**. To restore all data, copy the corresponding files from the ZIP into this directory. Do not treat these metrics alone as a finished report-ready experiment.
 
 **Scientific limits:** 21 validation and 45 test compounds are small; assay-level heterogeneity remains and 499 V600E activity rows / 472 structures are a preliminary curation, not proof of selectivity or drug efficacy. This baseline is not a deep learning model.
