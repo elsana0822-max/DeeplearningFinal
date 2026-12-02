@@ -1,3 +1,17 @@
+## GNN 결과 검산 완료 → 다음은 용해도 MLP
+
+`DeeplearningFinal_Strict_GNN_Result.zip`에서 469개 화합물의 실제 GNN 예측 결과를 검산했습니다. 동일 45개 테스트 화합물 기준:
+- GNN test MAE **0.840512**, RMSE **1.067663**, R² **0.246802**
+- RF test MAE **0.831796**, RMSE **0.995891**, R² **0.344664**
+- GNN은 **CPU에서** 50 Epoch 학습되었고 최선의 검증 결과가 50 Epoch에 나왔습니다. 높은 활성과 낮은 활성의 예측값이 중앙으로 압축되는 현상도 관찰됩니다.
+- 결과 메타데이터와 무결성 기록은 `experiment/results/gnn_strict_v600e/`에 커밋되어 있으나, **전체 CSV/모델 체크포인트/PNG는 사용자 결과 ZIP 보관이 필요합니다.**
+
+**[07. ESOL 기반 용해도 MLP 실행](https://colab.research.google.com/github/elsana0822-max/DeeplearningFinal/blob/main/colab/07_esol_solubility_mlp.ipynb)** — Google Colab의 **호스팅된 CPU 런타임**을 사용하여 위에서부터 실행하세요. 업로드 창에서 **`DeeplearningFinal_Strict_GNN_Result.zip`** 하나를 선택하세요. ESOL 실측 용해도 자료는 DeepChem 공식 공개 CSV에서 Colab이 직접 읽고, **BRAF 469개 구조의 용해도는 MLP 예측값**으로 별도 표시합니다. 마지막 셀에서 ZIP 자동 다운로드가 시작됩니다.
+
+검산을 위해 결과 ZIP을 대화에 보내면 해당 출력도 GitHub에 기록할 수 있습니다. Google Drive 로그인이나 Docker 설치는 필요 없습니다.
+
+---
+
 ## RF 결과 검증 완료 → 다음 GNN 실험
 
 사용자가 업로드한 `DeeplearningFinal_RF_Colab_Result.zip`을 직접 열어 다음을 검산했습니다:
