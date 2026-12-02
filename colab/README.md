@@ -1,3 +1,16 @@
+## ESOL MLP 검산 완료 → 다음 단계 ADMET-AI
+
+사용자 업로드 `DeeplearningFinal_ESOL_MLP_Result.zip`를 열어 1,116개 ESOL 고유 분자와 **469개 BRAF 용해도 예측 결과**를 검산했습니다.
+- ESOL scaffold-disjoint train/validation/test **1,020/60/36개**. **테스트 MAE 0.872921, R² 0.760617** (실측 ESOL에 대한 평가).
+- 469개 BRAF 분자의 **예측 logS**는 중앙값 −5.903, 범위 −11.926~−3.624. logS ≥−4를 적용하면 예측 기준 **4개**뿐이지만 ESOL→BRAF의 구조·분자량 분포 차이가 크므로 이 숫자로 465개를 일괄 탈락시키지 않습니다.
+- 원본 결과 ZIP의 full CSV와 checkpoint는 보존하세요. `experiment/results/solubility_mlp/`에는 검증 지표, 예측 버킷 수치, 출처/한계를 기록했지만 **전체 469행 CSV와 PNG, 체크포인트까지 GitHub에 모두 등록된 상태는 아닙니다**.
+
+**[08. ADMET-AI v2 — BRAF 469개 예측](https://colab.research.google.com/github/elsana0822-max/DeeplearningFinal/blob/main/colab/08_admet_ai.ipynb)**: **Google Colab 호스팅 GPU 런타임**이 가능하면 사용하고, 불가능하면 원격 CPU로 실행 가능성을 시험합니다(모델 설치 및 계산이 오래 걸릴 수 있음). 파일 선택 창에서 **`DeeplearningFinal_ESOL_MLP_Result.zip`** 하나를 올리세요. 마지막 셀은 Colab에서 **브라우저 직접 다운로드**를 실행하므로 Drive 연결이 필요 없습니다.
+
+이 노트북은 현재 **GitHub에 코드를 준비한 상태**이며 실제 Colab 모델 실행 성공 여부는 아직 확인되지 않았습니다. ADMET 모델은 서로 다른 단위/점수 방향의 다중 endpoint를 출력하므로 임의로 합산하지 않습니다. 공식 구현: https://github.com/swansonk14/admet_ai
+
+---
+
 ## GNN 결과 검산 완료 → 다음은 용해도 MLP
 
 `DeeplearningFinal_Strict_GNN_Result.zip`에서 469개 화합물의 실제 GNN 예측 결과를 검산했습니다. 동일 45개 테스트 화합물 기준:
