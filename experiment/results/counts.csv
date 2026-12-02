@@ -1,0 +1,4 @@
+﻿stage,count,meaning
+all_target_ic50,11017,All target BRAF IC50 source rows
+v600e_preliminary,3528,Strict preliminary V600E + binding/quality filter
+v600e_unique_molecules_preliminary,2755,Compound IDs before additional manual QC

@@ -1,0 +1,29 @@
+{
+  "status": "PRELIMINARY_NOT_TRAINING_READY",
+  "total_target_ic50_records": 11017,
+  "variant_class_counts": {
+    "VARIANT_UNRESOLVED": 2235,
+    "V600E_CONFIRMED": 4494,
+    "WT_DESCRIPTION_ONLY": 361,
+    "V600E_DESCRIPTION_ONLY": 3927
+  },
+  "status_counts": {
+    "EXCLUDE_OR_REVIEW": 7489,
+    "PASS_PRELIMINARY": 3528
+  },
+  "exclusion_reason_counts": {
+    "unconfirmed_variant:VARIANT_UNRESOLVED": 2235,
+    "censored_or_unqualified_measurement": 1902,
+    "non_binding_assay": 87,
+    "non_nM_units": 186,
+    "invalid_ic50": 172,
+    "potential_duplicate": 2436,
+    "unconfirmed_variant:WT_DESCRIPTION_ONLY": 361,
+    "unconfirmed_variant:V600E_DESCRIPTION_ONLY": 3927,
+    "data_validity_comment": 27,
+    "missing_smiles": 1
+  },
+  "preliminary_v600e_rows": 3528,
+  "preliminary_unique_molecules": 2755,
+  "important_limitation": "Assay type B is not definitive single-protein evidence. Manually review descriptions and validate structures/duplicates before GNN training."
+}

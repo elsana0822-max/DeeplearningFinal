@@ -1,6 +1,34 @@
 {
-  "status": "NOT_RUN",
   "requested_target": "CHEMBL5145",
-  "explanation": "ChEMBL JSON API DNS/network inaccessible from preparatory environment; no activity data downloaded or invented.",
-  "next_step": "python src/fetch_chembl.py (on an Internet-connected computer)"
+  "started_utc": "2026-12-02T04:24:38.290333+00:00",
+  "status": "COMPLETE",
+  "api_base": "https://www.ebi.ac.uk/chembl/api/data",
+  "queries": {
+    "assay": {
+      "status": "COMPLETE",
+      "records": 1399,
+      "total_count": 1399,
+      "pages": 3,
+      "sha256": "d290ca5a570b4bd627fc0192d1da95c8c3f968b1e69786fed5d952b3d726aa8e",
+      "query": {
+        "target_chembl_id": "CHEMBL5145"
+      },
+      "data_url": "https://www.ebi.ac.uk/chembl/api/data/assay.json"
+    },
+    "activity": {
+      "status": "COMPLETE",
+      "records": 11017,
+      "total_count": 11017,
+      "pages": 23,
+      "sha256": "c8deaa3a3c8fbe76f8412eec1f0fd0cfc63620ce7994c4c4676b66ce4f606b94",
+      "query": {
+        "target_chembl_id": "CHEMBL5145",
+        "standard_type": "IC50"
+      },
+      "data_url": "https://www.ebi.ac.uk/chembl/api/data/activity.json"
+    }
+  },
+  "issues": [],
+  "target_url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL5145.json",
+  "finished_utc": "2026-12-02T04:25:56.635392+00:00"
 }
