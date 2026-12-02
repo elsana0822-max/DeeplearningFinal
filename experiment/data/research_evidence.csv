@@ -1,0 +1,7 @@
+item,identifier,verified_finding,source_url,source_type,scope,checked_on
+BRAF parent target,CHEMBL5145,Human BRAF target not V600E-specific,https://pubchem.ncbi.nlm.nih.gov/protein/P15056,public database,target ID,2026-12-02
+BRAF protein,UniProt P15056,Human serine/threonine-protein kinase B-raf,https://www.uniprot.org/uniprotkb/P15056/entry,curated protein database,protein ID,2026-12-02
+BRAF V600E structure,PDB 7P3V,Crystal structure with V600E and bound ligand 5I4 at 2.37 Angstrom,https://www.rcsb.org/structure/7P3V,experimental structure,structure metadata,2026-12-02
+ChEMBL variant distinction,CHEMBL5145,BRAF WT and mutants may share a parent target ID,https://chembl.gitbook.io/chembl-interface-documentation/frequently-asked-questions/target-questions,official documentation,data provenance,2026-12-02
+ChEMBL API,official web services,Paginated assay and activity endpoints are available,https://chembl.gitbook.io/chembl-interface-documentation/web-services/chembl-data-web-services,official documentation,data method,2026-12-02
+BRAF inhibitor structural study,PDB 7P3V paper,Structure-based BRAF inhibitor study and additional property evaluation,https://doi.org/10.1021/acs.jmedchem.1c01354,original publication,rationale,2026-12-02

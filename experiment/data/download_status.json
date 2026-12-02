@@ -1,0 +1,6 @@
+{
+  "status": "NOT_RUN",
+  "requested_target": "CHEMBL5145",
+  "explanation": "ChEMBL JSON API DNS/network inaccessible from preparatory environment; no activity data downloaded or invented.",
+  "next_step": "python src/fetch_chembl.py (on an Internet-connected computer)"
+}
