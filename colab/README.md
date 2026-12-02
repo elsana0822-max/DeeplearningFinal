@@ -1,38 +1,42 @@
 # Google Colab 실행 안내 — DeeplearningFinal
 
-**대상:** BRAF V600E 변이 양성 흑색종 Virtual Screening 연구  
-**역할:** ChatGPT는 실행용 코드를 GitHub에 작성/업로드합니다. 사용자는 Colab에서 **직접 실행하고 결과를 직접 저장**합니다. ChatGPT에 Google Drive/Colab 계정을 연결할 필요가 없습니다.
+## 지금 가장 먼저 사용할 Colab 파일
 
-## Colab 순서
+**Codex가 업로드 ZIP에서 검증한 엄격 BRAF V600E 데이터(499행 / 472 구조)**를 사용하는 새 노트북:
 
-| 순서 | 노트북 | 목적 | Colab 런타임 |
+**[05. Codex strict V600E — Random Forest baseline](https://colab.research.google.com/github/elsana0822-max/DeeplearningFinal/blob/main/colab/05_codex_strict_rf_baseline.ipynb)**
+
+실행 방법:
+1. ChatGPT 대화에서 `DeeplearningFinal_Codex_stage1_compact.zip` (약 192KB)을 내려받습니다.
+2. 위 링크를 열고 Google Colab **호스팅된 CPU 런타임**을 사용합니다.
+3. 코드 셀을 위에서부터 실행하며 파일 업로드 창에서 ZIP을 지정합니다.
+4. 최종 셀의 결과 ZIP을 **직접** 다운로드해 보관합니다. Google Drive 연결은 필요 없습니다.
+5. 결과와 로그는 ChatGPT로 보내 검토받고, 검산된 실험 데이터는 GitHub `experiment/`에 반영합니다.
+
+위 05는 딥러닝이 아닌 **fingerprint 기반 RF 기준 모델**이므로 이후 GNN을 반드시 추가해야 합니다. 05가 사용하는 데이터는 Codex의 `v600e_assay_level_preliminary.csv`이며 **원문 assay 정제까지 완료한 최종 감독학습셋은 아닙니다.** ID/실험조건/논문별 편향 및 assay 간 불일치가 있을 수 있습니다.
+
+## 기존 테스트/실험 파일
+
+| 순서 | 파일 | 용도 | 상태 |
 |---|---|---|---|
-| 01 | [ChEMBL 실제 데이터 수집·감사](https://colab.research.google.com/github/elsana0822-max/DeeplearningFinal/blob/main/colab/01_chembl_audit.ipynb) | 공식 API 데이터 수집, 변이별 구분 및 요약 시각화 | 원격 CPU |
-| 02 | [GPU 장비 상태 확인](https://colab.research.google.com/github/elsana0822-max/DeeplearningFinal/blob/main/colab/02_gpu_check.ipynb) | GPU가 할당됐는지 확인 | 원격 GPU |
-| 03 | [RDKit 구조 검사 및 scaffold 분할](https://colab.research.google.com/github/elsana0822-max/DeeplearningFinal/blob/main/colab/03_rdkit_qc.ipynb) | 실측 ChEMBL CSV 기반 Ro5, 화학 구조 품질, scaffold별 train/val/test 분리 | 원격 CPU |
-| 04 | [BRAF 활성 GNN 시험 학습](https://colab.research.google.com/github/elsana0822-max/DeeplearningFinal/blob/main/colab/04_activity_gnn.ipynb) | 예비 ChEMBL 데이터로 GCN 학습, pIC50 예측 및 테스트 평가 | 원격 GPU 권장 |
+| 01 | [ChEMBL 데이터 조회/감사](https://colab.research.google.com/github/elsana0822-max/DeeplearningFinal/blob/main/colab/01_chembl_audit.ipynb) | API BRAF 전체 자료 조회 | 이미 GitHub에 별도 예비 결과 있음; 재실행 선택 |
+| 02 | [GPU 점검](https://colab.research.google.com/github/elsana0822-max/DeeplearningFinal/blob/main/colab/02_gpu_check.ipynb) | GPU 런타임 장비 확인 | 선택 |
+| 03 | [RDKit 구조 감사 — 기존 예비 자료](https://colab.research.google.com/github/elsana0822-max/DeeplearningFinal/blob/main/colab/03_rdkit_qc.ipynb) | 더 넓은 3,528행 예비 자료 | **엄격 데이터셋의 결과와 직접 비교/합치지 않음** |
+| 04 | [GNN 예비 학습 — 기존 예비 자료](https://colab.research.google.com/github/elsana0822-max/DeeplearningFinal/blob/main/colab/04_activity_gnn.ipynb) | 더 넓은 2,755 고유 화합물 예비 자료 | **엄격 472 구조로 학습한 모델이 아님** |
+| 05 | [Codex strict RF 기준 모델](https://colab.research.google.com/github/elsana0822-max/DeeplearningFinal/blob/main/colab/05_codex_strict_rf_baseline.ipynb) | 472 구조 (불일치 구조 제외) | **현재 권장 시작** |
 
-02는 하드웨어 점검용이므로 **01 → 03 → 04** 순서를 기본으로 추천합니다. 04 노트북은 03의 전처리를 같은 GitHub 소스로 **스스로 재실행**하므로 Colab 세션이나 Drive에서 파일을 옮길 필요는 없습니다. 01에서 이미 수집된 결과는 현재 GitHub `experiment/results/`에 업로드되어 있습니다. **01 수집을 매번 다시 실행할 필요는 없습니다.**
+## 왜 기존 숫자가 다를까?
 
-## 실행·저장 방법
+기존 GitHub `experiment/results/audit_summary.json`은 넓은 **예비** 기준에서 V600E 3,528행 / 2,755 화합물을 기록합니다.
 
-1. 위 노트북 링크를 열고 Google 계정으로 로그인합니다. 메뉴 **런타임 → 런타임 유형 변경**에서 CPU/GPU를 선택합니다.
-2. 오른쪽 상단에서 연결을 누를 때 **Google 호스팅 런타임**을 사용합니다. **로컬 런타임은 사용하지 않습니다.**
-3. 코드 셀을 위에서부터 실행합니다. 실제 결과가 출력되었는지, 실패 여부가 있는지 확인합니다.
-4. 03/04 노트북의 마지막 셀은 결과물을 ZIP으로 묶고 링크를 보여 줍니다. 사용자가 이 ZIP을 직접 다운로드/보관합니다.
-5. 결과 ZIP과 실행 로그는 나중에 GitHub의 `experiment/`에 업로드하여 교수님이 재현할 수 있도록 관리합니다. **GitHub 자동 업로드는 설정하지 않았습니다.**
+사용자가 Codex로 별도 수집·검증한 ZIP은 confidence 9, 인간 UniProt P15056의 명시적 V600E, single-protein 형식, 품질/분자 구조 검증 등을 추가해 **499행 / 472 구조**를 선별했습니다. 이는 서로 다른 필터 기준이며 동일한 데이터셋으로 취급하면 안 됩니다.
 
-**Google Drive는 필수가 아닙니다.** Colab `/content`는 **일시적인 원격 디스크**이므로 창을 닫기 전에 결과를 직접 저장해야 합니다. 원하면 Drive에 본인이 따로 업로드하면 됩니다. Colab 코드에는 사용자 구글 로그인 정보나 토큰을 적지 않습니다.
+숫자와 근거 설명: [docs/CODEX_STAGE1_REVIEW.md](../docs/CODEX_STAGE1_REVIEW.md)
 
-## 현재 계산 근거 (실제로 커밋된 기존 결과)
-- `experiment/data/download_status.json`: ChEMBL API 수집 `COMPLETE` (`CHEMBL5145`, assay 1,399행, IC50 activity 11,017행)
-- `experiment/results/audit_summary.json`: **예비** V600E 통과 3,528행 / 예비 고유 화합물 2,755개.
-- 현재 자료는 `PRELIMINARY_NOT_TRAINING_READY` 상태입니다. 이 단계에서 실험적 결합 효능, 임상 효과, 최종 검증된 GNN 성능을 주장하지 마세요.
+## 사용 환경과 백업
 
-## 과학적/프로젝트 유의 사항
-- BRAF 타겟 `CHEMBL5145`는 V600E 전용 ID가 아닙니다. assay 변이 주석, 분석법, IC50 단위, 중복 구조를 구분합니다.
-- 03은 **탐색적** 구조 검증 결과, 04는 **탐색적** GNN 성능입니다. 학습에 쓰는 원본 assay를 수작업/추가 코드로 검토하고 독립 검증을 실시해야 보고서 근거로 사용할 수 있습니다.
-- MLP 용해도, ADMET-AI, GNINA 재도킹 및 REINVENT는 **현재 Colab 실행 파일에 포함되지 않았습니다**. 각 단계는 적합한 실제 입력 자료와 PDB 구조를 검증한 후 별도로 구성해야 합니다.
-- 최종 보고서는 Solar Pro4가 `skill/screening-report/SKILL.md`를 읽고 작성해야 합니다(본문 11pt, 20쪽 이하).
+Colab은 **구글 원격 컴퓨터**를 사용하며 로컬 노트북에서 학습을 실행하지 않습니다. `/content`는 임시 저장공간이라 세션이 종료되기 전에 결과를 다운로드하거나 본인이 Drive에 저장해야 합니다. 05는 Drive 권한을 요구하지 않습니다.
 
-공식 참고: [Google Colab FAQ](https://research.google.com/colaboratory/faq.html), [RDKit 설치](https://www.rdkit.org/docs/Install.html)
+**실제 GNN·용해도 MLP·ADMET-AI·GNINA·REINVENT는 별도 후속 모델 작업입니다.** 최종 보고서는 반드시 Solar Pro4가 `skill/screening-report/SKILL.md`를 읽고 작성해야 하며, 성공한 실행 결과만 반영합니다.
+
+참고: https://research.google.com/colaboratory/faq.html
