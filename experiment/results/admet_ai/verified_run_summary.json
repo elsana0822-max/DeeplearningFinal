@@ -1,0 +1,51 @@
+{
+  "status": "ADMET_PREDICTIONS_COMPLETED_NOT_EXPERIMENTALLY_VALIDATED",
+  "review_date": "2026-12-02",
+  "model": "ADMET-AI v2",
+  "admet_ai_version": "2.0.1",
+  "torch_version": "2.14.1+cu130",
+  "cuda_available_reported": true,
+  "runtime_seconds_reported": 74.2,
+  "input_count": 469,
+  "output_count": 469,
+  "unique_smiles": 469,
+  "endpoint_property_columns": 104,
+  "base_admet_and_descriptor_columns": 52,
+  "drugbank_percentile_columns": 52,
+  "zero_missing_values": true,
+  "zero_infinite_numeric_values": true,
+  "batches": 15,
+  "batch_sizes": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    21
+  ],
+  "all_batch_output_values_match_joined_csv": true,
+  "gnn_split_counts": {
+    "train": 403,
+    "validation": 21,
+    "test": 45
+  },
+  "esol_measured_structure_overlap_count": 0,
+  "mlp_input_csv_sha256": "030f45744f001f855e74b30297aae9a80e1f3ae6f0c0ebf91be51fa1359714e6",
+  "combined_predictions_sha256": "bbedfa0936905704ab5415f6c45da086ad1e50c76c8352ab7a3e5023066ce1c1",
+  "original_manifest_sha256": "2ba19ee88eb08f582423741c10abb4e6594f20fcd57ca7b499e9ee9d5a5c4e71",
+  "limitations": [
+    "104 columns do not mean 104 independently trained deep learning models; includes physicochemical descriptors and 52 DrugBank percentile columns.",
+    "Endpoint meaning, unit, and classification sign differ; do not add raw scores or infer actual safety.",
+    "ADMET predictions cannot establish binding, clinical activity, mutational selectivity, or experimental toxicity.",
+    "The full original per-compound CSV, batch data and PNG are in the user's result ZIP; these are NOT all committed to this repository."
+  ]
+}
