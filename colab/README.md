@@ -1,3 +1,17 @@
+## RF 결과 검증 완료 → 다음 GNN 실험
+
+사용자가 업로드한 `DeeplearningFinal_RF_Colab_Result.zip`을 직접 열어 다음을 검산했습니다:
+
+- strict dataset 469 분자 구조, 서로 다른 Murcko scaffold 188개, train/validation/test 403/21/45
+- scaffold가 세 집합 사이에 중복되지 않음
+- RF test MAE **0.831796**, R² **0.344664** / 학습 평균 기준 test MAE **1.013620**
+- 이 결과는 탐색적 RF 기준 모델이며 **딥러닝 결과나 약효 입증이 아님**
+- GitHub `experiment/results/strict_v600e_rf/`에는 지표와 제외 구조, 출처 문서가 들어 있습니다. **전체 469행 예측 CSV와 PNG는 원본 결과 ZIP에만 존재**하므로 결과 재현을 위해 원본 ZIP 보관이 필요합니다.
+
+**[06. 동일 엄격 데이터셋 기반 GNN vs RF 비교](https://colab.research.google.com/github/elsana0822-max/DeeplearningFinal/blob/main/colab/06_strict_gnn_vs_rf.ipynb)**: 새 Colab GPU 호스팅 런타임을 열고 위에서부터 실행해. 파일 선택 창이 나타나면 이미 제공한 **`DeeplearningFinal_RF_Colab_Result.zip`**을 그대로 업로드해. 마지막 셀에서 GNN 결과 ZIP을 직접 다운로드한 후 ChatGPT로 보내면 검산할 수 있어. Google Drive 연결은 필요 없어. **GNN의 실행 성공과 성능은 아직 미확인**이야.
+
+---
+
 # Google Colab 실행 안내 — DeeplearningFinal
 
 ## 지금 가장 먼저 사용할 Colab 파일
