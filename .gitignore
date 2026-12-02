@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.key
+*.pem
+*.p12
+.ipynb_checkpoints/
+.DS_Store
+# Raw ChEMBL API records can be large; results/audit metadata should be committed.
+experiment/data/raw/
