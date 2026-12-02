@@ -1,0 +1,45 @@
+{
+  "status": "EXPLORATORY_GNN_NOT_ASSAY_VALIDATED",
+  "source_git_commit": "6a5b65a43673672025eb3ecb11e3e9ed0e974fab",
+  "RF_source_sha256": "5d3880e2a34458a5ec34fd73f215577d0caf89f6d6232578f8e947a947d5db9e",
+  "source_rows": 469,
+  "model": "2-layer GCNConv, global mean pool, 64 hidden units",
+  "best_epoch": 50,
+  "seed": 42,
+  "versions": {
+    "torch": "2.14.1+cpu",
+    "torch_geometric": "2.8.1",
+    "rdkit": "2026.09.3"
+  },
+  "device": "cpu",
+  "label_mean_train": 7.521372357658295,
+  "label_std_train": 1.0629280804460672,
+  "metrics": {
+    "train": {
+      "n": 403,
+      "mae": 0.8042181432586815,
+      "rmse": 1.0186672099000293,
+      "r2": 0.08154709366656276
+    },
+    "validation": {
+      "n": 21,
+      "mae": 0.9135490480303532,
+      "rmse": 1.1368213773209996,
+      "r2": 0.22111277739803892
+    },
+    "test": {
+      "n": 45,
+      "mae": 0.8405121472288724,
+      "rmse": 1.0676629346132076,
+      "r2": 0.24680189716680512
+    }
+  },
+  "RF_baseline_test_metrics": {
+    "n": 45,
+    "MAE": 0.8317961165245716,
+    "RMSE": 0.9958905871277776,
+    "R2": 0.34466382667760787
+  },
+  "difference_MAE_GNN_minus_RF_test": 0.008716030704300715,
+  "limitation": "Small scaffold-separated holdouts; some assay conditions require further validation. No experimental selectivity, binding or clinical efficacy proven."
+}
