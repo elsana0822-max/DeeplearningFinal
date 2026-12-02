@@ -1,0 +1,85 @@
+name: ChEMBL BRAF V600E data audit
+
+on:
+  push:
+    paths:
+      - '.github/workflows/chembl_audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: chembl-audit-main
+  cancel-in-progress: false
+
+jobs:
+  collect-and-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout the student repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install requirements
+        run: python -m pip install -r requirements.txt
+      - name: Check source-code tests (synthetic fixtures only)
+        run: python -m unittest discover -s tests -v
+      - name: Fetch actual ChEMBL BRAF data, validate and plot
+        id: analysis
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          python src/fetch_chembl.py
+          python src/audit_chembl.py
+          python src/visualize_audit.py
+      - name: Publish reviewable analysis artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chembl-audit-${{ github.run_id }}
+          path: |
+            experiment/data/download_status.json
+            experiment/results/
+            experiment/figures/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Commit only actual run status and compact results
+        if: always()
+        shell: bash
+        env:
+          ANALYSIS_OUTCOME: ${{ steps.analysis.outcome }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experiment/data/download_status.json
+          if [[ "$ANALYSIS_OUTCOME" == "success" ]]; then
+            git add experiment/results/audit_summary.json experiment/results/counts.csv
+            git add experiment/figures/chembl_audit_counts.png
+            for file in experiment/results/v600e_preliminary_ic50.csv experiment/results/braf_ic50_full_audit.csv; do
+              if [[ -f "$file" ]]; then
+                bytes=$(wc -c < "$file")
+                if (( bytes <= 10000000 )); then
+                  git add "$file"
+                else
+                  echo "::notice::Not committing $file ($bytes bytes); available as run artifact."
+                fi
+              fi
+            done
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Record verified ChEMBL audit run ${{ github.run_id }}"
+            git push origin HEAD:main
+          else
+            echo "No run results changed."
+          fi
+      - name: Fail workflow if actual data fetch or audit failed
+        if: steps.analysis.outcome != 'success'
+        run: |
+          echo "ChEMBL collection/audit failed; never use synthetic data as a substitute."
+          exit 1
