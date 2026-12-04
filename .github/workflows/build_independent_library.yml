@@ -28,15 +28,17 @@ jobs:
         run: python -m pip install 'requests>=2.32,<3' 'rdkit>=2025.03' 'matplotlib>=3.8'
       - name: Unit tests (synthetic molecules only)
         run: python -m unittest discover -s tests -p test_candidate_library.py -v
-      - name: Sample general ChEMBL compounds and exclude all historically BRAF-tested structures
+      - name: Sample general ChEMBL compounds with pinned BRAF37 exclusion snapshot
         id: screen
         continue-on-error: true
         run: |
           python src/build_candidate_library.py \
             --out experiment/screening/independent_chembl \
-            --offsets 5000,150000,500000,1000000,1700000,2400000 \
+            --known-braf-structures-gz experiment/screening/braf_known_activity_structures.csv.gz \
+            --known-braf-ids-gz experiment/screening/braf_known_activity_ids.txt.gz \
+            --offsets 0,500,1000,1500,2000,2500 \
             --page-size 500 \
-            --pages-per-window 2 \
+            --pages-per-window 1 \
             --per-scaffold 2 \
             --max-candidates 1200
       - name: Preserve actual output or failure reason
