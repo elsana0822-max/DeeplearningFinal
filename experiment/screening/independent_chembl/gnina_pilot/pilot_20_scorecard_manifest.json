@@ -1,0 +1,35 @@
+{
+  "status": "MULTIMODEL_SCORECARD_INPUT_FOR_GNINA_NOT_DOCKED",
+  "pilot_count": 20,
+  "distinct_murcko_scaffolds": 20,
+  "selection_reason_counts": {
+    "TOP_PREDICTED_GNN_ACTIVITY_EXPLORATORY": 12,
+    "TOP_PREDICTED_ESOL_LOGS_EXPLORATORY": 4,
+    "RANDOM_SCAFFOLD_DIVERSE_CONTROL": 4
+  },
+  "admet_ai_version": "2.0.1",
+  "endpoint_fields_in_scorecard": [
+    "AMES",
+    "hERG",
+    "DILI",
+    "ClinTox",
+    "Bioavailability_Ma",
+    "HIA_Hou",
+    "Pgp_Broccatelli",
+    "CYP3A4_Veith",
+    "Caco2_Wang",
+    "Solubility_AqSolDB",
+    "QED",
+    "PAINS_alert",
+    "BRENK_alert"
+  ],
+  "input_pilot_sha256": "684b0176ae697fdbead075b5685f3eb1e3643ab5ae431f202e88ac0e7adee5ae",
+  "input_admet_sha256": "9bf75303af9d540241d44dc5eed84c10ad07bc2100cec2537ea36236c4697084",
+  "generated_utc": "2026-12-04T10:45:52.984290+00:00",
+  "warnings": [
+    "20 molecules are trial docking INPUTS not experimentally validated hits",
+    "No candidate GNINA affinity or RMSD exists yet",
+    "Raw ADMET classifier outputs, regression outputs, percentile outputs and predicted pIC50/logS must not be added or treated as a calibrated total score",
+    "No safety/clinical efficacy conclusions are supported"
+  ]
+}
