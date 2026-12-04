@@ -1,3 +1,16 @@
+## 2026-12-04 이후: GNINA 20개 독립 화합물 후보 도킹 (실행 대기)
+
+**[10번 Colab — GNINA 20개 후보 실제 도킹](https://colab.research.google.com/github/elsana0822-max/DeeplearningFinal/blob/main/colab/10_gnina_20_candidate_docking.ipynb)**
+
+- 09번의 BRAF V600E `7P3V` / `5I4` 재도킹 성공 결과(최상위 RMSD 0.407596 Å)를 **기준으로 재사용**하고, `experiment/screening/independent_chembl/gnina_pilot/docking_pilot_20_compounds.csv`에서 서로 다른 scaffold의 20개를 읽어.
+- **Colab 호스팅 GPU 런타임 권장/필수로 설정됨**. Docker와 개인 노트북 설치는 필요 없어. GPU가 없으면 2GB GNINA 실행 파일 다운로드 전에 중단함.
+- 파일 업로드 **필요 없음**. GitHub 데이터·원본 재도킹 ZIP을 자동으로 가져와 SHA 및 SMILES를 확인.
+- 3개 시험 도킹, 성공하면 나머지 17개. 실패한 ID/로그·생성된 SDF·최상위 pose affinity/CNN score를 보존하고 중간·최종 결과 ZIP을 **Colab 브라우저에서 직접 다운로드**.
+- 현재 노트북은 **GitHub에 추가됐지만 사용자 실행 결과가 아직 없음**. 최종 후보의 GNINA 점수는 계산·검산 전에는 존재하지 않음.
+- 전체 사용 지침: [GNINA 20개 도킹 인계 문서](../docs/GNINA_20_CANDIDATE_COLAB_GUIDE.md)
+
+---
+
 ## 10번 — 독립 ChEMBL 라이브러리의 GNN·MLP 예측 (CPU; 진행 대기)
 
 [GitHub-hosted Colab 10 실행 파일](https://colab.research.google.com/github/elsana0822-max/DeeplearningFinal/blob/main/colab/10_independent_gnn_mlp_cpu.ipynb) — GitHub Actions가 먼저 `experiment/screening/independent_chembl/candidate_library.csv`를 **실제 API 조회로 성공적으로 생성한 후에만** 실행하세요. Colab CPU에서 GitHub의 원본 모델 ZIP 6개를 복원, 114개 검산, 기존 GNN·MLP 체크포인트로 신규 후보에 대한 pIC50/logS를 예측하고 ZIP 직접 다운로드합니다. Google Drive 연결과 입력 파일 수동 업로드는 필요하지 않습니다.
