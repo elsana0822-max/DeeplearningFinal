@@ -1,3 +1,14 @@
+## Current CPU work and reproducibility (2026-12-04)
+
+- Six complete **user-run** Codex/RF/GNN/ESOL-MLP/ADMET/GNINA result ZIPs are now tracked in [experiment/original_run_zips](experiment/original_run_zips). On a fresh clone, run `python scripts/restore_and_verify.py` then `python scripts/verify_all.py`. A clean-directory test restored **82 artifacts** and passed **114 of 114** checks. This verifies file/data coherence, not experimental efficacy.
+- [Four verified Matplotlib figures](experiment/figures) can be regenerated using `python src/render_verified_figures.py` after restore; figure-to-source SHA256 mapping is in `experiment/figures/FIGURE_PROVENANCE.csv`.
+- [Retrospective BRAF RDKit pilot](experiment/screening/README.md): 25,898 historical BRAF activity rows → 8,733 valid distinct single-fragment structures → 6,513 Ro5-pass, non-training, ring-containing structures → 3,365 representative structures (2,616 scaffolds). **These compounds already have BRAF measurements and are not new hits.**
+- [Separate ChEMBL general molecule CPU sampling](.github/workflows/build_independent_library.yml) is configured to sample fixed API record windows, exclude **all 8,864 known BRAF-tested IDs** and matching structures from the pinned Codex ChEMBL37 snapshot, and save only genuine candidate-list files after successful API calls. The first attempt hit an HTTP 500 on ChEMBL historical activity pagination; the revised job uses the local pinned BRAF exclusion snapshot. **Do not assert the independent library exists until candidate_library.csv and library_manifest.json report COMPLETE.**
+- After a successful candidate-library run, [Colab 10](colab/10_independent_gnn_mlp_cpu.ipynb) can restore the saved checkpoints and predict *new library* pIC50 and logS via hosted remote CPU, without extra Google Drive account connection. It has **not yet produced actual candidate predictions**.
+- **Still unfinished:** candidate GNINA docking, ADMET on new candidates, final structure selection, optional REINVENT, and Solar Pro4 final DOCX/PDF. Strict core task remains to conduct genuine virtual screening on independent structures.
+
+---
+
 ## Latest verified status (2026-12-04)
 
 **Update after the historical 2026-12-02 status below.** The following experiments were actually run in Colab and checked from user-uploaded ZIPs: strict BRAF V600E 469-compound **Random Forest** comparator (test MAE 0.831796), **GCN GNN** activity model (test MAE 0.840512), **ESOL MLP** solubility model (ESOL test MAE 0.872921 logS; BRAF 469 values are predicted, not measured), and **ADMET-AI v2.0.1** predictions (469 SMILES × 104 output properties). Their source and metrics are recorded under `experiment/results/`.
