@@ -66,3 +66,6 @@ python scripts/verify_all.py
 - GitHub Actions는 `build_independent_library.yml`(실데이터/필터), `infer_independent_candidates.yml`(GNN/MLP 실제 예측), `admet_independent_candidates.yml`(ADMET-AI), `select_gnina_pilot.yml`(20개 구조), `assemble_pilot_scorecard.yml`(20개 개별 근거를 합치기)로 구분. GitHub에서 모델별 결과의 매니페스트·실패 기록을 확인.
 - 최초 API 오류 HTTP 500과 첫 복원 오류는 로그/실패 파일로 기록되어 있고 수정 후 성공한 실행만 보고서의 최종 수치로 사용.
 - **이 문서는 최종 보고서가 아님.** 실험 성공의 범위와 한계를 과장하지 않는다.
+### 최신 추가: 도킹 전 20개 예측 결과표 완성 (2026-12-04)
+
+GitHub Actions가 독립 후보 20개에 기존 GNN·MLP 및 신규 ADMET-AI v2.0.1에서 실제 계산한 **13개 대표 ADMET/물성 출력**을 ID·SMILES로 정확하게 결합했어. `experiment/screening/independent_chembl/gnina_pilot/pilot_20_pre_docking_multimodel_scorecard.csv`, `pilot_20_scorecard_manifest.json`, `pilot_20_pre_docking_model_scatter.png`를 저장함. 결측값을 임의로 대체하지 않았고 20개는 모두 서로 다른 scaffold. **GNINA 후보 도킹과 최종 신약 후보 선정은 아직 진행하지 않았다.**
