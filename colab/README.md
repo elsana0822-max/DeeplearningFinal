@@ -1,3 +1,11 @@
+## 10번 — 독립 ChEMBL 라이브러리의 GNN·MLP 예측 (CPU; 진행 대기)
+
+[GitHub-hosted Colab 10 실행 파일](https://colab.research.google.com/github/elsana0822-max/DeeplearningFinal/blob/main/colab/10_independent_gnn_mlp_cpu.ipynb) — GitHub Actions가 먼저 `experiment/screening/independent_chembl/candidate_library.csv`를 **실제 API 조회로 성공적으로 생성한 후에만** 실행하세요. Colab CPU에서 GitHub의 원본 모델 ZIP 6개를 복원, 114개 검산, 기존 GNN·MLP 체크포인트로 신규 후보에 대한 pIC50/logS를 예측하고 ZIP 직접 다운로드합니다. Google Drive 연결과 입력 파일 수동 업로드는 필요하지 않습니다.
+
+이 노트북은 **신규 라이브러리에서의 GNN/MLP 예측이 아직 확인되지 않았고**, 신규 후보 ADMET/GNINA 도킹이나 최종 후보 선정은 수행하지 않습니다.
+
+---
+
 ## ADMET-AI 완료 및 GNINA 사전 검증 단계
 
 사용자 업로드 `DeeplearningFinal_ADMET_Result.zip`은 469개 고유 SMILES를 15개 배치(32개 × 14 + 21개 × 1)로 예측한 실제 결과입니다. 배치 원본과 병합 CSV를 대조했고 **104개 출력 속성 전부 결측값 0, 중복 SMILES 0, 수치 무한대 0**입니다. ADMET-AI 버전은 **2.0.1**입니다. 결과 확인: [experiment/results/admet_ai](../experiment/results/admet_ai/RESULT_PROVENANCE.md)
