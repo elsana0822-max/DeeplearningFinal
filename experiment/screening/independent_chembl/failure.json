@@ -1,0 +1,6 @@
+{
+  "status": "FAILED",
+  "error_type": "RetryError",
+  "error_message": "HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Max retries exceeded with url: /chembl/api/data/activity.json?target_chembl_id=CHEMBL5145&limit=500&offset=3500&only=molecule_chembl_id%2Ccanonical_smiles (Caused by ResponseError('too many 500 error responses'))",
+  "timestamp_utc": "2026-12-04T10:28:05.257674+00:00"
+}
