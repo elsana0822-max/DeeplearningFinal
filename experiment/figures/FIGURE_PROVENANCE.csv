@@ -1,9 +1,7 @@
-<PARSED TEXT FOR SHEET: 1 / 1 TABS
-TAB NAME: FIGURE_PROVENANCE.csv>
-index,figure,input_path,input_sha256,message
-0,experiment/figures/chembl_strict_filter_funnel.png,experiment/source_codex37/filter_counts.csv,03a42c750ea9b56c448987ea763e819e4efa433063dbfedfa2c965066d1e34c8,"ChEMBL strict activity count funnel; 25,898 -> 499 rows"
-1,experiment/figures/rf_vs_gnn_pIC50_mae.png,experiment/results/strict_v600e_rf/rf_baseline_metrics.json,75a24a6693cb62b00584e82c100036b06aa6aca71e373381938599eef2eceea9,RF vs GNN on identical 45 compounds; pIC50 MAE
-2,experiment/figures/rf_vs_gnn_pIC50_mae.png,experiment/results/gnn_strict_v600e/gnn_metrics.json,5e0faafff0ee3564488f16eb8f97441403ff4a79554c5317dcf43ba63d1cac2c,RF vs GNN on identical 45 compounds; pIC50 MAE
-3,experiment/figures/esol_braf_mw_domain_shift.png,experiment/results/solubility_mlp/esol_scaffold_split_and_predictions.csv,fc52a59d749e07dbb2663f9ac44f73192c8f0a23e789cccea88f390936711518,Molecular weight shift; ESOL test error not necessarily valid for BRAF candidates
-4,experiment/figures/esol_braf_mw_domain_shift.png,experiment/results/solubility_mlp/braf469_predicted_logS.csv,030f45744f001f855e74b30297aae9a80e1f3ae6f0c0ebf91be51fa1359714e6,Molecular weight shift; ESOL test error not necessarily valid for BRAF candidates
-5,experiment/figures/gnina_redocking_pose_rmsd.png,experiment/results/gnina_redocking/redocking_manifest.json,a3fca7e2eed5df255296047b1e281498fc5225a4e2816d0f28fe363662afc32e,GNINA reference 5I4 pose recovery only; NOT unseen-candidate docking
+﻿figure,input_path,input_sha256,message
+experiment/figures/chembl_strict_filter_funnel.png,experiment/source_codex37/filter_counts.csv,03a42c750ea9b56c448987ea763e819e4efa433063dbfedfa2c965066d1e34c8,"ChEMBL strict activity count funnel; 25,898 -> 499 rows"
+experiment/figures/rf_vs_gnn_pIC50_mae.png,experiment/results/strict_v600e_rf/rf_baseline_metrics.json,75a24a6693cb62b00584e82c100036b06aa6aca71e373381938599eef2eceea9,RF vs GNN on identical 45 compounds; pIC50 MAE
+experiment/figures/rf_vs_gnn_pIC50_mae.png,experiment/results/gnn_strict_v600e/gnn_metrics.json,5e0faafff0ee3564488f16eb8f97441403ff4a79554c5317dcf43ba63d1cac2c,RF vs GNN on identical 45 compounds; pIC50 MAE
+experiment/figures/esol_braf_mw_domain_shift.png,experiment/results/solubility_mlp/esol_scaffold_split_and_predictions.csv,fc52a59d749e07dbb2663f9ac44f73192c8f0a23e789cccea88f390936711518,Molecular weight shift; ESOL test error not necessarily valid for BRAF candidates
+experiment/figures/esol_braf_mw_domain_shift.png,experiment/results/solubility_mlp/braf469_predicted_logS.csv,030f45744f001f855e74b30297aae9a80e1f3ae6f0c0ebf91be51fa1359714e6,Molecular weight shift; ESOL test error not necessarily valid for BRAF candidates
+experiment/figures/gnina_redocking_pose_rmsd.png,experiment/results/gnina_redocking/redocking_manifest.json,a3fca7e2eed5df255296047b1e281498fc5225a4e2816d0f28fe363662afc32e,GNINA reference 5I4 pose recovery only; NOT unseen-candidate docking
