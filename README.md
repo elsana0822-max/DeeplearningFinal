@@ -1,3 +1,11 @@
+## Independent ChEMBL candidate-library result (2026-12-04)
+
+**Actually completed by GitHub Actions:** The official general ChEMBL molecule API returned **3,000 structures**, and CPU-only RDKit filtering (valid single organic molecules, Ro5 violations ≤1, ring-containing Murcko scaffold, at most 2 per scaffold) selected **1,200 different structures across 912 scaffolds**. Previously BRAF-tested molecules were excluded by exact ChEMBL ID and RDKit-canonical SMILES against the pinned Codex ChEMBL37 BRAF activity snapshot. These molecules are **independent screening INPUTS only, not proven BRAF inhibitors or new drugs**. Full [library source/conditions](experiment/screening/independent_chembl/library_manifest.json), [per-molecule candidate data](experiment/screening/independent_chembl/candidate_library.csv) and [audit report](docs/INDEPENDENT_CH_EMBL_LIBRARY.md) are in GitHub. This is a *fixed-offset, biased 3,000-compound sample*, not the whole 2.9 million ChEMBL corpus.
+
+GNN/MLP independent-candidate inference is a **separate following experiment** using actual saved 469-compound model checkpoints and is not automatically implied by successful library construction. An automatically invoked CPU inference workflow is tracked under [GitHub Actions](https://github.com/elsana0822-max/DeeplearningFinal/actions/workflows/infer_independent_candidates.yml); its results must be validated before reporting prediction counts/values.
+
+---
+
 ## Current CPU work and reproducibility (2026-12-04)
 
 - Six complete **user-run** Codex/RF/GNN/ESOL-MLP/ADMET/GNINA result ZIPs are now tracked in [experiment/original_run_zips](experiment/original_run_zips). On a fresh clone, run `python scripts/restore_and_verify.py` then `python scripts/verify_all.py`. A clean-directory test restored **82 artifacts** and passed **114 of 114** checks. This verifies file/data coherence, not experimental efficacy.
