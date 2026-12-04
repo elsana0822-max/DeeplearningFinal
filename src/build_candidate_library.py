@@ -178,6 +178,7 @@ def write_outputs(dest,candidates,counts,source_info):
                            'Fixed offset windows may introduce chemical sampling bias; not the full 2.9 million universe.',
                            'Scaffold representative ordering is deterministic but not an efficacy ranking.']}
     (dest/'library_manifest.json').write_text(json.dumps(result,indent=2,ensure_ascii=False),encoding='utf-8')
+    (dest/'failure.json').unlink(missing_ok=True)
     steps=[('Sampled ChEMBL',counts.get('api_molecule_records',0)),
            ('Structure+Ro5 eligible',counts.get('eligible_after_structure_and_ro5',0)),
            ('Scaffold representatives',counts.get('final_candidates',0))]
