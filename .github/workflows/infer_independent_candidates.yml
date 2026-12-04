@@ -1,0 +1,86 @@
+name: CPU inference on independent ChEMBL candidates (GNN and MLP)
+
+on:
+  push:
+    paths:
+      - '.github/workflows/infer_independent_candidates.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: chembl-independent-inference-main
+  cancel-in-progress: false
+
+jobs:
+  predict:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout full BRAF V600E project
+        uses: actions/checkout@v4
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU-only PyTorch (no NVIDIA CUDA)
+        run: python -m pip install 'torch==2.6.0' --index-url https://download.pytorch.org/whl/cpu
+      - name: Install RDKit and PyG for inference
+        run: python -m pip install 'rdkit>=2025.03' 'torch-geometric>=2.6,<3' 'numpy>=1.26,<3' 'pandas>=2.0,<3' 'scikit-learn>=1.3,<2' 'matplotlib>=3.8,<4'
+      - name: Restore user-run artifacts and verify 114 checks
+        run: |
+          python scripts/restore_and_verify.py
+          python scripts/verify_all.py
+      - name: Infer GNN activity and ESOL MLP solubility for actual 1,200 new-to-BRAF candidates
+        id: inference
+        shell: bash
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python src/infer_candidate_models.py --root . --max-count 1500 2>&1 | tee /tmp/independent_inference.log
+      - name: Preserve failure reason if inference did not complete
+        if: steps.inference.outcome != 'success'
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, pathlib, datetime
+          folder=pathlib.Path('experiment/screening/independent_chembl/predictions')
+          folder.mkdir(parents=True,exist_ok=True)
+          (folder/'failure.json').write_text(json.dumps({
+              'status':'FAILED_NOT_PREDICTED',
+              'logged_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              'reason':'See GitHub Actions inference log for root cause. No fabricated predictions.',
+              'log_tail':pathlib.Path('/tmp/independent_inference.log').read_text()[-3000:] if pathlib.Path('/tmp/independent_inference.log').exists() else 'Missing runtime log'
+          },indent=2))
+          PY
+      - name: Upload traceable output and logs as workflow artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: independent-braf-gnn-mlp-${{ github.run_id }}
+          path: |
+            experiment/screening/independent_chembl/predictions/
+            /tmp/independent_inference.log
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Commit only genuine model predictions or explicit failure record
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiment/screening/independent_chembl/predictions/
+          if ! git diff --cached --quiet; then
+            git commit -m "Record actual independent-candidate GNN/MLP inference run ${{ github.run_id }}"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          else
+            echo "No output changes to commit"
+          fi
+      - name: Mark failed inference as failed
+        if: steps.inference.outcome != 'success'
+        run: |
+          echo "No confirmed inference completed; see logged failure for diagnosis."
+          exit 1
