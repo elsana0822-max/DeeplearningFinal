@@ -1,0 +1,12 @@
+{
+  "braf_activity_rows": 25898,
+  "with_id_and_smiles": 25876,
+  "valid_single_fragment": 8733,
+  "exclude_strict_training_structures": 469,
+  "pass_Ro5_le_1": 6513,
+  "retained_representative_molecules": 3365,
+  "distinct_scaffolds": 2616,
+  "distinct_structure_train_overlap": 0,
+  "rdkit_version": "2025.09.4",
+  "description": "CPU retrospective pilot on compounds with existing BRAF measurements; not independent unseen virtual screening, no new activity prediction or docking performed. Representative selection max 2 per non-empty Murcko scaffold."
+}
