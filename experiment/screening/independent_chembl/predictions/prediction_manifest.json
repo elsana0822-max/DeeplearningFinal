@@ -1,0 +1,29 @@
+{
+  "status": "INDEPENDENT_CHEMBL_GNN_MLP_INFERENCE_ONLY_NOT_DOCKED",
+  "candidate_records": 1200,
+  "source_candidate_sha256": "4d58e760e706e54cc2cabb37f297a9ef3ae178715d3dd84a0de98241d1aba367",
+  "source_model_GNN_sha256": "d4faf0e54b60032004a04cc51ab8cb10b49cb99c7c0bbfdfaf509159618b7ca7",
+  "source_model_MLP_sha256": "ed7916976dc5524ed75dc75baf35427c4f3f182e972ebfb8fdc7cf415f73842f",
+  "count_ESOL_MW_out_of_range": 97,
+  "count_scaffold_seen_in_strict469": 3,
+  "prediction_ranges": {
+    "pIC50": [
+      7.275108337402344,
+      10.789661407470703
+    ],
+    "logS": [
+      -7.753907203674316,
+      0.3314039707183838
+    ]
+  },
+  "software_versions": {
+    "torch": "2.6.0+cpu",
+    "rdkit": "2026.09.3"
+  },
+  "scientific_limitations": [
+    "No GNINA candidate docking or ADMET-AI evaluation performed in this script.",
+    "GNN/MLP predictions are exploratory, not experimental proof of target selectivity or safety.",
+    "Reported model test MAE does not directly quantify out-of-domain candidate uncertainty.",
+    "Do not generate final candidate ranks from activity and solubility alone."
+  ]
+}

@@ -1,6 +1,0 @@
-{
-  "status": "FAILED_NOT_PREDICTED",
-  "logged_utc": "2026-12-04T10:37:58.357317+00:00",
-  "reason": "See GitHub Actions inference log for root cause. No fabricated predictions.",
-  "log_tail": "Missing runtime log"
-}
