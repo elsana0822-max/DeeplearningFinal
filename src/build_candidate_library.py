@@ -8,7 +8,7 @@ No target IC50/pIC50 is imported into the new candidate list; it is not a
 prospective validation, a random universe sample, or a discovered BRAF hit.
 """
 from __future__ import annotations
-import argparse, csv, hashlib, json, os, sys, time
+import argparse, csv, gzip, hashlib, json, os, sys, time
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -24,7 +24,7 @@ import matplotlib.pyplot as plt
 
 API = 'https://www.ebi.ac.uk/chembl/api/data'
 REQUIRED_ELEMENTS = {1, 5, 6, 7, 8, 9, 14, 15, 16, 17, 35, 53}
-DEFAULT_OFFSETS = '5000,150000,500000,1000000,1700000,2400000'
+DEFAULT_OFFSETS = '0,500,1000,1500,2000,2500'
 
 def canonicalize(smiles):
     if not smiles or not isinstance(smiles,str): return None
@@ -59,32 +59,30 @@ def page(s,resource,params):
     if not isinstance(obj,dict) or not isinstance(obj.get('page_meta'),dict):raise RuntimeError(f'Bad paginated ChEMBL response: {resp.url}')
     return obj,resp.url
 
-def collect_api(offsets,page_size,per_window,s):
-    braf_ids=set();braf_smiles=set();activity_rows=0;activity_urls=[];reported_total=None
-    cursor=0
-    while True:
-        data,url=page(s,'activity',{'target_chembl_id':'CHEMBL5145', 'limit':page_size,'offset':cursor,'only':'molecule_chembl_id,canonical_smiles'})
-        activities=data.get('activities')
-        if not isinstance(activities,list):raise RuntimeError('Bad ChEMBL activities list')
-        total=data['page_meta'].get('total_count')
-        if reported_total is None:reported_total=total
-        if total!=reported_total:raise RuntimeError('BRAF reference count shifted during pagination')
-        for a in activities:
-            if a.get('molecule_chembl_id'):braf_ids.add(a['molecule_chembl_id'])
-            item=canonicalize(a.get('canonical_smiles'))
+def collect_api(offsets,page_size,per_window,s,known_structures_gz,known_ids_gz):
+    # The BRAF reference is sourced from the user's previously executed Codex ChEMBL37
+    # run, not re-downloaded via an unreliable 25k-activity API pagination endpoint.
+    for file in (known_structures_gz,known_ids_gz):
+        if not Path(file).exists():
+            raise RuntimeError('Missing ChEMBL37 BRAF-known exclusion snapshot: '+str(file))
+    braf_ids=set(); braf_smiles=set(); braf_pairs=0
+    with gzip.open(known_ids_gz,'rt',encoding='utf-8') as fp:
+        for line in fp:
+            if line.strip():braf_ids.add(line.strip())
+    with gzip.open(known_structures_gz,'rt',encoding='utf-8',newline='') as fp:
+        for row in csv.DictReader(fp):
+            braf_pairs+=1
+            item=canonicalize(row.get('canonical_smiles'))
             if item:braf_smiles.add(item[1])
-        activity_rows+=len(activities);activity_urls.append(url)
-        cursor+=len(activities)
-        if cursor>=reported_total:break
-        if not activities:raise RuntimeError('Empty ChEMBL BRAF activity page')
-        time.sleep(.08)
-    if activity_rows!=reported_total:raise RuntimeError('Incomplete BRAF activity pagination')
+    if len(braf_ids)<8000 or len(braf_smiles)<8000:
+        raise RuntimeError('BRAF-known exclusion snapshot unexpectedly small; refusing incomplete reference')
 
-    candidates=[];urls=[];mol_total=None
+    candidates=[]; urls=[]; mol_total=None
     for offset in offsets:
         for k in range(per_window):
             pos=offset+k*page_size
-            obj,url=page(s,'molecule',{'limit':page_size,'offset':pos,'only':'molecule_chembl_id,molecule_type,molecule_structures'})
+            obj,url=page(s,'molecule',{'limit':page_size,'offset':pos,
+                       'only':'molecule_chembl_id,molecule_type,molecule_structures'})
             total=obj['page_meta'].get('total_count')
             if mol_total is None:mol_total=total
             if total!=mol_total:raise RuntimeError('Molecule list version changed during collection')
@@ -94,9 +92,15 @@ def collect_api(offsets,page_size,per_window,s):
             if len(records)!=min(page_size,total-pos):raise RuntimeError('Missing molecule page records')
             candidates.extend(records);urls.append(url)
             time.sleep(.08)
-    return candidates,braf_ids,braf_smiles,{'activity_api_urls':activity_urls,'molecule_api_urls':urls,
-      'activity_records':activity_rows,'known_braf_ids':len(braf_ids),'known_braf_structures':len(braf_smiles),
-      'total_molecules_reported':mol_total}
+    return candidates,braf_ids,braf_smiles,{
+      'known_braf_source':'User Codex run, ChEMBL37 2026-12-02 historical CHEMBL5145 activity snapshot',
+      'known_braf_ids_file_sha256':hashlib.sha256(Path(known_ids_gz).read_bytes()).hexdigest(),
+      'known_braf_structures_file_sha256':hashlib.sha256(Path(known_structures_gz).read_bytes()).hexdigest(),
+      'known_braf_source_activity_rows':25898,
+      'known_braf_reference_pairs':braf_pairs,'known_braf_ids':len(braf_ids),
+      'known_braf_structures':len(braf_smiles),
+      'molecule_api_urls':urls,'total_molecules_reported':mol_total,
+      'note':'Excluded BRAF-known structures come from a pinned earlier ChEMBL37 snapshot, while general candidate molecules are sampled from the current public ChEMBL API.'}
 
 def collect_offline(input_jsonl,known_csv):
     records=[]
@@ -169,7 +173,7 @@ def write_outputs(dest,candidates,counts,source_info):
            'timestamp_utc':datetime.now(timezone.utc).isoformat(),
            'rdkit_version':rdBase.rdkitVersion,
            'source':'ChEMBL molecule API; sampled fixed offsets, not an exhaustive or unbiased ChEMBL sample',
-           'target_reference':'ChEMBL CHEMBL5145 historical activities excluded by ID and RDKit-canonical SMILES',
+           'target_reference':'Pinned Codex ChEMBL37 CHEMBL5145 historical activities excluded by ID and RDKit-canonical SMILES',
            'candidate_file_sha256':hashlib.sha256(out.read_bytes()).hexdigest(),
            'screening_conditions':'single-component organic small molecules, Lipinski Ro5 <=1, nonempty Murcko scaffold, at most 2 per scaffold',
            'source_metadata':source_info,'counts':counts,
@@ -194,9 +198,11 @@ def main():
     parser.add_argument('--out',default='experiment/screening/independent_chembl')
     parser.add_argument('--offsets',default=DEFAULT_OFFSETS)
     parser.add_argument('--page-size',type=int,default=500)
-    parser.add_argument('--pages-per-window',type=int,default=2)
+    parser.add_argument('--pages-per-window',type=int,default=1)
     parser.add_argument('--per-scaffold',type=int,default=2)
     parser.add_argument('--max-candidates',type=int,default=1200)
+    parser.add_argument('--known-braf-structures-gz',default='experiment/screening/braf_known_activity_structures.csv.gz')
+    parser.add_argument('--known-braf-ids-gz',default='experiment/screening/braf_known_activity_ids.txt.gz')
     parser.add_argument('--offline-molecules-jsonl')
     parser.add_argument('--offline-braf-activities-csv')
     args=parser.parse_args()
@@ -208,7 +214,8 @@ def main():
         else:
             offsets=[int(s.strip()) for s in args.offsets.split(',')]
             if not offsets or any(x<0 for x in offsets) or args.pages_per_window<1 or not(1<=args.page_size<=1000):raise ValueError('Invalid API paging')
-            data,ids,structures,source=collect_api(offsets,args.page_size,args.pages_per_window,session())
+            data,ids,structures,source=collect_api(offsets,args.page_size,args.pages_per_window,session(),
+                args.known_braf_structures_gz,args.known_braf_ids_gz)
         selected,counts=screen_records(data,ids,structures,args.per_scaffold,args.max_candidates)
         if not selected:raise RuntimeError('No candidates survived selection; no data generated')
         result=write_outputs(dest,selected,counts,source)
