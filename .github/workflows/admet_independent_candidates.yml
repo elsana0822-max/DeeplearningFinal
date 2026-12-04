@@ -1,0 +1,81 @@
+name: CPU ADMET-AI predictions for real independent ChEMBL library
+
+on:
+  push:
+    paths:
+      - '.github/workflows/admet_independent_candidates.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: independent-admet-ai-v2
+  cancel-in-progress: false
+
+jobs:
+  predict:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        name: Checkout student project
+      - uses: actions/setup-python@v5
+        name: Python 3.11
+        with:
+          python-version: '3.11'
+      - name: Install CPU-only PyTorch
+        run: python -m pip install 'torch==2.6.0' --index-url https://download.pytorch.org/whl/cpu
+      - name: Install ADMET-AI v2.0.1 and dependencies
+        run: python -m pip install 'admet-ai==2.0.1' 'pandas>=2.0,<3' 'numpy>=1.26,<3'
+      - name: Run actual ADMET-AI on independently screened candidate SMILES
+        id: model
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          python src/admet_candidates_cpu.py --root . --batch-size 32 2>&1 | tee /tmp/independent_admet.log
+      - name: Record failures without fabricating output
+        if: steps.model.outcome != 'success'
+        shell: bash
+        run: |
+          python - <<'PY'
+          import pathlib,json,datetime
+          dst=pathlib.Path('experiment/screening/independent_chembl/predictions/admet_ai')
+          dst.mkdir(parents=True,exist_ok=True)
+          log=pathlib.Path('/tmp/independent_admet.log')
+          payload={'status':'FAILED_NOT_A_CONFIRMED_ADMET_RUN',
+            'timestamp_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            'error_log_tail':log.read_text(errors='replace')[-6000:] if log.exists() else 'missing log',
+            'warning':'Do not infer or invent missing ADMET endpoints'}
+          (dst/'admet_failure.json').write_text(json.dumps(payload,indent=2),encoding='utf-8')
+          PY
+      - name: Upload result bundle and errors as Actions artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: independent-admet-v2-${{ github.run_id }}
+          path: experiment/screening/independent_chembl/predictions/admet_ai/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Commit genuine per-compound outputs or failure log
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          folder=experiment/screening/independent_chembl/predictions/admet_ai
+          if [[ ! -d "$folder" ]]; then
+            echo 'No model results or failure record; exit safely'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$folder"
+          if ! git diff --cached --quiet; then
+            git commit -m "Record observed independent ADMET-AI model run ${{ github.run_id }}"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Mark failed experiments as failed
+        if: steps.model.outcome != 'success'
+        run: exit 1
