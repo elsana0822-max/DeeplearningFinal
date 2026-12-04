@@ -1,0 +1,68 @@
+name: CPU select small diverse GNINA pilot from real independent ChEMBL predictions
+
+on:
+  push:
+    paths:
+      - '.github/workflows/select_gnina_pilot.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  select:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install RDKit CPU libraries (no GPU)
+        run: python -m pip install 'rdkit>=2025.03' 'pandas>=2.0,<3' 'numpy>=1.26,<3' 'matplotlib>=3.8,<4'
+      - name: Select 20 distinct-scaffold trial docking inputs
+        id: select
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          python src/select_gnina_pilot.py --root . 2>&1 | tee /tmp/selection.log
+      - name: Preserve failure if selection was impossible
+        if: steps.select.outcome != 'success'
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json,pathlib,datetime
+          d=pathlib.Path('experiment/screening/independent_chembl/gnina_pilot');d.mkdir(parents=True,exist_ok=True)
+          f=pathlib.Path('/tmp/selection.log')
+          (d/'failure.json').write_text(json.dumps({
+            'status':'FAILED_NO_SELECTION',
+            'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            'log_tail':f.read_text(errors='replace')[-4000:] if f.exists() else 'missing log'
+          },indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gnina-input-selection-${{ github.run_id }}
+          path: experiment/screening/independent_chembl/gnina_pilot/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Commit actual selection results
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          folder=experiment/screening/independent_chembl/gnina_pilot
+          if [[ ! -d "$folder" ]]; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$folder"
+          if ! git diff --cached --quiet; then
+            git commit -m "Record 20 actual structure-diverse trial docking inputs ${{ github.run_id }}"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Flag selection failure
+        if: steps.select.outcome != 'success'
+        run: exit 1
