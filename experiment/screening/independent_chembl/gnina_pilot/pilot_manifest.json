@@ -1,0 +1,23 @@
+{
+  "source_n": 1200,
+  "eligible_n": 1197,
+  "eligible_scaffolds": 910,
+  "pilot_n": 20,
+  "pilot_scaffolds": 20,
+  "strata": {
+    "TOP_PREDICTED_GNN_ACTIVITY_EXPLORATORY": 12,
+    "TOP_PREDICTED_ESOL_LOGS_EXPLORATORY": 4,
+    "RANDOM_SCAFFOLD_DIVERSE_CONTROL": 4
+  },
+  "similarity_threshold": 0.6,
+  "seed": 42,
+  "status": "INPUTS_FOR_PROSPECTIVE_GNINA_PILOT_NOT_DOCKED",
+  "utc": "2026-12-04T10:42:38.264360+00:00",
+  "source_prediction_sha256": "b91a0a355750591626e1271cee0f1e23062136a7d72fd7b788dc577b13e63db1",
+  "rdkit_version": "2026.09.3",
+  "limitations": [
+    "Selection groups were chosen before GNINA or ADMET; no actual docking affinity is present.",
+    "MLP/GNN predictions are uncertain out of domain and may be biased.",
+    "Only 3,000 fixed-offset ChEMBL records were sampled initially; no claim to represent all ChEMBL."
+  ]
+}
