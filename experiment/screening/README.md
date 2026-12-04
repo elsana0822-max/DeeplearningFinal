@@ -11,7 +11,7 @@
 
 ## Separate **new-to-BRAF** ChEMBL library (online CPU collection)
 - Source code: `src/build_candidate_library.py`; GitHub Actions: `.github/workflows/build_independent_library.yml`.
-- The script scans fixed windows from official **general ChEMBL molecule API** and, separately, *all* historical `CHEMBL5145` activity molecules (exhaustive paginated target retrieval). Excludes any candidate with an old BRAF-targeted molecule ID **or** identical RDKit-canonical structure.
+- The script scans fixed windows from the official **general ChEMBL molecule API** plus a **pinned locally archived historical CHEMBL5145 Codex ChEMBL37 dataset** for BRAF-tested ID and structure exclusions (no fragile remote BRAF target re-download). Excludes any candidate with an old BRAF-targeted molecule ID **or** identical RDKit-canonical structure.
 - Filters: valid single-component organic small molecule; ≤1 Ro5 violation; nonempty Murcko scaffold; max 2 representatives per scaffold; max 1,200 for GPU-economical candidate pilot. Log all counts, source API URLs and errors.
 - **Sampling bias:** fixed API windows are neither random nor representative of the entire 2.9M ChEMBL corpus. A new-to-BRAF compound need not be a novel molecule or inhibitor.
 - Success creates `experiment/screening/independent_chembl/{candidate_library.csv,library_manifest.json,library_funnel.png}`. Failure records `failure.json`, **never fake candidate records**.
