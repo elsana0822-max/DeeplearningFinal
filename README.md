@@ -1,3 +1,13 @@
+## Latest verified status (2026-12-04)
+
+**Update after the historical 2026-12-02 status below.** The following experiments were actually run in Colab and checked from user-uploaded ZIPs: strict BRAF V600E 469-compound **Random Forest** comparator (test MAE 0.831796), **GCN GNN** activity model (test MAE 0.840512), **ESOL MLP** solubility model (ESOL test MAE 0.872921 logS; BRAF 469 values are predicted, not measured), and **ADMET-AI v2.0.1** predictions (469 SMILES × 104 output properties). Their source and metrics are recorded under `experiment/results/`.
+
+**GNINA reference-ligand redocking succeeded on 2026-12-04:** PDB `7P3V` chain B, ligand `5I4` (B:801); GNINA v1.3.3, seed 42, exhaustiveness 8, `--num_modes 5`; rank-1 pose **RMSD 0.407596 Å** vs chosen project threshold **2 Å**, GNINA affinity **−12.48 kcal/mol**, CNN pose score **0.9948**. The actual result ZIP was independently rechecked against all five SDF poses. See [successful GNINA redocking evidence](experiment/results/gnina_redocking/SUCCESS_NOTE_2026-12-04.md) and [previous failure record](experiment/results/gnina_redocking/FAILURE_NOTE.md).
+
+**Important unfinished work:** Actual independent-molecule virtual screening, larger-scale candidate docking, model-score integration and final ranked structures, optional REINVENT chemistry-space extension, deposition of full per-compound CSV/SDF/figures/checkpoints (currently some remain in the original user-uploaded ZIPs), and final Solar Pro4 report. Do **not** claim those stages succeeded.
+
+---
+
 # DeeplearningFinal
 
 BRAF V600E mutation-positive melanoma: reproducible computational virtual screening using ChEMBL, RDKit, prospective solubility MLP, target-specific GNN, ADMET-AI and GNINA. REINVENT expansion is optional.
