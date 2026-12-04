@@ -1,3 +1,7 @@
+> **Resolved as of 2026-12-04 (historical error retained):** A subsequent user-run Colab GNINA v1.3.3 redocking succeeded, with top-ranked 5I4 heavy-atom RMSD **0.407596 Å**, GNINA affinity **−12.48 kcal/mol** and CNN pose score **0.9948**, independently verified from original SDFs. See [SUCCESS_NOTE_2026-12-04.md](SUCCESS_NOTE_2026-12-04.md) and [verified_redocking_summary.json](verified_redocking_summary.json). This former missing-`libcudart.so.12` preflight error is **not** the final project status.
+
+---
+
 # GNINA 7P3V/5I4 preflight failure (2026-12-02)
 
 ## Observed error (user-provided Colab screenshot)
