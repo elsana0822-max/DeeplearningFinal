@@ -1,3 +1,7 @@
+> **최신 추가 기록 (2026-12-04): GNINA 재도킹 성공.** 이 문서 본문의 "GNINA 보류/재도킹 아직 없음"은 **2026-12-02 당시의 역사적 상태**다. 사용자가 2026-12-04 제공한 실제 `DeeplearningFinal_GNINA_Redocking_Result.zip`에는 PDB 7P3V chain B, 공결정 리간드 5I4 재도킹 (GNINA v1.3.3, 5 poses, seed 42) 결과가 있다. GNINA 종료 코드 0, 최상위 pose RMSD **0.407596 Å**로 사전 설정한 2 Å 기준 통과, affinity **−12.48 kcal/mol**, CNN pose score **0.9948**. RDKit으로 5개 SDF pose RMSD를 독립 재계산해서 동일함을 검증했다. [성공 상세 기록](../experiment/results/gnina_redocking/SUCCESS_NOTE_2026-12-04.md). **아직 469개 또는 새로운 후보 화합물에 대한 도킹, 최종 후보 선정은 수행하지 않았다.** 이 업데이트로 기존 GNINA 환경 실패 내역을 삭제하지 않는다.
+
+---
+
 # 다음 담당자/AI를 위한 인수인계 — BRAF V600E (2026-12-02)
 
 > **우선 이 문서를 읽고**, `docs/CODEX_STAGE1_REVIEW.md`, `colab/README.md`, `skill/screening-report/SKILL.md`, `experiment/results/*/RESULT_PROVENANCE.md`를 확인하라. 새 계산 전에 **원본 ZIP에서 이미 만든 결과를 복원**하고 실제 CSV/ID를 검산할 것. 채팅에서 전달된 별도의 `PROJECT_HANDOFF_2026-12-02.md` 상세판 및 `BRAF_V600E_2026-12-02_인수인계_전체.zip`(원본 ZIP 5개·검산 스크립트 포함)이 있음.
