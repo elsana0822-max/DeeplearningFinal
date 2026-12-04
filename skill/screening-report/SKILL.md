@@ -35,6 +35,9 @@ The separate fixed-window general ChEMBL molecule library in `experiment/screeni
 Matplotlib figures in `experiment/figures/` have per-figure SHA256 provenance in `FIGURE_PROVENANCE.csv`. Use `src/render_verified_figures.py` and actual inputs; never fabricate graph bars.
 
 
+
+- **Pre-docking 20-compound GNN + MLP + ADMET scorecards are now executed and filed:** `experiment/screening/independent_chembl/gnina_pilot/pilot_20_pre_docking_multimodel_scorecard.csv` with `pilot_20_scorecard_manifest.json`, 20 distinct scaffolds and 13 independently named ADMET/descriptor endpoints. The scorecards are **not** GNINA outputs, do not show measured efficacy, and were not a validated final ranking.
+
 ## Validate before using any number
 1. Inspect the original source ZIPs, file SHA256s in `ARTIFACT_MANIFEST.csv`, and `experiment/verification_summary.json`; run `python scripts/verify_all.py` after installing light dependencies. Output reconciliation includes CSV rows, SMILES identity, RF vs GNN split integrity, predictions, and 5 redocking poses. Identify dataset aliases and source commit hashes.
 2. Confirm `experiment/results/{strict_v600e_rf,gnn_strict_v600e,solubility_mlp,admet_ai,gnina_redocking}` original CSV/SDF/PNG, manifests and appropriate model checkpoints are present. If only summarized metadata is available, stop or write an *explicitly partial* descriptive report, not a final one.
