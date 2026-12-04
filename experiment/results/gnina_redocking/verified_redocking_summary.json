@@ -1,0 +1,41 @@
+{
+  "status": "PASS_REDOCKING_TOP1",
+  "verification_date": "2026-12-04",
+  "source": "user-uploaded DeeplearningFinal_GNINA_Redocking_Result.zip",
+  "pdb_id": "7P3V",
+  "chain": "B",
+  "ligand_id": "5I4",
+  "auth_seq_id": 801,
+  "version": "gnina v1.3.3 master:6fe1ce2 Built Jun 30 2026",
+  "binary_asset": "gnina.cuda12.8.static",
+  "binary_sha256": "3340c1f49cd3c7c84d8699182a1c6af13c7fa2a22448d1204640446106f72172",
+  "seed": 42,
+  "exhaustiveness": 8,
+  "num_modes_requested": 5,
+  "cnn_scoring": "rescore",
+  "command_exit_code": 0,
+  "poses_generated": 5,
+  "rmsd_method": "RDKit rdMolAlign.CalcRMS with no spatial alignment (symmetry-aware atom mapping)",
+  "rmsd_reference": "7P3V auth chain B auth seq 801 co-crystal ligand 5I4",
+  "pose_rmsds_angstrom": [
+    0.40759637792465386,
+    1.9945373191714328,
+    2.7242016025528195,
+    2.847225880500982,
+    8.370263071360647
+  ],
+  "project_top1_threshold_angstrom": 2,
+  "top1_rmsd_angstrom": 0.40759637792465386,
+  "top1_affinity_kcal_mol": -12.48,
+  "top1_cnn_pose_score": 0.9948,
+  "top1_cnn_affinity": 9.115,
+  "validation": "Independently reopened user ZIP: 5 redocked SDF poses, 37 heavy atoms each, RDKit 2025.09.4 independently re-computed matching RMSDs; stdout agrees with rank1 GNINA scores.",
+  "success_scope": "Only co-crystal ligand reference pose recovery; NO prospective candidate docking, no screened compounds, no experimental binding validation.",
+  "sha256": {
+    "redocking_manifest_json": "a3fca7e2eed5df255296047b1e281498fc5225a4e2816d0f28fe363662afc32e",
+    "redocked_sdf": "87284a896a470342013a29aa5c12e673960c4110867d4782d36ae805538aab81",
+    "reference_sdf": "24db68493cc346574db481ede39b4e131a2e4360e59123ca5620f2634657685e",
+    "receptor_B_pdb": "480cc18aa1883c042c778336a0732cf80b67e0abcd1f35b73f8a0c6d425ad5cd",
+    "gnina_stdout": "bea6b523cc7152a86d917a5a314337a16e3d375e0886400ab03002df1a75a5ad"
+  }
+}
