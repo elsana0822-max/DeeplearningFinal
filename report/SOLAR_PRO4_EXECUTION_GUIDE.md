@@ -1,5 +1,12 @@
 # Solar Pro4 최종 보고서 — 사용자가 마지막에 직접 실행할 단계
 
+## 2026-12-05 생성형 가산점 및 재학습 검증 최신 상태
+
+기존 "REINVENT 실제 CSV가 있을 때만" 조건은 **다음 파일로 실제 성공 확인되었다**: (1) `experiment/results/reinvent4_cpu/generation_qc_manifest.json`: 공식 사전학습 RNN 샘플 91, 적격 구조74/72 scaffold; (2) `experiment/results/reinvent4_cpu/generated_prediction_manifest.json`, `generated_ADMET_manifest.json`: 생성74개에 원래 GNN/MLP/ADMET-AI 실행·결측0; (3) `experiment/results/reinvent4_tl_cpu/generation_qc_manifest.json`, `prior_and_tl_provenance.json`: 실제 BRAF **293 train / 14 validation / 45 test 제외**, 2-epoch 전이학습 RNN checkpoint, 생성 77 중 유효58/56 scaffold; (4) `experiment/results/reinvent4_tl_cpu/generated_prediction_manifest.json`: 58개 후속 GNN/MLP 예측. **REINVENT 강화학습(RL)과 신규 생성물 GNINA docking은 수행하지 않았다고 명시해야 한다.** 기본 RNN과 TL 모델을 서로 다른 생성 아키텍처 둘로 부풀리지 말 것.
+
+또한 새 GitHub Actions CPU에서 **RF·GNN·ESOL MLP 직접 재학습** 후 원본 test MAE 대비 각각 0.000191, 0.000169, 0.000000044 차이로 확인됨. `experiment/results/fresh_model_training_replay/fresh_training_replay_manifest.json`을 인용하라. 검사 상태 `experiment/results/final_submission_precheck/READINESS_STATUS.json`을 확인하되, 아직 Solar가 만든 최종 DOCX·새 세션 재생은 완료되지 않았으므로 **실제 작성과 재생 시험은 학생이 Solar Pro4에서 수행**해야 한다.
+
+
 **원칙:** 딥러닝 기말 프로젝트의 최종 제출용 보고서 전문은 **Solar Pro4가 GitHub의 Skill을 읽고 생성해야 한다.** 이 안내 문서는 보고서 본문이 아니며, 다른 AI가 Solar 대신 최종 보고서를 작성한 것으로 취급하지 않는다.
 
 ## 0. 준비
