@@ -1,0 +1,68 @@
+name: BRAF REINVENT4 official RNN prior CPU sampling and novelty QC
+
+on:
+  push:
+    paths:
+      - '.github/workflows/reinvent4_cpu_sampling.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  real_reinvent4:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Explain scope and constraints
+        run: |
+          echo "Real official MolecularAI REINVENT4 RNN sampling, not RDKit fake generation."
+          echo "Hosted GitHub runner only; no local laptop Docker or GPU."
+      - name: Run official pinned REINVENT4 v4.8 CPU prior (download validated Zenodo weights) and filter actual SMILES
+        id: sampling
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          python src/run_reinvent4_cpu.py 2>&1 | tee /tmp/reinvent4_execution.log
+      - name: Store failed-stage cause (if official run did not finish)
+        if: steps.sampling.outcome != 'success'
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json,datetime
+          out=Path('experiment/results/reinvent4_cpu');out.mkdir(parents=True,exist_ok=True)
+          source=Path('/tmp/reinvent4_execution.log')
+          old=out/'FAILURE_REPORT.json'
+          data=json.loads(old.read_text()) if old.exists() else {'status':'NO_REINVENT4_GENERATION_CLAIM'}
+          data['failed_at_utc']=datetime.datetime.now(datetime.timezone.utc).isoformat()
+          data['log_tail']=source.read_text(errors='replace')[-5000:] if source.exists() else 'No execution log'
+          old.write_text(json.dumps(data,indent=2,ensure_ascii=False))
+          PY
+      - name: Upload verifiable result or failure logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: REINVENT4-CPU-research-${{ github.run_id }}
+          path: experiment/results/reinvent4_cpu/
+          retention-days: 30
+      - name: Commit real samples or truthful failure record
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiment/results/reinvent4_cpu/
+          if ! git diff --cached --quiet; then
+            git commit -m "Record actual REINVENT4 CPU sampling result or bounded feasibility failure"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Do not claim REINVENT performed when it failed
+        if: steps.sampling.outcome != 'success'
+        run: exit 1
