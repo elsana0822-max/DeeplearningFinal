@@ -48,7 +48,7 @@ def run():
     test_ref=df.loc[df.split=='test']
     test_rf=newrf.loc[newrf.split=='test']
     observed_rf=metrics(test_rf.pIC50.to_numpy(),test_rf.rf_prediction_pIC50.to_numpy())
-    rereun_rf=metrics(test_rf.pIC50.to_numpy(),aligned.loc[df.split=='test','rf_prediction_pIC50'].to_numpy())
+    rereun_rf=metrics(test_ref.pIC50.to_numpy(),aligned.loc[test_ref.smiles,'rf_prediction_pIC50'].to_numpy())
     # GCN graph-building and 50-epoch model training from original notebook source (exact cells).
     import torch_geometric
     torch.set_num_threads(min(4,torch.get_num_threads()))
