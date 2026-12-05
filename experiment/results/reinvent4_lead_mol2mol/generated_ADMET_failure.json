@@ -1,7 +1,0 @@
-{
-  "status": "FAILED_GENERATED_ADMET_NOT_CLAIMED",
-  "error": "'filtered_candidates'",
-  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/DeeplearningFinal/DeeplearningFinal/src/admet_reinvent4_lead_mol2mol.py\", line 81, in <module>\n    try:main()\n        ^^^^^^\n  File \"/home/runner/work/DeeplearningFinal/DeeplearningFinal/src/admet_reinvent4_lead_mol2mol.py\", line 28, in main\n    if len(x)!=20 or len(x)!=generated[\"filtered_candidates\"] or not x.generated_id.is_unique or not x.canonical_smiles.is_unique:\n                             ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nKeyError: 'filtered_candidates'\n",
-  "timestamp": "2026-12-05T14:19:17.650300+00:00",
-  "log_tail": "Traceback (most recent call last):\n  File \"/home/runner/work/DeeplearningFinal/DeeplearningFinal/src/admet_reinvent4_lead_mol2mol.py\", line 81, in <module>\n    try:main()\n        ^^^^^^\n  File \"/home/runner/work/DeeplearningFinal/DeeplearningFinal/src/admet_reinvent4_lead_mol2mol.py\", line 28, in main\n    if len(x)!=20 or len(x)!=generated[\"filtered_candidates\"] or not x.generated_id.is_unique or not x.canonical_smiles.is_unique:\n                             ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nKeyError: 'filtered_candidates'\n"
-}
