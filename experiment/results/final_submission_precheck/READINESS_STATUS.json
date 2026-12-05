@@ -1,9 +1,8 @@
 {
   "status": "READY_FOR_SOLAR_SOURCE_EVIDENCE_NOT_FINAL_SUBMISSION",
-  "tests": 50,
-  "passed": 50,
+  "tests": 61,
+  "passed": 61,
   "warnings": [
-    "Optional REINVENT4 transfer learning still unverified; do not claim TL completion.",
     "Solar Pro4 final report NOT GENERATED: this is a PRE-SOLAR readiness audit, not final submission."
   ],
   "checks": {
@@ -56,7 +55,18 @@
     "CPU-retraining-test-differences-documented": "PASS",
     "actual-REINVENT4-prior-generated": "PASS",
     "REINVENT4-generated-original-IDs": "PASS",
-    "REINVENT4-GNN-MLP-inferred": "PASS"
+    "REINVENT4-GNN-MLP-inferred": "PASS",
+    "REINVENT4-generated-real-ADMET-74": "PASS",
+    "REINVENT4-generated-ADMET-ID-SMILES-and-hash": "PASS",
+    "real-REINVENT4-figure-reinvent4_real_sampling_counts.png": "PASS",
+    "real-REINVENT4-figure-reinvent4_generated_activity_solubility.png": "PASS",
+    "real-REINVENT4-figure-reinvent4_eight_diverse_generated_2D.png": "PASS",
+    "real-REINVENT4-figure-REINVENT_FIGURE_PROVENANCE.csv": "PASS",
+    "real-BRAF-train-only-REINVENT4-TL": "PASS",
+    "REINVENT4-TL-no-test-training": "PASS",
+    "REINVENT4-TL-real-agent-checkpoint-sha256": "PASS",
+    "REINVENT4-TL-real-58-unique-structure-generation": "PASS",
+    "REINVENT4-TL-58-real-GNN-MLP-inference": "PASS"
   },
   "scientific_limitations": [
     "No experimental proof of BRAF inhibition/ADMET safety",
