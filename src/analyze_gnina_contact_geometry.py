@@ -51,11 +51,11 @@ def run(archive,output):
             contacts={x:sum(atom_res[j]==x for group in neighbors for j in group) for x in touched}
             close=tree.query_ball_point(points,r=1.8)
             return {
-                'heavy_atoms':len(ix), 'nearest_protein_heavy_A':float(distances.min()),
+                'n_heavy_atoms':len(ix), 'nearest_protein_heavy_A':float(distances.min()),
                 'ligand_heavy_atoms_within_4A':sum(bool(ns) for ns in neighbors),
-                'contact_residue_count_4A':len(touched),
-                'contact_heavy_atom_pairs_4A':sum(len(ns) for ns in neighbors),
-                'very_close_heavy_pairs_below_1_8A':sum(len(ns) for ns in close),
+                'protein_residue_contacts_within_4A':len(touched),
+                'protein_atom_pairs_within_4A':sum(len(ns) for ns in neighbors),
+                'steric_clash_pairs_under_1_8A':sum(len(ns) for ns in close),
                 'top_contact_residues':'|'.join(x for x,_ in sorted(contacts.items(),key=lambda x:(-x[1],x[0]))[:8]),
                 '_contacts':touched
             }
@@ -71,8 +71,8 @@ def run(archive,output):
             unions=m['_contacts']|ref['_contacts']
             m.pop('_contacts')
             m.update({'molecule_chembl_id':cid,
-                      'native_5i4_shared_contact_residues':len(intersections),
-                      'native_5i4_contact_jaccard':len(intersections)/len(unions) if unions else 0})
+                      'shared_native_contact_residues':len(intersections),
+                      'native_contact_jaccard':len(intersections)/len(unions) if unions else 0})
             rows.append(m)
     output.parent.mkdir(parents=True,exist_ok=True)
     result=pd.DataFrame(rows).set_index('molecule_chembl_id')
@@ -81,7 +81,7 @@ def run(archive,output):
         'source_sha256':hashlib.sha256(archive.read_bytes()).hexdigest(),
         'n_candidate_rows':len(result),
         'n_native_5i4_contact_residues':len(ref['_contacts']),
-        'n_1_8A_close_heavy_pairs':int(result.very_close_heavy_pairs_below_1_8A.sum()),
+        'n_1_8A_close_heavy_pairs':int(result.steric_clash_pairs_under_1_8A.sum()),
         'output':str(output),
         'warning':'4A contact overlap is a geometric descriptor, not measured affinity or H-bond evidence.'},
         indent=2))
