@@ -1,0 +1,28 @@
+{
+  "status": "REAL_REINVENT4_LEAD_MOL2MOL_GNN_MLP_EXPLORATORY_INFERENCE",
+  "source_sample_sha256": "1228646b4c4ae2a660a2e7ff352d1bf12dec1ffbf2f014a0052d6533d9e43021",
+  "gnn_checkpoint_sha256": "d4faf0e54b60032004a04cc51ab8cb10b49cb99c7c0bbfdfaf509159618b7ca7",
+  "mlp_checkpoint_sha256": "ed7916976dc5524ed75dc75baf35427c4f3f182e972ebfb8fdc7cf415f73842f",
+  "molecules": 20,
+  "unique_scaffolds": 14,
+  "gnn_predicted_range": [
+    9.139191627502441,
+    10.350379943847656
+  ],
+  "mlp_predicted_logS_range": [
+    -5.194236755371094,
+    -1.971083164215088
+  ],
+  "max_tanimoto_to_training_469_range": [
+    0.11764705882352941,
+    0.18811881188118812
+  ],
+  "torch_version": "2.15.0+cu132",
+  "rdkit_version": "2026.09.3",
+  "limitations": [
+    "Genuine Mol2Mol conditional sampling from two actual shortlisted lead SMILES, not experimental activity or Reinvent RL",
+    "BRAF GNN predicted pIC50 suffers out-of-domain extrapolation; no biological activity measured",
+    "ESOL logS prediction not a measured assay",
+    "No GNINA docking or ADMET-AI executed on these new molecules by this script"
+  ]
+}
