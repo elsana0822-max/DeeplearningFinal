@@ -75,6 +75,7 @@ def main():
       "torch_version":torch.__version__,
     }
     (OUT/"generated_ADMET_manifest.json").write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+"\n")
+    (OUT/"generated_ADMET_failure.json").unlink(missing_ok=True)
     print(json.dumps({"status":manifest["status"],"count":len(result),"admet_fields":len(col),"missing":manifest["missing_total"]},indent=2))
 if __name__=="__main__":
   try:main()
