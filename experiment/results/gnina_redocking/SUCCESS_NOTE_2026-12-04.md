@@ -23,6 +23,12 @@
 3. Recomputed `rdMolAlign.CalcRMS(redocked, reference, maxMatches=10000)` independently. RMSD matches the original manifest for all five poses to floating-point tolerance.
 4. File hashes and full results provenance stored in `verified_redocking_summary.json`.
 
+## Clarification on how the successful Colab rerun was obtained
+
+**User-provided chronology (reported 2026-12-05):** The separately pasted CUDA repair cell suggested after an initial GNINA shared-library failure produced another error. After Colab GPU/session availability problems, the user re-ran the existing GNINA notebook from the beginning on a later day, without that **extra pasted repair cell**, and obtained the redocking ZIP that was validated here. Thus **the extra repair cell was not required for the successful user run and must not be described as the proven fix**. A change of hosted-runtime libraries or GPU allocation is plausible but unverified. We lack a precise captured before/after runtime package inventory, so it is not known whether any notebook-internal dependency handling was used.
+
+The pose RMSD, GNINA output scores, settings, and original SDFs are verified independently of this environment-history ambiguity. For reproduction, first test the documented workflow on the actual allocated runtime and record `nvidia-smi`, GNINA `--version`, `ldd`, package versions, and any remedial steps **actually executed**.
+
 ## Historical failures that preceded this success
 
 On 2026-12-02 the original GNINA `--version` step failed due to `libcudart.so.12` missing. A subsequent Colab GPU allocation limitation and then a Python `Path` NameError in a separate results-packaging cell occurred. These **environment/workflow errors** did not produce docking scores. Later the user re-ran the GNINA workflow and supplied the ZIP with this successful reference-ligand validation. The original failure note `FAILURE_NOTE.md` must stay in the repository as an audit trail.
