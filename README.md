@@ -1,5 +1,8 @@
 ## Verified GNINA original-archive completion and fresh-checkout audit (2026-12-05)
 
+**최종 pre-Solar 검산 61/61 통과 (2026-12-05):** 새 GitHub Actions checkout에서 원본 모델·원본 도킹 SDF·ID·예측 지표·REINVENT4 공식 RNN prior 및 BRAF train-only TL checkpoint·생성 물질 74/58개 모델 예측·ADMET 생성74개·실제 그림을 검산했으며, `experiment/results/final_submission_precheck/READINESS_STATUS.json`의 `status`는 `READY_FOR_SOLAR_SOURCE_EVIDENCE_NOT_FINAL_SUBMISSION`, `tests=passed=61`. **유일한 현재 경고는 Solar Pro4 최종 보고서 미생성**이다. 다만 이 검산은 새 환경에서 모든 GNINA 후보를 새로 도킹했다는 증거는 아니며, Solar 새 세션 재생 시험도 아직 미실시다. [성공한 실행](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47523414559).
+
+
 ## Final pre-Solar CPU research readiness — REINVENT4 prior + BRAF TL (2026-12-05)
 
 **Current verified work:** original BRAF 469 strict structures, RF baseline/GCN GNN/ESOL MLP/ADMET-AI/GNINA 20/20 (100 true SDF poses), biased ChEMBL independent library 1,200, exploratory top 2 priorities (CHEMBL7312 and CHEMBL266979); **fresh CPU RF/GNN/MLP actual retraining** complete with test MAE within 0.0002 of original. The course grades model architecture diversity **30 points**; [actual diversity and 16-GB hardware mitigation](docs/MODEL_DIVERSITY_RESOURCE_EVIDENCE_2026-12-05.md).
