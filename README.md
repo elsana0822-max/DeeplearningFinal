@@ -1,5 +1,20 @@
 ## Verified GNINA original-archive completion and fresh-checkout audit (2026-12-05)
 
+## Final pre-Solar CPU research readiness — REINVENT4 prior + BRAF TL (2026-12-05)
+
+**Current verified work:** original BRAF 469 strict structures, RF baseline/GCN GNN/ESOL MLP/ADMET-AI/GNINA 20/20 (100 true SDF poses), biased ChEMBL independent library 1,200, exploratory top 2 priorities (CHEMBL7312 and CHEMBL266979); **fresh CPU RF/GNN/MLP actual retraining** complete with test MAE within 0.0002 of original. The course grades model architecture diversity **30 points**; [actual diversity and 16-GB hardware mitigation](docs/MODEL_DIVERSITY_RESOURCE_EVIDENCE_2026-12-05.md).
+
+**Official REINVENT4 RNN extra-credit work actually done:**
+- Official pretrained PubChem v4.8 RNN prior: 96 requested → **91 output** → **74 structure/novelty/Ro5/scaffold-qualified molecules**, 72 scaffolds. These 74 received GNN+MLP and ADMET-AI v2.0.1 predictions (104 output columns, **0 missing**). Actual image/Matplotlib figures: `experiment/results/reinvent4_cpu/figures/`.
+- **BRAF train-split-only REINVENT4 transfer learning:** 293 active-associated train SMILES only (pIC50≥7), 14 validation SMILES, 45 held-out test excluded; **2 epochs, batch32, seed42**, actual adapted RNN checkpoint archived. **77 samples → 58 qualified new candidate structures / 56 scaffolds**; original BRAF GNN/ESOL MLP used for 58 real predictions. Compare two generative runs but **do not count them as two independent generative architectures**. No RL, generated-compound target bioassay or generated-compound GNINA docking claimed.
+
+**Reproducibility:** original **114** checks and fresh source **78** passed; submission readiness script `scripts/final_submission_preflight.py` verifies original 98-file GNINA archive, source IDs, real model retraining, generated prior+TL and reports `READY_FOR_SOLAR_SOURCE_EVIDENCE_NOT_FINAL_SUBMISSION`. Details [handoff](docs/PROJECT_HANDOFF_2026-12-05.md), [Solar-only execution guide](report/SOLAR_PRO4_EXECUTION_GUIDE.md).
+
+**Remaining user-exclusive final phase:** Solar Pro4 must read the Skill, actually create `report/final.docx` (Korean 11pt <=20 pages) and a *new* Solar session must independently reproduce the result. Source integrity does not replace this step. All generated molecule bioactivity, ADMET and docking scores are computational estimates, not measured efficacy.
+
+---
+
+
 **The original final GNINA result ZIP and all 98 extracted source files are now committed to GitHub**: [Exact user ZIP](experiment/original_run_zips/DeeplearningFinal_GNINA_20_FinalAfterRetry.zip), [all original ligand/receptor SDFs, output and failure logs](experiment/results/gnina_candidates_20/final_original/), [SHA256 manifest](experiment/results/gnina_candidates_20/final_original/RESTORATION_MANIFEST.json). Archive hash is `4efab4bffc2ccc3d29329c2c14ae7042e7273e7575dbfe1fd333ba54dc87d2a0`. `python scripts/restore_gnina_final.py` restores and checks all **20 docked molecules / 100 original scored poses**.
 
 **Observed GitHub fresh-checkout pre-Solar verification succeeded**: source 82-file restores and **114 original integrity checks**, followed by **78 additional pre-Solar cross-stage checks**, including ID/SMILES, fixed-screen library 1,200, candidate poses 20x5, shortlist 2 and input hashes. [Verified workflow run](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47520567951) and [machine-readable result](experiment/results/pre_solar_validation/pre_solar_validation.json). Earlier failed workflow runs are historical; later succeeding run supersedes them.
