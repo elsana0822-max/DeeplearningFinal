@@ -66,3 +66,5 @@ jobs:
         run: exit 1
 
 # Retry now that 20 real Mol2Mol GNN MLP predictions have been committed to main.
+
+# Rerun after matching source field filtered_analogues in actual Mol2Mol generation manifest.
