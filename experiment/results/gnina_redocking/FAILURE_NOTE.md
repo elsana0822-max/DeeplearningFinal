@@ -2,6 +2,14 @@
 
 ---
 
+## Subsequent user clarification about the troubleshooting workaround (2026-12-05)
+
+**Reported by the student; not independently established from CUDA environment logs:** After the first `libcudart.so.12` error, they inserted a separately suggested CUDA-library workaround cell. This added cell also raised an error. A GPU-allocation interruption followed. On the next day, the student restarted the Colab workflow from the beginning, **did not run the separately added workaround cell**, and the original workflow completed successfully, producing the verified native 5I4 redocking ZIP.
+
+Accordingly, **do not state that the supplementary manual CUDA installation cell fixed the issue**. The different Colab runtime/environment might explain the change, but the precise cause is **unknown**. The surviving successful ZIP proves GNINA pose recovery, not the exact package state or whether the notebook's built-in dependency checks ran. Keep the earlier error and the successful result both documented.
+
+---
+
 # GNINA 7P3V/5I4 preflight failure (2026-12-02)
 
 ## Observed error (user-provided Colab screenshot)
