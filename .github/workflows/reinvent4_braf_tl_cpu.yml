@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install minimal upstream CLI bootstrap including SciPy imported implicitly
-        run: python -m pip install --disable-pip-version-check 'requests>=2.28,<3' 'scipy>=1.11,<2'
+        run: python -m pip install --disable-pip-version-check 'requests>=2.28,<3' 'scipy>=1.11,<2' 'pandas>=2,<4'
       - name: Restore original strict BRAF 469 from archived real user-run ZIPs
         run: python scripts/restore_and_verify.py
       - name: Run true REINVENT4 v4.8 train-only BRAF RNN transfer-learning and adapt-and-sample verification
