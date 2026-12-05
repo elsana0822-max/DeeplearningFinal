@@ -1,0 +1,45 @@
+# Solar Pro4 최종 보고서 — 사용자가 마지막에 직접 실행할 단계
+
+**원칙:** 딥러닝 기말 프로젝트의 최종 제출용 보고서 전문은 **Solar Pro4가 GitHub의 Skill을 읽고 생성해야 한다.** 이 안내 문서는 보고서 본문이 아니며, 다른 AI가 Solar 대신 최종 보고서를 작성한 것으로 취급하지 않는다.
+
+## 0. 준비
+
+1. `https://github.com/elsana0822-max/DeeplearningFinal`의 최신 `main`을 새 빈 폴더에 clone하거나 내려받는다.
+2. 프로젝트 최상위에 `experiment/`, `skill/`, `report/`, `opencode.json`가 있는지 확인한다. `opencode.json`의 `skills.paths=["./skill"]`가 정확한지 확인한다.
+3. 처음에는 CPU 검증만 실행한다.
+   ```bash
+   python -m pip install rdkit pandas numpy scipy scikit-learn matplotlib
+   python scripts/restore_and_verify.py
+   python scripts/verify_all.py
+   python scripts/restore_gnina_final.py
+   python scripts/pre_solar_preflight.py
+   ```
+   실제 결과 ID/SMILES가 맞지 않거나 파일 복원이 실패하면 **보고서 생성 중단**. 이것은 GPU 도킹·모든 모델 학습을 다시 하라는 뜻이 아니라, 원본 데이터가 일치하는지 확인하는 단계다.
+4. `docs/FINAL_COMPUTATIONAL_SHORTLIST_2026-12-05.md`, `docs/MODEL_DIVERSITY_RESOURCE_EVIDENCE_2026-12-05.md`, `experiment/results/pre_solar_validation/pre_solar_validation.json`을 확인한다. REINVENT4에 최신 성공 manifest가 없다면 가산점 실험 미완료로 표시한다.
+
+## 1. 교수님 권장 작성 환경 (강의자료 W13 pp.26–28)
+
+- **OpenCode**를 프로젝트 루트에서 시작하고 `/skills`에서 `screening-report` 스킬이 검색되는지 확인한다.
+- `/models`에서 **Solar Pro 4**를 선택한다. Upstage API Key는 `/connect`에서만 입력하고 코드·Skill·GitHub·공개 스크린샷에 남기지 않는다.
+- Pi는 선택 사항. OpenCode를 기본 환경으로 사용한다.
+
+## 2. Solar Pro4에게 붙여넣을 정확한 지시문
+
+> `skill/screening-report/SKILL.md`를 가장 먼저 열어 그 지침을 준수해. `experiment/`에 저장된 **실제 측정 자료와 원본 모델 계산 결과**만 사용하고, `docs/PROJECT_HANDOFF_2026-12-05.md`, `docs/MODEL_DIVERSITY_RESOURCE_EVIDENCE_2026-12-05.md`, `docs/FINAL_COMPUTATIONAL_SHORTLIST_2026-12-05.md`를 함께 참고해. 모델별 입력, 출력, 평가 데이터, seed, 계산 자원 한계와 실패 이력을 설명해. 469 개발용 BRAF 측정 화합물, ChEMBL 일반 API 첫 3,000개에서 모은 독립 1,200개, 그중 선정된 20개 실제 도킹/100개 포즈, 우선 검토 후보 CHEMBL7312/CHEMBL266979를 **같은 집합처럼 섞지 마**. GNN이 RF보다 테스트 MAE가 높았다는 사실과 ESOL 용해도·ADMET·도킹의 모델 외삽 한계를 정확히 적어. 최신 GNINA 실제 성공 상태는 **20/20**이지만 초기 7개 준비 실패와 복구를 간결히 기록해. REINVENT4의 실제 생성 성공 CSV/manifest가 있을 때만 가산점 결과를 넣고, 없으면 미실시 또는 실패 이유를 명시해. 실제 Matplotlib 그림/최종 2D 화합물 구조를 출처 데이터에 맞게 삽입해. **최대 20쪽·본문 11pt의 짧고 읽기 쉬운 한국어 최종 보고서를 `report/final.docx`로 생성**해. 누락된 파일, 원본 불일치, ID·개수·해시 불일치가 있으면 수치나 SMILES를 만들어 대체하지 말고 작성 중단 후 원인을 알려줘.
+
+## 3. 결과 검사
+
+- Word 본문 11pt, 전체 20쪽 이내, 제목·본문·그림·참고문헌 읽기 좋은지 확인.
+- 보고서의 수치와 GitHub 결과표를 다시 비교: ChEMBL 25,898→11,017→499→469(403/21/45), ESOL 1116, 신규 3000→1200/912 scaffold, 도킹 20/20·100 poses, 우선 후보 **2개**.
+- 모델: RF(고전 ML) vs GNN, MLP, ADMET-AI(104 output columns≠104 independent models), GNINA(CNN pose 포함), REINVENT4(성공했을 때만).
+- 대표 2개 화합물의 SMILES, 구조 그림, 최종 docking/MLP/GNN/ADMET 수치, 단위, 출처 ID 일치.
+- 7개 기준의 임계값은 **탐색적**이며 실험적으로 검증된 효능/임상 안전성의 증거가 아님을 표현.
+- GNINA 기준 공결정 리간드 5I4 재도킹 RMSD 0.407596Å는 다른 후보 20개 RMSD로 전용하지 말 것.
+
+## 4. 재생 시험(교수님 권장, 아직 사용자 진행 필요)
+
+- 첫 Solar 보고서를 받은 다음 **새로운 빈 clone 폴더, 새로운 Solar Pro4 세션**에서 같은 Skill만 사용해 보고서를 다시 생성.
+- 문장은 달라도 상관없지만 **타겟·모델 성능·이 단계 숫자·두 후보 ID·구조/그림의 근거**가 일치해야 성공.
+- 불일치 시 보고서를 직접 고쳐 점수를 맞추는 대신 **Skill 또는 검산 코드**를 보완하고 새 Solar 세션에서 다시 생성.
+
+> 이 마지막 생성/재생 시험은 Solar Pro4를 실제로 연결해 실행해야만 가능하다. 기존 GitHub Actions의 114+78 source 검산이 이 단계를 대신한다고 주장하지 않는다.
