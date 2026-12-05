@@ -1,0 +1,91 @@
+{
+  "status": "PLANNED_FOR_COLAB_GNINA_NOT_YET_DOCKED",
+  "input_csv": "experiment/plans/mol2mol_gnina_22/input_compounds.csv",
+  "input_csv_sha256": "23a86b30b677bbc3986d5bdf7c1ac41543e56bd82b5756aec997593fed35eb7a",
+  "input_count": 22,
+  "analogue_count": 20,
+  "seed_control_count": 2,
+  "seed_control_ids": [
+    "CHEMBL7312",
+    "CHEMBL266979"
+  ],
+  "ordered_roles": "Two seed controls first, then all 20 stored Mol2Mol analogue rows in original order.",
+  "source_repository_commit": "975d5c3c7401fc507c2b5fae72ec3bf6cb8387eb",
+  "source_files": [
+    {
+      "path": "experiment/results/reinvent4_lead_mol2mol/lead_seeded_analogue_candidates.csv",
+      "sha256": "1228646b4c4ae2a660a2e7ff352d1bf12dec1ffbf2f014a0052d6533d9e43021",
+      "size_bytes": 4085
+    },
+    {
+      "path": "experiment/screening/independent_chembl/gnina_pilot/pilot_20_complete_multimodel_after_retry.csv",
+      "sha256": "eb118c34e240ee9ba4b19b8c9efc7cd3de52347a5234f689d0dc0a50b343cbcf",
+      "size_bytes": 10200
+    },
+    {
+      "path": "experiment/results/reinvent4_lead_mol2mol/seed_final_two_screening_leads.smi",
+      "sha256": "e9f6841e2180cec8f31f9acab2631ad673784b8cb9ada238a89b88ac3be5a24b",
+      "size_bytes": 114
+    }
+  ],
+  "reference": {
+    "receptor": {
+      "path": "experiment/results/gnina_candidates_20/final_original/reference/receptor_B.pdb",
+      "sha256": "480cc18aa1883c042c778336a0732cf80b67e0abcd1f35b73f8a0c6d425ad5cd",
+      "size_bytes": 173753
+    },
+    "autobox_ligand": {
+      "path": "experiment/results/gnina_candidates_20/final_original/reference/5i4_bound_B_801.sdf",
+      "sha256": "24db68493cc346574db481ede39b4e131a2e4360e59123ca5620f2634657685e",
+      "size_bytes": 5957
+    },
+    "prior_redocking_validation": {
+      "path": "experiment/results/gnina_candidates_20/final_original/reference/redocking_manifest.json",
+      "sha256": "a3fca7e2eed5df255296047b1e281498fc5225a4e2816d0f28fe363662afc32e",
+      "size_bytes": 1618
+    }
+  },
+  "gnina": {
+    "version": "v1.3.3",
+    "asset": "gnina.cuda12.8.static",
+    "url": "https://github.com/gnina/gnina/releases/download/v1.3.3/gnina.cuda12.8.static",
+    "size_bytes": 2056131000,
+    "sha256": "3340c1f49cd3c7c84d8699182a1c6af13c7fa2a22448d1204640446106f72172",
+    "seed": 42,
+    "exhaustiveness": 8,
+    "num_modes_maximum": 5,
+    "cnn_scoring": "rescore",
+    "cpu_threads": 2
+  },
+  "preparation": {
+    "rdkit_version": "2026.09.3",
+    "ETKDGv3_default_seeds": [
+      42,
+      143,
+      244
+    ],
+    "maxIterations": 200,
+    "fallback_random_coordinates_seeds": [
+      42,
+      143,
+      244
+    ],
+    "fallback_maxIterations": 1000,
+    "MMFF_maxIters": 2000,
+    "UFF_only_if_MMFF_parameters_missing": true,
+    "require_optimizer_convergence_state_0": true,
+    "preserve_specified_stereochemistry": true
+  },
+  "comparison": "Compare each analogue with its own seed redocked in this same new run. Old seed docking scores remain historical values.",
+  "known_preparation_risk": {
+    "id": "M2M_CHEMBL7312_0011",
+    "observation": "An independent CPU preparation check failed to embed its specified stereochemistry with the stated six attempts; preserve the structure and log the failure, then continue the other inputs.",
+    "not_claimed": "Not proof that the chemical graph is chemically impossible; not a GNINA docking result."
+  },
+  "limitations": [
+    "No actual GNINA run has been performed for these analogues in this plan.",
+    "num_modes=5 is an output upper bound; actual pose counts must be read from SDFs.",
+    "Single protonation/tautomer and one prepared conformer per stereochemical record; unassigned centers are not comprehensively enumerated.",
+    "Docking and CNN scores do not establish measured BRAF activity or clinical safety."
+  ]
+}

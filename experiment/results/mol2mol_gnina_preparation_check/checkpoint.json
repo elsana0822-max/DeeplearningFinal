@@ -1,0 +1,648 @@
+{
+  "schema": 1,
+  "protocol_sha256": "bb63a0309581de8f829e2a5542cc2c70646dc53c4d03b480e30b4f7666a01b24",
+  "created_utc": "2026-12-05T15:11:33.045744+00:00",
+  "rows": {
+    "CHEMBL7312": {
+      "compound_id": "CHEMBL7312",
+      "role": "SEED_CONTROL",
+      "seed_chembl_id": "CHEMBL7312",
+      "canonical_smiles": "CC(C)(C)NCC(O)COC(=O)C1CCCC1",
+      "status": "PREPARED",
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "status": "PREPARED",
+          "updated_utc": "2026-12-05T15:11:33.105631+00:00",
+          "error": "",
+          "artifact_sha256": {
+            "prepared_ligands/CHEMBL7312.attempt001.sdf": "bfefe21a184d0763a83e7aaeaf6f878373915b0458dcc91a131cbadf7c3564f3",
+            "preparation/CHEMBL7312.attempt001.json": "7c553f96243de3bd4a6a3dd9a63d37117a7bf9d8672e49a6c442374b3e4b7b62"
+          }
+        }
+      ],
+      "attempt_number": 1,
+      "error": "",
+      "unassigned_stereocenter_count": 1,
+      "prepared_file": "prepared_ligands/CHEMBL7312.attempt001.sdf",
+      "elapsed_seconds": 0.045,
+      "updated_utc": "2026-12-05T15:11:33.105631+00:00",
+      "artifact_sha256": {
+        "prepared_ligands/CHEMBL7312.attempt001.sdf": "bfefe21a184d0763a83e7aaeaf6f878373915b0458dcc91a131cbadf7c3564f3",
+        "preparation/CHEMBL7312.attempt001.json": "7c553f96243de3bd4a6a3dd9a63d37117a7bf9d8672e49a6c442374b3e4b7b62"
+      }
+    },
+    "CHEMBL266979": {
+      "compound_id": "CHEMBL266979",
+      "role": "SEED_CONTROL",
+      "seed_chembl_id": "CHEMBL266979",
+      "canonical_smiles": "CCCCC(C)(O)C/C=C/[C@H]1[C@H](O)CC(=O)[C@@H]1CC/C=C\\CCC(=O)OC",
+      "status": "PREPARED",
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "status": "PREPARED",
+          "updated_utc": "2026-12-05T15:11:33.175979+00:00",
+          "error": "",
+          "artifact_sha256": {
+            "prepared_ligands/CHEMBL266979.attempt001.sdf": "cfdfe0bc68479775f2080d4931e4e1ebd21257555c55c49b0dc148338a28bd53",
+            "preparation/CHEMBL266979.attempt001.json": "bdd6fd35d311b3307c23fa4177fe14e75c01ef2bf4333d722041c25355b14a35"
+          }
+        }
+      ],
+      "attempt_number": 1,
+      "error": "",
+      "unassigned_stereocenter_count": 1,
+      "prepared_file": "prepared_ligands/CHEMBL266979.attempt001.sdf",
+      "elapsed_seconds": 0.06,
+      "updated_utc": "2026-12-05T15:11:33.175979+00:00",
+      "artifact_sha256": {
+        "prepared_ligands/CHEMBL266979.attempt001.sdf": "cfdfe0bc68479775f2080d4931e4e1ebd21257555c55c49b0dc148338a28bd53",
+        "preparation/CHEMBL266979.attempt001.json": "bdd6fd35d311b3307c23fa4177fe14e75c01ef2bf4333d722041c25355b14a35"
+      }
+    },
+    "M2M_CHEMBL7312_0001": {
+      "compound_id": "M2M_CHEMBL7312_0001",
+      "role": "MOL2MOL_ANALOGUE",
+      "seed_chembl_id": "CHEMBL7312",
+      "canonical_smiles": "CC(COCc1nc[nH]n1)NCC(O)COC(=O)C1CCCC1",
+      "status": "PREPARED",
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "status": "PREPARED",
+          "updated_utc": "2026-12-05T15:11:33.216362+00:00",
+          "error": "",
+          "artifact_sha256": {
+            "prepared_ligands/M2M_CHEMBL7312_0001.attempt001.sdf": "02821f761b48d30945cb29f0c3372255f471e7033eb274912e5da83a1e87a628",
+            "preparation/M2M_CHEMBL7312_0001.attempt001.json": "97e1526ecd135ef880debb95b91638525a31a3d5b9da56910f25f3ba3a951024"
+          }
+        }
+      ],
+      "attempt_number": 1,
+      "error": "",
+      "unassigned_stereocenter_count": 2,
+      "prepared_file": "prepared_ligands/M2M_CHEMBL7312_0001.attempt001.sdf",
+      "elapsed_seconds": 0.031,
+      "updated_utc": "2026-12-05T15:11:33.216362+00:00",
+      "artifact_sha256": {
+        "prepared_ligands/M2M_CHEMBL7312_0001.attempt001.sdf": "02821f761b48d30945cb29f0c3372255f471e7033eb274912e5da83a1e87a628",
+        "preparation/M2M_CHEMBL7312_0001.attempt001.json": "97e1526ecd135ef880debb95b91638525a31a3d5b9da56910f25f3ba3a951024"
+      }
+    },
+    "M2M_CHEMBL266979_0002": {
+      "compound_id": "M2M_CHEMBL266979_0002",
+      "role": "MOL2MOL_ANALOGUE",
+      "seed_chembl_id": "CHEMBL266979",
+      "canonical_smiles": "CCCCC(C)(O)C/C=C/[C@H]1[C@H](O)CC(=O)[C@@H]1C/C=C\\CCCC(=O)O",
+      "status": "PREPARED",
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "status": "PREPARED",
+          "updated_utc": "2026-12-05T15:12:46.667924+00:00",
+          "error": "",
+          "artifact_sha256": {
+            "prepared_ligands/M2M_CHEMBL266979_0002.attempt001.sdf": "42be03f0bcbcac68e59b7efc59cae727e4d9d6f12c3c68fbf058555e0f2efa92",
+            "preparation/M2M_CHEMBL266979_0002.attempt001.json": "e6627a49af758d10acaa8a6cb5c523526b8e3b2f6c894bb5a5c61a177ca7d157"
+          }
+        }
+      ],
+      "attempt_number": 1,
+      "error": "",
+      "unassigned_stereocenter_count": 1,
+      "prepared_file": "prepared_ligands/M2M_CHEMBL266979_0002.attempt001.sdf",
+      "elapsed_seconds": 0.097,
+      "updated_utc": "2026-12-05T15:12:46.667924+00:00",
+      "artifact_sha256": {
+        "prepared_ligands/M2M_CHEMBL266979_0002.attempt001.sdf": "42be03f0bcbcac68e59b7efc59cae727e4d9d6f12c3c68fbf058555e0f2efa92",
+        "preparation/M2M_CHEMBL266979_0002.attempt001.json": "e6627a49af758d10acaa8a6cb5c523526b8e3b2f6c894bb5a5c61a177ca7d157"
+      }
+    },
+    "M2M_CHEMBL7312_0003": {
+      "compound_id": "M2M_CHEMBL7312_0003",
+      "role": "MOL2MOL_ANALOGUE",
+      "seed_chembl_id": "CHEMBL7312",
+      "canonical_smiles": "CC(C)(C)NC[C@@H](O)COC(=O)C1CCCCCC1",
+      "status": "PREPARED",
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "status": "PREPARED",
+          "updated_utc": "2026-12-05T15:12:46.714325+00:00",
+          "error": "",
+          "artifact_sha256": {
+            "prepared_ligands/M2M_CHEMBL7312_0003.attempt001.sdf": "7af65a995cd90c6a30b9fcf424ca39f494580f14058d7636138d15c2124138b9",
+            "preparation/M2M_CHEMBL7312_0003.attempt001.json": "e642fbce37e07fede9e840788160c361bc81bb3c95d806fa430be03f47f0df97"
+          }
+        }
+      ],
+      "attempt_number": 1,
+      "error": "",
+      "unassigned_stereocenter_count": 0,
+      "prepared_file": "prepared_ligands/M2M_CHEMBL7312_0003.attempt001.sdf",
+      "elapsed_seconds": 0.035,
+      "updated_utc": "2026-12-05T15:12:46.714325+00:00",
+      "artifact_sha256": {
+        "prepared_ligands/M2M_CHEMBL7312_0003.attempt001.sdf": "7af65a995cd90c6a30b9fcf424ca39f494580f14058d7636138d15c2124138b9",
+        "preparation/M2M_CHEMBL7312_0003.attempt001.json": "e642fbce37e07fede9e840788160c361bc81bb3c95d806fa430be03f47f0df97"
+      }
+    },
+    "M2M_CHEMBL266979_0004": {
+      "compound_id": "M2M_CHEMBL266979_0004",
+      "role": "MOL2MOL_ANALOGUE",
+      "seed_chembl_id": "CHEMBL266979",
+      "canonical_smiles": "CCCCC(C)(O)C/C=C\\[C@H]1[C@H](O)CC(=O)[C@@H]1CC/C=C\\CCC(=O)NC(CO)CO",
+      "status": "PREPARED",
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "status": "PREPARED",
+          "updated_utc": "2026-12-05T15:12:46.828175+00:00",
+          "error": "",
+          "artifact_sha256": {
+            "prepared_ligands/M2M_CHEMBL266979_0004.attempt001.sdf": "24584358deaee5a8446f64ea8580b9a05a6df1ed463abdfb9372175dc326524a",
+            "preparation/M2M_CHEMBL266979_0004.attempt001.json": "e82ad2beaba21021303b9874165dc1ce6d15fdd242209ff8995d7e9e68ed7957"
+          }
+        }
+      ],
+      "attempt_number": 1,
+      "error": "",
+      "unassigned_stereocenter_count": 1,
+      "prepared_file": "prepared_ligands/M2M_CHEMBL266979_0004.attempt001.sdf",
+      "elapsed_seconds": 0.103,
+      "updated_utc": "2026-12-05T15:12:46.828175+00:00",
+      "artifact_sha256": {
+        "prepared_ligands/M2M_CHEMBL266979_0004.attempt001.sdf": "24584358deaee5a8446f64ea8580b9a05a6df1ed463abdfb9372175dc326524a",
+        "preparation/M2M_CHEMBL266979_0004.attempt001.json": "e82ad2beaba21021303b9874165dc1ce6d15fdd242209ff8995d7e9e68ed7957"
+      }
+    },
+    "M2M_CHEMBL7312_0005": {
+      "compound_id": "M2M_CHEMBL7312_0005",
+      "role": "MOL2MOL_ANALOGUE",
+      "seed_chembl_id": "CHEMBL7312",
+      "canonical_smiles": "CC(C)(C)NC[C@H](O)COC(=O)C1CCCCC1",
+      "status": "PREPARED",
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "status": "PREPARED",
+          "updated_utc": "2026-12-05T15:12:46.870566+00:00",
+          "error": "",
+          "artifact_sha256": {
+            "prepared_ligands/M2M_CHEMBL7312_0005.attempt001.sdf": "9be3f03476aa7f76994ca0ab36f38c4a6a00a318d0b82e56271debe347ac5d0a",
+            "preparation/M2M_CHEMBL7312_0005.attempt001.json": "bb2aa7279e83e3052f44afc49d18f6aa412b22821285636e2e5be6c9528e44a0"
+          }
+        }
+      ],
+      "attempt_number": 1,
+      "error": "",
+      "unassigned_stereocenter_count": 0,
+      "prepared_file": "prepared_ligands/M2M_CHEMBL7312_0005.attempt001.sdf",
+      "elapsed_seconds": 0.026,
+      "updated_utc": "2026-12-05T15:12:46.870566+00:00",
+      "artifact_sha256": {
+        "prepared_ligands/M2M_CHEMBL7312_0005.attempt001.sdf": "9be3f03476aa7f76994ca0ab36f38c4a6a00a318d0b82e56271debe347ac5d0a",
+        "preparation/M2M_CHEMBL7312_0005.attempt001.json": "bb2aa7279e83e3052f44afc49d18f6aa412b22821285636e2e5be6c9528e44a0"
+      }
+    },
+    "M2M_CHEMBL7312_0006": {
+      "compound_id": "M2M_CHEMBL7312_0006",
+      "role": "MOL2MOL_ANALOGUE",
+      "seed_chembl_id": "CHEMBL7312",
+      "canonical_smiles": "CC(C)(NN)C(C)(C)NCC(O)COC(=O)C1CCCC1",
+      "status": "PREPARED",
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "status": "PREPARED",
+          "updated_utc": "2026-12-05T15:12:46.914200+00:00",
+          "error": "",
+          "artifact_sha256": {
+            "prepared_ligands/M2M_CHEMBL7312_0006.attempt001.sdf": "39e822207dd5edc8949e1185400ef4ad7d0240235bc5ed1b04f4983b3f4bf9b6",
+            "preparation/M2M_CHEMBL7312_0006.attempt001.json": "cc727b328abb0604d76e477fe1ebddd248911cb226a59f781e3e2975f8267f57"
+          }
+        }
+      ],
+      "attempt_number": 1,
+      "error": "",
+      "unassigned_stereocenter_count": 1,
+      "prepared_file": "prepared_ligands/M2M_CHEMBL7312_0006.attempt001.sdf",
+      "elapsed_seconds": 0.032,
+      "updated_utc": "2026-12-05T15:12:46.914200+00:00",
+      "artifact_sha256": {
+        "prepared_ligands/M2M_CHEMBL7312_0006.attempt001.sdf": "39e822207dd5edc8949e1185400ef4ad7d0240235bc5ed1b04f4983b3f4bf9b6",
+        "preparation/M2M_CHEMBL7312_0006.attempt001.json": "cc727b328abb0604d76e477fe1ebddd248911cb226a59f781e3e2975f8267f57"
+      }
+    },
+    "M2M_CHEMBL7312_0007": {
+      "compound_id": "M2M_CHEMBL7312_0007",
+      "role": "MOL2MOL_ANALOGUE",
+      "seed_chembl_id": "CHEMBL7312",
+      "canonical_smiles": "CC(C)(C)NCC[C@H](O)COC(=O)C1CCCC1",
+      "status": "PREPARED",
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "status": "PREPARED",
+          "updated_utc": "2026-12-05T15:12:46.950106+00:00",
+          "error": "",
+          "artifact_sha256": {
+            "prepared_ligands/M2M_CHEMBL7312_0007.attempt001.sdf": "dbafed2d37b5c29800cc27b6c0c30e9748abfdb9cf99b9b4ce483ed6f50d5671",
+            "preparation/M2M_CHEMBL7312_0007.attempt001.json": "0f7be4d0077bfe3e0317732101ffd1f38339e660e22d1593f2701cc717cd1bf1"
+          }
+        }
+      ],
+      "attempt_number": 1,
+      "error": "",
+      "unassigned_stereocenter_count": 0,
+      "prepared_file": "prepared_ligands/M2M_CHEMBL7312_0007.attempt001.sdf",
+      "elapsed_seconds": 0.024,
+      "updated_utc": "2026-12-05T15:12:46.950106+00:00",
+      "artifact_sha256": {
+        "prepared_ligands/M2M_CHEMBL7312_0007.attempt001.sdf": "dbafed2d37b5c29800cc27b6c0c30e9748abfdb9cf99b9b4ce483ed6f50d5671",
+        "preparation/M2M_CHEMBL7312_0007.attempt001.json": "0f7be4d0077bfe3e0317732101ffd1f38339e660e22d1593f2701cc717cd1bf1"
+      }
+    },
+    "M2M_CHEMBL7312_0008": {
+      "compound_id": "M2M_CHEMBL7312_0008",
+      "role": "MOL2MOL_ANALOGUE",
+      "seed_chembl_id": "CHEMBL7312",
+      "canonical_smiles": "CC(C)[C@@H]1CCCC[C@H]1CC(=O)OC[C@@H](O)CNC(C)(C)C",
+      "status": "PREPARED",
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "status": "PREPARED",
+          "updated_utc": "2026-12-05T15:12:47.010749+00:00",
+          "error": "",
+          "artifact_sha256": {
+            "prepared_ligands/M2M_CHEMBL7312_0008.attempt001.sdf": "a24c8848f9960212bc61bf7c0ffcd6d563192210052c4ec09ba0ab55dfe71296",
+            "preparation/M2M_CHEMBL7312_0008.attempt001.json": "259d98a66d704835f0c10f8740984a05dbd996e84e643f6272a637b66793cf5e"
+          }
+        }
+      ],
+      "attempt_number": 1,
+      "error": "",
+      "unassigned_stereocenter_count": 0,
+      "prepared_file": "prepared_ligands/M2M_CHEMBL7312_0008.attempt001.sdf",
+      "elapsed_seconds": 0.049,
+      "updated_utc": "2026-12-05T15:12:47.010749+00:00",
+      "artifact_sha256": {
+        "prepared_ligands/M2M_CHEMBL7312_0008.attempt001.sdf": "a24c8848f9960212bc61bf7c0ffcd6d563192210052c4ec09ba0ab55dfe71296",
+        "preparation/M2M_CHEMBL7312_0008.attempt001.json": "259d98a66d704835f0c10f8740984a05dbd996e84e643f6272a637b66793cf5e"
+      }
+    },
+    "M2M_CHEMBL266979_0009": {
+      "compound_id": "M2M_CHEMBL266979_0009",
+      "role": "MOL2MOL_ANALOGUE",
+      "seed_chembl_id": "CHEMBL266979",
+      "canonical_smiles": "CCCCC(C)(O)C/C=C/[C@H]1C(O)C/C(=N/OC)[C@@H]1CC/C=C\\CCC(=O)OC",
+      "status": "PREPARED",
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "status": "PREPARED",
+          "updated_utc": "2026-12-05T15:12:47.110332+00:00",
+          "error": "",
+          "artifact_sha256": {
+            "prepared_ligands/M2M_CHEMBL266979_0009.attempt001.sdf": "1b9ecfee9aa3a31815b1d9a6e7553c415a0d8909c2d128063de1b3d704ab69dd",
+            "preparation/M2M_CHEMBL266979_0009.attempt001.json": "dc87bbe9456d5e0ce1b70c4590102d087db9272fa05ee26c9d2cb054fd4881d4"
+          }
+        }
+      ],
+      "attempt_number": 1,
+      "error": "",
+      "unassigned_stereocenter_count": 2,
+      "prepared_file": "prepared_ligands/M2M_CHEMBL266979_0009.attempt001.sdf",
+      "elapsed_seconds": 0.087,
+      "updated_utc": "2026-12-05T15:12:47.110332+00:00",
+      "artifact_sha256": {
+        "prepared_ligands/M2M_CHEMBL266979_0009.attempt001.sdf": "1b9ecfee9aa3a31815b1d9a6e7553c415a0d8909c2d128063de1b3d704ab69dd",
+        "preparation/M2M_CHEMBL266979_0009.attempt001.json": "dc87bbe9456d5e0ce1b70c4590102d087db9272fa05ee26c9d2cb054fd4881d4"
+      }
+    },
+    "M2M_CHEMBL7312_0010": {
+      "compound_id": "M2M_CHEMBL7312_0010",
+      "role": "MOL2MOL_ANALOGUE",
+      "seed_chembl_id": "CHEMBL7312",
+      "canonical_smiles": "CC(C)(C)NCC(O)COC(=O)C1CC=CC(c2ccco2)=CC1",
+      "status": "PREPARED",
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "status": "PREPARED",
+          "updated_utc": "2026-12-05T15:12:47.180445+00:00",
+          "error": "",
+          "artifact_sha256": {
+            "prepared_ligands/M2M_CHEMBL7312_0010.attempt001.sdf": "5caec18c88d4583e310a8782b61b695a8242407b48a515f4c79c6bf736ca5650",
+            "preparation/M2M_CHEMBL7312_0010.attempt001.json": "7183d4b2124d77bd53d92a440b4294de11facddae1e1a401f6ddbc1a2078aaae"
+          }
+        }
+      ],
+      "attempt_number": 1,
+      "error": "",
+      "unassigned_stereocenter_count": 2,
+      "prepared_file": "prepared_ligands/M2M_CHEMBL7312_0010.attempt001.sdf",
+      "elapsed_seconds": 0.057,
+      "updated_utc": "2026-12-05T15:12:47.180445+00:00",
+      "artifact_sha256": {
+        "prepared_ligands/M2M_CHEMBL7312_0010.attempt001.sdf": "5caec18c88d4583e310a8782b61b695a8242407b48a515f4c79c6bf736ca5650",
+        "preparation/M2M_CHEMBL7312_0010.attempt001.json": "7183d4b2124d77bd53d92a440b4294de11facddae1e1a401f6ddbc1a2078aaae"
+      }
+    },
+    "M2M_CHEMBL7312_0011": {
+      "compound_id": "M2M_CHEMBL7312_0011",
+      "role": "MOL2MOL_ANALOGUE",
+      "seed_chembl_id": "CHEMBL7312",
+      "canonical_smiles": "CC(C)(C)NCC(O)COC(=O)C1C[C@@H]2CC[C@@H]1C2",
+      "status": "PREPARATION_FAILED",
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "status": "PREPARATION_FAILED",
+          "updated_utc": "2026-12-05T15:13:07.387702+00:00",
+          "error": "ValueError: ETKDGv3 failed or MMFF/UFF did not converge across the recorded retries; input stereochemistry was not changed",
+          "artifact_sha256": {
+            "preparation/M2M_CHEMBL7312_0011.attempt001.json": "52d635d8ce9947ccf4c2045c7fa8d2d8a35eba4268099392e1e2c5addd77969c",
+            "logs/M2M_CHEMBL7312_0011.attempt001.error.txt": "5699b7b18ce2a5abf7d0a6c876de4363a75396c5775c07871b36381c3ff262a9"
+          }
+        }
+      ],
+      "attempt_number": 1,
+      "error": "ValueError: ETKDGv3 failed or MMFF/UFF did not converge across the recorded retries; input stereochemistry was not changed",
+      "elapsed_seconds": 20.194,
+      "updated_utc": "2026-12-05T15:13:07.387702+00:00",
+      "artifact_sha256": {
+        "preparation/M2M_CHEMBL7312_0011.attempt001.json": "52d635d8ce9947ccf4c2045c7fa8d2d8a35eba4268099392e1e2c5addd77969c",
+        "logs/M2M_CHEMBL7312_0011.attempt001.error.txt": "5699b7b18ce2a5abf7d0a6c876de4363a75396c5775c07871b36381c3ff262a9"
+      }
+    },
+    "M2M_CHEMBL7312_0012": {
+      "compound_id": "M2M_CHEMBL7312_0012",
+      "role": "MOL2MOL_ANALOGUE",
+      "seed_chembl_id": "CHEMBL7312",
+      "canonical_smiles": "CC(C)(C)NC[C@H](O)COC(=O)C1CCCCCC1",
+      "status": "PREPARED",
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "status": "PREPARED",
+          "updated_utc": "2026-12-05T15:13:07.440216+00:00",
+          "error": "",
+          "artifact_sha256": {
+            "prepared_ligands/M2M_CHEMBL7312_0012.attempt001.sdf": "6ca31bca6a9ce503035163e61111ff0bbb3a2b33a186bf8d0f8330a7f79dd2ec",
+            "preparation/M2M_CHEMBL7312_0012.attempt001.json": "7daaafe3f8382c0ec7862d56511af720397545f6e330d63e2be64863db39f760"
+          }
+        }
+      ],
+      "attempt_number": 1,
+      "error": "",
+      "unassigned_stereocenter_count": 0,
+      "prepared_file": "prepared_ligands/M2M_CHEMBL7312_0012.attempt001.sdf",
+      "elapsed_seconds": 0.04,
+      "updated_utc": "2026-12-05T15:13:07.440216+00:00",
+      "artifact_sha256": {
+        "prepared_ligands/M2M_CHEMBL7312_0012.attempt001.sdf": "6ca31bca6a9ce503035163e61111ff0bbb3a2b33a186bf8d0f8330a7f79dd2ec",
+        "preparation/M2M_CHEMBL7312_0012.attempt001.json": "7daaafe3f8382c0ec7862d56511af720397545f6e330d63e2be64863db39f760"
+      }
+    },
+    "M2M_CHEMBL266979_0013": {
+      "compound_id": "M2M_CHEMBL266979_0013",
+      "role": "MOL2MOL_ANALOGUE",
+      "seed_chembl_id": "CHEMBL266979",
+      "canonical_smiles": "CCCC[C@@](C)(O)CC=C[C@H]1[C@H](O)C/C(=N\\O)[C@@H]1CC/C=C\\CCC(=O)OC",
+      "status": "PREPARED",
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "status": "PREPARED",
+          "updated_utc": "2026-12-05T15:13:07.515581+00:00",
+          "error": "",
+          "artifact_sha256": {
+            "prepared_ligands/M2M_CHEMBL266979_0013.attempt001.sdf": "f42fe254ba8a3c7f007243a6b021181ddeaa929a7999b9f22a276e39a1113a1f",
+            "preparation/M2M_CHEMBL266979_0013.attempt001.json": "263f13a451b09c2bee32b7b30cf624d10d634c3fab2a94eb822d5e36db8b0440"
+          }
+        }
+      ],
+      "attempt_number": 1,
+      "error": "",
+      "unassigned_stereocenter_count": 0,
+      "prepared_file": "prepared_ligands/M2M_CHEMBL266979_0013.attempt001.sdf",
+      "elapsed_seconds": 0.063,
+      "updated_utc": "2026-12-05T15:13:07.515581+00:00",
+      "artifact_sha256": {
+        "prepared_ligands/M2M_CHEMBL266979_0013.attempt001.sdf": "f42fe254ba8a3c7f007243a6b021181ddeaa929a7999b9f22a276e39a1113a1f",
+        "preparation/M2M_CHEMBL266979_0013.attempt001.json": "263f13a451b09c2bee32b7b30cf624d10d634c3fab2a94eb822d5e36db8b0440"
+      }
+    },
+    "M2M_CHEMBL266979_0014": {
+      "compound_id": "M2M_CHEMBL266979_0014",
+      "role": "MOL2MOL_ANALOGUE",
+      "seed_chembl_id": "CHEMBL266979",
+      "canonical_smiles": "C=C1CC(O)C(C=CCC(C)(O)CCCC)C1CCC=CCCC(=O)N(C)C",
+      "status": "PREPARED",
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "status": "PREPARED",
+          "updated_utc": "2026-12-05T15:13:07.600830+00:00",
+          "error": "",
+          "artifact_sha256": {
+            "prepared_ligands/M2M_CHEMBL266979_0014.attempt001.sdf": "c3c7ee8afdfc59f1746c5c5a96f2d7c5c9969e5fcf862d9b3723a33b90a25ced",
+            "preparation/M2M_CHEMBL266979_0014.attempt001.json": "ca5fed55f634f75b3eb998d87c45638325756c686c54690d1286188b938ce2f2"
+          }
+        }
+      ],
+      "attempt_number": 1,
+      "error": "",
+      "unassigned_stereocenter_count": 4,
+      "prepared_file": "prepared_ligands/M2M_CHEMBL266979_0014.attempt001.sdf",
+      "elapsed_seconds": 0.072,
+      "updated_utc": "2026-12-05T15:13:07.600830+00:00",
+      "artifact_sha256": {
+        "prepared_ligands/M2M_CHEMBL266979_0014.attempt001.sdf": "c3c7ee8afdfc59f1746c5c5a96f2d7c5c9969e5fcf862d9b3723a33b90a25ced",
+        "preparation/M2M_CHEMBL266979_0014.attempt001.json": "ca5fed55f634f75b3eb998d87c45638325756c686c54690d1286188b938ce2f2"
+      }
+    },
+    "M2M_CHEMBL7312_0015": {
+      "compound_id": "M2M_CHEMBL7312_0015",
+      "role": "MOL2MOL_ANALOGUE",
+      "seed_chembl_id": "CHEMBL7312",
+      "canonical_smiles": "CC(C)(C)NCC(O)COC(=O)C1CCC1",
+      "status": "PREPARED",
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "status": "PREPARED",
+          "updated_utc": "2026-12-05T15:13:07.638836+00:00",
+          "error": "",
+          "artifact_sha256": {
+            "prepared_ligands/M2M_CHEMBL7312_0015.attempt001.sdf": "bdd33172701a7c90a76859ab21dcc90936fb092eb490d6d422037e7daa6c5109",
+            "preparation/M2M_CHEMBL7312_0015.attempt001.json": "9d234fa78c98e08405caae6f3fe7bfba375328b43e70044ce5a301b4c1990d1b"
+          }
+        }
+      ],
+      "attempt_number": 1,
+      "error": "",
+      "unassigned_stereocenter_count": 1,
+      "prepared_file": "prepared_ligands/M2M_CHEMBL7312_0015.attempt001.sdf",
+      "elapsed_seconds": 0.019,
+      "updated_utc": "2026-12-05T15:13:07.638836+00:00",
+      "artifact_sha256": {
+        "prepared_ligands/M2M_CHEMBL7312_0015.attempt001.sdf": "bdd33172701a7c90a76859ab21dcc90936fb092eb490d6d422037e7daa6c5109",
+        "preparation/M2M_CHEMBL7312_0015.attempt001.json": "9d234fa78c98e08405caae6f3fe7bfba375328b43e70044ce5a301b4c1990d1b"
+      }
+    },
+    "M2M_CHEMBL7312_0016": {
+      "compound_id": "M2M_CHEMBL7312_0016",
+      "role": "MOL2MOL_ANALOGUE",
+      "seed_chembl_id": "CHEMBL7312",
+      "canonical_smiles": "CC(C)(C)NC[C@@H](O)COC(=O)C1CCC1",
+      "status": "PREPARED",
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "status": "PREPARED",
+          "updated_utc": "2026-12-05T15:13:07.674466+00:00",
+          "error": "",
+          "artifact_sha256": {
+            "prepared_ligands/M2M_CHEMBL7312_0016.attempt001.sdf": "17622d8fee5b48a8583eb716fc974d2a2ea654c7c2ea3990c2549cca38b2f2a9",
+            "preparation/M2M_CHEMBL7312_0016.attempt001.json": "67ea5c5616423552064c6a48e9b128b24bfe341b50cf8e73d136c1f5070f3926"
+          }
+        }
+      ],
+      "attempt_number": 1,
+      "error": "",
+      "unassigned_stereocenter_count": 0,
+      "prepared_file": "prepared_ligands/M2M_CHEMBL7312_0016.attempt001.sdf",
+      "elapsed_seconds": 0.022,
+      "updated_utc": "2026-12-05T15:13:07.674466+00:00",
+      "artifact_sha256": {
+        "prepared_ligands/M2M_CHEMBL7312_0016.attempt001.sdf": "17622d8fee5b48a8583eb716fc974d2a2ea654c7c2ea3990c2549cca38b2f2a9",
+        "preparation/M2M_CHEMBL7312_0016.attempt001.json": "67ea5c5616423552064c6a48e9b128b24bfe341b50cf8e73d136c1f5070f3926"
+      }
+    },
+    "M2M_CHEMBL7312_0017": {
+      "compound_id": "M2M_CHEMBL7312_0017",
+      "role": "MOL2MOL_ANALOGUE",
+      "seed_chembl_id": "CHEMBL7312",
+      "canonical_smiles": "CC(C)(C)NCC(O)COC(=O)C1CCCCNC1(C)C",
+      "status": "PREPARED",
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "status": "PREPARED",
+          "updated_utc": "2026-12-05T15:13:07.719982+00:00",
+          "error": "",
+          "artifact_sha256": {
+            "prepared_ligands/M2M_CHEMBL7312_0017.attempt001.sdf": "013d9b3d6114bd6d71f952526694a092215157e218cdd941b15132e7b5810db8",
+            "preparation/M2M_CHEMBL7312_0017.attempt001.json": "570340f52e8409d5b20b18c1570016a741039ae4fc9c1aa15abdaa6bf7c8be6f"
+          }
+        }
+      ],
+      "attempt_number": 1,
+      "error": "",
+      "unassigned_stereocenter_count": 2,
+      "prepared_file": "prepared_ligands/M2M_CHEMBL7312_0017.attempt001.sdf",
+      "elapsed_seconds": 0.031,
+      "updated_utc": "2026-12-05T15:13:07.719982+00:00",
+      "artifact_sha256": {
+        "prepared_ligands/M2M_CHEMBL7312_0017.attempt001.sdf": "013d9b3d6114bd6d71f952526694a092215157e218cdd941b15132e7b5810db8",
+        "preparation/M2M_CHEMBL7312_0017.attempt001.json": "570340f52e8409d5b20b18c1570016a741039ae4fc9c1aa15abdaa6bf7c8be6f"
+      }
+    },
+    "M2M_CHEMBL266979_0018": {
+      "compound_id": "M2M_CHEMBL266979_0018",
+      "role": "MOL2MOL_ANALOGUE",
+      "seed_chembl_id": "CHEMBL266979",
+      "canonical_smiles": "CCCCC(O)(CC=C[C@H]1[C@H](O)CC(=O)[C@@H]1CCC=CCCC(=O)OC)Cc1ccco1",
+      "status": "PREPARED",
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "status": "PREPARED",
+          "updated_utc": "2026-12-05T15:13:07.821650+00:00",
+          "error": "",
+          "artifact_sha256": {
+            "prepared_ligands/M2M_CHEMBL266979_0018.attempt001.sdf": "5c364813d6e5c12dd17edc579a95aa79fe9f6d1545ed5541d4cffca4ecbd5262",
+            "preparation/M2M_CHEMBL266979_0018.attempt001.json": "4d409a183d1ed4120822a818f8d08aae7cded0cac64b51694db2a82d5be4be5a"
+          }
+        }
+      ],
+      "attempt_number": 1,
+      "error": "",
+      "unassigned_stereocenter_count": 1,
+      "prepared_file": "prepared_ligands/M2M_CHEMBL266979_0018.attempt001.sdf",
+      "elapsed_seconds": 0.085,
+      "updated_utc": "2026-12-05T15:13:07.821650+00:00",
+      "artifact_sha256": {
+        "prepared_ligands/M2M_CHEMBL266979_0018.attempt001.sdf": "5c364813d6e5c12dd17edc579a95aa79fe9f6d1545ed5541d4cffca4ecbd5262",
+        "preparation/M2M_CHEMBL266979_0018.attempt001.json": "4d409a183d1ed4120822a818f8d08aae7cded0cac64b51694db2a82d5be4be5a"
+      }
+    },
+    "M2M_CHEMBL7312_0019": {
+      "compound_id": "M2M_CHEMBL7312_0019",
+      "role": "MOL2MOL_ANALOGUE",
+      "seed_chembl_id": "CHEMBL7312",
+      "canonical_smiles": "CC(C)(C)NC[C@@H](O)COC(=O)[C@H]1CCCOC1",
+      "status": "PREPARED",
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "status": "PREPARED",
+          "updated_utc": "2026-12-05T15:13:07.864682+00:00",
+          "error": "",
+          "artifact_sha256": {
+            "prepared_ligands/M2M_CHEMBL7312_0019.attempt001.sdf": "7c545417d92e2093e3b6bc839828e49dd6184a289e7bee54734a8085bf6431ea",
+            "preparation/M2M_CHEMBL7312_0019.attempt001.json": "833086216e1f3f23a84dea4a5ef847d27a6671b942517ad3074f809c6256a6e7"
+          }
+        }
+      ],
+      "attempt_number": 1,
+      "error": "",
+      "unassigned_stereocenter_count": 0,
+      "prepared_file": "prepared_ligands/M2M_CHEMBL7312_0019.attempt001.sdf",
+      "elapsed_seconds": 0.027,
+      "updated_utc": "2026-12-05T15:13:07.864682+00:00",
+      "artifact_sha256": {
+        "prepared_ligands/M2M_CHEMBL7312_0019.attempt001.sdf": "7c545417d92e2093e3b6bc839828e49dd6184a289e7bee54734a8085bf6431ea",
+        "preparation/M2M_CHEMBL7312_0019.attempt001.json": "833086216e1f3f23a84dea4a5ef847d27a6671b942517ad3074f809c6256a6e7"
+      }
+    },
+    "M2M_CHEMBL266979_0020": {
+      "compound_id": "M2M_CHEMBL266979_0020",
+      "role": "MOL2MOL_ANALOGUE",
+      "seed_chembl_id": "CHEMBL266979",
+      "canonical_smiles": "CCCCC(C)(O)CC=CC1CC(=O)[C@@H]1CCC=CCCC(=O)OC",
+      "status": "PREPARED",
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "status": "PREPARED",
+          "updated_utc": "2026-12-05T15:13:07.952730+00:00",
+          "error": "",
+          "artifact_sha256": {
+            "prepared_ligands/M2M_CHEMBL266979_0020.attempt001.sdf": "5b8bc2f8f86f4c09a2d17a292410a8c9bca4c679f26e53463b81e36a91993b13",
+            "preparation/M2M_CHEMBL266979_0020.attempt001.json": "c4a999930098c2f3a181f504c72ba365965bbee12791a501f8eb9f71ae30b5c4"
+          }
+        }
+      ],
+      "attempt_number": 1,
+      "error": "",
+      "unassigned_stereocenter_count": 2,
+      "prepared_file": "prepared_ligands/M2M_CHEMBL266979_0020.attempt001.sdf",
+      "elapsed_seconds": 0.071,
+      "updated_utc": "2026-12-05T15:13:07.952730+00:00",
+      "artifact_sha256": {
+        "prepared_ligands/M2M_CHEMBL266979_0020.attempt001.sdf": "5b8bc2f8f86f4c09a2d17a292410a8c9bca4c679f26e53463b81e36a91993b13",
+        "preparation/M2M_CHEMBL266979_0020.attempt001.json": "c4a999930098c2f3a181f504c72ba365965bbee12791a501f8eb9f71ae30b5c4"
+      }
+    }
+  },
+  "source_git_commits": [
+    "975d5c3c7401fc507c2b5fae72ec3bf6cb8387eb"
+  ],
+  "runner_source_sha256": "e839f4f7e36a7f1aa7055b3fcd6f6a419f53733a5deb651fb5b41b1f9f1fd68d",
+  "updated_utc": "2026-12-05T15:23:11.325359+00:00"
+}

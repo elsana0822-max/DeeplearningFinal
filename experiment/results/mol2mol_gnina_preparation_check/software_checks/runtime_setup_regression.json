@@ -1,0 +1,24 @@
+{
+  "scope": "Software regression test only; synthetic setup metadata and separate temporary output, not the 22-compound research evidence",
+  "fixture": {
+    "test_fixture": true,
+    "scope": "Synthetic setup metadata only; not a real GPU or installation observation",
+    "package_installation_performed": false
+  },
+  "fixture_sha256": "a30995817e6e3abaa6664d19034ee9a99bcc71b6cc32f0c2afa62da4c6f4220f",
+  "expected_archive_member": "runtime_setup/setup_a30995817e6e3aba.json",
+  "command_options": [
+    "--prepare-only",
+    "--max-new",
+    "1",
+    "--runtime-setup",
+    "<temporary synthetic_setup.json>"
+  ],
+  "first_invocation_checkpoint_contains_setup_log": "PASS",
+  "copied_setup_bytes_and_archive_hash_match": "PASS",
+  "preparation_only_count_in_temporary_output": 1,
+  "real_GNINA_success": 0,
+  "actual_pose_rows": 0,
+  "temporary_output_removed_after_test": true,
+  "runner_source_sha256": "e839f4f7e36a7f1aa7055b3fcd6f6a419f53733a5deb651fb5b41b1f9f1fd68d"
+}

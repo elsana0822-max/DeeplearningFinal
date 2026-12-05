@@ -1,6 +1,12 @@
 # 인수인계 ZIP — 최신 공개 패키지
 
-## 현재 재개용 패키지
+## 2026-12-06 추가 실행 준비 패키지
+
+[BRAF_V600E_2026-12-06_Mol2Mol_GNINA_Colab_Update.zip](BRAF_V600E_2026-12-06_Mol2Mol_GNINA_Colab_Update.zip)은 새 Colab12, 실행 코드와 노트북 생성 코드, 입력22개, CPU 준비·재개 검증 근거, 후속 안내와 보고서 지침 보완을 담는다. **신규 GNINA 결과 ZIP이 아니며 새 도킹은 아직 미실행**이다. 유사체19개와 부모2개의 CPU 준비 성공, 유사체1개의 준비 실패를 보존한다.
+
+아래 기존 전체 패키지 이후의 변경 파일 묶음이다. 패키지의 `00_START_HERE.md`와 `PACKAGE_MANIFEST.json`에서 범위·원본 커밋·파일별 SHA256을 확인한다. [Colab 바로 열기](https://colab.research.google.com/github/elsana0822-max/DeeplearningFinal/blob/main/colab/12_mol2mol_20_analogues_gnina.ipynb)와 [실행 안내](../docs/MOL2MOL_GNINA_COLAB_GUIDE_2026-12-06.md)를 따른다.
+
+## 기존 연구 재개용 전체 패키지
 
 [BRAF_V600E_2026-12-05_Resume_Verified.zip](BRAF_V600E_2026-12-05_Resume_Verified.zip)
 
@@ -20,4 +26,4 @@
 
 [BRAF_V600E_2026-12-05_GitHub_인수인계_표본근거_보완.zip](BRAF_V600E_2026-12-05_GitHub_인수인계_표본근거_보완.zip)은 당시 스냅샷이다. 후속 Mol2Mol 추론·ADMET 비교와 이번 상태 감사가 전부 포함된 것으로 오인하지 않는다. 기존 파일은 이력으로 남겼다.
 
-최신 현재 상태는 `docs/RESUME_CHECKPOINT_2026-12-05.md`와 각 성공 매니페스트를 기준으로 한다. **Solar Pro4 최종 보고서 작성과 새 Solar 세션 재생 시험은 여전히 남아 있다.**
+기존 결과는 `docs/RESUME_CHECKPOINT_2026-12-05.md`와 각 성공 매니페스트를 기준으로 하고, 이번 추가 작업은 `docs/PROJECT_CONTINUATION_2026-12-06.md`를 함께 읽는다. **새 유사체 GNINA 실행, Solar Pro4 최종 보고서 작성과 새 Solar 세션 재생 시험은 여전히 남아 있다.**

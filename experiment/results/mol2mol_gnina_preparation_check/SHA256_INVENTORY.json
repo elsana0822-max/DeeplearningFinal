@@ -1,0 +1,372 @@
+{
+  "schema": 1,
+  "scope": "Actual CPU preparation and integrity evidence; no new GNINA execution",
+  "source_run_directory": "/workspace/scratch/915105840e04/mol2mol_runner_smoke",
+  "source_run_manifest_updated_utc": "2026-12-05T15:23:11.325359+00:00",
+  "final_verified_runner_sha256": "e839f4f7e36a7f1aa7055b3fcd6f6a419f53733a5deb651fb5b41b1f9f1fd68d",
+  "protocol_sha256": "bb63a0309581de8f829e2a5542cc2c70646dc53c4d03b480e30b4f7666a01b24",
+  "record_counts": {
+    "inputs": 22,
+    "prepared_analogue_sdf": 19,
+    "prepared_seed_sdf": 2,
+    "preparation_json": 22,
+    "preparation_failed": 1,
+    "new_GNINA_success": 0,
+    "new_pose_rows": 0
+  },
+  "files": {
+    "all_pose_scores.csv": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/all_pose_scores.csv",
+      "sha256": "1f7265f9ccaf1a1dacb9065aed9c1419acccb6664c46ce1c964c55527a5db25b",
+      "size_bytes": 91,
+      "provenance": "byte_exact_copy"
+    },
+    "candidate_results.csv": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/candidate_results.csv",
+      "sha256": "ae802dd91e7e4c283e0dcb9e815bc7affe64eceb98973ef2d33ab1c304dc4439",
+      "size_bytes": 3030,
+      "provenance": "byte_exact_copy"
+    },
+    "checkpoint.json": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/checkpoint.json",
+      "sha256": "32c3960a333ef3f92800119aa75b11234e6d621008bf729cb484ef4d55efd9ef",
+      "size_bytes": 29237,
+      "provenance": "byte_exact_copy"
+    },
+    "comparison_to_current_seeds.csv": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/comparison_to_current_seeds.csv",
+      "sha256": "2915e6fd9832dc48b84df1baa938c644d8611fa69fdf7c4f7a9251b8109378ad",
+      "size_bytes": 1882,
+      "provenance": "byte_exact_copy"
+    },
+    "input_compounds.csv": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/input_compounds.csv",
+      "sha256": "23a86b30b677bbc3986d5bdf7c1ac41543e56bd82b5756aec997593fed35eb7a",
+      "size_bytes": 2095,
+      "provenance": "byte_exact_copy"
+    },
+    "logs/M2M_CHEMBL7312_0011.attempt001.error.txt": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/logs/M2M_CHEMBL7312_0011.attempt001.error.txt",
+      "sha256": "5699b7b18ce2a5abf7d0a6c876de4363a75396c5775c07871b36381c3ff262a9",
+      "size_bytes": 123,
+      "provenance": "byte_exact_copy"
+    },
+    "preparation/CHEMBL266979.attempt001.json": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/preparation/CHEMBL266979.attempt001.json",
+      "sha256": "bdd6fd35d311b3307c23fa4177fe14e75c01ef2bf4333d722041c25355b14a35",
+      "size_bytes": 443,
+      "provenance": "byte_exact_copy"
+    },
+    "preparation/CHEMBL7312.attempt001.json": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/preparation/CHEMBL7312.attempt001.json",
+      "sha256": "7c553f96243de3bd4a6a3dd9a63d37117a7bf9d8672e49a6c442374b3e4b7b62",
+      "size_bytes": 373,
+      "provenance": "byte_exact_copy"
+    },
+    "preparation/M2M_CHEMBL266979_0002.attempt001.json": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/preparation/M2M_CHEMBL266979_0002.attempt001.json",
+      "sha256": "e6627a49af758d10acaa8a6cb5c523526b8e3b2f6c894bb5a5c61a177ca7d157",
+      "size_bytes": 452,
+      "provenance": "byte_exact_copy"
+    },
+    "preparation/M2M_CHEMBL266979_0004.attempt001.json": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/preparation/M2M_CHEMBL266979_0004.attempt001.json",
+      "sha256": "e82ad2beaba21021303b9874165dc1ce6d15fdd242209ff8995d7e9e68ed7957",
+      "size_bytes": 424,
+      "provenance": "byte_exact_copy"
+    },
+    "preparation/M2M_CHEMBL266979_0009.attempt001.json": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/preparation/M2M_CHEMBL266979_0009.attempt001.json",
+      "sha256": "dc87bbe9456d5e0ce1b70c4590102d087db9272fa05ee26c9d2cb054fd4881d4",
+      "size_bytes": 453,
+      "provenance": "byte_exact_copy"
+    },
+    "preparation/M2M_CHEMBL266979_0013.attempt001.json": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/preparation/M2M_CHEMBL266979_0013.attempt001.json",
+      "sha256": "263f13a451b09c2bee32b7b30cf624d10d634c3fab2a94eb822d5e36db8b0440",
+      "size_bytes": 458,
+      "provenance": "byte_exact_copy"
+    },
+    "preparation/M2M_CHEMBL266979_0014.attempt001.json": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/preparation/M2M_CHEMBL266979_0014.attempt001.json",
+      "sha256": "ca5fed55f634f75b3eb998d87c45638325756c686c54690d1286188b938ce2f2",
+      "size_bytes": 438,
+      "provenance": "byte_exact_copy"
+    },
+    "preparation/M2M_CHEMBL266979_0018.attempt001.json": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/preparation/M2M_CHEMBL266979_0018.attempt001.json",
+      "sha256": "4d409a183d1ed4120822a818f8d08aae7cded0cac64b51694db2a82d5be4be5a",
+      "size_bytes": 455,
+      "provenance": "byte_exact_copy"
+    },
+    "preparation/M2M_CHEMBL266979_0020.attempt001.json": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/preparation/M2M_CHEMBL266979_0020.attempt001.json",
+      "sha256": "c4a999930098c2f3a181f504c72ba365965bbee12791a501f8eb9f71ae30b5c4",
+      "size_bytes": 468,
+      "provenance": "byte_exact_copy"
+    },
+    "preparation/M2M_CHEMBL7312_0001.attempt001.json": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/preparation/M2M_CHEMBL7312_0001.attempt001.json",
+      "sha256": "97e1526ecd135ef880debb95b91638525a31a3d5b9da56910f25f3ba3a951024",
+      "size_bytes": 391,
+      "provenance": "byte_exact_copy"
+    },
+    "preparation/M2M_CHEMBL7312_0003.attempt001.json": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/preparation/M2M_CHEMBL7312_0003.attempt001.json",
+      "sha256": "e642fbce37e07fede9e840788160c361bc81bb3c95d806fa430be03f47f0df97",
+      "size_bytes": 424,
+      "provenance": "byte_exact_copy"
+    },
+    "preparation/M2M_CHEMBL7312_0005.attempt001.json": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/preparation/M2M_CHEMBL7312_0005.attempt001.json",
+      "sha256": "bb2aa7279e83e3052f44afc49d18f6aa412b22821285636e2e5be6c9528e44a0",
+      "size_bytes": 422,
+      "provenance": "byte_exact_copy"
+    },
+    "preparation/M2M_CHEMBL7312_0006.attempt001.json": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/preparation/M2M_CHEMBL7312_0006.attempt001.json",
+      "sha256": "cc727b328abb0604d76e477fe1ebddd248911cb226a59f781e3e2975f8267f57",
+      "size_bytes": 390,
+      "provenance": "byte_exact_copy"
+    },
+    "preparation/M2M_CHEMBL7312_0007.attempt001.json": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/preparation/M2M_CHEMBL7312_0007.attempt001.json",
+      "sha256": "0f7be4d0077bfe3e0317732101ffd1f38339e660e22d1593f2701cc717cd1bf1",
+      "size_bytes": 422,
+      "provenance": "byte_exact_copy"
+    },
+    "preparation/M2M_CHEMBL7312_0008.attempt001.json": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/preparation/M2M_CHEMBL7312_0008.attempt001.json",
+      "sha256": "259d98a66d704835f0c10f8740984a05dbd996e84e643f6272a637b66793cf5e",
+      "size_bytes": 438,
+      "provenance": "byte_exact_copy"
+    },
+    "preparation/M2M_CHEMBL7312_0010.attempt001.json": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/preparation/M2M_CHEMBL7312_0010.attempt001.json",
+      "sha256": "7183d4b2124d77bd53d92a440b4294de11facddae1e1a401f6ddbc1a2078aaae",
+      "size_bytes": 395,
+      "provenance": "byte_exact_copy"
+    },
+    "preparation/M2M_CHEMBL7312_0011.attempt001.json": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/preparation/M2M_CHEMBL7312_0011.attempt001.json",
+      "sha256": "52d635d8ce9947ccf4c2045c7fa8d2d8a35eba4268099392e1e2c5addd77969c",
+      "size_bytes": 1566,
+      "provenance": "byte_exact_copy"
+    },
+    "preparation/M2M_CHEMBL7312_0012.attempt001.json": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/preparation/M2M_CHEMBL7312_0012.attempt001.json",
+      "sha256": "7daaafe3f8382c0ec7862d56511af720397545f6e330d63e2be64863db39f760",
+      "size_bytes": 423,
+      "provenance": "byte_exact_copy"
+    },
+    "preparation/M2M_CHEMBL7312_0015.attempt001.json": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/preparation/M2M_CHEMBL7312_0015.attempt001.json",
+      "sha256": "9d234fa78c98e08405caae6f3fe7bfba375328b43e70044ce5a301b4c1990d1b",
+      "size_bytes": 416,
+      "provenance": "byte_exact_copy"
+    },
+    "preparation/M2M_CHEMBL7312_0016.attempt001.json": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/preparation/M2M_CHEMBL7312_0016.attempt001.json",
+      "sha256": "67ea5c5616423552064c6a48e9b128b24bfe341b50cf8e73d136c1f5070f3926",
+      "size_bytes": 421,
+      "provenance": "byte_exact_copy"
+    },
+    "preparation/M2M_CHEMBL7312_0017.attempt001.json": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/preparation/M2M_CHEMBL7312_0017.attempt001.json",
+      "sha256": "570340f52e8409d5b20b18c1570016a741039ae4fc9c1aa15abdaa6bf7c8be6f",
+      "size_bytes": 388,
+      "provenance": "byte_exact_copy"
+    },
+    "preparation/M2M_CHEMBL7312_0019.attempt001.json": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/preparation/M2M_CHEMBL7312_0019.attempt001.json",
+      "sha256": "833086216e1f3f23a84dea4a5ef847d27a6671b942517ad3074f809c6256a6e7",
+      "size_bytes": 392,
+      "provenance": "byte_exact_copy"
+    },
+    "prepared_ligands/CHEMBL266979.attempt001.sdf": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/prepared_ligands/CHEMBL266979.attempt001.sdf",
+      "sha256": "cfdfe0bc68479775f2080d4931e4e1ebd21257555c55c49b0dc148338a28bd53",
+      "size_bytes": 5456,
+      "provenance": "byte_exact_copy"
+    },
+    "prepared_ligands/CHEMBL7312.attempt001.sdf": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/prepared_ligands/CHEMBL7312.attempt001.sdf",
+      "sha256": "bfefe21a184d0763a83e7aaeaf6f878373915b0458dcc91a131cbadf7c3564f3",
+      "size_bytes": 3677,
+      "provenance": "byte_exact_copy"
+    },
+    "prepared_ligands/M2M_CHEMBL266979_0002.attempt001.sdf": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/prepared_ligands/M2M_CHEMBL266979_0002.attempt001.sdf",
+      "sha256": "42be03f0bcbcac68e59b7efc59cae727e4d9d6f12c3c68fbf058555e0f2efa92",
+      "size_bytes": 5215,
+      "provenance": "byte_exact_copy"
+    },
+    "prepared_ligands/M2M_CHEMBL266979_0004.attempt001.sdf": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/prepared_ligands/M2M_CHEMBL266979_0004.attempt001.sdf",
+      "sha256": "24584358deaee5a8446f64ea8580b9a05a6df1ed463abdfb9372175dc326524a",
+      "size_bytes": 6218,
+      "provenance": "byte_exact_copy"
+    },
+    "prepared_ligands/M2M_CHEMBL266979_0009.attempt001.sdf": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/prepared_ligands/M2M_CHEMBL266979_0009.attempt001.sdf",
+      "sha256": "1b9ecfee9aa3a31815b1d9a6e7553c415a0d8909c2d128063de1b3d704ab69dd",
+      "size_bytes": 5880,
+      "provenance": "byte_exact_copy"
+    },
+    "prepared_ligands/M2M_CHEMBL266979_0013.attempt001.sdf": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/prepared_ligands/M2M_CHEMBL266979_0013.attempt001.sdf",
+      "sha256": "f42fe254ba8a3c7f007243a6b021181ddeaa929a7999b9f22a276e39a1113a1f",
+      "size_bytes": 5636,
+      "provenance": "byte_exact_copy"
+    },
+    "prepared_ligands/M2M_CHEMBL266979_0014.attempt001.sdf": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/prepared_ligands/M2M_CHEMBL266979_0014.attempt001.sdf",
+      "sha256": "c3c7ee8afdfc59f1746c5c5a96f2d7c5c9969e5fcf862d9b3723a33b90a25ced",
+      "size_bytes": 5949,
+      "provenance": "byte_exact_copy"
+    },
+    "prepared_ligands/M2M_CHEMBL266979_0018.attempt001.sdf": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/prepared_ligands/M2M_CHEMBL266979_0018.attempt001.sdf",
+      "sha256": "5c364813d6e5c12dd17edc579a95aa79fe9f6d1545ed5541d4cffca4ecbd5262",
+      "size_bytes": 6062,
+      "provenance": "byte_exact_copy"
+    },
+    "prepared_ligands/M2M_CHEMBL266979_0020.attempt001.sdf": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/prepared_ligands/M2M_CHEMBL266979_0020.attempt001.sdf",
+      "sha256": "5b8bc2f8f86f4c09a2d17a292410a8c9bca4c679f26e53463b81e36a91993b13",
+      "size_bytes": 5117,
+      "provenance": "byte_exact_copy"
+    },
+    "prepared_ligands/M2M_CHEMBL7312_0001.attempt001.sdf": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/prepared_ligands/M2M_CHEMBL7312_0001.attempt001.sdf",
+      "sha256": "02821f761b48d30945cb29f0c3372255f471e7033eb274912e5da83a1e87a628",
+      "size_bytes": 4289,
+      "provenance": "byte_exact_copy"
+    },
+    "prepared_ligands/M2M_CHEMBL7312_0003.attempt001.sdf": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/prepared_ligands/M2M_CHEMBL7312_0003.attempt001.sdf",
+      "sha256": "7af65a995cd90c6a30b9fcf424ca39f494580f14058d7636138d15c2124138b9",
+      "size_bytes": 4191,
+      "provenance": "byte_exact_copy"
+    },
+    "prepared_ligands/M2M_CHEMBL7312_0005.attempt001.sdf": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/prepared_ligands/M2M_CHEMBL7312_0005.attempt001.sdf",
+      "sha256": "9be3f03476aa7f76994ca0ab36f38c4a6a00a318d0b82e56271debe347ac5d0a",
+      "size_bytes": 3940,
+      "provenance": "byte_exact_copy"
+    },
+    "prepared_ligands/M2M_CHEMBL7312_0006.attempt001.sdf": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/prepared_ligands/M2M_CHEMBL7312_0006.attempt001.sdf",
+      "sha256": "39e822207dd5edc8949e1185400ef4ad7d0240235bc5ed1b04f4983b3f4bf9b6",
+      "size_bytes": 4524,
+      "provenance": "byte_exact_copy"
+    },
+    "prepared_ligands/M2M_CHEMBL7312_0007.attempt001.sdf": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/prepared_ligands/M2M_CHEMBL7312_0007.attempt001.sdf",
+      "sha256": "dbafed2d37b5c29800cc27b6c0c30e9748abfdb9cf99b9b4ce483ed6f50d5671",
+      "size_bytes": 3940,
+      "provenance": "byte_exact_copy"
+    },
+    "prepared_ligands/M2M_CHEMBL7312_0008.attempt001.sdf": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/prepared_ligands/M2M_CHEMBL7312_0008.attempt001.sdf",
+      "sha256": "a24c8848f9960212bc61bf7c0ffcd6d563192210052c4ec09ba0ab55dfe71296",
+      "size_bytes": 4952,
+      "provenance": "byte_exact_copy"
+    },
+    "prepared_ligands/M2M_CHEMBL7312_0010.attempt001.sdf": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/prepared_ligands/M2M_CHEMBL7312_0010.attempt001.sdf",
+      "sha256": "5caec18c88d4583e310a8782b61b695a8242407b48a515f4c79c6bf736ca5650",
+      "size_bytes": 4459,
+      "provenance": "byte_exact_copy"
+    },
+    "prepared_ligands/M2M_CHEMBL7312_0012.attempt001.sdf": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/prepared_ligands/M2M_CHEMBL7312_0012.attempt001.sdf",
+      "sha256": "6ca31bca6a9ce503035163e61111ff0bbb3a2b33a186bf8d0f8330a7f79dd2ec",
+      "size_bytes": 4190,
+      "provenance": "byte_exact_copy"
+    },
+    "prepared_ligands/M2M_CHEMBL7312_0015.attempt001.sdf": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/prepared_ligands/M2M_CHEMBL7312_0015.attempt001.sdf",
+      "sha256": "bdd33172701a7c90a76859ab21dcc90936fb092eb490d6d422037e7daa6c5109",
+      "size_bytes": 3436,
+      "provenance": "byte_exact_copy"
+    },
+    "prepared_ligands/M2M_CHEMBL7312_0016.attempt001.sdf": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/prepared_ligands/M2M_CHEMBL7312_0016.attempt001.sdf",
+      "sha256": "17622d8fee5b48a8583eb716fc974d2a2ea654c7c2ea3990c2549cca38b2f2a9",
+      "size_bytes": 3441,
+      "provenance": "byte_exact_copy"
+    },
+    "prepared_ligands/M2M_CHEMBL7312_0017.attempt001.sdf": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/prepared_ligands/M2M_CHEMBL7312_0017.attempt001.sdf",
+      "sha256": "013d9b3d6114bd6d71f952526694a092215157e218cdd941b15132e7b5810db8",
+      "size_bytes": 4605,
+      "provenance": "byte_exact_copy"
+    },
+    "prepared_ligands/M2M_CHEMBL7312_0019.attempt001.sdf": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/prepared_ligands/M2M_CHEMBL7312_0019.attempt001.sdf",
+      "sha256": "7c545417d92e2093e3b6bc839828e49dd6184a289e7bee54734a8085bf6431ea",
+      "size_bytes": 3779,
+      "provenance": "byte_exact_copy"
+    },
+    "protocol.json": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/protocol.json",
+      "sha256": "0db82f6416539d4b3a5ba539b029b02eb138c078e01bfface4137e9f19ffc859",
+      "size_bytes": 2146,
+      "provenance": "byte_exact_copy"
+    },
+    "run_manifest.json": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/run_manifest.json",
+      "sha256": "20b0630310b37d05a5b293af4685aabe07ee327cbae2dbb8a4279618d89ac3a8",
+      "size_bytes": 1725,
+      "provenance": "byte_exact_copy"
+    },
+    "validation_summary.json": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke_validation.json",
+      "sha256": "a4d9b2bf1748006e611fb1cc10b1f18e268909ffe991c1ab5723572de28caf7f",
+      "size_bytes": 823,
+      "provenance": "byte_exact_copy"
+    },
+    "README.md": {
+      "sha256": "c535a145f46dbf0e4df6c40ac019b0278a4694a3010b43a74a07b035ffedad7e",
+      "size_bytes": 7182,
+      "provenance": "newly_authored_evidence_description"
+    },
+    "software_checks/runtime_setup_regression.json": {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_runtime_setup_regression.json",
+      "sha256": "d3a9c6a2455461b030171178aa168c5befbdd63ea87b7fb7b091b6395315ef86",
+      "size_bytes": 981,
+      "provenance": "byte_exact_copy",
+      "scope": "Synthetic metadata software regression only; excluded from the 22-compound research result counts"
+    }
+  },
+  "inventoried_file_count_excluding_this_inventory": 54,
+  "inventoried_file_bytes_excluding_this_inventory": 158723,
+  "excluded_source_files": [
+    {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/latest_checkpoint.zip",
+      "sha256": "a33e8664b079b3970ea64da13e9c724f471c4529b4db7140cc8666ed10946aab",
+      "size_bytes": 93281,
+      "source_relative_path": "latest_checkpoint.zip",
+      "reason": "Full resumable source ZIP excluded from this compact CPU evidence bundle"
+    },
+    {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/reference/5i4_bound_B_801.sdf",
+      "sha256": "24db68493cc346574db481ede39b4e131a2e4360e59123ca5620f2634657685e",
+      "size_bytes": 5957,
+      "source_relative_path": "reference/5i4_bound_B_801.sdf",
+      "reason": "Duplicate reference already retained in repository",
+      "same_bytes_repository_path": "experiment/results/gnina_candidates_20/final_original/reference/5i4_bound_B_801.sdf"
+    },
+    {
+      "source_path": "/workspace/scratch/915105840e04/mol2mol_runner_smoke/reference/receptor_B.pdb",
+      "sha256": "480cc18aa1883c042c778336a0732cf80b67e0abcd1f35b73f8a0c6d425ad5cd",
+      "size_bytes": 173753,
+      "source_relative_path": "reference/receptor_B.pdb",
+      "reason": "Duplicate reference already retained in repository",
+      "same_bytes_repository_path": "experiment/results/gnina_candidates_20/final_original/reference/receptor_B.pdb"
+    }
+  ],
+  "inventory_self_hash": "Not included; SHA256 inventory does not hash itself",
+  "software_regression_scope": "Synthetic setup metadata test is separated under software_checks; no effect on the actual 22-compound preparation counts or GNINA results"
+}

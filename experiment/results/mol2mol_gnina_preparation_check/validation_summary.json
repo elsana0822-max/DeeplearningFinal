@@ -1,0 +1,19 @@
+{
+  "prepared": 21,
+  "preparation_failed": 1,
+  "real_docking_success": 0,
+  "zip_crc_inventory": "PASS",
+  "prepared_same_state_skip": "PASS",
+  "protocol_mismatch_rejected": "PASS",
+  "zip_traversal_rejected": "PASS",
+  "zip_symlink_rejected": "PASS",
+  "prepared_artifact_tamper_rejected": "PASS",
+  "script_sha256": "e839f4f7e36a7f1aa7055b3fcd6f6a419f53733a5deb651fb5b41b1f9f1fd68d",
+  "historical_parent_SDF_parser_only": "PASS: 5 poses each; no new docking",
+  "final_script_prepared_state_revalidation": "PASS; 0 new attempts, original 21 PREPARED + 1 PREPARATION_FAILED retained",
+  "synthetic_runtime_setup_regression": {
+    "status": "PASS",
+    "scope": "Separate software-only test; no new GNINA result",
+    "report_path": "/workspace/scratch/915105840e04/mol2mol_runner_runtime_setup_regression.json"
+  }
+}

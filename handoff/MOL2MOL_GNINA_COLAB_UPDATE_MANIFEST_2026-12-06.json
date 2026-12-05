@@ -1,0 +1,11 @@
+{
+  "scope": "Incremental Mol2Mol GNINA Colab preparation and validation files added after the verified 2026-12-05 research snapshot. Not an actual GNINA result package.",
+  "path": "handoff/BRAF_V600E_2026-12-06_Mol2Mol_GNINA_Colab_Update.zip",
+  "size_bytes": 129160,
+  "sha256": "ba5402e25012dabd746dabfa3be2e204a559ff5d3409e619cf729a75202b0652",
+  "project_file_count": 66,
+  "total_zip_members": 68,
+  "existing_public_data_commit": "975d5c3c7401fc507c2b5fae72ec3bf6cb8387eb",
+  "contains_new_actual_GNINA_results": false,
+  "validation": "ZIP CRC and every included file size/SHA256 checked before publication"
+}

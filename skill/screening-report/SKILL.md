@@ -21,6 +21,8 @@ description: Reproduce and verify the actual BRAF V600E drug-screening evidence 
 
 ## 반드시 지킬 상위 규칙
 
+**2026-12-06 Mol2Mol 도킹 추가 평가 준비:** `docs/MOL2MOL_GNINA_COLAB_GUIDE_2026-12-06.md`, `experiment/plans/mol2mol_gnina_22/`, `experiment/results/mol2mol_gnina_preparation_check/`를 확인한다. 출발 구조 대조2개와 생성 유사체20개, 총22개를 같은 새 GNINA 실행으로 비교하도록 Colab12를 준비했다. 실제 CPU 준비는 **21/22개 성공(유사체19/20, 대조2/2)**이며 `M2M_CHEMBL7312_0011`은 지정 입체화학을 보존한 여섯 번의 ETKDG 시도에서 준비 실패했다. 이를 임의 구조변경이나 입력삭제로 숨기지 않는다. 화학적 불가능성을 확정하는 증거도 아니다. **이 준비 결과는 신규 도킹 성공0·실제 pose0인 사전점검**이다. 사용자 Colab 결과 ZIP이 도착하여 실제 SDF·설정·ID·성공/실패·해시를 검산하기 전까지 생성물 GNINA를 미실시로 유지한다. 비교는 같은 새 실행의 seed 점수를 사용하고 과거20개 도킹값을 새 계산값으로 복사하지 않는다. num_modes5는 상한이므로 총pose수를 미리110으로 쓰지 않는다. 교수 공지·강의자료는 생성구조의 평가 기준을 요구하지만 생성물 전부의 도킹을 명시적 필수사항으로 단정하지 않는다.
+
 1. **최종 제출용 보고서 본문은 Solar Pro4가 이 SKILL.md를 읽고 생성해야 한다.** 다른 AI가 코드를 작성하고 통계·표·그림을 검산하거나 Skill을 고쳐도 되지만, 제출할 DOCX/PDF 보고서 전문을 대신 작성했다고 주장하지 않는다. 출력 경로 `report/final.docx` 또는 `report/final.pdf`; 본문 **11pt**, **20쪽 이내**, 가능하면 8~12쪽의 간결한 한국어 문장.
 2. 임의의 화합물·IC50·pIC50·logS·ADMET값·도킹 점수·RMSD·모델 성능·REINVENT 분자를 만들어내거나 결측값으로 채우지 않는다. **실제 측정값과 모델 예측값을 구분한다.**
 3. 스크리닝 대상은 `CHEMBL5145` *일반 BRAF parent target*의 모든 assay가 V600E mutant라고 가정해서는 안 된다. V600E strict 499 assay rows의 변이 근거를 별도로 확인했다. 표본 외삽·활성 선택성 미검증.

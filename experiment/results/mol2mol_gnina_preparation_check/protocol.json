@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "source_sha256": {
+    "experiment/plans/mol2mol_gnina_22/input_compounds.csv": "23a86b30b677bbc3986d5bdf7c1ac41543e56bd82b5756aec997593fed35eb7a",
+    "experiment/plans/mol2mol_gnina_22/input_manifest.json": "1264b9afa680da422fb42d5c7ee4182bd80b9761594bd3cf6d44ff823dca81f9",
+    "experiment/results/reinvent4_lead_mol2mol/lead_seeded_analogue_candidates.csv": "1228646b4c4ae2a660a2e7ff352d1bf12dec1ffbf2f014a0052d6533d9e43021",
+    "experiment/results/reinvent4_lead_mol2mol/mol2mol_generation_manifest.json": "a1b14f054aaa9603dd2c21731f990cb37ee0c0bdbb8a7d22f192d2670cc91b28",
+    "experiment/results/reinvent4_lead_mol2mol/seed_final_two_screening_leads.smi": "e9f6841e2180cec8f31f9acab2631ad673784b8cb9ada238a89b88ac3be5a24b",
+    "experiment/screening/independent_chembl/gnina_pilot/pilot_20_complete_multimodel_after_retry.csv": "eb118c34e240ee9ba4b19b8c9efc7cd3de52347a5234f689d0dc0a50b343cbcf",
+    "experiment/results/gnina_redocking/verified_redocking_summary.json": "2e7537000a27bf022334710d5b35c8be3f797f535197badbaac1be35c6370f3e",
+    "experiment/results/gnina_candidates_20/final_original/reference/receptor_B.pdb": "480cc18aa1883c042c778336a0732cf80b67e0abcd1f35b73f8a0c6d425ad5cd",
+    "experiment/results/gnina_candidates_20/final_original/reference/5i4_bound_B_801.sdf": "24db68493cc346574db481ede39b4e131a2e4360e59123ca5620f2634657685e"
+  },
+  "rdkit_version": "2026.09.3",
+  "gnina_release": "v1.3.3",
+  "gnina_binary_sha256": "3340c1f49cd3c7c84d8699182a1c6af13c7fa2a22448d1204640446106f72172",
+  "target": {
+    "pdb": "7P3V",
+    "chain": "B",
+    "autobox_ligand": "5I4"
+  },
+  "preparation": {
+    "method": "ETKDGv3",
+    "seeds": [
+      42,
+      143,
+      244
+    ],
+    "maxIterations": 200,
+    "random_coordinate_fallback_maxIterations": 1000,
+    "force_field": "MMFF; UFF only if MMFF parameters are unavailable",
+    "force_field_max_iterations": 2000,
+    "require_convergence_state": 0,
+    "change_input_stereochemistry": false
+  },
+  "docking": {
+    "seed": 42,
+    "exhaustiveness": 8,
+    "num_modes": 5,
+    "cnn_scoring": "rescore",
+    "cpu": 2,
+    "timeout_seconds": 1200
+  }
+}
