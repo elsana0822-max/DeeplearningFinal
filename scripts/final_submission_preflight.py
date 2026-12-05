@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Check whether the GitHub evidence package is READY FOR SOLAR, not final submitted.
+
+This audit does NOT generate the Solar-authored report, train models, run new
+GNINA or claim experimental drug activity. It checks evidence provenance.
+"""
+from pathlib import Path
+from zipfile import ZipFile
+import hashlib,json,sys,traceback
+import numpy as np,pandas as pd
+from rdkit import Chem
+ROOT=Path(__file__).resolve().parents[1]
+O=ROOT/'experiment/results/final_submission_precheck';O.mkdir(parents=True,exist_ok=True)
+checks={};warnings=[]
+
+def verify(name,condition):
+    if not condition:raise AssertionError('FAILED: '+name)
+    checks[name]='PASS'
+
+def sha(file):return hashlib.sha256(Path(file).read_bytes()).hexdigest()
+
+def load(rel):
+    p=ROOT/rel
+    if not p.is_file():raise FileNotFoundError(rel)
+    return json.loads(p.read_text())
+
+def run():
+    for directory in ('experiment','skill','report'):
+        verify('required-folder-'+directory,(ROOT/directory).is_dir())
+    config=load('opencode.json')
+    verify('OpenCode-registered-Skill',config.get('skills',{}).get('paths')==['./skill'])
+    skill=(ROOT/'skill/screening-report/SKILL.md').read_text()
+    verify('Skill-is-unified-and-nonempty',skill.startswith('---\nname: screening-report') and 'REINVENT4' in skill and 'Solar Pro4' in skill)
+    for path in ('report/SOLAR_PRO4_EXECUTION_GUIDE.md','docs/PROJECT_HANDOFF_2026-12-05.md',
+       'docs/MODEL_DIVERSITY_RESOURCE_EVIDENCE_2026-12-05.md',
+       'docs/FINAL_COMPUTATIONAL_SHORTLIST_2026-12-05.md'):
+        verify('document-'+path,(ROOT/path).is_file())
+    orig=load('experiment/verification_summary.json')
+    verify('original-experiment-114',orig['status']=='VERIFIED_EXPERIMENT_ARTIFACT_INTEGRITY' and orig['checks_total']==orig['passed']==114)
+    fresh=load('experiment/results/pre_solar_validation/pre_solar_validation.json')
+    verify('fresh-78-cross-stage',fresh['status']=='PASS_PRE_SOLAR_SOURCE_INTEGRITY' and fresh['tests']==fresh['passed']==78)
+    raw=load('experiment/results/gnina_candidates_20/final_original/RESTORATION_MANIFEST.json')
+    verify('real-gnina-98-source',raw['status']=='PASS_RAW_GNINA_RESTORED_ALL_98_FILES_AND_100_POSES' and raw['restored_original_files']==98 and raw['pose_sdfs_scored']==100)
+    verify('final-gnina-zip-exists',(ROOT/'experiment/original_run_zips/DeeplearningFinal_GNINA_20_FinalAfterRetry.zip').is_file())
+    zip_path=ROOT/'experiment/original_run_zips/DeeplearningFinal_GNINA_20_FinalAfterRetry.zip'
+    verify('final-gnina-zip-hash',sha(zip_path)=='4efab4bffc2ccc3d29329c2c14ae7042e7273e7575dbfe1fd333ba54dc87d2a0')
+    d=ROOT/'experiment/results/gnina_candidates_20/final_original/docked_poses'
+    verify('20-actual-docked-sdf-files',len(list(d.glob('*.sdf')))==20)
+    for file in d.glob('*.sdf'):
+        poses=[mol for mol in Chem.SDMolSupplier(str(file),removeHs=False) if mol is not None]
+        verify('five-real-poses-'+file.stem,len(poses)==5)
+    rf=pd.read_csv(ROOT/'experiment/results/strict_v600e_rf/strict_v600e_scaffold_split_and_predictions.csv')
+    verify('strict-BRAF-469',len(rf)==469 and rf.smiles.is_unique and {n:int((rf.split==n).sum()) for n in ('train','validation','test')}=={'train':403,'validation':21,'test':45})
+    lib=pd.read_csv(ROOT/'experiment/screening/independent_chembl/candidate_library.csv')
+    verify('independent-library-1200',len(lib)==1200 and lib.canonical_smiles.is_unique and lib.murcko_scaffold.nunique()==912)
+    combined=pd.read_csv(ROOT/'experiment/screening/independent_chembl/gnina_pilot/pilot_20_complete_multimodel_after_retry.csv')
+    verify('twenty-multimodel-compounds',len(combined)==20 and combined.molecule_chembl_id.is_unique and (combined.gnina_dock_status=='DOCK_SUCCESS').all())
+    dock=pd.read_csv(ROOT/'experiment/results/gnina_candidates_20/candidate_docking_results_final_after_retry.csv')
+    verify('twenty-actual-docking-rows',len(dock)==20 and (dock.status=='DOCK_SUCCESS').all())
+    verify('all-identifiers-match',set(combined.molecule_chembl_id)==set(dock.molecule_chembl_id))
+    pose=pd.read_csv(ROOT/'experiment/results/gnina_candidates_20/all_docking_pose_scores_final_after_retry.csv')
+    verify('one-hundred-pose-rows',len(pose)==100 and pose.groupby('molecule_chembl_id').size().eq(5).all())
+    select=load('experiment/screening/independent_chembl/gnina_pilot/final_selection/shortlist_manifest.json')
+    verify('two-priorities',select['balanced_followup_ids']==['CHEMBL7312','CHEMBL266979'])
+    for file in ('gnina_two_score_comparison.png','priority_2D_structures.png','20_compound_evidence_matrix.png'):
+        verify('actual-figure-'+file,(ROOT/'experiment/screening/independent_chembl/gnina_pilot/final_selection'/file).stat().st_size>1000)
+    replay=load('experiment/results/fresh_model_training_replay/fresh_training_replay_manifest.json')
+    verify('fresh-RF-GNN-MLP-trained',replay['status']=='SUCCESS_FRESH_CPU_RF_GNN_MLP_RETRAINING' and set(replay['new_retraining_test_metrics'])=={'rf','gnn','esol_mlp'})
+    verify('CPU-retraining-test-differences-documented',all(replay['absolute_differences'][x]['mae_absolute_delta']<0.02 for x in ('rf','gnn','esol_mlp')))
+    reinvent=load('experiment/results/reinvent4_cpu/generation_qc_manifest.json')
+    verify('actual-REINVENT4-prior-generated',reinvent['status']=='REAL_REINVENT4_PRIOR_SAMPLING_AND_RDKit_QC_ONLY' and reinvent['raw_samples']>=80 and reinvent['filtered_candidates']>=1)
+    truegen=pd.read_csv(ROOT/'experiment/results/reinvent4_cpu/generated_qc_candidates.csv')
+    verify('REINVENT4-generated-original-IDs',len(truegen)==reinvent['filtered_candidates'] and truegen.generated_id.is_unique and truegen.canonical_smiles.is_unique)
+    gp=load('experiment/results/reinvent4_cpu/generated_prediction_manifest.json')
+    verify('REINVENT4-GNN-MLP-inferred',gp['status']=='REAL_REINVENT4_GENERATED_GNN_MLP_EXPLORATORY_INFERENCE' and gp['molecules']==len(truegen))
+    tl_file=ROOT/'experiment/results/reinvent4_tl_cpu/generation_qc_manifest.json'
+    if tl_file.exists():
+        tl=load('experiment/results/reinvent4_tl_cpu/generation_qc_manifest.json')
+        verify('real-BRAF-train-only-REINVENT4-TL',tl['status']=='REAL_REINVENT4_BRAF_TL_SAMPLING_AND_RDKit_QC')
+    else:
+        warnings.append('Optional REINVENT4 transfer learning still unverified; do not claim TL completion.')
+    report=ROOT/'report/final.docx'
+    if not report.exists():warnings.append('Solar Pro4 final report NOT GENERATED: this is a PRE-SOLAR readiness audit, not final submission.')
+    else:warnings.append('Solar report exists; still require 11pt/pages and independent new-Solar-session replay verification.')
+    data={'status':'READY_FOR_SOLAR_SOURCE_EVIDENCE_NOT_FINAL_SUBMISSION',
+          'tests':len(checks),'passed':len(checks),'warnings':warnings,'checks':checks,
+          'scientific_limitations':['No experimental proof of BRAF inhibition/ADMET safety',
+             'Molecules derived from biased first fixed ChEMBL API 3000; 1200 sampling not comprehensive',
+             'GNINA docking values are computational, not binding-free energy',
+             'REINVENT4 prior sampling is not BRAF-target RL or experimental assay',
+             'No full 20-molecule fresh GNINA redocking across independent GPU environment, but verified raw SDFs and original input scripts exist.',
+             'Solar report generation plus second new Solar session reproduction remains a required student action']}
+    (O/'READINESS_STATUS.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+    print(json.dumps({'status':data['status'],'checks':len(checks),'warnings':warnings},indent=2,ensure_ascii=False))
+
+if __name__=='__main__':
+    try:run()
+    except Exception as e:
+        (O/'FAILURE_STATUS.json').write_text(json.dumps({'status':'NOT_READY_FOR_SOLAR','error':f'{type(e).__name__}: {e}','traceback':traceback.format_exc()[-3000:]},indent=2,ensure_ascii=False)+'\n')
+        print('NOT_READY_FOR_SOLAR:',e,file=sys.stderr)
+        sys.exit(1)
