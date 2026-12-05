@@ -1,0 +1,8 @@
+{
+  "status": "FAILED_FRESH_MODEL_REPLAY",
+  "error": "AssertionError: ",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/DeeplearningFinal/DeeplearningFinal/scripts/replay_models_cpu.py\", line 99, in <module>\n    try:run()\n        ^^^^^\n  File \"/home/runner/work/DeeplearningFinal/DeeplearningFinal/scripts/replay_models_cpu.py\", line 51, in run\n    rereun_rf=metrics(test_rf.pIC50.to_numpy(),aligned.loc[df.split=='test','rf_prediction_pIC50'].to_numpy())\n                                               ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/indexing.py\", line 1185, in __getitem__\n    return self._getitem_tuple(key)\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/indexing.py\", line 1378, in _getitem_tuple\n    return self._getitem_tuple_same_dim(tup)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/indexing.py\", line 1024, in _getitem_tuple_same_dim\n    assert retval.ndim == self.ndim\n           ^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "note": "Do not claim fresh model training success from this failure.",
+  "recorded_utc": "2026-12-05T12:50:29.661979+00:00",
+  "log_tail": "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.\n  warnings.warn(\nAssertionError: \n"
+}

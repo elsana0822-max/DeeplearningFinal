@@ -1,0 +1,4 @@
+smiles,reason
+CCCS(=O)(=O)Nc1ccc(F)c(C(=O)c2c[nH]c3ncc(-c4ccc(Cl)cc4)cc23)c1F,cross_assay_disagreement_gt_1_log
+CNC(=O)c1cc(Oc2ccc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)cc2)ccn1,cross_assay_disagreement_gt_1_log
+O=C1Nc2ccc(I)cc2C1=Cc1cc(Br)c(O)c(Br)c1,cross_assay_disagreement_gt_1_log
