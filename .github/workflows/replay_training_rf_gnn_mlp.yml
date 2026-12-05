@@ -66,3 +66,5 @@ jobs:
         if: steps.replay.outcome != 'success'
         run: exit 1
 # Retry note: align original RF test compounds by SMILES rather than a Pandas index mask.
+
+# Retrigger after fixing RF observed-baseline comparison (original vs fresh RF).
