@@ -1,3 +1,9 @@
+## Latest handoff for teammates / other AI (2026-12-05)
+
+**Start here:** [Comprehensive project handoff — 2026-12-05](docs/PROJECT_HANDOFF_2026-12-05.md) (supersedes the 2026-12-02 status). It includes the professor's assignment, strict ChEMBL 469, RF/GNN/ESOL MLP/ADMET evidence, independent 1,200 ChEMBL candidates, successful GNINA reference redocking and 20/20 candidate docking/100 poses, CPU selection of CHEMBL7312 and CHEMBL266979, exact criteria/limits, file manifests and next-step instructions. **The final Solar Pro4 report is still pending.**
+
+---
+
 ## Latest CPU-only multimodel candidate comparison (2026-12-05)
 
 **Actual prospective 20-compound GNINA docking finished 20/20 (100 scored poses)**. A separate **CPU-only decision-audit** of 20 ID/SMILES-aligned **GNN pIC50, ESOL MLP predicted logS, ADMET-AI endpoints, GNINA empirical affinity, and CNN pose** was run successfully via [GitHub Actions](https://github.com/elsana0822-max/DeeplearningFinal/actions/workflows/compute_final_shortlist.yml). It uses **seven transparent but uncalibrated exploratory evidence flags**, not an invalid addition of heterogeneous raw scores.
