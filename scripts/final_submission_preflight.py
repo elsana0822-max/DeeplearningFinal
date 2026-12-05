@@ -106,6 +106,54 @@ def run():
                and tl_pred['molecules']==58)
     else:
         warnings.append('Optional REINVENT4 transfer learning still unverified; do not claim TL completion.')
+    library_meta=load('experiment/screening/independent_chembl/library_manifest.json')
+    urls=library_meta['source_metadata']['molecule_api_urls']
+    offsets=[int(url.split('offset=')[1].split('&')[0]) for url in urls]
+    verify('first-3000-NOT-random-API-6x500',
+           len(urls)==6 and offsets==[0,500,1000,1500,2000,2500]
+           and library_meta['counts']['api_molecule_records']==3000)
+    verify('ChEMBL-first-3000-2541-Ro5-to-1200-912',
+           library_meta['counts']['eligible_after_structure_and_ro5']==2541
+           and library_meta['counts']['final_candidates']==1200
+           and library_meta['counts']['final_scaffolds']==912
+           and sum(library_meta['counts'].get(k,0) for k in
+               ['not_small_molecule','invalid_or_multicomponent_or_nonorganic',
+                'known_braf_tested_exclusion','ro5_gt_1',
+                'acyclic_without_murcko_scaffold'])==459)
+    verify('report-methodology-explains-nonrandom-first-3000',
+           (ROOT/'docs/CHEMBL_3000_SAMPLING_REPORT_EVIDENCE_2026-12-05.md').is_file())
+    m2mdir=ROOT/'experiment/results/reinvent4_lead_mol2mol'
+    m2m=load('experiment/results/reinvent4_lead_mol2mol/mol2mol_generation_manifest.json')
+    verify('REINVENT4-authentic-two-lead-Mol2Mol-20',
+        m2m['status']=='ACTUAL_REINVENT4_MOL2MOL_TWO_SELECTED_LEADS_GENERATION_ONLY'
+        and m2m['raw_model_rows']==80 and m2m['filtered_analogues']==20
+        and m2m['distinct_scaffolds']==14)
+    verify('REINVENT4-Mol2Mol-exact-seeds-and-origin-counts',
+        m2m['original_seed_ids']==['CHEMBL7312','CHEMBL266979']
+        and m2m['by_seed']=={'CHEMBL7312':13,'CHEMBL266979':7})
+    analogs=pd.read_csv(m2mdir/'lead_seeded_analogue_candidates.csv')
+    verify('REINVENT4-Mol2Mol-20-analogs-and-14-scaffolds',
+        len(analogs)==20 and analogs.generated_id.is_unique
+        and analogs.canonical_smiles.is_unique
+        and analogs.Murcko_scaffold.nunique()==14)
+    verify('REINVENT4-Mol2Mol-source-checksum',
+        sha(m2mdir/'lead_seeded_analogue_candidates.csv')==m2m['candidate_csv_sha256'])
+    m2mp=load('experiment/results/reinvent4_lead_mol2mol/generated_prediction_manifest.json')
+    verify('REINVENT4-Mol2Mol-20-original-GNN-MLP-predicted',
+        m2mp['status']=='REAL_REINVENT4_LEAD_MOL2MOL_GNN_MLP_EXPLORATORY_INFERENCE'
+        and m2mp['molecules']==20)
+    m2mf=load('experiment/results/reinvent4_lead_mol2mol/report_figures/comparison_manifest.json')
+    verify('REINVENT4-Mol2Mol-comparison-figures-from-real-data',
+        m2mf['status']=='ACTUAL_MOL2MOL_ANALOGUE_TO_SEED_MODEL_COMPARISON_NOT_EXPERIMENTAL_POTENCY'
+        and m2mf['n_analogues']==20 and m2mf['n_seed_leads']==2)
+    m2madmet=m2mdir/'generated_ADMET_manifest.json'
+    if m2madmet.exists():
+        a=load('experiment/results/reinvent4_lead_mol2mol/generated_ADMET_manifest.json')
+        verify('REINVENT4-Mol2Mol-20-ADMET-real-inference',
+            a['status']=='REAL_REINVENT4_LEAD_MOL2MOL_GNN_MLP_ADMET_INFERENCE'
+            and a['molecules']==20 and a['missing_total']==0)
+    else:
+        warnings.append('No verified generated Mol2Mol analogue ADMET-AI in this checkout; do not claim it.')
     report=ROOT/'report/final.docx'
     if not report.exists():warnings.append('Solar Pro4 final report NOT GENERATED: this is a PRE-SOLAR readiness audit, not final submission.')
     else:warnings.append('Solar report exists; still require 11pt/pages and independent new-Solar-session replay verification.')
