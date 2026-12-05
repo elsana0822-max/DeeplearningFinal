@@ -79,3 +79,16 @@ Among the thirteen successfully scored candidate rank-1 poses: CHEMBL7639 affini
 
 An independent RDKit preparation retry with maxIters=2000 converged for seven previously failed SMILES, but **this is not seven successful docking runs**. Only change the GNINA counts and final candidate conclusions after actual later ZIP data have been supplied and independently verified. No final Solar Pro4 report should be generated before the final candidate rationale and reproducibility checks are ready.
 
+
+
+## 2026-12-05 follow-up successful seven-compound retry (supersedes earlier partial GNINA status)
+
+After initial **13/20 successful GNINA candidate dockings**, Colab 11 retained the original 13 and retried only the seven candidates that had failed **RDKit ligand 3D minimization**, increasing max MMFF iterations from 300 to 2,000. **Seven additional docking runs succeeded**, leaving **20/20 molecules with actual GNINA scores, 100 validated SDF poses, no failed or unattempted ID**. The original 13 output files and original 65 pose score rows were independently checked unchanged. This later result **supersedes earlier 13-success/7-failed snapshots** but never delete their audit records.
+
+Verified evidence:
+- `experiment/results/gnina_candidates_20/validated_retry_2026-12-05.json` (original ZIP hashes; observed 13→16→20 successes, source commit)
+- `experiment/results/gnina_candidates_20/candidate_docking_results_final_after_retry.csv` (final 20 rows)
+- `experiment/screening/independent_chembl/gnina_pilot/pilot_20_complete_multimodel_after_retry.csv` (same 20 ID/SMILES joined with GNN pIC50, MLP logS, ADMET endpoints)
+- Full per-pose SDF/binary originals are in the user's `DeeplearningFinal_GNINA_20_FinalAfterRetry.zip`; these still need archival in GitHub alongside the already committed text results.
+
+Top-ranked by more-negative *GNINA scoring* alone is CHEMBL6435 (-8.82084 kcal/mol, CNN pose 0.45689); by contrast CHEMBL266979 (-7.74104, CNN pose 0.82454) shows a different balance. This is **not** proof either is the best drug or inhibits BRAF; do not add raw GNN/MLP/ADMET/GNINA numbers and do not imply experimental drug potency. Review structure/pose plausibility, stereocenters, ADMET endpoint direction and model domain shift before final candidate selection. Final Solar Pro4 report still **not generated**.
