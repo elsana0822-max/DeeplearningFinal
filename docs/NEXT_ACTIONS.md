@@ -1,3 +1,11 @@
+## UPDATE 2026-12-05 — GNINA raw archived and fresh-checkout PASS
+
+**This update supersedes the older 2026-12-04 pending-status paragraphs below.** Completed: all 20 independent selected compounds docked with GNINA, all 100 poses independently checked; **exact FinalAfterRetry ZIP** archived and **98 original source files** extracted to `experiment/results/gnina_candidates_20/final_original/` (original SHA256 pinned). The fresh GitHub checkout succeeded for original **114 integrity tests plus 78 additional pre-Solar tests**, workflow run `47520567951`. Exploratory shortlist CHEMBL7312/CHEMBL266979 is supported by true GNN/MLP/ADMET/GNINA outputs and 20/100 poses, not experimental pharmacology.
+
+**Still outside checked scope:** complete independent model retraining and GNINA redocking, optional de novo REINVENT experiment, any new external sample assay validation, and **Solar Pro4 final DOCX/PDF generation plus a new Solar replay**. These are not to be marked completed. Review the archived raw data, `skill/screening-report/SKILL.md` and current `docs/PROJECT_HANDOFF_2026-12-05.md` before writing the report.
+
+---
+
 # 무엇이 실제로 끝났는가 — 2026-12-04
 
 - **완료:** Codex ChEMBL BRAF 활성 데이터 수집, strict V600E 499 records/472 unique structures, conflict filtering to 469 distinct structures; 403/21/45 scaffold split; RF and GNN pIC50 tests; ESOL MLP logS training + 469 BRAF predictions; ADMET-AI 469 × 104 output properties; GNINA `7P3V/5I4` reference-ligand redocking with top1 RMSD 0.407596 Å.
