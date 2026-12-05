@@ -1,0 +1,72 @@
+name: Final pre-Solar scientific evidence and submission preflight
+
+on:
+  push:
+    paths:
+      - '.github/workflows/final_pre_solar_submission_audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  evidence_readiness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU-only verification stack
+        run: python -m pip install --disable-pip-version-check 'numpy>=1.26,<3' 'pandas>=2,<3' 'rdkit>=2024.09' 'scipy>=1.11,<2' 'scikit-learn>=1.4,<2'
+      - name: Fresh checkout exact original ZIP restoration
+        run: |
+          python scripts/restore_and_verify.py
+          python scripts/restore_gnina_final.py
+      - name: Original 114 verification tests and additional 78 full-stage tests
+        run: |
+          python scripts/verify_all.py
+          python scripts/pre_solar_preflight.py
+      - name: Final pre-Solar evidence and generated chemistry audit
+        id: audit
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          python scripts/final_submission_preflight.py 2>&1 | tee /tmp/submission_preflight.log
+      - name: Record truthful failure state
+        if: steps.audit.outcome != 'success'
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json,datetime
+          out=Path('experiment/results/final_submission_precheck');out.mkdir(parents=True,exist_ok=True)
+          log=Path('/tmp/submission_preflight.log')
+          f=out/'FAILURE_STATUS.json'
+          data=json.loads(f.read_text()) if f.exists() else {'status':'NOT_READY_FOR_SOLAR'}
+          data['timestamp']=datetime.datetime.now(datetime.timezone.utc).isoformat()
+          data['log_tail']=log.read_text(errors='replace')[-3000:] if log.exists() else ''
+          f.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-pre-solar-audit-${{ github.run_id }}
+          path: experiment/results/final_submission_precheck/
+          retention-days: 30
+      - name: Commit observed audit result
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiment/results/final_submission_precheck/ experiment/verification_summary.json experiment/results/pre_solar_validation/
+          if ! git diff --cached --quiet; then
+            git commit -m 'Record actual complete pre-Solar source readiness and any missing report stages'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Fail on pre-Solar source mismatch
+        if: steps.audit.outcome != 'success'
+        run: exit 1
