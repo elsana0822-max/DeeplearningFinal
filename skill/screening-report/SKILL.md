@@ -3,6 +3,10 @@ name: screening-report
 description: Reproduce and verify the actual BRAF V600E drug-screening evidence and generate a concise, source-grounded Korean final report using Solar Pro4 only; stop instead of inventing missing results.
 ---
 
+
+
+**최신 재검산(2026-12-05):** `47530764455`번 GitHub Actions의 `final_submission_preflight.py`에서 **71개/71개 통과**, ChEMBL API 편의표본 규칙·선별 리드 2개 출발 Mol2Mol(20개 유사체)·새 유사체 GNN/MLP/ADMET(104특성·결측0)까지 검사. 이 검증은 **Solar Pro4 최종 보고서 작성·새 Solar 세션 재생 시험을 대신하지 않음**. https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47530764455
+
 ## ChEMBL API 3,000-sample methodology and nonrepresentativeness — mandatory
 
 **Critical report correction: do not call the source 3,000 a random/representative ChEMBL sample.** Verified direct code: `src/build_candidate_library.py` used `offsets=0,500,1000,1500,2000,2500`, page size 500, six *contiguous API pages* in default API ordering (no seed, randomization, `order_by` or chemical stratification). Approximately 2,921,148 ChEMBL molecules were reported by that API snapshot, but only the first 3,000 contiguous entries (~0.103%) were considered. This 3,000 upper bound was chosen for remote API, RDKit and downstream model/docking resource/time constraints of a 16-GB Windows laptop; it is **not a statistically justified representative sample** and not a number mandated by the professor.
@@ -10,7 +14,7 @@ description: Reproduce and verify the actual BRAF V600E drug-screening evidence 
 Actual code filters: exclude 47 non-small molecules; 134 invalid/multicomponent/unsupported-element structures; 6 previously BRAF-measured by CHEMBL5145 ID or RDKit canonical SMILES; 243 structures with **>1** Lipinski Ro5 violations (MW>500, logP>5, HBD>5, HBA>10); 29 acyclic/no Murcko scaffold. Remaining 2,541 eligible. Sort `(ro5_violations, molecule_chembl_id)`, max **2 per Murcko scaffold**, cap **1,200 input molecules / 912 scaffolds**. This last sorting is not a model-based activity rank. Historical BRAF exclusion data were a pinned ChEMBL37 snapshot whereas general ChEMBL molecule API was live; their version snapshots may differ. Input provenance: `experiment/screening/independent_chembl/library_manifest.json` and URLs; full discussion and ready-to-use Korean methodology paragraph: **`docs/CHEMBL_3000_SAMPLING_REPORT_EVIDENCE_2026-12-05.md`**. An entire ChEMBL 2.9M screen or unbiased representative sample MUST NOT be claimed. Lowered computational scope and selection bias are honest study limitations.
 
 
-**최종 pre-Solar 검산 61/61 통과 (2026-12-05):** 새 GitHub Actions checkout에서 원본 모델·원본 도킹 SDF·ID·예측 지표·REINVENT4 공식 RNN prior 및 BRAF train-only TL checkpoint·생성 물질 74/58개 모델 예측·ADMET 생성74개·실제 그림을 검산했으며, `experiment/results/final_submission_precheck/READINESS_STATUS.json`의 `status`는 `READY_FOR_SOLAR_SOURCE_EVIDENCE_NOT_FINAL_SUBMISSION`, `tests=passed=61`. **유일한 현재 경고는 Solar Pro4 최종 보고서 미생성**이다. 다만 이 검산은 새 환경에서 모든 GNINA 후보를 새로 도킹했다는 증거는 아니며, Solar 새 세션 재생 시험도 아직 미실시다. [성공한 실행](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47523414559).
+**최종 pre-Solar 검산 71/71 통과 (2026-12-05):** 새 GitHub Actions checkout에서 원본 모델·원본 도킹 SDF·ID·예측 지표·REINVENT4 공식 RNN prior 및 BRAF train-only TL checkpoint·생성 물질 74/58개 모델 예측·ADMET 생성74개·실제 그림을 검산했으며, `experiment/results/final_submission_precheck/READINESS_STATUS.json`의 `status`는 `READY_FOR_SOLAR_SOURCE_EVIDENCE_NOT_FINAL_SUBMISSION`, `tests=passed=71`. **유일한 현재 경고는 Solar Pro4 최종 보고서 미생성**이다. 다만 이 검산은 새 환경에서 모든 GNINA 후보를 새로 도킹했다는 증거는 아니며, Solar 새 세션 재생 시험도 아직 미실시다. [성공한 실행](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47523414559).
 
 # BRAF V600E 심층학습 기말프로젝트 — Solar Pro4 최종 보고서 재생 스킬
 
