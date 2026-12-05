@@ -1,5 +1,20 @@
 # DeeplearningFinal | 딥러닝 기말 프로젝트 최신 통합 인수인계서
 
+## 2026-12-05 study-method clarification: actual first-3000 ChEMBL and direct-two-lead Mol2Mol
+
+This update overrides inaccurate older shorthand elsewhere in this handoff.
+
+**ChEMBL sampling:** Source `src/build_candidate_library.py` used six **contiguous** `molecule.json` API offsets `0,500,1000,1500,2000,2500`, page size500, no random sampling/no `order_by`—a resource-bounded **convenience subset**, not representative of 2,921,148 ChEMBL molecules. Exact exclusion counts (non-small47, structure invalid134, BRAF-record overlaps6, Ro5 violations>1=243, no Murcko scaffold29) produce 2541 eligible; sorting by (Ro5 violations, CHEMBL ID) and max2/scaffold then limits to 1200 / 912 scaffolds. The 3,000 upper limit came from API/CPU/memory/docking resource constraints, not a professor requirement; explicitly report bias. Source and ready-to-paste Korean text: `docs/CHEMBL_3000_SAMPLING_REPORT_EVIDENCE_2026-12-05.md`.
+
+**REINVENT:** Initial pretrained RNN prior generation (74) and BRAF train-only RNN TL generation (58) **did not take the two final selected molecules as direct seed structures**. To correct this scientific gap, official v4.8 **Mol2Mol conditional generator** was actually run with CHEMBL7312 and CHEMBL266979 as seed SMILES (48 requested each, actual 80 model rows), with a pinned Zenodo prior (SHA256 `3bdf03adb4e77f21a1d344adcb8b2e18f06004cf9b9f276e412c5a7c4468ea31`). RDKit/Morgan similarity 0.35<=sim<1, Ro5<=1, scaffold max2, and project historical structure exclusion leaves **20 actual novel-within-project analogues, 14 scaffolds; origin split 13 and 7**. Total **152 distinct generated structures** across three generation experiments, but do not claim 152 verified BRAF hits or 152 docked structures. Real source `experiment/results/reinvent4_lead_mol2mol/`, report explanation `docs/REINVENT4_LEAD_SEEDED_MOL2MOL_REPORT_EVIDENCE_2026-12-05.md`.
+
+**GitHub ZIP scope:** GitHub contains a public/share handoff ZIP under `handoff/BRAF_V600E_2026-12-05_GitHub_인수인계_표본근거_보완.zip`, excluding the user's course lecture PDF. A separate complete downloadable ZIP retains the PDF. GitHub stores full experiment originals and latest docs separately; do not claim the private ZIP is the same binary.
+
+**Current readiness caveat:** 114 + 78 + 61 source/model integrity checks previously PASS. New Mol2Mol branch is a new scientifically distinct extension and the report must confirm its actual manifest, downstream predictions if succeeded, and explicitly note missing GNINA data for new analogues. Solar-authored final report and fresh Solar session replay are still not executed.
+
+---
+
+
 **최종 pre-Solar 검산 61/61 통과 (2026-12-05):** 새 GitHub Actions checkout에서 원본 모델·원본 도킹 SDF·ID·예측 지표·REINVENT4 공식 RNN prior 및 BRAF train-only TL checkpoint·생성 물질 74/58개 모델 예측·ADMET 생성74개·실제 그림을 검산했으며, `experiment/results/final_submission_precheck/READINESS_STATUS.json`의 `status`는 `READY_FOR_SOLAR_SOURCE_EVIDENCE_NOT_FINAL_SUBMISSION`, `tests=passed=61`. **유일한 현재 경고는 Solar Pro4 최종 보고서 미생성**이다. 다만 이 검산은 새 환경에서 모든 GNINA 후보를 새로 도킹했다는 증거는 아니며, Solar 새 세션 재생 시험도 아직 미실시다. [성공한 실행](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47523414559).
 
 
