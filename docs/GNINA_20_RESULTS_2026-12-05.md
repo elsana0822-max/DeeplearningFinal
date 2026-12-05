@@ -2,6 +2,8 @@
 
 > **핵심:** 사용자 제공 `Pilot3`, `Checkpoint5`, `Checkpoint10`, `Checkpoint15`, `Final` ZIP **5개를 실제로 열어서 검증함**. 20개 모두 준비/도킹을 시도했고 **13개 GNINA 도킹 성공, 7개는 RDKit 3D 구조 준비 실패**. 7개는 결합 실패로 해석하지 않는다.
 
+> **Colab 환경 관련 사용자 추가 설명 (2026-12-05):** 7P3V/5I4 *기준 리간드 재도킹*에서 초기 CUDA 오류 후 별도로 붙여 넣었던 수정 셀은 오류를 냈고, 다음 날 별도 수정 셀 없이 기존 노트북을 처음부터 다시 실행해 성공했다고 보고함. **수정 셀이 성공 원인이라는 주장을 하지 않는다.** GPU/런타임 환경 차이는 가능성일 뿐 확인되지 않았고, 본 문서의 20개 후보 도킹 13개 성공/7개 전처리 실패는 별개의 실제 결과다.
+
 ## 1. 입력과 조건
 - 기존 BRAF V600E 학습 469 구조와 별도로 ChEMBL 일반 분자 라이브러리에서 뽑은 **20개 시험용 화합물**, 서로 다른 Murcko scaffold 20개. **최종 신약 후보 20개가 아니다.**
 - 원본 `experiment/screening/independent_chembl/gnina_pilot/docking_pilot_20_compounds.csv`; SHA-256 `684b0176ae697fdbead075b5685f3eb1e3643ab5ae431f202e88ac0e7adee5ae`. 원본 GitHub 코드 commit `9de3fb4c9bf006b753f03d4a3081c65150fed691`.
