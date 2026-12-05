@@ -1,0 +1,98 @@
+{
+  "validation_status": "INDEPENDENT_CHECK_PASSED_ALL_20_DOCKING_RESULTS",
+  "source": "student-uploaded DeeplearningFinal_GNINA_20_FinalAfterRetry.zip and DeeplearningFinal_GNINA_20_RetryPilot.zip",
+  "checked_on": "2026-12-05",
+  "source_commit": "cd58706e410390c0cca7bcb372ff3ffc6c29cde6",
+  "original_pilot_commit": "9de3fb4c9bf006b753f03d4a3081c65150fed691",
+  "original_zip_sha256": "75b83e1a4f669d490513bcd124237d1b4e8c85c905f57f816e58d82a4097e345",
+  "retry_pilot_zip_sha256": "01071029b54090075691baf0a09d565a0032617e4c51453aee6eee238ef02724",
+  "final_after_retry_zip_sha256": "4efab4bffc2ccc3d29329c2c14ae7042e7273e7575dbfe1fd333ba54dc87d2a0",
+  "final_actual_csv_sha256": "ee75b024d70932c5c1aa78a0769ad78ad8c641714b7e3f112c497b583536847c",
+  "final_actual_pose_scores_sha256": "23382263900f76646ae3f796b4ff9ef0299432ea2692728510db4a57f280b6e1",
+  "reference_protein": "Human BRAF V600E 7P3V chain B",
+  "reference_ligand": "5I4 B:801",
+  "native_5I4_redocking_top_pose_rmsd_A": 0.40759637792465386,
+  "candidate_docking": {
+    "original": {
+      "attempted": 20,
+      "success": 13,
+      "ligand_preparation_failed": 7,
+      "poses": 65
+    },
+    "retry_pilot": {
+      "total_success": 16,
+      "remaining_failed": 4,
+      "poses": 80
+    },
+    "final": {
+      "attempted": 20,
+      "success": 20,
+      "failed": 0,
+      "poses": 100
+    }
+  },
+  "retried_ids": [
+    "CHEMBL269319",
+    "CHEMBL267190",
+    "CHEMBL6502",
+    "CHEMBL6422",
+    "CHEMBL6418",
+    "CHEMBL6435",
+    "CHEMBL267041"
+  ],
+  "preparation_repair": "RDKit ETKDGv3 randomSeed 42, MMFFOptimizeMolecule(maxIters=2000) converged (status code 0) for all seven",
+  "previous_preparation": "RDKit ETKDG and MMFF/UFF 300 iterations failed to converge for seven; GNINA was not attempted for those seven in first run",
+  "gnina": {
+    "version": "v1.3.3",
+    "binary_sha256": "3340c1f49cd3c7c84d8699182a1c6af13c7fa2a22448d1204640446106f72172",
+    "seed": 42,
+    "exhaustiveness": 8,
+    "num_modes": 5,
+    "cnn_scoring": "rescore"
+  },
+  "independent_checks": [
+    "Original 13 successful candidate result rows remained byte-for-byte equivalent in CSV parsed record fields.",
+    "All original 13 prepared ligand SDF, docked SDF, GNINA stdout and stderr bytes unchanged.",
+    "Original 65 pose score records retained with identical values.",
+    "All 7 originally-failed compound IDs now DOCK_SUCCESS and matched retry preparation log with MMFF2000 status 0.",
+    "20 distinct candidate IDs with 5 docked SDF poses per molecule, 100 valid molecule conformers and 100 score records.",
+    "All 100 minimizedAffinity, CNNscore and CNNaffinity SDF properties match all pose-score CSV records and rank-1 summary values.",
+    "Former error logs preserved under logs/original_failures/.",
+    "All three uploaded zip files used in this comparison passed ZIP CRC verification."
+  ],
+  "top_pose_by_docking_affinity": [
+    {
+      "id": "CHEMBL6435",
+      "affinity_kcal_mol": -8.82084,
+      "cnn_pose_score": 0.4568892717
+    },
+    {
+      "id": "CHEMBL6422",
+      "affinity_kcal_mol": -8.39359,
+      "cnn_pose_score": 0.5826592445
+    },
+    {
+      "id": "CHEMBL6418",
+      "affinity_kcal_mol": -8.34143,
+      "cnn_pose_score": 0.5586515665
+    },
+    {
+      "id": "CHEMBL7639",
+      "affinity_kcal_mol": -8.07292,
+      "cnn_pose_score": 0.3758725226
+    },
+    {
+      "id": "CHEMBL266979",
+      "affinity_kcal_mol": -7.74104,
+      "cnn_pose_score": 0.8245393038
+    }
+  ],
+  "limitations": [
+    "Model docking scores are computational predictions and not experimental inhibition, safety, or clinical efficacy.",
+    "Some candidates have unassigned stereocenters and only one prepared protonation/tautomer/conformer state was screened.",
+    "Native reference ligand RMSD does NOT apply to the 20 different candidate compounds.",
+    "Do not rank final drug leads solely on affinity: compare CNN pose, GNN pIC50, MLP logS, ADMET endpoints and model uncertainty.",
+    "Original SDF and GNINA logs remain in uploaded FinalAfterRetry ZIP; source ZIP has not yet been committed to GitHub."
+  ],
+  "uploaded_artifacts": "Summarized verified results committed; full binary SDFs, logs and original FinalAfterRetry ZIP must be retained for future full reproducibility"
+}
