@@ -1,0 +1,60 @@
+name: CPU GNN MLP screen actual two-lead REINVENT4 Mol2Mol analogues
+
+on:
+  push:
+    paths:
+      - '.github/workflows/score_reinvent4_lead_mol2mol.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  infer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install actual CPU-only archived GNN and ESOL MLP inference libraries
+        run: python -m pip install 'torch>=2.5' 'torch-geometric>=2.6' 'rdkit>=2025.09' 'pandas>=2,<4' 'numpy>=1.26,<3' 'matplotlib>=3.8,<4'
+      - name: Restore original train/test dataset and archived checkpoints
+        run: python scripts/restore_and_verify.py
+      - name: Apply saved GNN MLP models to real CHEMBL7312 CHEMBL266979 Mol2Mol generated SMILES
+        id: infer
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          python src/score_reinvent4_lead_mol2mol.py --root . 2>&1 | tee /tmp/lead_mol2mol_score.log
+      - name: Record actual failure without guessing predicted activities
+        if: steps.infer.outcome != 'success'
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          out=Path('experiment/results/reinvent4_lead_mol2mol');out.mkdir(parents=True,exist_ok=True)
+          log=Path('/tmp/lead_mol2mol_score.log')
+          (out/'generated_prediction_failure.json').write_text(json.dumps({'status':'FAIL_MOL2MOL_GENERATED_INFERENCE_NOT_CLAIMED','log':log.read_text(errors='replace')[-2500:] if log.exists() else ''},indent=2))
+          PY
+      - name: Commit verified generated predictions and failures
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiment/results/reinvent4_lead_mol2mol/generated* || true
+          if ! git diff --cached --quiet; then
+            git commit -m 'Record actual 20 two-lead REINVENT4 Mol2Mol GNN MLP inference'
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then break; fi
+              if [ "$attempt" = 5 ]; then exit 1; fi
+              sleep 3
+            done
+          fi
+      - name: Do not claim results if inference failed
+        if: steps.infer.outcome != 'success'
+        run: exit 1
