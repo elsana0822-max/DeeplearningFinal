@@ -64,3 +64,5 @@ jobs:
       - name: Fail when ADMET inference did not complete
         if: steps.infer.outcome != 'success'
         run: exit 1
+
+# Retry now that 20 real Mol2Mol GNN MLP predictions have been committed to main.
