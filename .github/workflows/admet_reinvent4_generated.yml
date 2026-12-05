@@ -1,0 +1,66 @@
+name: CPU ADMET AI properties for official REINVENT4 generated 74 molecules
+
+on:
+  push:
+    paths:
+      - '.github/workflows/admet_reinvent4_generated.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generated_admet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install actual pretrained ADMET-AI 2.0.1 on hosted CPU
+        run: python -m pip install --disable-pip-version-check 'admet-ai==2.0.1' 'pandas>=2,<3' 'numpy>=1.26,<3'
+      - name: Run ADMET-AI on 74 actual generated compounds
+        id: infer
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          python src/admet_reinvent4_generated_cpu.py 2>&1 | tee /tmp/generated_admet.log
+      - name: Preserve real failure without invented ADMET
+        if: steps.infer.outcome != 'success'
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json,datetime
+          out=Path('experiment/results/reinvent4_cpu')
+          out.mkdir(parents=True,exist_ok=True)
+          path=out/'generated_ADMET_failure.json'
+          obj=json.loads(path.read_text()) if path.exists() else {'status':'FAILED_GENERATED_ADMET_NOT_CLAIMED'}
+          obj['timestamp']=datetime.datetime.now(datetime.timezone.utc).isoformat()
+          obj['log_tail']=Path('/tmp/generated_admet.log').read_text(errors='replace')[-3000:] if Path('/tmp/generated_admet.log').exists() else ''
+          path.write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reinvent4-generated-admet-${{ github.run_id }}
+          path: |
+            experiment/results/reinvent4_cpu/generated_ADMET_manifest.json
+            experiment/results/reinvent4_cpu/generated_ADMET_failure.json
+          retention-days: 30
+      - name: Commit actual generated ADMET predictions or failure
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiment/results/reinvent4_cpu/generated_* || true
+          if ! git diff --cached --quiet; then
+            git commit -m 'Record actual REINVENT4 generated ADMET-AI 74 molecule output'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Fail when ADMET inference did not complete
+        if: steps.infer.outcome != 'success'
+        run: exit 1
