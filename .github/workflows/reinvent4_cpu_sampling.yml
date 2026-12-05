@@ -23,7 +23,7 @@ jobs:
           echo "Real official MolecularAI REINVENT4 RNN sampling, not RDKit fake generation."
           echo "Hosted GitHub runner only; no local laptop Docker or GPU."
       - name: Install lightweight bootstrapping HTTP client
-        run: python -m pip install --disable-pip-version-check 'requests>=2.28,<3'
+        run: python -m pip install --disable-pip-version-check 'requests>=2.28,<3' 'scipy>=1.11,<2'
       - name: Run official pinned REINVENT4 v4.8 CPU prior (download validated Zenodo weights) and filter actual SMILES
         id: sampling
         continue-on-error: true
