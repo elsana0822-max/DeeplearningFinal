@@ -1,0 +1,12 @@
+{
+  "status": "VERIFIED_PUBLIC_HANDOFF_PACKAGE",
+  "file": "handoff/BRAF_V600E_2026-12-05_Resume_Verified.zip",
+  "size_bytes": 5205065,
+  "sha256": "fc487afeb650ae8744b8322758acd655e465d620dfdc78da2582a65e34006af3",
+  "source_commit": "96a16c447bbd0f8c1d1c49bcac2f3370d11d6804",
+  "zip_members": 383,
+  "checksum_verified_files": 382,
+  "external_weight_files": 2,
+  "starts_with": "00_START_HERE.md",
+  "scope": "Code, report instructions, source experiment ZIPs and latest verified evidence; excludes lecture PDF, earlier handoff ZIPs and two large TL weights (pinned download/hash list inside)."
+}
