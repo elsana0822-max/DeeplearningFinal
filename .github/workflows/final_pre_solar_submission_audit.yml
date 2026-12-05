@@ -75,3 +75,5 @@ jobs:
 # Run final audit including ChEMBL first-3000 nonrandom sampling and verified Mol2Mol 20x104 ADMET.
 
 # Rerun with restored valid Skill YAML frontmatter, nonrandom ChEMBL source and successful lead-seeded Mol2Mol ADMET.
+
+# Final audit after repaired Solar Skill YAML frontmatter and 71/71 status synched to report handoff.
