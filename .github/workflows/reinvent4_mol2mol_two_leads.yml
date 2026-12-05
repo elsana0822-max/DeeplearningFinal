@@ -1,0 +1,74 @@
+name: Official REINVENT4 Mol2Mol lead-seeded chemical-space expansion CPU
+
+on:
+  push:
+    paths:
+      - '.github/workflows/reinvent4_mol2mol_two_leads.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mol2mol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install small Python dependencies for official REINVENT4 bootstrap
+        run: python -m pip install --disable-pip-version-check 'requests>=2.28,<3' 'scipy>=1.11,<2' 'pandas>=2,<4' 'rdkit>=2025.09'
+      - name: Restore exact strict BRAF development SMILES before analogue novelty QC
+        run: python scripts/restore_and_verify.py
+      - name: Actual pretrained Mol2Mol sampling from CHEMBL7312 and CHEMBL266979
+        id: sample
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          python src/reinvent4_mol2mol_lead_cpu.py 2>&1 | tee /tmp/braf_mol2mol.log
+      - name: Retain factual generation error if any
+        if: steps.sample.outcome != 'success'
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json,datetime
+          d=Path('experiment/results/reinvent4_lead_mol2mol')
+          d.mkdir(parents=True,exist_ok=True)
+          f=d/'FAILURE_REPORT.json'
+          meta=json.loads(f.read_text()) if f.exists() else {'status':'MOL2MOL_NOT_COMPLETED'}
+          meta['timestamp_utc']=datetime.datetime.now(datetime.timezone.utc).isoformat()
+          src=Path('/tmp/braf_mol2mol.log')
+          meta['log_tail']=src.read_text(errors='replace')[-4000:] if src.exists() else 'No log'
+          f.write_text(json.dumps(meta,indent=2,ensure_ascii=False)+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: authentic-REINVENT4-two-lead-Mol2Mol-${{ github.run_id }}
+          path: experiment/results/reinvent4_lead_mol2mol/
+          retention-days: 30
+      - name: Commit model outputs and full reproducibility metadata (or failure)
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiment/results/reinvent4_lead_mol2mol/
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive actual official Mol2Mol analogues from two BRAF screened leads or error evidence"
+            for attempt in 1 2 3 4 5 6; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then break; fi
+              if [ "$attempt" = 6 ]; then exit 1; fi
+              sleep 3
+            done
+          fi
+      - name: Refuse to claim Mol2Mol success unless generated structure CSV verified
+        if: steps.sample.outcome != 'success'
+        run: exit 1
