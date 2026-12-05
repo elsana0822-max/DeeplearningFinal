@@ -1,0 +1,28 @@
+{
+  "status": "REAL_REINVENT4_BRAF_TL_GENERATED_GNN_MLP_EXPLORATORY_INFERENCE",
+  "source_sample_sha256": "f31d7706a6a0bf0019dd560300ac4eeab4ad926f863d528906f40f2f2d6c6052",
+  "gnn_checkpoint_sha256": "d4faf0e54b60032004a04cc51ab8cb10b49cb99c7c0bbfdfaf509159618b7ca7",
+  "mlp_checkpoint_sha256": "ed7916976dc5524ed75dc75baf35427c4f3f182e972ebfb8fdc7cf415f73842f",
+  "molecules": 58,
+  "unique_scaffolds": 56,
+  "gnn_predicted_range": [
+    7.27793025970459,
+    9.022968292236328
+  ],
+  "mlp_predicted_logS_range": [
+    -6.831175804138184,
+    -2.33607816696167
+  ],
+  "max_tanimoto_to_training_469_range": [
+    0.15625,
+    0.515625
+  ],
+  "torch_version": "2.15.0+cu132",
+  "rdkit_version": "2026.09.3",
+  "limitations": [
+    "Real REINVENT4 transfer learning on BRAF V600E TRAIN ONLY, no validation/test leakage, NOT reinforced or biologically validated",
+    "BRAF GNN predicted pIC50 suffers out-of-domain extrapolation; no biological activity measured",
+    "ESOL logS prediction not a measured assay",
+    "No GNINA docking or ADMET-AI executed on these new molecules by this script"
+  ]
+}
