@@ -70,3 +70,4 @@ jobs:
       - name: Fail on pre-Solar source mismatch
         if: steps.audit.outcome != 'success'
         run: exit 1
+# Rerun after actual REINVENT4 pretrained sampling + BRAF TL 77/58, 74 ADMET and 58 GNN/MLP evidence.
