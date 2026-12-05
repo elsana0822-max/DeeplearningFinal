@@ -1,5 +1,16 @@
 ## Verified GNINA original-archive completion and fresh-checkout audit (2026-12-05)
 
+## 2026-12-05 evidence correction: ChEMBL convenience subset and lead-centered Mol2Mol
+
+**ChEMBL 3,000-sample methodology is explicit:** original input was the **first six contiguous ChEMBL molecule-API pages**, 500 records each (offsets 0–2500), **NOT a random or representative sample of the ~2.92M database**. This was a CPU/API budget choice (16GB notebook); selection bias is a real limitation. Actual filtered counts: 3000→2541 eligible→1200 screened molecules (912 scaffolds), max2 per Murcko scaffold. [Exact source code, exclusions and report-ready explanation](docs/CHEMBL_3000_SAMPLING_REPORT_EVIDENCE_2026-12-05.md).
+
+**Actual selected-lead expansion now added:** official REINVENT4 Mol2Mol v4.8 pretrained generator was given **CHEMBL7312 and CHEMBL266979 as the two input seed SMILES**. 48 samples requested per lead, 80 model output rows, **20 project-novel qualified analogues across 14 Murcko scaffolds (13+7 per seed)**. [Evidence and report wording](docs/REINVENT4_LEAD_SEEDED_MOL2MOL_REPORT_EVIDENCE_2026-12-05.md), [authentic outputs](experiment/results/reinvent4_lead_mol2mol/), [real successful hosted CPU run](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47528908018). These add to 74 unconditional RNN and 58 BRAF train-adapted RNN molecules, giving **152 distinct generated structures** (all distinct from project 1200 and strict469; not necessarily globally novel). This is a generative chemical-space expansion, not proven BRAF inhibitors or newly GNINA-docked compounds.
+
+**Handoff ZIP now on GitHub:** [Public-share version without the privately supplied lecture PDF](handoff/BRAF_V600E_2026-12-05_GitHub_인수인계_표본근거_보완.zip); the locally downloadable complete ZIP contains the lecture material. The exact ZIP files are different; do not claim that the original complete private package was uploaded byte-for-byte.
+
+---
+
+
 **최종 pre-Solar 검산 61/61 통과 (2026-12-05):** 새 GitHub Actions checkout에서 원본 모델·원본 도킹 SDF·ID·예측 지표·REINVENT4 공식 RNN prior 및 BRAF train-only TL checkpoint·생성 물질 74/58개 모델 예측·ADMET 생성74개·실제 그림을 검산했으며, `experiment/results/final_submission_precheck/READINESS_STATUS.json`의 `status`는 `READY_FOR_SOLAR_SOURCE_EVIDENCE_NOT_FINAL_SUBMISSION`, `tests=passed=61`. **유일한 현재 경고는 Solar Pro4 최종 보고서 미생성**이다. 다만 이 검산은 새 환경에서 모든 GNINA 후보를 새로 도킹했다는 증거는 아니며, Solar 새 세션 재생 시험도 아직 미실시다. [성공한 실행](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47523414559).
 
 
