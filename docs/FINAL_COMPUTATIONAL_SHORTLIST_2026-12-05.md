@@ -38,7 +38,7 @@
 
 | 지표 | CHEMBL7312 | CHEMBL266979 |
 |---|---:|---:|
-| SMILES | `CC(C)(C)NCC(O)COC(=O)C1CCCC1` | `CCCCC(C)(O)C/C=C/[C@H]1[C@H](O)CC(=O)[C@@H]1CC/C=C\\CCC(=O)OC` |
+| SMILES | `CC(C)(C)NCC(O)COC(=O)C1CCCC1` | `CCCCC(C)(O)C/C=C/[C@H]1[C@H](O)CC(=O)[C@@H]1CC/C=C\CCC(=O)OC` |
 | 분자량 (Da) | 243.347 | 380.525 |
 | GNN 예측 pIC50 | 10.14251 | 10.21705 |
 | ESOL MLP 예측 logS | **−2.20648** | −4.26474 |
