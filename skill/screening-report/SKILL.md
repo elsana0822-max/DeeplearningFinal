@@ -92,3 +92,23 @@ Verified evidence:
 - Full per-pose SDF/binary originals are in the user's `DeeplearningFinal_GNINA_20_FinalAfterRetry.zip`; these still need archival in GitHub alongside the already committed text results.
 
 Top-ranked by more-negative *GNINA scoring* alone is CHEMBL6435 (-8.82084 kcal/mol, CNN pose 0.45689); by contrast CHEMBL266979 (-7.74104, CNN pose 0.82454) shows a different balance. This is **not** proof either is the best drug or inhibits BRAF; do not add raw GNN/MLP/ADMET/GNINA numbers and do not imply experimental drug potency. Review structure/pose plausibility, stereocenters, ADMET endpoint direction and model domain shift before final candidate selection. Final Solar Pro4 report still **not generated**.
+
+
+## Verified 2026-12-05 CPU-only multimodel computational follow-up prioritization
+
+The independent 20-compound GNINA candidate set has **20/20 successful computational docking outputs and 100 scored poses**, following the 7-compound RDKit preparation retry. The actual 20 rows were linked **by exact ChEMBL ID and SMILES** to previously computed GNN activity predictions, ESOL MLP logS predictions and ADMET-AI outputs.
+
+The complete reproducible CPU-only evidence comparison is in:
+- `src/select_multimodel_shortlist.py`, with synthetic boundary tests `tests/test_select_multimodel_shortlist.py`
+- `.github/workflows/compute_final_shortlist.yml` (actual GitHub Actions successful computation)
+- `experiment/screening/independent_chembl/gnina_pilot/final_selection/20_compounds_evidence_flags.csv`
+- `balanced_followup_shortlist.csv` with 2 **computational follow-up** candidates: CHEMBL7312 (balanced solubility/QED/model-classifier profile) and CHEMBL266979 (better docking affinity/CNN and 4Å native contact overlap)
+- `cutoff_sensitivity.csv`, `shortlist_manifest.json` (input SHA256; thresholds and scenarios; strict 1 / baseline 2 / relaxed 3)
+- `gnina_two_score_comparison.png`, `20_compound_evidence_matrix.png`, `priority_2D_structures.png`
+- `gnina_top1_contact_geometry.csv` (structural contact geometry, NOT binding validation)
+- `docs/FINAL_COMPUTATIONAL_SHORTLIST_2026-12-05.md` (full rationale and limitations)
+
+**Hard warning:** Selection flags are **arbitrary transparent exploratory review criteria**, not experimentally calibrated endpoints or clinically valid cutoffs. Do not add raw GNN pIC50, logS, GNINA kcal/mol, CNN pose, ADMET classifier/percentile as a numeric total. CHEMBL7312 and CHEMBL266979 are **in-silico follow-up priorities, not proven drug candidates or final approved drugs**. Both have one unspecified stereocenter. Low Morgan similarity to original model development compounds makes extrapolated GNN pIC50 unusually uncertain; ESOL logS domain shift is not calibrated.
+
+For the report, it is permissible to describe the computed selection with supporting Matplotlib plots **only as exploratory evidence and study limitations**. Do not imply wet-lab IC50/solubility/toxicity verification. The actual `DeeplearningFinal_GNINA_20_FinalAfterRetry.zip` containing all 3D SDF poses/logs is **not yet fully archived within the GitHub repository** and must be preserved/uploaded for full independent reproducibility. The final Solar Pro4 DOCX/PDF must still be generated *after* the remaining evidence review and reproduction preflight.
+
