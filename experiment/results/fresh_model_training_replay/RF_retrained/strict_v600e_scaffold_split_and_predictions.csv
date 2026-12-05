@@ -30,7 +30,7 @@ CC(C)c1cc(-c2cccc(NC(=O)Nc3ccc(Cl)c(Cl)c3)c2)[nH]n1,5.493494967595128,1,1,O=C(Nc
 CC(C)c1cc(-c2cccc(NC(=O)Nc3cccc(C(F)(F)F)c3)c2)[nH]n1,5.274088367704952,1,1,O=C(Nc1ccccc1)Nc1cccc(-c2ccn[nH]2)c1,validation,6.41974491885009,7.521372357658295
 CC(C)c1cc(-c2cccc(NC(=O)c3cc(N4CCN(C)CC4)cc(C(F)(F)F)c3)c2)[nH]n1,6.154901959985743,1,1,O=C(Nc1cccc(-c2ccn[nH]2)c1)c1cccc(N2CCNCC2)c1,train,5.985819694974367,7.521372357658295
 CC(C)c1cc(-c2cccc(NC(=O)c3cc(N4CCOCC4)cc(C(F)(F)F)c3)c2)[nH]n1,6.026872146400301,1,1,O=C(Nc1cccc(-c2ccn[nH]2)c1)c1cccc(N2CCOCC2)c1,train,5.928490950551773,7.521372357658295
-CC(C)c1cccc(NC(=O)c2ccc(Cl)c(Nc3ncccc3-c3ncnc4[nH]cnc34)c2)c1,8.09312646527793,1,1,O=C(Nc1ccccc1)c1cccc(Nc2ncccc2-c2ncnc3[nH]cnc23)c1,train,8.297488284085459,7.521372357658295
+CC(C)c1cccc(NC(=O)c2ccc(Cl)c(Nc3ncccc3-c3ncnc4[nH]cnc34)c2)c1,8.09312646527793,1,1,O=C(Nc1ccccc1)c1cccc(Nc2ncccc2-c2ncnc3[nH]cnc23)c1,train,8.29748828408546,7.521372357658295
 CC(C)n1cc(-c2ccnc(N)n2)c(-c2cc(Cl)cc(NS(C)(=O)=O)c2F)n1,8.366531544420413,1,1,c1ccc(-c2n[nH]cc2-c2ccncn2)cc1,train,8.121309821274512,7.521372357658295
 CC(C)n1cc(-c2ccnc(NCCN(C)C)n2)c(-c2cc(Cl)cc(NS(C)(=O)=O)c2F)n1,7.045757490560675,1,1,c1ccc(-c2n[nH]cc2-c2ccncn2)cc1,train,8.076991600530382,7.521372357658295
 CC(C)n1nc(C#Cc2cccc(NC(=O)c3cccc(C(F)(F)F)c3)c2)c2c(N)ncnc21,8.397940008672037,1,1,O=C(Nc1cccc(C#Cc2n[nH]c3ncncc23)c1)c1ccccc1,train,7.671164591837819,7.521372357658295
@@ -55,8 +55,8 @@ CCCS(=O)(=O)Nc1ccc(Cl)c(C(=O)Nc2cnc3[nH]ccc3c2)c1F,8.200315045651141,1,1,O=C(Nc1
 CCCS(=O)(=O)Nc1ccc(Cl)c(N(C)c2ccc3ncn(C)c(=O)c3c2)c1F,7.546681659952962,1,1,O=c1[nH]cnc2ccc(Nc3ccccc3)cc12,train,7.404563188875272,7.521372357658295
 CCCS(=O)(=O)Nc1ccc(Cl)c(Nc2ccc3ncn(C)c(=O)c3c2)c1F,7.219682687859849,1,1,O=c1[nH]cnc2ccc(Nc3ccccc3)cc12,train,7.468850578633355,7.521372357658295
 CCCS(=O)(=O)Nc1ccc(F)c(-c2cc3cnc(N)cc3cc2OC)c1F,9.096910013008056,1,1,c1ccc(-c2ccc3ccncc3c2)cc1,test,7.609092828179917,7.521372357658295
-CCCS(=O)(=O)Nc1ccc(F)c(-c2cc3cnc(NC[C@H](C)NC(=O)OC)cc3cc2CC)c1F,9.221848749616356,1,1,c1ccc(-c2ccc3ccncc3c2)cc1,test,8.134439122786597,7.521372357658295
-CCCS(=O)(=O)Nc1ccc(F)c(-c2cc3cnc(NC[C@H](C)NC(=O)OC)cc3cc2OC)c1F,10.0,1,1,c1ccc(-c2ccc3ccncc3c2)cc1,test,8.104505685161024,7.521372357658295
+CCCS(=O)(=O)Nc1ccc(F)c(-c2cc3cnc(NC[C@H](C)NC(=O)OC)cc3cc2CC)c1F,9.221848749616356,1,1,c1ccc(-c2ccc3ccncc3c2)cc1,test,8.134439122786599,7.521372357658295
+CCCS(=O)(=O)Nc1ccc(F)c(-c2cc3cnc(NC[C@H](C)NC(=O)OC)cc3cc2OC)c1F,10.0,1,1,c1ccc(-c2ccc3ccncc3c2)cc1,test,8.104505685161028,7.521372357658295
 CCCS(=O)(=O)Nc1ccc(F)c(-c2cc3cnc4[nH]nc(C5CC5)c4c3cc2OC)c1Cl,7.096910013008056,1,1,c1ccc(-c2ccc3c(cnc4[nH]nc(C5CC5)c43)c2)cc1,train,7.5255507080030535,7.521372357658295
 CCCS(=O)(=O)Nc1ccc(F)c(-c2cc3cnc4[nH]nc(C5CC5)c4c3cc2OC)c1F,6.657577319177793,1,1,c1ccc(-c2ccc3c(cnc4[nH]nc(C5CC5)c43)c2)cc1,train,7.4352400522140165,7.521372357658295
 CCCS(=O)(=O)Nc1ccc(F)c(-c2cc3cnc4[nH]ncc4c3cc2OC)c1Cl,7.958607314841775,1,1,c1ccc(-c2ccc3c(cnc4[nH]ncc43)c2)cc1,train,7.670264281324024,7.521372357658295
@@ -128,7 +128,7 @@ CNC(=O)c1ccc(Sc2ccc(NC(=S)Nc3ccc(Cl)cc3)cc2)nc1,5.748361779551788,1,1,S=C(Nc1ccc
 CNC(=O)c1ccc(Sc2ccc(NC(=S)Nc3ccc(F)c(C(F)(F)F)c3)cc2)nc1,7.346787486224656,1,1,S=C(Nc1ccccc1)Nc1ccc(Sc2ccccn2)cc1,test,6.821189418533788,7.521372357658295
 CNC(=O)c1ccc(Sc2ccc(NC(=S)Nc3ccc(F)c(F)c3)cc2)nc1,6.049635145623877,1,1,S=C(Nc1ccccc1)Nc1ccc(Sc2ccccn2)cc1,test,6.680146699362284,7.521372357658295
 CNC(=O)c1ccc(Sc2ccc(NC(=S)Nc3cccc(C(F)(F)F)c3)cc2)nc1,6.243363891754152,1,1,S=C(Nc1ccccc1)Nc1ccc(Sc2ccccn2)cc1,test,6.625997693870553,7.521372357658295
-CNC(=O)c1ccc(Sc2cccc(NC(=S)Nc3cc(C(F)(F)F)cc(C(F)(F)F)c3)c2)nc1,6.772113295386326,1,1,S=C(Nc1ccccc1)Nc1cccc(Sc2ccccn2)c1,train,6.47696835383228,7.521372357658295
+CNC(=O)c1ccc(Sc2cccc(NC(=S)Nc3cc(C(F)(F)F)cc(C(F)(F)F)c3)c2)nc1,6.772113295386326,1,1,S=C(Nc1ccccc1)Nc1cccc(Sc2ccccn2)c1,train,6.476968353832278,7.521372357658295
 CNC(=O)c1ccc(Sc2cccc(NC(=S)Nc3ccc(Cl)c(C(F)(F)F)c3)c2)nc1,7.795880017344075,1,1,S=C(Nc1ccccc1)Nc1cccc(Sc2ccccn2)c1,train,6.770314764542701,7.521372357658295
 CNC(=O)c1ccc(Sc2cccc(NC(=S)Nc3ccc(Cl)cc3)c2)nc1,6.0670191780768015,1,1,S=C(Nc1ccccc1)Nc1cccc(Sc2ccccn2)c1,train,6.480903096368461,7.521372357658295
 CNC(=O)c1ccc(Sc2cccc(NC(=S)Nc3ccc(F)c(C(F)(F)F)c3)c2)nc1,7.113509274827518,1,1,S=C(Nc1ccccc1)Nc1cccc(Sc2ccccn2)c1,train,6.657681428455364,7.521372357658295
@@ -176,7 +176,7 @@ COc1cc(Cl)cc(-c2nn(-c3cccc(NC(=O)Nc4ccc(Cl)c(C(F)(F)F)c4)c3)cc2-c2ccncc2)c1,6.72
 COc1cc(Cl)cc(-c2nn(-c3cccc(NC(=O)Nc4ccc(Cl)c(Cl)c4)c3)cc2-c2ccncc2)c1,6.600326278518962,1,1,O=C(Nc1ccccc1)Nc1cccc(-n2cc(-c3ccncc3)c(-c3ccccc3)n2)c1,train,6.323327140324168,7.521372357658295
 COc1cc(Cl)cc(-c2nn(-c3cccc(NC(=O)Nc4cccc(C(F)(F)F)c4)c3)cc2-c2ccncc2)c1,6.323306390375134,1,1,O=C(Nc1ccccc1)Nc1cccc(-n2cc(-c3ccncc3)c(-c3ccccc3)n2)c1,train,6.407739559404881,7.521372357658295
 COc1cc(Cl)cc(-c2nn(-c3cccc(NC(=O)Nc4ccccc4)c3)cc2-c2ccncc2)c1,6.311580177997289,1,1,O=C(Nc1ccccc1)Nc1cccc(-n2cc(-c3ccncc3)c(-c3ccccc3)n2)c1,train,6.278030870895754,7.521372357658295
-COc1cc(Cl)cc(-c2nn(-c3cccc(NC(=O)c4cc(C(F)(F)F)cc(C(F)(F)F)c4)c3)cc2-c2ccncc2)c1,5.130181792020672,1,1,O=C(Nc1cccc(-n2cc(-c3ccncc3)c(-c3ccccc3)n2)c1)c1ccccc1,train,6.105195185229228,7.521372357658295
+COc1cc(Cl)cc(-c2nn(-c3cccc(NC(=O)c4cc(C(F)(F)F)cc(C(F)(F)F)c4)c3)cc2-c2ccncc2)c1,5.130181792020672,1,1,O=C(Nc1cccc(-n2cc(-c3ccncc3)c(-c3ccccc3)n2)c1)c1ccccc1,train,6.1051951852292285,7.521372357658295
 COc1cc(Cl)cc(-c2nn(-c3cccc(NC(=O)c4ccc(Cl)c(Cl)c4)c3)cc2-c2ccncc2)c1,4.059483515067432,1,1,O=C(Nc1cccc(-n2cc(-c3ccncc3)c(-c3ccccc3)n2)c1)c1ccccc1,train,6.034850566310201,7.521372357658295
 COc1cc(Cl)cc(-c2nn(-c3cccc(NC(=O)c4ccc(N5CCOCC5)c(C(F)(F)F)c4)c3)cc2-c2ccncc2)c1,6.458420756053419,1,1,O=C(Nc1cccc(-n2cc(-c3ccncc3)c(-c3ccccc3)n2)c1)c1ccc(N2CCOCC2)cc1,test,6.2310330140941845,7.521372357658295
 COc1cc(Cl)cc(-c2nn(-c3cccc(NC(=O)c4cccc(C(F)(F)F)c4)c3)cc2-c2ccncc2)c1,6.795880017344075,1,1,O=C(Nc1cccc(-n2cc(-c3ccncc3)c(-c3ccccc3)n2)c1)c1ccccc1,train,6.301920406472253,7.521372357658295
@@ -221,7 +221,7 @@ COc1cccc(-c2nn(-c3ccccc3)cc2-c2ccnc(NCCCNC(=O)Nc3ccc(Cl)c(Cl)c3)c2)c1,6.11350927
 COc1cccc(-c2nn(-c3ccccc3)cc2-c2ccncc2)c1,5.84163750790475,1,1,c1ccc(-c2nn(-c3ccccc3)cc2-c2ccncc2)cc1,train,6.453455847413861,7.521372357658295
 COc1cccc(C(=O)Nc2ccc(C)c(Nc3ncccc3-c3ncnc4[nH]cnc34)c2)c1,8.920818753952375,1,1,O=C(Nc1cccc(Nc2ncccc2-c2ncnc3[nH]cnc23)c1)c1ccccc1,train,8.525648266146606,7.521372357658295
 COc1cccc(S(=O)(=O)Nc2ccc(F)c(-n3cc(-c4cnc5[nH]nc(OC)c5c4)nn3)c2F)c1,6.565431095965801,1,1,O=S(=O)(Nc1cccc(-n2cc(-c3cnc4[nH]ncc4c3)nn2)c1)c1ccccc1,train,6.662827308896166,7.521372357658295
-COc1cccc2nc(Nc3cccc(NC(=O)c4cc(-n5cnc(C)c5)cc(C(F)(F)F)c4)c3)ccc12,5.958607314841775,1,1,O=C(Nc1cccc(Nc2ccc3ccccc3n2)c1)c1cccc(-n2ccnc2)c1,test,6.102259399147271,7.521372357658295
+COc1cccc2nc(Nc3cccc(NC(=O)c4cc(-n5cnc(C)c5)cc(C(F)(F)F)c4)c3)ccc12,5.958607314841775,1,1,O=C(Nc1cccc(Nc2ccc3ccccc3n2)c1)c1cccc(-n2ccnc2)c1,test,6.102259399147272,7.521372357658295
 COc1cccc2nc(Nc3cccc(NC(=O)c4cc(C(F)(F)F)cc(C(F)(F)F)c4)c3)ccc12,5.0245681914907365,1,1,O=C(Nc1cccc(Nc2ccc3ccccc3n2)c1)c1ccccc1,train,5.975860005297958,7.521372357658295
 COc1cccc2nc(Nc3cccc(NC(=O)c4cc(N5CCOCC5)cc(C(F)(F)F)c4)c3)ccc12,5.826813731587726,1,1,O=C(Nc1cccc(Nc2ccc3ccccc3n2)c1)c1cccc(N2CCOCC2)c1,train,5.92421886881511,7.521372357658295
 COc1cccc2nc(Nc3cccc(NC(=O)c4ccc(N5CCN(C)CC5)c(C(F)(F)F)c4)c3)ccc12,5.835647144215563,1,1,O=C(Nc1cccc(Nc2ccc3ccccc3n2)c1)c1ccc(N2CCNCC2)cc1,train,6.1120326692076326,7.521372357658295
@@ -232,7 +232,7 @@ COc1n[nH]c2ncc(-c3cn(-c4c(F)ccc(NC(=O)Nc5cccc(Cl)c5)c4F)nn3)cc12,7.2873502983727
 COc1n[nH]c2ncc(-c3cn(-c4c(F)ccc(NC(=O)c5cccc(Cl)c5)c4F)nn3)cc12,7.943095148663527,1,1,O=C(Nc1cccc(-n2cc(-c3cnc4[nH]ncc4c3)nn2)c1)c1ccccc1,train,7.090940227057668,7.521372357658295
 COc1n[nH]c2ncc(-c3cn(-c4c(F)ccc(NS(=O)(=O)c5ccc6ccccc6c5)c4F)nn3)cc12,6.067526235322847,1,1,O=S(=O)(Nc1cccc(-n2cc(-c3cnc4[nH]ncc4c3)nn2)c1)c1ccc2ccccc2c1,train,6.674470770193152,7.521372357658295
 COc1n[nH]c2ncc(-c3cn(-c4c(F)ccc(NS(=O)(=O)c5cccc(Br)c5)c4F)nn3)cc12,6.564952358660035,1,1,O=S(=O)(Nc1cccc(-n2cc(-c3cnc4[nH]ncc4c3)nn2)c1)c1ccccc1,train,6.671546557909434,7.521372357658295
-COc1n[nH]c2ncc(-c3cn(-c4c(F)ccc(NS(=O)(=O)c5cccc(C#N)c5)c4F)nn3)cc12,6.327625021253921,1,1,O=S(=O)(Nc1cccc(-n2cc(-c3cnc4[nH]ncc4c3)nn2)c1)c1ccccc1,train,6.65579001628166,7.521372357658295
+COc1n[nH]c2ncc(-c3cn(-c4c(F)ccc(NS(=O)(=O)c5cccc(C#N)c5)c4F)nn3)cc12,6.327625021253921,1,1,O=S(=O)(Nc1cccc(-n2cc(-c3cnc4[nH]ncc4c3)nn2)c1)c1ccccc1,train,6.655790016281658,7.521372357658295
 COc1n[nH]c2ncc(-c3cn(-c4c(F)ccc(NS(=O)(=O)c5cccc(C(C)C)c5)c4F)nn3)cc12,6.721246399047171,1,1,O=S(=O)(Nc1cccc(-n2cc(-c3cnc4[nH]ncc4c3)nn2)c1)c1ccccc1,train,6.689044078122632,7.521372357658295
 COc1n[nH]c2ncc(-c3cn(-c4c(F)ccc(NS(=O)(=O)c5cccc(C)c5)c4F)nn3)cc12,6.343901797987169,1,1,O=S(=O)(Nc1cccc(-n2cc(-c3cnc4[nH]ncc4c3)nn2)c1)c1ccccc1,train,6.678652868647969,7.521372357658295
 COc1n[nH]c2ncc(-c3cn(-c4c(F)ccc(NS(=O)(=O)c5cccc(Cl)c5)c4F)nn3)cc12,6.703334809738469,1,1,O=S(=O)(Nc1cccc(-n2cc(-c3cnc4[nH]ncc4c3)nn2)c1)c1ccccc1,train,6.672218040149362,7.521372357658295
@@ -271,7 +271,7 @@ Cc1ccc(C(=O)Nc2ccc(Cl)c(C(F)(F)F)c2)cc1NC(=O)C1(c2ncnc3[nH]ccc23)CC1,8.455931955
 Cc1ccc(C(=O)Nc2ccc(Cl)c(C(F)(F)F)c2)cc1NC(=O)C1(c2ncnc3[nH]cnc23)CC1,8.721246399047171,1,1,O=C(Nc1ccccc1)c1cccc(NC(=O)C2(c3ncnc4[nH]cnc34)CC2)c1,train,8.303900161236355,7.521372357658295
 Cc1ccc(C(=O)Nc2ccc(Cl)c(C(F)(F)F)c2)cc1Nc1ncccc1-c1ncnc2[nH]cnc12,8.5016894462104,1,1,O=C(Nc1ccccc1)c1cccc(Nc2ncccc2-c2ncnc3[nH]cnc23)c1,train,8.504248299158553,7.521372357658295
 Cc1ccc(C(=O)Nc2ccc(Cl)cc2)cc1NC(=O)C1(c2ncnc3[nH]ccc23)CC1,8.920818753952375,1,1,O=C(Nc1ccccc1)c1cccc(NC(=O)C2(c3ncnc4[nH]ccc34)CC2)c1,train,8.283879814045417,7.521372357658295
-Cc1ccc(C(=O)Nc2ccc(F)cc2)cc1NC(=O)C1(c2ncnc3[nH]ccc23)CC1,7.769551078621726,1,1,O=C(Nc1ccccc1)c1cccc(NC(=O)C2(c3ncnc4[nH]ccc34)CC2)c1,train,8.13708495348341,7.521372357658295
+Cc1ccc(C(=O)Nc2ccc(F)cc2)cc1NC(=O)C1(c2ncnc3[nH]ccc23)CC1,7.769551078621726,1,1,O=C(Nc1ccccc1)c1cccc(NC(=O)C2(c3ncnc4[nH]ccc34)CC2)c1,train,8.137084953483411,7.521372357658295
 Cc1ccc(C(=O)Nc2ccc(N3CCN(C)CC3)c(C(F)(F)F)c2)cc1NC(=O)C1(c2ncnc3[nH]ccc23)CC1,7.462180904926726,1,1,O=C(Nc1ccc(N2CCNCC2)cc1)c1cccc(NC(=O)C2(c3ncnc4[nH]ccc34)CC2)c1,test,8.004253199741076,7.521372357658295
 Cc1ccc(C(=O)Nc2ccc(N3CCOCC3)c(C(F)(F)F)c2)cc1NC(=O)C1(c2ncnc3[nH]ccc23)CC1,7.872895201635192,1,1,O=C(Nc1ccc(N2CCOCC2)cc1)c1cccc(NC(=O)C2(c3ncnc4[nH]ccc34)CC2)c1,train,7.975337970708901,7.521372357658295
 Cc1ccc(C(=O)Nc2ccc(OC3CCN(C)CC3)c(C(F)(F)F)c2)cc1NC(=O)C1(c2ncnc3[nH]ccc23)CC1,7.801342913045577,1,1,O=C(Nc1ccc(OC2CCNCC2)cc1)c1cccc(NC(=O)C2(c3ncnc4[nH]ccc34)CC2)c1,train,8.024121113397536,7.521372357658295
@@ -317,7 +317,7 @@ Cc1ccc(S(=O)(=O)NCCNc2nccc(-c3c(-c4cccc(O)c4)nc4sccn34)n2)cc1,7.259637310505756,
 Cc1ccc(S(=O)(=O)NCCNc2nccc(-c3c(-c4ccccc4)nc4sccn34)n2)cc1,7.049148541111453,1,1,O=S(=O)(NCCNc1nccc(-c2c(-c3ccccc3)nc3sccn23)n1)c1ccccc1,train,6.82983573681058,7.521372357658295
 Cc1ccc2c(Nc3cccc(Cl)c3F)nccc2c1NC(=O)c1csc2c(N)ncnc12,8.045757490560675,1,1,O=C(Nc1cccc2c(Nc3ccccc3)nccc12)c1csc2cncnc12,train,7.794366133678656,7.521372357658295
 Cc1ccc2cc(-c3cccc(C(F)(F)F)c3)ncc2c1C#Cc1nn(C(C)C)c2ncnc(N)c12,7.356547323513812,1,1,C(#Cc1n[nH]c2ncncc12)c1cccc2cc(-c3ccccc3)ncc12,train,7.418416889585639,7.521372357658295
-Cc1cn(-c2cc(C(=O)Nc3cccc(-c4cc(C(C)C)n[nH]4)c3)cc(C(F)(F)F)c2)cn1,5.025949097207123,1,1,O=C(Nc1cccc(-c2ccn[nH]2)c1)c1cccc(-n2ccnc2)c1,train,5.862722744125609,7.521372357658295
+Cc1cn(-c2cc(C(=O)Nc3cccc(-c4cc(C(C)C)n[nH]4)c3)cc(C(F)(F)F)c2)cn1,5.025949097207123,1,1,O=C(Nc1cccc(-c2ccn[nH]2)c1)c1cccc(-n2ccnc2)c1,train,5.862722744125608,7.521372357658295
 Cc1cnc2[nH]cc(C(=O)c3c(F)ccc(N[S+]([O-])C(C)C)c3F)c2c1,7.267606240177031,1,1,O=C(c1ccccc1)c1c[nH]c2ncccc12,train,7.3350633302542265,7.521372357658295
 Cc1n[nH]c(C)c1S(=O)(=O)Nc1ccc(F)c(Nc2ncccc2-c2ncnc3[nH]cnc23)c1F,6.665546248849069,1,1,O=S(=O)(Nc1cccc(Nc2ncccc2-c2ncnc3[nH]cnc23)c1)c1cn[nH]c1,train,7.871199695578369,7.521372357658295
 Cc1n[nH]c2ncc(C#Cc3c(F)ccc(NS(=O)(=O)c4cccnc4)c3F)cc12,7.602059991327962,1,1,O=S(=O)(Nc1cccc(C#Cc2cnc3[nH]ncc3c2)c1)c1cccnc1,train,7.45343635732697,7.521372357658295
@@ -357,7 +357,7 @@ O=C(CCCCCCNc1nccc(-c2sc(-c3ccccc3)nc2-c2cccc(NS(=O)(=O)c3c(F)cccc3F)c2F)n1)NO,8.
 O=C(CSc1nc2ccccc2c(=O)n1-c1ccc(Cl)cc1)Nc1ccc(-c2nc3ccccc3[nH]2)cc1,8.698970004336019,1,1,O=C(CSc1nc2ccccc2c(=O)n1-c1ccccc1)Nc1ccc(-c2nc3ccccc3[nH]2)cc1,train,7.517733716464252,7.521372357658295
 O=C(CSc1nc2sc3c(c2c(=O)n1-c1ccc(Cl)cc1)CCCC3)NNC(=O)Nc1ccc(Cl)c(C(F)(F)F)c1,7.200659450546418,1,1,O=C(CSc1nc2sc3c(c2c(=O)n1-c1ccccc1)CCCC3)NNC(=O)Nc1ccccc1,train,7.248079387818048,7.521372357658295
 O=C(CSc1nc2sc3c(c2c(=O)n1-c1ccc(Cl)cc1)CCCC3)NNC(=O)Nc1cccc(C(F)(F)F)c1,7.050609993355087,1,1,O=C(CSc1nc2sc3c(c2c(=O)n1-c1ccccc1)CCCC3)NNC(=O)Nc1ccccc1,train,7.159062112337639,7.521372357658295
-O=C(NCCNc1nccc(-c2c(-c3cccc(F)c3)nc3sccn23)n1)c1c(F)cccc1F,7.480172006224281,1,1,O=C(NCCNc1nccc(-c2c(-c3ccccc3)nc3sccn23)n1)c1ccccc1,train,7.654857769771735,7.521372357658295
+O=C(NCCNc1nccc(-c2c(-c3cccc(F)c3)nc3sccn23)n1)c1c(F)cccc1F,7.480172006224281,1,1,O=C(NCCNc1nccc(-c2c(-c3ccccc3)nc3sccn23)n1)c1ccccc1,train,7.654857769771737,7.521372357658295
 O=C(NCCNc1nccc(-c2c(-c3cccc(F)c3)nc3sccn23)n1)c1ccc(Cl)cc1,7.565431095965801,1,1,O=C(NCCNc1nccc(-c2c(-c3ccccc3)nc3sccn23)n1)c1ccccc1,train,7.648013323116314,7.521372357658295
 O=C(NCCNc1nccc(-c2c(-c3cccc(F)c3)nc3sccn23)n1)c1ccccc1,7.431798275933005,1,1,O=C(NCCNc1nccc(-c2c(-c3ccccc3)nc3sccn23)n1)c1ccccc1,train,7.685847423971545,7.521372357658295
 O=C(NCCNc1nccc(-c2c(-c3cccc(O)c3)nc3sccn23)n1)c1ccccc1,9.009661145212398,1,1,O=C(NCCNc1nccc(-c2c(-c3ccccc3)nc3sccn23)n1)c1ccccc1,train,7.839379973692779,7.521372357658295
@@ -401,7 +401,7 @@ O=S(=O)(NCCCNc1nccc(-c2[nH]c(-c3ccccc3)nc2-c2ccc(Cl)c(O)c2)n1)c1ccccc1,8.3716110
 O=S(=O)(NCCCNc1nccc(-c2[nH]c(-c3ccccc3)nc2-c2ccc(F)c(O)c2)n1)c1ccc(Br)cc1,7.580044251510242,1,1,O=S(=O)(NCCCNc1nccc(-c2[nH]c(-c3ccccc3)nc2-c2ccccc2)n1)c1ccccc1,train,7.896347219394435,7.521372357658295
 O=S(=O)(NCCCNc1nccc(-c2[nH]c(-c3ccccc3)nc2-c2ccc(F)c(O)c2)n1)c1cccc(F)c1,7.518557371497695,1,1,O=S(=O)(NCCCNc1nccc(-c2[nH]c(-c3ccccc3)nc2-c2ccccc2)n1)c1ccccc1,train,7.886127199749265,7.521372357658295
 O=S(=O)(NCCCNc1nccc(-c2[nH]c(-c3ccccc3)nc2-c2ccc(F)c(O)c2)n1)c1ccccc1,8.250263684430939,1,1,O=S(=O)(NCCCNc1nccc(-c2[nH]c(-c3ccccc3)nc2-c2ccccc2)n1)c1ccccc1,train,7.960965452761278,7.521372357658295
-O=S(=O)(NCCCNc1nccc(-c2c(-c3cccc(F)c3)nc3occn23)n1)c1ccccc1,7.036212172654444,1,1,O=S(=O)(NCCCNc1nccc(-c2c(-c3ccccc3)nc3occn23)n1)c1ccccc1,train,7.372414364450733,7.521372357658295
+O=S(=O)(NCCCNc1nccc(-c2c(-c3cccc(F)c3)nc3occn23)n1)c1ccccc1,7.036212172654444,1,1,O=S(=O)(NCCCNc1nccc(-c2c(-c3ccccc3)nc3occn23)n1)c1ccccc1,train,7.3724143644507345,7.521372357658295
 O=S(=O)(NCCCNc1nccc(-c2c(-c3cccc(F)c3)nc3sccn23)n1)c1ccc(Br)cc1,8.031517051446064,1,1,O=S(=O)(NCCCNc1nccc(-c2c(-c3ccccc3)nc3sccn23)n1)c1ccccc1,train,7.545392429891177,7.521372357658295
 O=S(=O)(NCCCNc1nccc(-c2c(-c3cccc(F)c3)nc3sccn23)n1)c1ccc(C(F)(F)F)cc1,7.585026652029182,1,1,O=S(=O)(NCCCNc1nccc(-c2c(-c3ccccc3)nc3sccn23)n1)c1ccccc1,train,7.514221307203961,7.521372357658295
 O=S(=O)(NCCCNc1nccc(-c2c(-c3cccc(F)c3)nc3sccn23)n1)c1ccc(Cl)cc1,7.790484985457369,1,1,O=S(=O)(NCCCNc1nccc(-c2c(-c3ccccc3)nc3sccn23)n1)c1ccccc1,train,7.534096511753187,7.521372357658295
@@ -459,7 +459,7 @@ O=S(=O)(Nc1ccc(F)c(Nc2ncccc2-c2ncnc3[nH]cnc23)c1F)c1cccs1,9.0,1,1,O=S(=O)(Nc1ccc
 O=S(=O)(Nc1ccc(F)c(Nc2ncccc2-c2ncnc3[nH]cnc23)c1F)c1ccoc1,9.0,1,1,O=S(=O)(Nc1cccc(Nc2ncccc2-c2ncnc3[nH]cnc23)c1)c1ccoc1,validation,8.118771599409644,7.521372357658295
 O=S(=O)(Nc1ccc(F)c(Nc2ncccc2-c2ncnc3[nH]cnc23)c1F)c1cn[nH]c1,9.69897000433602,1,1,O=S(=O)(Nc1cccc(Nc2ncccc2-c2ncnc3[nH]cnc23)c1)c1cn[nH]c1,train,8.197540393486547,7.521372357658295
 O=S(=O)(Nc1ccc(F)c(Nc2ncccc2-c2ncnc3[nH]cnc23)c1F)c1nccs1,9.0,1,1,O=S(=O)(Nc1cccc(Nc2ncccc2-c2ncnc3[nH]cnc23)c1)c1nccs1,train,8.168723675338528,7.521372357658295
-O=S(=O)(c1ccc(F)cc1)N1CCCC(Nc2nccc(-c3c(-c4ccc(F)cc4)nc4sccn34)n2)C1,7.638272163982407,1,1,O=S(=O)(c1ccccc1)N1CCCC(Nc2nccc(-c3c(-c4ccccc4)nc4sccn34)n2)C1,train,7.165624651953614,7.521372357658295
+O=S(=O)(c1ccc(F)cc1)N1CCCC(Nc2nccc(-c3c(-c4ccc(F)cc4)nc4sccn34)n2)C1,7.638272163982407,1,1,O=S(=O)(c1ccccc1)N1CCCC(Nc2nccc(-c3c(-c4ccccc4)nc4sccn34)n2)C1,train,7.165624651953616,7.521372357658295
 O=S1(=O)N(CCNc2nccc(-c3c(-c4cccc(O)c4)nc4sccn34)n2)CCN1Cc1ccccc1,8.139661993429007,1,1,O=S1(=O)N(CCNc2nccc(-c3c(-c4ccccc4)nc4sccn34)n2)CCN1Cc1ccccc1,train,7.99852335024555,7.521372357658295
 O=S1(=O)NCCCN1CCNc1nccc(-c2c(-c3cccc(O)c3)nc3sccn23)n1,8.283162276700475,1,1,O=S1(=O)NCCCN1CCNc1nccc(-c2c(-c3ccccc3)nc3sccn23)n1,train,8.055586106326194,7.521372357658295
 O=S1(=O)NCCN1CCNc1nccc(-c2c(-c3cccc(O)c3)nc3sccn23)n1,8.341035157335565,1,1,O=S1(=O)NCCN1CCNc1nccc(-c2c(-c3ccccc3)nc3sccn23)n1,test,8.005158158352883,7.521372357658295
