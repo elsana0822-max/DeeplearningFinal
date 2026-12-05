@@ -1,0 +1,145 @@
+{
+  "status": "VALIDATED_CANDIDATE_DOCKING_ATTEMPTED_ALL_NOT_FULL_SUCCESS",
+  "checked_date": "2026-12-05",
+  "pdb": "7P3V",
+  "chain": "B",
+  "reference_ligand": "5I4",
+  "reference_top1_rmsd_angstrom": 0.40759637792465386,
+  "software": "GNINA v1.3.3",
+  "settings": {
+    "seed": 42,
+    "exhaustiveness": 8,
+    "num_modes": 5,
+    "cnn_scoring": "rescore"
+  },
+  "n_candidates": 20,
+  "n_docking_success": 13,
+  "n_ligand_preparation_failures": 7,
+  "n_unattempted": 0,
+  "n_scored_poses": 65,
+  "checkpoint_progress": [
+    {
+      "stage": "Pilot3",
+      "success": 2,
+      "failed": 1,
+      "not_run": 17
+    },
+    {
+      "stage": "Checkpoint5",
+      "success": 4,
+      "failed": 1,
+      "not_run": 15
+    },
+    {
+      "stage": "Checkpoint10",
+      "success": 5,
+      "failed": 5,
+      "not_run": 10
+    },
+    {
+      "stage": "Checkpoint15",
+      "success": 8,
+      "failed": 7,
+      "not_run": 5
+    },
+    {
+      "stage": "Final",
+      "success": 13,
+      "failed": 7,
+      "not_run": 0
+    }
+  ],
+  "successful_rank1": [
+    {
+      "chembl_id": "CHEMBL7639",
+      "affinity_kcal_mol": -8.07292,
+      "cnn_pose_score": 0.3758725226
+    },
+    {
+      "chembl_id": "CHEMBL266979",
+      "affinity_kcal_mol": -7.74104,
+      "cnn_pose_score": 0.8245393038
+    },
+    {
+      "chembl_id": "CHEMBL6872",
+      "affinity_kcal_mol": -7.15288,
+      "cnn_pose_score": 0.8600054979
+    },
+    {
+      "chembl_id": "CHEMBL7312",
+      "affinity_kcal_mol": -6.84746,
+      "cnn_pose_score": 0.7211511135
+    },
+    {
+      "chembl_id": "CHEMBL7476",
+      "affinity_kcal_mol": -6.79706,
+      "cnn_pose_score": 0.8422881961
+    },
+    {
+      "chembl_id": "CHEMBL428672",
+      "affinity_kcal_mol": -6.78368,
+      "cnn_pose_score": 0.7262103558
+    },
+    {
+      "chembl_id": "CHEMBL6366",
+      "affinity_kcal_mol": -6.72397,
+      "cnn_pose_score": 0.3602876067
+    },
+    {
+      "chembl_id": "CHEMBL268543",
+      "affinity_kcal_mol": -5.71759,
+      "cnn_pose_score": 0.6523117423
+    },
+    {
+      "chembl_id": "CHEMBL265675",
+      "affinity_kcal_mol": -5.26381,
+      "cnn_pose_score": 0.8269979954
+    },
+    {
+      "chembl_id": "CHEMBL268808",
+      "affinity_kcal_mol": -4.50184,
+      "cnn_pose_score": 0.8893354535
+    },
+    {
+      "chembl_id": "CHEMBL269058",
+      "affinity_kcal_mol": -4.18994,
+      "cnn_pose_score": 0.8715939522
+    },
+    {
+      "chembl_id": "CHEMBL6954",
+      "affinity_kcal_mol": -3.4002,
+      "cnn_pose_score": 0.8984743357
+    },
+    {
+      "chembl_id": "CHEMBL8151",
+      "affinity_kcal_mol": -3.39295,
+      "cnn_pose_score": 0.9456549287
+    }
+  ],
+  "prep_failed_ids": [
+    "CHEMBL269319",
+    "CHEMBL267190",
+    "CHEMBL6502",
+    "CHEMBL6422",
+    "CHEMBL6418",
+    "CHEMBL6435",
+    "CHEMBL267041"
+  ],
+  "preparation_error": "RDKit 3D force-field optimization did not converge within 300 iterations; GNINA binary was not invoked for seven.",
+  "retry_local_feasibility": "Each failed compound was re-embedded from its original SMILES with RDKit ETKDGv3(seed=42) and MMFFOptimizeMolecule(maxIters=2000); all seven returned 0 (converged). This does not establish a docking result for those seven.",
+  "source_git_commit": "9de3fb4c9bf006b753f03d4a3081c65150fed691",
+  "candidate_library_csv_sha256": "684b0176ae697fdbead075b5685f3eb1e3643ab5ae431f202e88ac0e7adee5ae",
+  "gnina_binary_sha256": "3340c1f49cd3c7c84d8699182a1c6af13c7fa2a22448d1204640446106f72172",
+  "actual_uploaded_zip_sha256": "75b83e1a4f669d490513bcd124237d1b4e8c85c905f57f816e58d82a4097e345",
+  "actual_candidate_csv_sha256": "5667ed33b6a11699207b61bd64d2336a625d9845eeb12c96c967cd6b2952a31d",
+  "actual_all_pose_csv_sha256": "d30e0bd73a2fb1347d02df08bd6b03eaa98e7bac93736c1a641bae2ff92c94ad",
+  "actual_manifest_sha256": "8661cbbb9277cd77bd50f58eb448715ddfd811a29129954d34be00dca3c53b22",
+  "scientific_limitations": [
+    "Reference ligand 5I4 redocking was validated separately; this 20-compound run is candidate docking.",
+    "Affinity/CNNscores are computational models, not measured IC50 or proof of activity or safety.",
+    "Scores have different units; do not naively add them.",
+    "Single conformer per candidate; protonation, tautomers, unassigned stereo and force-field convergence introduce uncertainty.",
+    "Final candidate selection requires joint GNN, MLP, ADMET, GNINA analysis and explicit failure reporting."
+  ],
+  "original_files_note": "Full five source ZIP snapshots and all SDF/log files remain in conversation uploads, not fully copied to this repository."
+}
