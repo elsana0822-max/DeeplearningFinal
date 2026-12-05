@@ -72,11 +72,17 @@ description: Reproduce and verify the actual BRAF V600E drug-screening evidence 
 - 실제 7P3V 단백질 포켓 heavy-atom 4 Å 접촉 잔기: CHEMBL7312 **11개**(5I4 native 접촉과 공통 9개), CHEMBL266979 **15개**(공통 14개). 접촉 수는 실측 결합력·H-bond 확정이 아니다.
 - 필수 표/그림: `experiment/screening/independent_chembl/gnina_pilot/final_selection/{20_compounds_evidence_flags.csv,balanced_followup_shortlist.csv,cutoff_sensitivity.csv,shortlist_manifest.json,priority_2D_structures.png,gnina_two_score_comparison.png,20_compound_evidence_matrix.png,gnina_top1_contact_geometry.csv}`. `src/analyze_gnina_contact_geometry.py`로 기하학적 접촉 재생 가능.
 
-## 5. REINVENT4 가산점 실험 — **실제 파일로만 확인하고 조건부 포함**
+## 5. REINVENT4 RNN 가산점 — 사전학습 prior 생성과 BRAF train-only 전이학습 **실제 둘 다 성공**
 
-- 공식 생성형 RNN `MolecularAI/REINVENT4`는 REINVENT prior의 SMILES **sampling**, **transfer learning**, **staged RL**가 각각 다른 실행 모드다. 단순 RDKit 분자 변형을 'REINVENT'로 부르지 않는다.
-- 실제 생성 성공 판정은 **`experiment/results/reinvent4_cpu/generation_qc_manifest.json`의 `status = REAL_REINVENT4_PRIOR_SAMPLING_AND_RDKit_QC_ONLY`** + 원본 `raw_reinvent4_samples.csv` + 해당 official Git SHA / downloaded pretrained prior checksum이 모두 있을 때만 한다. **`FAILURE_REPORT.json`만 있으면 시도는 했지만 미완료**로 정확히 표기한다.
-- sampling prior만 실행했다면 **BRAF 조건부 생성·REINVENT RL 학습·새 분자 도킹을 했다는 주장은 금지**. 생성 molecule의 유효성, 기존 ChEMBL/개발 469/1,200 중복 배제, Ro5, scaffold, 별도 예측·후속 평가가 필요한 상태임을 명시한다. `src/run_reinvent4_cpu.py`와 `src/reinvent4_postprocess.py`를 입력·버전·실패기록 재현 경로로 설명한다.
+**사전학습 공식 RNN 실제 생성:** `experiment/results/reinvent4_cpu/{prior_provenance.json,raw_reinvent4_samples.csv,generation_qc_manifest.json,generated_qc_candidates.csv}`에서 REINVENT4 공식 v4.8 git SHA `80a8d21aefd9c0d3ec806377522effb30cfca12a`, 공식 PubChem pretrained prior SHA256 `fe8cd1678452ad292a8f93e97cb19a85959b729e17113e157180d5e69ae89ef3`, seed42, CPU sampling을 확인. **96 요청→91 실제 출력→RDKit·Ro5·Murcko·기존 BRAF/1,200 중복 제외 후 74개 고유 구조/72 scaffold**; 성공 manifest `REAL_REINVENT4_PRIOR_SAMPLING_AND_RDKit_QC_ONLY`. **생성은 비조건부이고 학습 데이터 BRAF 전이학습이 아니다.**
+
+**생성물 74개 모델 평가도 실제 완료:** `experiment/results/reinvent4_cpu/{generated_GNN_MLP_predictions.csv,generated_prediction_manifest.json,generated_GNN_MLP_ADMET_predictions.csv,generated_ADMET_manifest.json}`. 기존 BRAF GCN와 ESOL MLP 재사용으로 74개 활동·logS 예측, ADMET-AI v2.0.1 **74개×104 특성/결측0**. 104열 중 약 절반은 DrugBank percentiles이므로 104개 모델로 세지 않는다. **이 74개에 실제 GNINA docking은 아직 없다.** 예측은 실측 IC50/logS/독성이 아니다. 실제 Matplotlib/RDKit 구조 그림 `experiment/results/reinvent4_cpu/figures/`의 provenance CSV 참조.
+
+**BRAF V600E train-only REINVENT4 전이학습도 실제 성공:** 공식 prior에서 **strict469 dataset의 train 분할 안 pIC50≥7**인 **293개 SMILES로 2 epochs (batch32, seed42)** 학습, 별도 validation14, heldout test45 **학습·validation에 사용하지 않음**. 결과 RNN 가중치 `experiment/results/reinvent4_tl_cpu/BRAF_train_adapted_agent.model`, 해시 `76377b3a89c3e5170af99cde7ca2468488fd1eff9826050f67264964f2cf3dad`; `prior_and_tl_provenance.json`, `actual_tl_config.toml`, `sampled_from_BRAF_TL_agent.csv`, `generation_qc_manifest.json`, `generated_qc_candidates.csv`. 실제 **80 요청→77 원본 생성→58개 구조·56 scaffold** 필터 통과; success `REAL_REINVENT4_BRAF_TL_SAMPLING_AND_RDKit_QC`. **강화학습(RL), 표적 결합 효능 확인, 임상 검증이나 새 생성물 도킹을 수행했다는 뜻이 아님**. 전이학습은 소량의 활성 관련 분자 구조 분포에 편향을 줬을 뿐이며, 생성한 58개가 활성을 갖는다는 확인은 없다.
+
+`src/score_reinvent4_tl_generated.py`의 결과 `experiment/results/reinvent4_tl_cpu/generated_prediction_manifest.json`가 `REAL_REINVENT4_BRAF_TL_GENERATED_GNN_MLP_EXPLORATORY_INFERENCE`으로 실제 저장됐을 때에만 TL 생성 58개에 대한 후속 GNN·MLP 점수를 보고한다. 파일이 없거나 실패라면 **TL 생성 성공까지만** 보고한다. 우선 선정된 ChEMBL 두 구조 CHEMBL7312/CHEMBL266979와 REINVENT에서 생성된 구조를 같은 집합으로 혼합하지 마라.
+
+모든 분자는 시험관에서 확인된 BRAF 저해제라는 주장을 금지. 시험군 20개와 생성형 74/58개 세트는 출처와 선택 기준이 다르다. 생성형 prior의 성능을 다양한 구조 생성으로 설명하고 신규 화합물에 대한 BRAF 저해 활성·선택성·실험 안전성을 외삽 과장하지 않는다.
 
 ## 6. 세 폴더와 최종 보고서용 권장 구성
 
