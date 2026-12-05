@@ -1,0 +1,40 @@
+12:50:14 <INFO> Started REINVENT 4.8.24 (C) AstraZeneca 2017, 2023 on 2026-12-05
+12:50:14 <INFO> Command line: /opt/hostedtoolcache/Python/3.11.18/x64/bin/reinvent /home/runner/work/_temp/reinvent4_braf_cpu/sampling.toml -l /home/runner/work/DeeplearningFinal/DeeplearningFinal/experiment/results/reinvent4_cpu/sampling.log -s 42
+12:50:14 <INFO> Reading run configuration from /home/runner/work/_temp/reinvent4_braf_cpu/sampling.toml using format toml
+12:50:14 <INFO> User runner on host runnervm5g69j
+12:50:14 <INFO> Python version 3.11.18
+12:50:14 <INFO> PyTorch version 2.12.0+cpu git 7661cd9c6b841b62b7f411aa52ec51f05457263b
+12:50:14 <INFO> PyTorch compiled with None
+12:50:14 <INFO> RDKit version 2026.09.3
+12:50:14 <INFO> Platform Linux-7.0.0-1020-azure-x86_64-with-glibc2.43
+12:50:14 <INFO> Using CPU 
+12:50:14 <INFO> Set seed for all random generators to 42
+12:50:14 <INFO> Starting Sampling
+12:50:14 <ERRO> /home/runner/work/_temp/reinvent4_braf_cpu/reinvent_pubchem.prior has invalid hash:
+{ 'comments': ['test small batch size', 'TL'],
+  'creation_date': 1741157561.98086,
+  'date_format': 'UNIX epoch',
+  'hash_id': 'cb6c8ae795fefcc07c366041382b353d',
+  'hash_id_format': 'xxhash.xxh3_128_hex 3.4.1',
+  'model_id': UUID('4178afaa-e86f-4baf-a5e1-2c324c401e7f'),
+  'model_id_format': 'uuid.uuid4 3.10.16',
+  'origina_data_source': 'PubChem 2024-06-03',
+  'updates': [1741606576.2719467]}
+12:50:14 <INFO> Number of network parameters: 5,880,195
+12:50:14 <INFO> Network architecture:
+RNN(
+  (_embedding): Embedding(131, 256)
+  (_rnn): LSTM(256, 512, num_layers=3, batch_first=True)
+  (_linear): Linear(in_features=512, out_features=131, bias=True)
+)
+12:50:14 <INFO> Using generator Reinvent
+12:50:14 <INFO> Writing sampled SMILES to CSV file /home/runner/work/DeeplearningFinal/DeeplearningFinal/experiment/results/reinvent4_cpu/raw_reinvent4_samples.csv
+12:50:14 <INFO> Sampling 96 SMILES from model /home/runner/work/_temp/reinvent4_braf_cpu/reinvent_pubchem.prior
+12:50:15 <INFO> Sampled SMILES n1n(-c2ccc(F)cc2)c2nc3ccccc3c(=N)c2n1 failed to sanitize.
+12:50:15 <INFO> Sampled SMILES Cn1c2n3c(nc(CC)c2c(C)n1)N(Cc1c(cccc1)F)CC3 failed to sanitize.
+12:50:15 <INFO> Sampled SMILES c1ccc2c(c3C(=O)N(C(c4ccc(c(c4)Cl)Cl)(Cn3c2cc1)[N+]([O-])=O)C)=O failed to sanitize.
+12:50:15 <INFO> Sampled SMILES c1(C(Nc2c(oc3c2ccc(N2CCN(CC2)C)c3)=O)=O)c2c(cccc2)nc(c1)-c1ccc(cc1)CC failed to sanitize.
+12:50:15 <INFO> Sampled SMILES O=C(CO)c1ccc(COc2cccc(-c3c(C(F)(F)F)cc(cn3)-n3cccc(F)c3=N)c(c2)F)cc1 failed to sanitize.
+12:50:15 <INFO> Removed 5 invalid SMILES
+12:50:15 <INFO> Peak main memory usage: 630.223 MiB
+12:50:15 <INFO> Finished REINVENT on 2026-12-05

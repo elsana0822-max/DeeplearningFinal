@@ -1,0 +1,8 @@
+run_type = "sampling"
+device = "cpu"
+[parameters]
+model_file = "/home/runner/work/_temp/reinvent4_braf_cpu/reinvent_pubchem.prior"
+output_file = "/home/runner/work/DeeplearningFinal/DeeplearningFinal/experiment/results/reinvent4_cpu/raw_reinvent4_samples.csv"
+num_smiles = 96
+unique_molecules = true
+randomize_smiles = false

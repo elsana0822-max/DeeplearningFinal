@@ -1,0 +1,16 @@
+{
+  "checkpoint_verified": true,
+  "model_family": "REINVENT4_Reinvent_RNN",
+  "upstream_git_sha": "80a8d21aefd9c0d3ec806377522effb30cfca12a",
+  "upstream_release_tag": "v4.8",
+  "checkpoint_url": "https://zenodo.org/records/20701824/files/reinvent_pubchem.prior?download=1",
+  "checkpoint_md5": "75052d5e93b2470e9c6684d369704f5f",
+  "checkpoint_sha256": "fe8cd1678452ad292a8f93e97cb19a85959b729e17113e157180d5e69ae89ef3",
+  "checkpoint_bytes": 23528840,
+  "seed": 42,
+  "requested_samples": 96,
+  "mode": "sampling_no_training_no_reinforcement",
+  "device": "cpu",
+  "model_license": "Review upstream Zenodo source metadata / Apache-2.0",
+  "note": "Only prior sampling. No target-specific tuning or claimed BRAF inhibitory molecules."
+}
