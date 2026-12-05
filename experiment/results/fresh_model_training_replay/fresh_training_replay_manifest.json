@@ -1,0 +1,74 @@
+{
+  "status": "SUCCESS_FRESH_CPU_RF_GNN_MLP_RETRAINING",
+  "original_model_test_metrics": {
+    "rf": {
+      "n": 45,
+      "mae": 0.8316046592686349,
+      "rmse": 0.9956888564436386,
+      "r2": 0.3449292936410068
+    },
+    "gnn": {
+      "n": 45,
+      "mae": 0.8405121472288724,
+      "rmse": 1.0676629346132076,
+      "r2": 0.24680189716680512
+    },
+    "esol_mlp": {
+      "n": 36,
+      "mae": 0.8729214072227478,
+      "rmse": 1.0781146615679864,
+      "r2": 0.7606165409088135,
+      "train_mean_baseline_mae": 1.6373783234092925
+    }
+  },
+  "new_retraining_test_metrics": {
+    "rf": {
+      "n": 45,
+      "mae": 0.8316046592686349,
+      "rmse": 0.9956888564436386,
+      "r2": 0.3449292936410068
+    },
+    "gnn": {
+      "n": 45,
+      "mae": 0.8406809263901137,
+      "rmse": 1.067756811182192,
+      "r2": 0.2466694382044703
+    },
+    "esol_mlp": {
+      "n": 36,
+      "mae": 0.8729214513831667,
+      "rmse": 1.07811465442148,
+      "r2": 0.7606165427210855
+    }
+  },
+  "absolute_differences": {
+    "rf": {
+      "mae_absolute_delta": 0.0
+    },
+    "gnn": {
+      "mae_absolute_delta": 0.00016877916124136139
+    },
+    "esol_mlp": {
+      "mae_absolute_delta": 4.416041887722599e-08
+    }
+  },
+  "new_RNN_generation_not_included": true,
+  "dataset_sizes": {
+    "BRAF_structures": 469,
+    "ESOL_structures": 1116,
+    "BRAF_test": 45,
+    "ESOL_test": 36
+  },
+  "seed": 42,
+  "original_architecture_code": "Exact committed notebook cell7,cell9 from GNN06 and cell9 from MLP07 executed without parameter changes",
+  "python": "3.11.18 (main, Oct 26 2026, 02:48:29) [GCC 15.2.0]",
+  "torch": "2.15.0+cu132",
+  "torch_geometric": "2.8.1",
+  "rdkit": "2026.09.3",
+  "warnings": [
+    "Version/CPU backend may produce different parameters and metrics; a numerical difference is explicitly recorded.",
+    "This is model training replay from original curated data, not an independent new biological validation.",
+    "No ADMET-AI retraining, no full 20-compound GNINA docking rerun, and no Solar Pro4 report reproduction is claimed.",
+    "Do not replace the originally archived user-run checkpoints with this replay."
+  ]
+}
