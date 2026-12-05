@@ -1,0 +1,68 @@
+name: CPU compute BRAF multimodel exploratory shortlist
+
+on:
+  push:
+    paths:
+      - '.github/workflows/compute_final_shortlist.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  shortlist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU analysis dependencies only
+        run: python -m pip install 'numpy>=1.26,<3' 'pandas>=2,<3' 'matplotlib>=3.8,<4' 'rdkit>=2024.9'
+      - name: Run synthetic decision-rule unit tests
+        run: python -m unittest discover -s tests -p 'test_select_multimodel_shortlist.py' -v
+      - name: Compute and verify actual 20-compound shortlist
+        id: analysis
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          python src/select_multimodel_shortlist.py --root . 2>&1 | tee /tmp/final_selection.log
+      - name: Record real failure and missing evidence if needed
+        if: steps.analysis.outcome != 'success'
+        run: |
+          python - <<'PY'
+          import datetime,json
+          from pathlib import Path
+          out=Path('experiment/screening/independent_chembl/gnina_pilot/final_selection')
+          out.mkdir(parents=True,exist_ok=True)
+          log=Path('/tmp/final_selection.log')
+          (out/'selection_failure.json').write_text(json.dumps({
+            'status':'FAILED_NO_FINAL_SHORTLIST',
+            'timestamp_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            'error_log_tail':log.read_text(errors='replace')[-3500:] if log.exists() else 'No log'
+          },indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: BRAF-20-shortlist-${{ github.run_id }}
+          path: experiment/screening/independent_chembl/gnina_pilot/final_selection/
+          retention-days: 14
+      - name: Commit genuine analysis or failure record
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiment/screening/independent_chembl/gnina_pilot/final_selection/
+          if ! git diff --cached --quiet; then
+            git commit -m "Record validated CPU BRAF 20-compound exploratory decision audit"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Do not claim a shortlist after a failed analysis
+        if: steps.analysis.outcome != 'success'
+        run: exit 1
