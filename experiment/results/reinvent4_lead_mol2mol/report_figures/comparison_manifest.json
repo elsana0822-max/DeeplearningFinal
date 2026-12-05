@@ -1,0 +1,34 @@
+{
+  "status": "ACTUAL_MOL2MOL_ANALOGUE_TO_SEED_MODEL_COMPARISON_NOT_EXPERIMENTAL_POTENCY",
+  "n_seed_leads": 2,
+  "n_analogues": 20,
+  "per_seed": {
+    "CHEMBL7312": 13,
+    "CHEMBL266979": 7
+  },
+  "scaffold_n": 14,
+  "predicted_GNN_higher_than_own_seed_n": 9,
+  "predicted_logS_higher_than_own_seed_n": 6,
+  "min_max_similarity_to_own_seed": [
+    0.464286,
+    0.970588
+  ],
+  "input_sha256": {
+    "experiment/results/reinvent4_lead_mol2mol/lead_seeded_analogue_candidates.csv": "1228646b4c4ae2a660a2e7ff352d1bf12dec1ffbf2f014a0052d6533d9e43021",
+    "experiment/results/reinvent4_lead_mol2mol/generated_GNN_MLP_predictions.csv": "882c23f4d3ad223dfa140e2eecbf87cb683f32c87fc30cb9a4009f3edead216f",
+    "experiment/results/reinvent4_lead_mol2mol/generated_prediction_manifest.json": "090d19022908f7cd7b9c4b21ad2fcbaa962e92cff8d20668d30e2eba1077c165",
+    "experiment/results/reinvent4_lead_mol2mol/mol2mol_generation_manifest.json": "a1b14f054aaa9603dd2c21731f990cb37ee0c0bdbb8a7d22f192d2670cc91b28",
+    "experiment/screening/independent_chembl/gnina_pilot/pilot_20_complete_multimodel_after_retry.csv": "eb118c34e240ee9ba4b19b8c9efc7cd3de52347a5234f689d0dc0a50b343cbcf"
+  },
+  "output_figures": [
+    "mol2mol_predicted_activity_solubility_vs_two_seeds.png",
+    "mol2mol_seed_similarity_vs_GNN_delta.png",
+    "mol2mol_2_seeds_6_analogue_2D.png"
+  ],
+  "rdkit_version": "2026.09.3",
+  "limitations": [
+    "Predictive delta does not establish improved binding, potency or clinical drug properties.",
+    "No new analogue GNINA docking (the original seeds were docked previously).",
+    "Out-of-domain GNN model and ESOL solubility MLP limit generalization."
+  ]
+}
