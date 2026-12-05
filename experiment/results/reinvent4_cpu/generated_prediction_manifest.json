@@ -1,0 +1,28 @@
+{
+  "status": "REAL_REINVENT4_GENERATED_GNN_MLP_EXPLORATORY_INFERENCE",
+  "source_sample_sha256": "62def10d5c18a121ed75775ce4f023b576639824db4ed9ec34e731119f568d9a",
+  "gnn_checkpoint_sha256": "d4faf0e54b60032004a04cc51ab8cb10b49cb99c7c0bbfdfaf509159618b7ca7",
+  "mlp_checkpoint_sha256": "ed7916976dc5524ed75dc75baf35427c4f3f182e972ebfb8fdc7cf415f73842f",
+  "molecules": 74,
+  "unique_scaffolds": 72,
+  "gnn_predicted_range": [
+    7.284499168395996,
+    10.451079368591309
+  ],
+  "mlp_predicted_logS_range": [
+    -6.8941121101379395,
+    -1.4107465744018555
+  ],
+  "max_tanimoto_to_training_469_range": [
+    0.09302325581395349,
+    0.31343283582089554
+  ],
+  "torch_version": "2.15.0+cu132",
+  "rdkit_version": "2026.09.3",
+  "limitations": [
+    "Real REINVENT4 RNN prior sampling only, not BRAF-target optimized REINVENT TL/RL",
+    "BRAF GNN predicted pIC50 suffers out-of-domain extrapolation; no biological activity measured",
+    "ESOL logS prediction not a measured assay",
+    "No GNINA docking or ADMET-AI executed on these new molecules by this script"
+  ]
+}
