@@ -3,20 +3,56 @@
   "source_sha256": "5d3880e2a34458a5ec34fd73f215577d0caf89f6d6232578f8e947a947d5db9e",
   "source_rows": 490,
   "processed_unique_structures": 469,
-  "excluded_structures_by_reason": {"cross_assay_disagreement_gt_1_log": 3},
+  "excluded_structures_by_reason": {
+    "cross_assay_disagreement_gt_1_log": 3
+  },
   "scaffold_count": 188,
-  "split_counts": {"train": 403, "test": 45, "validation": 21},
+  "split_counts": {
+    "train": 403,
+    "test": 45,
+    "validation": 21
+  },
   "model": "Morgan radius=2 2048-bit RandomForest, 300 trees; scaffold-disjoint split",
   "rdkit_version": "2026.09.3",
   "sklearn_version": "1.6.1",
   "random_state": 42,
   "metrics": {
-    "RF_train": {"n":403,"MAE":0.4162704374043498,"RMSE":0.5731250850845965,"R2":0.7092691793541132},
-    "train_mean_train": {"n":403,"MAE":0.8453287405589894,"RMSE":1.062928080446067,"R2":0.0},
-    "RF_validation": {"n":21,"MAE":0.7068819537733428,"RMSE":0.9295505824794226,"R2":0.4792417357445782},
-    "train_mean_validation": {"n":21,"MAE":1.0772746510567943,"RMSE":1.291923036516023,"R2":-0.005919901926806137},
-    "RF_test": {"n":45,"MAE":0.8317961165245716,"RMSE":0.9958905871277776,"R2":0.34466382667760787},
-    "train_mean_test": {"n":45,"MAE":1.013619525943845,"RMSE":1.240369775189512,"R2":-0.016583919568287087}
+    "RF_train": {
+      "n": 403,
+      "MAE": 0.4162704374043498,
+      "RMSE": 0.5731250850845965,
+      "R2": 0.7092691793541132
+    },
+    "train_mean_train": {
+      "n": 403,
+      "MAE": 0.8453287405589894,
+      "RMSE": 1.062928080446067,
+      "R2": 0.0
+    },
+    "RF_validation": {
+      "n": 21,
+      "MAE": 0.7068819537733428,
+      "RMSE": 0.9295505824794226,
+      "R2": 0.4792417357445782
+    },
+    "train_mean_validation": {
+      "n": 21,
+      "MAE": 1.0772746510567943,
+      "RMSE": 1.291923036516023,
+      "R2": -0.005919901926806137
+    },
+    "RF_test": {
+      "n": 45,
+      "MAE": 0.8317961165245716,
+      "RMSE": 0.9958905871277776,
+      "R2": 0.34466382667760787
+    },
+    "train_mean_test": {
+      "n": 45,
+      "MAE": 1.013619525943845,
+      "RMSE": 1.240369775189512,
+      "R2": -0.016583919568287087
+    }
   },
   "limitation": "Assay and document effects remain; this does not establish mutant specificity or clinical efficacy."
 }
