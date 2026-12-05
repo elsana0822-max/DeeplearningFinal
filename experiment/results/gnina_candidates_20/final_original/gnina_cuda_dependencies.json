@@ -1,0 +1,18 @@
+{
+  "ld_library_path_dirs": [
+    "/usr/local/lib/python3.13/dist-packages/nvidia/cu13/lib",
+    "/usr/local/lib/python3.13/dist-packages/nvidia/cublas/lib",
+    "/usr/local/lib/python3.13/dist-packages/nvidia/cuda_cupti/lib",
+    "/usr/local/lib/python3.13/dist-packages/nvidia/cuda_nvrtc/lib",
+    "/usr/local/lib/python3.13/dist-packages/nvidia/cuda_runtime/lib",
+    "/usr/local/lib/python3.13/dist-packages/nvidia/cudnn/lib",
+    "/usr/local/lib/python3.13/dist-packages/nvidia/cufft/lib",
+    "/usr/local/lib/python3.13/dist-packages/nvidia/cusolver/lib",
+    "/usr/local/lib/python3.13/dist-packages/nvidia/cusparse/lib",
+    "/usr/local/lib/python3.13/dist-packages/nvidia/nvjitlink/lib"
+  ],
+  "installed_cuda12_wheels": [],
+  "missing_linked_libraries_after_install": [],
+  "gnina_version_return_code": 0,
+  "gnina_version_output": "gnina v1.3.3 master:6fe1ce2   Built Jun 30 2026."
+}

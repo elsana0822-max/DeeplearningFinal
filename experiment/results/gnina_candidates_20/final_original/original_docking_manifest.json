@@ -1,0 +1,53 @@
+{
+  "stage": "ALL_20_ATTEMPTED",
+  "status": "ACTUAL_CANDIDATE_DOCKING_ATTEMPTED_ALL",
+  "pdb": "7P3V",
+  "chain": "B",
+  "reference_ligand": "5I4",
+  "reference_top1_RMSD_A": 0.40759637792465386,
+  "gnina_version": "v1.3.3",
+  "gnina_sha256": "3340c1f49cd3c7c84d8699182a1c6af13c7fa2a22448d1204640446106f72172",
+  "candidate_csv_sha256": "684b0176ae697fdbead075b5685f3eb1e3643ab5ae431f202e88ac0e7adee5ae",
+  "source_git_commit": "9de3fb4c9bf006b753f03d4a3081c65150fed691",
+  "seed": 42,
+  "exhaustiveness": 8,
+  "num_modes": 5,
+  "cnn_scoring": "rescore",
+  "total_candidates": 20,
+  "success_ids": [
+    "CHEMBL7476",
+    "CHEMBL266979",
+    "CHEMBL7312",
+    "CHEMBL265675",
+    "CHEMBL268543",
+    "CHEMBL8151",
+    "CHEMBL269058",
+    "CHEMBL6954",
+    "CHEMBL268808",
+    "CHEMBL6366",
+    "CHEMBL6872",
+    "CHEMBL428672",
+    "CHEMBL7639"
+  ],
+  "failed_ids": [
+    "CHEMBL269319",
+    "CHEMBL267190",
+    "CHEMBL6502",
+    "CHEMBL6422",
+    "CHEMBL6418",
+    "CHEMBL6435",
+    "CHEMBL267041"
+  ],
+  "not_run_ids": [],
+  "counts": {
+    "success": 13,
+    "failed": 7,
+    "not_run": 0
+  },
+  "uncertainties": [
+    "single 3D conformer and force-field minimization",
+    "protonation/tautomer/unknown stereocenter states not exhaustively explored",
+    "docking scores are predictions, not measured inhibition",
+    "no candidate-to-5I4 RMSD because molecules differ"
+  ]
+}

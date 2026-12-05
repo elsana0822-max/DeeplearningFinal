@@ -1,0 +1,52 @@
+{
+  "status": "PASS_REDOCKING_TOP1",
+  "pdb_id": "7P3V",
+  "ligand_id": "5I4",
+  "auth_chain": "B",
+  "auth_residue_id": "801",
+  "seed": 42,
+  "gnina": {
+    "release_tag": "v1.3.3",
+    "asset": "gnina.cuda12.8.static",
+    "source_url": "https://github.com/gnina/gnina/releases/download/v1.3.3/gnina.cuda12.8.static",
+    "asset_bytes": 2056131000,
+    "sha256": "3340c1f49cd3c7c84d8699182a1c6af13c7fa2a22448d1204640446106f72172",
+    "version_text": "gnina v1.3.3 master:6fe1ce2   Built Jun 30 2026."
+  },
+  "rcsb_source_sha256": {
+    "pdb": "9b51286796969d3dd61c76a35395be4bfe4594076fdaa29e4cbd65fbf85f4b92",
+    "ligand": "24db68493cc346574db481ede39b4e131a2e4360e59123ca5620f2634657685e"
+  },
+  "validation_rmsd_threshold_angstrom": 2.0,
+  "scientific_limit": "Redocking is a pose-recovery validation, not experimental binding affinity evidence.",
+  "args_without_binary": [
+    "-r",
+    "/content/braf_v600e_redocking/receptor_B.pdb",
+    "-l",
+    "/content/braf_v600e_redocking/5i4_bound_B_801.sdf",
+    "--autobox_ligand",
+    "/content/braf_v600e_redocking/5i4_bound_B_801.sdf",
+    "--seed",
+    "42",
+    "--exhaustiveness",
+    "8",
+    "--num_modes",
+    "5",
+    "--cnn_scoring",
+    "rescore",
+    "-o",
+    "/content/braf_v600e_redocking/5i4_redocked.sdf"
+  ],
+  "gnina_return_code": 0,
+  "pose_rmsd_angstrom": [
+    0.40759637792465386,
+    1.9945373191714328,
+    2.7242016025528195,
+    2.847225880500982,
+    8.370263071360647
+  ],
+  "top_pose_rmsd_angstrom": 0.40759637792465386,
+  "best_pose_rmsd_angstrom": 0.40759637792465386,
+  "poses_with_rdkit_geometry": 5,
+  "elapsed_seconds": 148.6
+}

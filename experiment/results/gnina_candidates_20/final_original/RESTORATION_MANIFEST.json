@@ -1,0 +1,501 @@
+{
+  "status": "PASS_RAW_GNINA_RESTORED_ALL_98_FILES_AND_100_POSES",
+  "source_zip": "experiment/original_run_zips/DeeplearningFinal_GNINA_20_FinalAfterRetry.zip",
+  "source_zip_sha256": "4efab4bffc2ccc3d29329c2c14ae7042e7273e7575dbfe1fd333ba54dc87d2a0",
+  "restored_original_files": 98,
+  "docked_molecules": 20,
+  "pose_sdfs_scored": 100,
+  "reconstruction_note": "The extracted final_original files are byte-identical to the FinalAfterRetry ZIP; historical partial-run files outside final_original remain unchanged.",
+  "original_file_hashes": [
+    {
+      "path": "gnina_version.txt",
+      "size_bytes": 48,
+      "sha256": "22c93ae4dc27534601bae65d9b52d738c0bd1f0e892225f46e68657d4432be5f"
+    },
+    {
+      "path": "retry_preparation_attempts.json",
+      "size_bytes": 953,
+      "sha256": "be24a3822ce00007dcdf15637268deeb9cb6fdc009291358ddaa7199d822d25b"
+    },
+    {
+      "path": "original_docking_manifest.json",
+      "size_bytes": 1381,
+      "sha256": "8661cbbb9277cd77bd50f58eb448715ddfd811a29129954d34be00dca3c53b22"
+    },
+    {
+      "path": "candidate_docking_results.csv",
+      "size_bytes": 3176,
+      "sha256": "ee75b024d70932c5c1aa78a0769ad78ad8c641714b7e3f112c497b583536847c"
+    },
+    {
+      "path": "gnina_cuda_dependencies.json",
+      "size_bytes": 894,
+      "sha256": "0311a49d95f71507b3570af20dc14b31e43f5a2a6bb3b15c8cb9c666074fc24e"
+    },
+    {
+      "path": "all_docking_pose_scores.csv",
+      "size_bytes": 5028,
+      "sha256": "23382263900f76646ae3f796b4ff9ef0299432ea2692728510db4a57f280b6e1"
+    },
+    {
+      "path": "original_candidate_docking_results.csv",
+      "size_bytes": 3311,
+      "sha256": "5667ed33b6a11699207b61bd64d2336a625d9845eeb12c96c967cd6b2952a31d"
+    },
+    {
+      "path": "docking_manifest.json",
+      "size_bytes": 1382,
+      "sha256": "dd26fbf297b8d34e96afca927fbffc6ad8cd8672a04226bde61fb83d3d6c643e"
+    },
+    {
+      "path": "docked_poses/CHEMBL269058.sdf",
+      "size_bytes": 4995,
+      "sha256": "3e9aa57954c0a4eba172e33f333c736171cf56c05b546ec1df6b71d63a94f01e"
+    },
+    {
+      "path": "docked_poses/CHEMBL268808.sdf",
+      "size_bytes": 5855,
+      "sha256": "cf6225d0167849cccf96995c58b23a0dd39483c8b6bc6cc00101e2a93eb62832"
+    },
+    {
+      "path": "docked_poses/CHEMBL6366.sdf",
+      "size_bytes": 15330,
+      "sha256": "75d1be339a37447c3a842d23e7431a783adb18f3c562a959d8b6bcd0606cab55"
+    },
+    {
+      "path": "docked_poses/CHEMBL267190.sdf",
+      "size_bytes": 14045,
+      "sha256": "9e4dbff0df8452dc65cb7d6b6f5257476ba8aa22c461b086ba4514604bff619f"
+    },
+    {
+      "path": "docked_poses/CHEMBL7312.sdf",
+      "size_bytes": 9225,
+      "sha256": "9d92652d384fb6540a631a23d9df7b70b5adc3e27ddf6b6f4e1f2cda1663482d"
+    },
+    {
+      "path": "docked_poses/CHEMBL6502.sdf",
+      "size_bytes": 14455,
+      "sha256": "c8f702faeea50833f1930bf5062975e5524322cac6338ff170e520169b3574d4"
+    },
+    {
+      "path": "docked_poses/CHEMBL6872.sdf",
+      "size_bytes": 11490,
+      "sha256": "952b4fec546e77ddf4d0b72a71c6935c62821a87f103ba53b9de7dd3e983e9c0"
+    },
+    {
+      "path": "docked_poses/CHEMBL266979.sdf",
+      "size_bytes": 13545,
+      "sha256": "3c0250303296a1a5640c3cc9af744b6900e06548df05b84e5cf8873c1e6d68a2"
+    },
+    {
+      "path": "docked_poses/CHEMBL7639.sdf",
+      "size_bytes": 14405,
+      "sha256": "6aa50dd7255b0ac215315a16619da1be212b7919a75dbbfa4709f0dafc6d3ece"
+    },
+    {
+      "path": "docked_poses/CHEMBL6954.sdf",
+      "size_bytes": 4990,
+      "sha256": "1225b950bb254435576cdd3a834f14d9c58f61f2cf1f5a4febbe57b9909db59f"
+    },
+    {
+      "path": "docked_poses/CHEMBL6435.sdf",
+      "size_bytes": 15715,
+      "sha256": "9515d31e9ffc9e3b3402c1ea69b4456d6aea6de101df14f4b8cf1139be61fe1e"
+    },
+    {
+      "path": "docked_poses/CHEMBL7476.sdf",
+      "size_bytes": 10945,
+      "sha256": "ee9268ad9bdd4348a42237351fd388feacc400c5202f26fb133042caee184a75"
+    },
+    {
+      "path": "docked_poses/CHEMBL6422.sdf",
+      "size_bytes": 14875,
+      "sha256": "8b6d6736c9fb48768fef77ad48cbc3537e4074f1555544689fe9e33cd248b7ac"
+    },
+    {
+      "path": "docked_poses/CHEMBL268543.sdf",
+      "size_bytes": 6785,
+      "sha256": "28f4cdbdc9c64db61286269f1279524adc55c8e9cadd63bcada032a68fd2c9ff"
+    },
+    {
+      "path": "docked_poses/CHEMBL267041.sdf",
+      "size_bytes": 11410,
+      "sha256": "3269cec23af95fe12b726d80b55cd63fdd24945ec59a95bea60d19c50db9202e"
+    },
+    {
+      "path": "docked_poses/CHEMBL8151.sdf",
+      "size_bytes": 5400,
+      "sha256": "928ffc4e5306f8cef82eff1d1d72c570578dda87cd3d1e36596fa642bea256a0"
+    },
+    {
+      "path": "docked_poses/CHEMBL428672.sdf",
+      "size_bytes": 11080,
+      "sha256": "8e6a6cb9ddbeb1cd235fddd6120c180be9736053135fa93f0399ba3e1a1765a6"
+    },
+    {
+      "path": "docked_poses/CHEMBL269319.sdf",
+      "size_bytes": 11355,
+      "sha256": "2ccca9e585d152566242e4df0073c02f2b5a11a99e6d70100de410c938557053"
+    },
+    {
+      "path": "docked_poses/CHEMBL6418.sdf",
+      "size_bytes": 15295,
+      "sha256": "764e0cf3a3887c5ba3144ed276187a8fd232d188893f10eae6c72c5b7f4295ab"
+    },
+    {
+      "path": "docked_poses/CHEMBL265675.sdf",
+      "size_bytes": 7165,
+      "sha256": "8e9a4458c56b1947a03254b14d79facecaf90dd322112385dadad4a959dd8231"
+    },
+    {
+      "path": "prepared_ligands/CHEMBL269058.sdf",
+      "size_bytes": 1539,
+      "sha256": "96f7b4dd7836042cceb2d1ddbd0c15551e1d881120ccf48e5eb7adb2672388c2"
+    },
+    {
+      "path": "prepared_ligands/CHEMBL268808.sdf",
+      "size_bytes": 1877,
+      "sha256": "fb2af54e2d7039a9f0b7d9a09745fb1b15a7859a5afc18731427e74606ef6870"
+    },
+    {
+      "path": "prepared_ligands/CHEMBL6366.sdf",
+      "size_bytes": 4851,
+      "sha256": "0d5de964c97277f7f8740b8e82fea71e543588d5d5c3cf0fa88b9fc61a3cc923"
+    },
+    {
+      "path": "prepared_ligands/CHEMBL267190.sdf",
+      "size_bytes": 5507,
+      "sha256": "26d1899208579d9299a9e29757729aaade5ec49e9920e586b804e4485c5d959c"
+    },
+    {
+      "path": "prepared_ligands/CHEMBL7312.sdf",
+      "size_bytes": 3630,
+      "sha256": "591fe2344f62c590f4fd365b7fb75502dbf07e8e15e860deaffd965272bf8c74"
+    },
+    {
+      "path": "prepared_ligands/CHEMBL6502.sdf",
+      "size_bytes": 5755,
+      "sha256": "4e07c1c05fae8df42a5b10e2d87f605394716ad78336fdedcade608c8dcf6d86"
+    },
+    {
+      "path": "prepared_ligands/CHEMBL6872.sdf",
+      "size_bytes": 3585,
+      "sha256": "373fa0042ddb1d8e7e3ef0eb350abec9047f17b99a004946ef8598f41e2e7750"
+    },
+    {
+      "path": "prepared_ligands/CHEMBL266979.sdf",
+      "size_bytes": 5407,
+      "sha256": "272e1d603c20f1fba4b539165097968af02908bc19e97479460e1616dababd82"
+    },
+    {
+      "path": "prepared_ligands/CHEMBL7639.sdf",
+      "size_bytes": 4666,
+      "sha256": "4019a64d8daf246fde50909a3358a40237cd6e8baa860c90fa3e19cf653319e7"
+    },
+    {
+      "path": "prepared_ligands/CHEMBL6954.sdf",
+      "size_bytes": 1621,
+      "sha256": "e5d1afe2588b95e3971920fe6bdd9c879e5975932903711b638be6836caa077f"
+    },
+    {
+      "path": "prepared_ligands/CHEMBL6435.sdf",
+      "size_bytes": 6505,
+      "sha256": "c2273758d5c8acef18fac50237d6e93271dcefb7ae63a804a17e10ba747672c1"
+    },
+    {
+      "path": "prepared_ligands/CHEMBL7476.sdf",
+      "size_bytes": 4887,
+      "sha256": "41692d293cd633566e4fe9859dabc3ea96f8b6dad3a0985a4b8911ff05a9c2b9"
+    },
+    {
+      "path": "prepared_ligands/CHEMBL6422.sdf",
+      "size_bytes": 6005,
+      "sha256": "5a3ce5227c95e3b21398a3fa998403b1b0ced9a83cb1f06365b3d46b893b1704"
+    },
+    {
+      "path": "prepared_ligands/CHEMBL268543.sdf",
+      "size_bytes": 3142,
+      "sha256": "01035ddc3b534172d51a5701754097f066b11ca1ba9fdc79bb82c822ab8ce5e0"
+    },
+    {
+      "path": "prepared_ligands/CHEMBL267041.sdf",
+      "size_bytes": 4565,
+      "sha256": "73fc300a687e3a4ff8f6ee70ccb51823682f70e07e00dc2962a140041a32c5db"
+    },
+    {
+      "path": "prepared_ligands/CHEMBL8151.sdf",
+      "size_bytes": 1205,
+      "sha256": "6f5a69b5721a7209f6cd8a9666e402af3260495791d7cbad6f29f6030023c687"
+    },
+    {
+      "path": "prepared_ligands/CHEMBL428672.sdf",
+      "size_bytes": 3171,
+      "sha256": "fee8ecc3a87752ac807c569dec85a4bea43b7ff65c856accb56b5da006094732"
+    },
+    {
+      "path": "prepared_ligands/CHEMBL269319.sdf",
+      "size_bytes": 4720,
+      "sha256": "18d3c5397133af1cb47899458dd43182ed28af9308449b5658f75511f0cfb2b2"
+    },
+    {
+      "path": "prepared_ligands/CHEMBL6418.sdf",
+      "size_bytes": 6255,
+      "sha256": "f0d995f9e1cdac58bba9b60a0399b969696abcf10eba35156976caa9cadad133"
+    },
+    {
+      "path": "prepared_ligands/CHEMBL265675.sdf",
+      "size_bytes": 2554,
+      "sha256": "a8033a4554a0992e23b52bedcc5e69c7f40b155c26327ea92b52863b23d894b4"
+    },
+    {
+      "path": "reference/redocking_manifest.json",
+      "size_bytes": 1618,
+      "sha256": "a3fca7e2eed5df255296047b1e281498fc5225a4e2816d0f28fe363662afc32e"
+    },
+    {
+      "path": "reference/5i4_bound_B_801.sdf",
+      "size_bytes": 5957,
+      "sha256": "24db68493cc346574db481ede39b4e131a2e4360e59123ca5620f2634657685e"
+    },
+    {
+      "path": "reference/receptor_B.pdb",
+      "size_bytes": 173753,
+      "sha256": "480cc18aa1883c042c778336a0732cf80b67e0abcd1f35b73f8a0c6d425ad5cd"
+    },
+    {
+      "path": "logs/CHEMBL7476.stdout.txt",
+      "size_bytes": 1389,
+      "sha256": "7a5b5c1f3280c793bae49815b28ce818a9632d56a673df4a6dfd8389d21f77a5"
+    },
+    {
+      "path": "logs/CHEMBL6954.stdout.txt",
+      "size_bytes": 1389,
+      "sha256": "2d30b085f3aaaba6c08bb45ff609195a3bb91fb99929e47aa14440e5222afbf6"
+    },
+    {
+      "path": "logs/CHEMBL7639.stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/CHEMBL269319.stdout.txt",
+      "size_bytes": 1395,
+      "sha256": "f2fed2d194ab1c7a81d2ad63dabbd80fec702ec6d1515d4c24d5bb19c1ae19f8"
+    },
+    {
+      "path": "logs/CHEMBL268543.stdout.txt",
+      "size_bytes": 1662,
+      "sha256": "6ddd8c21b46766beca85331e0abf5ba192b5e6dfb4d4e7d21645de5b88dee1c9"
+    },
+    {
+      "path": "logs/CHEMBL266979.stdout.txt",
+      "size_bytes": 1395,
+      "sha256": "b7ddd882e8f08143ea2ce0d5dc0b0bd9bb11c6b0259476804538fd1e195bdd2d"
+    },
+    {
+      "path": "logs/CHEMBL267190.stdout.txt",
+      "size_bytes": 1395,
+      "sha256": "749c9f795a42b83e74505b6f58ac39f9ef7f5f73045a87049479aaf961bbfc0b"
+    },
+    {
+      "path": "logs/CHEMBL268543.stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/CHEMBL6502.stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/CHEMBL265675.stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/CHEMBL7476.stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/CHEMBL428672.stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/CHEMBL265675.stdout.txt",
+      "size_bytes": 1395,
+      "sha256": "b4ef778a0a44d09c2dd283a11a3a5f8a886a564d9a9f4c4304436eac00109c1a"
+    },
+    {
+      "path": "logs/CHEMBL269319.stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/CHEMBL8151.stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/CHEMBL428672.stdout.txt",
+      "size_bytes": 1395,
+      "sha256": "4ef0a139fb9c1de88221cbf07dbf9510561b7cef8a9e77bc4f83b892d208a9d7"
+    },
+    {
+      "path": "logs/CHEMBL6422.stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/CHEMBL6418.stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/CHEMBL6422.stdout.txt",
+      "size_bytes": 1430,
+      "sha256": "6f799aae7b45c89b818cd4391c30a9cb24b2a08ab656c5d4ca82894ce4498b53"
+    },
+    {
+      "path": "logs/CHEMBL266979.stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/CHEMBL7312.stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/CHEMBL7312.stdout.txt",
+      "size_bytes": 1644,
+      "sha256": "90e65e2610c88ffced3f4827b0b542d6a6a96a5e30058de1b4196e131be0e51c"
+    },
+    {
+      "path": "logs/CHEMBL267041.stdout.txt",
+      "size_bytes": 1395,
+      "sha256": "027e1eba5f510c1d36dccf8def5d48f5af3a7b514aa63056aca9866289abb28b"
+    },
+    {
+      "path": "logs/CHEMBL268808.stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/CHEMBL6435.stdout.txt",
+      "size_bytes": 1389,
+      "sha256": "1a9902ce8b5e6f4a0e2c4f62b6f0bc33e39ea6bcd64d6e92a8758f9e830a945a"
+    },
+    {
+      "path": "logs/CHEMBL6502.stdout.txt",
+      "size_bytes": 1389,
+      "sha256": "9e9825f804e2b7998af3918871ed6110e6d4ccc1a3e635cbe928a95e8fa6be0c"
+    },
+    {
+      "path": "logs/CHEMBL8151.stdout.txt",
+      "size_bytes": 1389,
+      "sha256": "f329f80d03813344c096589fe6da60b8dbdb81bda1fac66f7314b81ada0eab91"
+    },
+    {
+      "path": "logs/CHEMBL267190.stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/CHEMBL6366.stdout.txt",
+      "size_bytes": 1644,
+      "sha256": "400b2e3f9efbdaef81da68b12a9e6107624a773678d0d9ca70a7b2dc5e53b38b"
+    },
+    {
+      "path": "logs/CHEMBL6366.stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/CHEMBL6418.stdout.txt",
+      "size_bytes": 1644,
+      "sha256": "1ef6d2d5f5d549959ecdc2d1f65a88772ed6ac8537ad69509a135aec0ebf4253"
+    },
+    {
+      "path": "logs/CHEMBL6872.stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/CHEMBL268808.stdout.txt",
+      "size_bytes": 1395,
+      "sha256": "3669d737ef978b991bfd21a708bff03427005bc61181b8bc3bc990a74057c72d"
+    },
+    {
+      "path": "logs/CHEMBL6872.stdout.txt",
+      "size_bytes": 1389,
+      "sha256": "f4911fabe720310b17bd453320a990403c30e9a802a95e9f743a45b78b2d23c0"
+    },
+    {
+      "path": "logs/CHEMBL7639.stdout.txt",
+      "size_bytes": 1389,
+      "sha256": "697597c9b9d2b666f4ecf0adbb84887552b314dec664932915c5d4d4a8ae1e30"
+    },
+    {
+      "path": "logs/CHEMBL267041.stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/CHEMBL269058.stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/CHEMBL6435.stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/CHEMBL6954.stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/CHEMBL269058.stdout.txt",
+      "size_bytes": 1438,
+      "sha256": "4d67f3793483f7b94ba13183f9e59c3b8c209d2b3dcc04f31f5087f14d550382"
+    },
+    {
+      "path": "logs/original_failures/CHEMBL267190.error.txt",
+      "size_bytes": 56,
+      "sha256": "d7d4cef25d418ac1de9cf613842cf771e5174087eaaf98af50ceb5baa0a509df"
+    },
+    {
+      "path": "logs/original_failures/CHEMBL6435.error.txt",
+      "size_bytes": 56,
+      "sha256": "d7d4cef25d418ac1de9cf613842cf771e5174087eaaf98af50ceb5baa0a509df"
+    },
+    {
+      "path": "logs/original_failures/CHEMBL269319.error.txt",
+      "size_bytes": 56,
+      "sha256": "d7d4cef25d418ac1de9cf613842cf771e5174087eaaf98af50ceb5baa0a509df"
+    },
+    {
+      "path": "logs/original_failures/CHEMBL6418.error.txt",
+      "size_bytes": 56,
+      "sha256": "d7d4cef25d418ac1de9cf613842cf771e5174087eaaf98af50ceb5baa0a509df"
+    },
+    {
+      "path": "logs/original_failures/CHEMBL6422.error.txt",
+      "size_bytes": 56,
+      "sha256": "d7d4cef25d418ac1de9cf613842cf771e5174087eaaf98af50ceb5baa0a509df"
+    },
+    {
+      "path": "logs/original_failures/CHEMBL267041.error.txt",
+      "size_bytes": 56,
+      "sha256": "d7d4cef25d418ac1de9cf613842cf771e5174087eaaf98af50ceb5baa0a509df"
+    },
+    {
+      "path": "logs/original_failures/CHEMBL6502.error.txt",
+      "size_bytes": 56,
+      "sha256": "d7d4cef25d418ac1de9cf613842cf771e5174087eaaf98af50ceb5baa0a509df"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "original_zip_sha256": "75b83e1a4f669d490513bcd124237d1b4e8c85c905f57f816e58d82a4097e345",
+  "retry_attempts": {
+    "CHEMBL269319": [
+      {
+        "seed": 42,
+        "method": "MMFF2000",
+        "status_code": 0
+      }
+    ],
+    "CHEMBL267190": [
+      {
+        "seed": 42,
+        "method": "MMFF2000",
+        "status_code": 0
+      }
+    ],
+    "CHEMBL6502": [
+      {
+        "seed": 42,
+        "method": "MMFF2000",
+        "status_code": 0
+      }
+    ],
+    "CHEMBL6422": [
+      {
+        "seed": 42,
+        "method": "MMFF2000",
+        "status_code": 0
+      }
+    ],
+    "CHEMBL6418": [
+      {
+        "seed": 42,
+        "method": "MMFF2000",
+        "status_code": 0
+      }
+    ],
+    "CHEMBL6435": [
+      {
+        "seed": 42,
+        "method": "MMFF2000",
+        "status_code": 0
+      }
+    ],
+    "CHEMBL267041": [
+      {
+        "seed": 42,
+        "method": "MMFF2000",
+        "status_code": 0
+      }
+    ]
+  }
+}
