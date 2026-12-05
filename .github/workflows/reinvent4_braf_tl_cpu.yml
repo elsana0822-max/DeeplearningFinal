@@ -1,0 +1,67 @@
+name: BRAF-aware REINVENT4 real transfer-learning on strict train split
+
+on:
+  push:
+    paths:
+      - '.github/workflows/reinvent4_braf_tl_cpu.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  reinvent4_braf_tl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install minimal upstream CLI bootstrap including SciPy imported implicitly
+        run: python -m pip install --disable-pip-version-check 'requests>=2.28,<3' 'scipy>=1.11,<2'
+      - name: Restore original strict BRAF 469 from archived real user-run ZIPs
+        run: python scripts/restore_and_verify.py
+      - name: Run true REINVENT4 v4.8 train-only BRAF RNN transfer-learning and adapt-and-sample verification
+        id: tl
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          python src/reinvent4_tl_cpu.py 2>&1 | tee /tmp/reinvent4_tl_cpu.log
+      - name: Capture execution failure with no fabricated structures
+        if: steps.tl.outcome != 'success'
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json,datetime
+          out=Path('experiment/results/reinvent4_tl_cpu');out.mkdir(parents=True,exist_ok=True)
+          f=out/'FAILURE_REPORT.json'
+          ob=json.loads(f.read_text()) if f.exists() else {'status':'NOT_COMPLETE_BRAF_TL_SAMPLING'}
+          log=Path('/tmp/reinvent4_tl_cpu.log')
+          ob['time_utc']=datetime.datetime.now(datetime.timezone.utc).isoformat()
+          ob['log_tail']=log.read_text(errors='replace')[-5000:] if log.exists() else ''
+          f.write_text(json.dumps(ob,indent=2,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: REINVENT4-BRAF-TL-actual-${{ github.run_id }}
+          path: experiment/results/reinvent4_tl_cpu/
+          retention-days: 30
+      - name: Commit observed pretrained BRAF-adapted agent and its real samples or failure log
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiment/results/reinvent4_tl_cpu/
+          if ! git diff --cached --quiet; then
+            git commit -m 'Record actual REINVENT4 train-only BRAF TL agent, generated SMILES or failure'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Prevent false claim of target-adapted generation on failure
+        if: steps.tl.outcome != 'success'
+        run: exit 1
