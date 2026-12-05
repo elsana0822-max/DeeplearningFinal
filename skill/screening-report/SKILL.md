@@ -58,3 +58,20 @@ Matplotlib figures in `experiment/figures/` have per-figure SHA256 provenance in
 
 ## Report output
 Once data and all mandatory selection steps exist, have Solar Pro4 save `report/final.docx` or `report/final.pdf` (body 11pt, ≤20 pages), preserving full linkable science evidence. Do not call this a final submission until a fresh GitHub clone and fresh Solar session pass ID/count checks.
+
+## 2026-12-05 actual GNINA candidate docking audit (new experiment)
+
+Read `docs/GNINA_20_RESULTS_2026-12-05.md` **before writing anything about prospective docking**. For 20 previously selected unmeasured-in-this-pipeline compounds, **all 20 were attempted** using GNINA v1.3.3, 7P3V chain B / native 5I4 pocket, seed 42, exhaustiveness 8, 5 poses requested, CNN rescore. **13 compounds had real GNINA docking poses and scores (65 scored poses)**, and **seven failed during RDKit force-field optimization at max 300 iterations, *before GNINA execution***. The seven failed compounds do NOT have docking affinity or pose score; report the seven IDs and causes, never fill nulls.
+
+Sources:
+- `experiment/results/gnina_candidates_20/validated_2026-12-05_summary.json`
+- `experiment/results/gnina_candidates_20/candidate_docking_results.csv` (20 rows, 13 scored and 7 explicit failures)
+- `experiment/results/gnina_candidates_20/all_docking_pose_scores.csv` (65 real pose scores)
+- `experiment/screening/independent_chembl/gnina_pilot/pilot_20_with_gnina_actual_results.csv` (ID/SMILES-verified join to GNN, MLP and ADMET results)
+- `colab/10_gnina_20_candidate_docking.ipynb` (source of original run)
+- `colab/11_retry_7_gnina_ligand_preparation.ipynb` (**new retry code**; no success results have yet been received for its run)
+
+Among the thirteen successfully scored candidate rank-1 poses: CHEMBL7639 affinity −8.07292 kcal/mol with CNN pose score 0.37587; CHEMBL266979 −7.74104 with 0.82454; CHEMBL6872 −7.15288 with 0.86001. These are NOT comparable to an experimental inhibition constant and should NOT be combined with unrelated model scales in an unvalidated total score. More-negative energy alone does not establish a best drug candidate. The 5I4 native-ligand reference RMSD 0.407596 Å pertains ONLY to native-ligand redocking.
+
+An independent RDKit preparation retry with maxIters=2000 converged for seven previously failed SMILES, but **this is not seven successful docking runs**. Only change the GNINA counts and final candidate conclusions after actual later ZIP data have been supplied and independently verified. No final Solar Pro4 report should be generated before the final candidate rationale and reproducibility checks are ready.
+
