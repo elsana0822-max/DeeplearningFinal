@@ -1,3 +1,13 @@
+## Verified GNINA original-archive completion and fresh-checkout audit (2026-12-05)
+
+**The original final GNINA result ZIP and all 98 extracted source files are now committed to GitHub**: [Exact user ZIP](experiment/original_run_zips/DeeplearningFinal_GNINA_20_FinalAfterRetry.zip), [all original ligand/receptor SDFs, output and failure logs](experiment/results/gnina_candidates_20/final_original/), [SHA256 manifest](experiment/results/gnina_candidates_20/final_original/RESTORATION_MANIFEST.json). Archive hash is `4efab4bffc2ccc3d29329c2c14ae7042e7273e7575dbfe1fd333ba54dc87d2a0`. `python scripts/restore_gnina_final.py` restores and checks all **20 docked molecules / 100 original scored poses**.
+
+**Observed GitHub fresh-checkout pre-Solar verification succeeded**: source 82-file restores and **114 original integrity checks**, followed by **78 additional pre-Solar cross-stage checks**, including ID/SMILES, fixed-screen library 1,200, candidate poses 20x5, shortlist 2 and input hashes. [Verified workflow run](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47520567951) and [machine-readable result](experiment/results/pre_solar_validation/pre_solar_validation.json). Earlier failed workflow runs are historical; later succeeding run supersedes them.
+
+**Scope of verification:** byte-identity and output consistency from a fresh checkout, **not independent full GNN/MLP retraining, ADMET re-inference, prospective redocking or a fresh Solar Pro4 report replay**. The final Solar-authored report is still pending.
+
+---
+
 ## Latest handoff for teammates / other AI (2026-12-05)
 
 **Start here:** [Comprehensive project handoff — 2026-12-05](docs/PROJECT_HANDOFF_2026-12-05.md) (supersedes the 2026-12-02 status). It includes the professor's assignment, strict ChEMBL 469, RF/GNN/ESOL MLP/ADMET evidence, independent 1,200 ChEMBL candidates, successful GNINA reference redocking and 20/20 candidate docking/100 poses, CPU selection of CHEMBL7312 and CHEMBL266979, exact criteria/limits, file manifests and next-step instructions. **The final Solar Pro4 report is still pending.**
