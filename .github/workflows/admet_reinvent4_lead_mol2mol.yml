@@ -55,11 +55,15 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add experiment/results/reinvent4_lead_mol2mol/generated_* || true
+          git add -A experiment/results/reinvent4_lead_mol2mol/
           if ! git diff --cached --quiet; then
             git commit -m 'Record actual REINVENT4 generated ADMET-AI 20 molecule output'
-            git pull --rebase origin main
-            git push origin HEAD:main
+            for attempt in 1 2 3 4 5 6; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then break; fi
+              if [ "$attempt" = 6 ]; then exit 1; fi
+              sleep 3
+            done
           fi
       - name: Fail when ADMET inference did not complete
         if: steps.infer.outcome != 'success'
