@@ -1,3 +1,13 @@
+## Latest verified GNINA candidate result (2026-12-05)
+
+**Actual 20-compound prospective docking pilot:** GNINA v1.3.3 was executed on all 20 previously selected independent BRAF candidate structures. **13 successful compounds / 65 scored poses**, **7 ligand preparation failures** at RDKit MMFF/UFF max 300 iterations (these 7 never reached GNINA). The five Colab ZIP checkpoints were reopened and reconciled. The 20-row result table, 65-pose score table, and verified GNN/MLP/ADMET + docking scorecard are archived in GitHub. Full binary SDF and all checkpoint ZIPs are still retained separately in the user-provided files, not yet fully deposited in this repository.
+
+**Next Colab step:** [11 — retry only the seven failed ligand preparations](colab/11_retry_7_gnina_ligand_preparation.ipynb), uploading the original `DeeplearningFinal_GNINA_20_Final.zip` once. Independent RDKit re-embedding and 2,000-iteration optimization converged for all 7 structures on a test CPU; GNINA docking for them **has not yet been rerun**. Full verified outcome details: [2026-12-05 GNINA pilot audit](docs/GNINA_20_RESULTS_2026-12-05.md).
+
+The 20 selected structures remain exploratory screening candidates, not demonstrated BRAF inhibitors or final selected drugs. The final Solar Pro4 DOCX/PDF report is **still not generated**.
+
+---
+
 ## Independent ChEMBL candidate-library result (2026-12-04)
 
 **Actually completed by GitHub Actions:** The official general ChEMBL molecule API returned **3,000 structures**, and CPU-only RDKit filtering (valid single organic molecules, Ro5 violations ≤1, ring-containing Murcko scaffold, at most 2 per scaffold) selected **1,200 different structures across 912 scaffolds**. Previously BRAF-tested molecules were excluded by exact ChEMBL ID and RDKit-canonical SMILES against the pinned Codex ChEMBL37 BRAF activity snapshot. These molecules are **independent screening INPUTS only, not proven BRAF inhibitors or new drugs**. Full [library source/conditions](experiment/screening/independent_chembl/library_manifest.json), [per-molecule candidate data](experiment/screening/independent_chembl/candidate_library.csv) and [audit report](docs/INDEPENDENT_CH_EMBL_LIBRARY.md) are in GitHub. This is a *fixed-offset, biased 3,000-compound sample*, not the whole 2.9 million ChEMBL corpus.
