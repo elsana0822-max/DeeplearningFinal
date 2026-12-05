@@ -1,0 +1,85 @@
+name: Fresh-checkout source and GNINA pre-Solar reproducibility audit
+
+on:
+  push:
+    paths:
+      - '.github/workflows/pre_solar_reproducibility.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fresh_checkout:
+    name: Verify raw ZIP restoration, original model outputs, 20x5 SDF and shortlist
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install moderate-size CPU integrity and RDKit dependencies only
+        run: |
+          python -m pip install --disable-pip-version-check 'numpy>=1.26,<3' 'pandas>=2,<3' 'scikit-learn>=1.4,<2' 'rdkit>=2024.09' 'matplotlib>=3.8,<4' 'requests>=2.30' 'scipy>=1.11'
+      - name: Restore original six user-run experiment packages (no model retraining)
+        id: restore
+        continue-on-error: true
+        run: python scripts/restore_and_verify.py
+      - name: Independently validate 114 original-study integrity conditions
+        id: verify_original
+        if: steps.restore.outcome == 'success'
+        continue-on-error: true
+        run: python scripts/verify_all.py
+      - name: Validate complete new GNINA ZIP and 469/1200/20/100/2 evidence chain
+        id: pre_solar
+        if: steps.verify_original.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          python scripts/pre_solar_preflight.py 2>&1 | tee /tmp/pre_solar_preflight.log
+      - name: Record failure evidence without fabricating a PASS
+        if: steps.restore.outcome != 'success' || steps.verify_original.outcome != 'success' || steps.pre_solar.outcome != 'success'
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json,datetime,os
+          folder=Path('experiment/results/pre_solar_validation'); folder.mkdir(parents=True,exist_ok=True)
+          source=Path('/tmp/pre_solar_preflight.log')
+          (folder/'FAILURE_STATUS.json').write_text(json.dumps({
+            'status':'FAILED_NOT_FULLY_REPRODUCIBLE',
+            'observed_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            'restore':'${{ steps.restore.outcome }}',
+            'original_114_checks':'${{ steps.verify_original.outcome }}',
+            'new_GNINA_20_100_validation':'${{ steps.pre_solar.outcome }}',
+            'log_tail':source.read_text(errors='replace')[-6000:] if source.exists() else 'No log'
+          },indent=2),encoding='utf-8')
+          PY
+      - name: Upload verification logs and all check counts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pre-Solar-fresh-checkout-${{ github.run_id }}
+          path: |
+            experiment/results/pre_solar_validation/
+            experiment/verification_summary.json
+          retention-days: 30
+      - name: Commit the observed verification evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiment/results/pre_solar_validation/ experiment/verification_summary.json || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Record observed fresh checkout pre-Solar source verification ${{ github.run_id }}"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Fail if any source/pose consistency check failed
+        if: steps.restore.outcome != 'success' || steps.verify_original.outcome != 'success' || steps.pre_solar.outcome != 'success'
+        run: exit 1
