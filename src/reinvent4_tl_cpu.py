@@ -72,7 +72,7 @@ def main():
  tl.write_text('run_type = "transfer_learning"\n'+'device = "cpu"\n'+f'tb_logdir = "{WORK}/tensorboard_tl"\n'+
    '[parameters]\n'+f'input_model_file = "{model}"\n'+f'smiles_file = "{train_smi}"\n'+
    f'validation_smiles_file = "{valid_smi}"\n'+f'output_model_file = "{agent}"\n'+
-   'num_epochs = 2\nsave_every_n_epochs = 2\nbatch_size = 32\nnum_refs = 0\nsample_batch_size = 20\ntb_isim = false\n')
+   'num_epochs = 2\nsave_every_n_epochs = 2\nbatch_size = 32\nnum_refs = 0\nsample_batch_size = 100\ntb_isim = false\n')
  shutil.copy2(tl,OUT/'actual_tl_config.toml')
  command('real_transfer_learning',['reinvent',str(tl),'-l',str(OUT/'transfer_learning.log'),'-s',str(SEED)],cwd=repo,limit=1100)
  if not agent.is_file() or agent.stat().st_size<100000:raise RuntimeError('REINVENT TL did not produce valid real agent checkpoint')
