@@ -59,8 +59,18 @@ jobs:
           git add experiment/results/reinvent4_tl_cpu/
           if ! git diff --cached --quiet; then
             git commit -m 'Record actual REINVENT4 train-only BRAF TL agent, generated SMILES or failure'
-            git pull --rebase origin main
-            git push origin HEAD:main
+            for attempt in 1 2 3 4 5 6 7 8; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then
+                echo "Committed actual REINVENT4 BRAF transfer learning result on attempt $attempt"
+                break
+              fi
+              if [ "$attempt" = 8 ]; then
+                echo "Archive artifact has been saved but GitHub push still conflicted" >&2
+                exit 1
+              fi
+              sleep 3
+            done
           fi
       - name: Prevent false claim of target-adapted generation on failure
         if: steps.tl.outcome != 'success'
