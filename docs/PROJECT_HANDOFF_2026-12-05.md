@@ -1,5 +1,21 @@
 # DeeplearningFinal | 딥러닝 기말 프로젝트 최신 통합 인수인계서
 
+## 12월 5일 최종 제출 전 보강 업데이트 — REINVENT4 및 재학습
+
+> 이 절은 앞부분에 있는 *당일 이전 시점*의 미진행 설명보다 우선하는 최신 검증 정보다. 단, 전체 연구의 모델 평가 한계·계산 실패 이력은 삭제하지 않는다.
+
+1. **새 GitHub 체크아웃 source 검증 성공:** 기존 6개 실험 ZIP에서 원본 82개 파일 복원·114개 검증 통과 + 최종 GNINA ZIP에서 원본 98개 구조·로그 검증 + pre-Solar 추가 78개 검증 통과. `experiment/results/pre_solar_validation/pre_solar_validation.json`, [실제 성공한 workflow](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47520567951).
+2. **RF·GCN GNN·ESOL MLP 모델을 새 원격 CPU 환경에서 실제 재학습 완료:** `experiment/results/fresh_model_training_replay/fresh_training_replay_manifest.json`, [성공한 GitHub Actions](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47522129116). 테스트 MAE 원본/재실행 차이 RF `0.831796→0.831605`, GNN `0.840512→0.840681`, MLP `0.872921→0.872921`; 정확한 패키지 버전과 seed는 manifest. 기존 결과를 새 결과로 덮어쓰지 않음. 모든 ADMET·GNINA를 새 학습부터 100% 다시 돌렸다는 뜻은 아님.
+3. **REINVENT4 생성형 RNN(새 모델 계열) 실제 실행:** 공식 v4.8, 사전학습 PubChem prior SHA256 고정, GitHub Actions CPU에서 96개 생성 요청/91개 모델 출력, RDKit SMILES·Ro5·scaffold·BRAF historical/기존1,200 중복 검사 후 **74개 고유 생성 구조/72 scaffold**. `experiment/results/reinvent4_cpu/{raw_reinvent4_samples.csv,generated_qc_candidates.csv,generation_qc_manifest.json,prior_provenance.json}`, [성공 실행](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47521866258). 비조건부 sampling이며 **REINVENT RL·BRAF 검증된 활성 신물질**을 뜻하지 않음.
+4. **생성 74개 후속 모델 평가도 실제 계산:** 원래 GNN+ESOL MLP 체크포인트를 새 분자에 적용한 `generated_GNN_MLP_predictions.csv` 및 `generated_prediction_manifest.json` [성공](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47522086968). ADMET-AI v2.0.1 **74분자×104 출력열/결측0** `generated_GNN_MLP_ADMET_predictions.csv`, `generated_ADMET_manifest.json` [성공](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47522603813). 이 생성 분자들에 **신규 GNINA 도킹은 아직 수행하지 않음**.
+5. **그림 및 서류:** `experiment/results/reinvent4_cpu/figures/`에 실제 생성·예측값 기반 Matplotlib 그래프와 RDKit 2D 구조 그림 및 SHA provenance 저장. `docs/MODEL_DIVERSITY_RESOURCE_EVIDENCE_2026-12-05.md`에서 모델 다양성 30점과 자원제약 설명. `report/SOLAR_PRO4_EXECUTION_GUIDE.md`에 교수님 OpenCode/Solar Pro4 작성·새 세션 재생 지침.
+6. **출처 기반 최종 제출 전 검산:** `scripts/final_submission_preflight.py` 및 `.github/workflows/final_pre_solar_submission_audit.yml`로 **기존 50개 항목 통과**([검증](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47522491391)). 이후 추가된 ADMET 생성 결과/그림도 검증 항목으로 확장한 상태; 이 새 버전 검증은 후속 실제 성공 기록을 따로 확인해야 함.
+7. **REINVENT4 BRAF train-only 전이학습은 별도 가산점 확장:** `src/reinvent4_tl_cpu.py`, `.github/workflows/reinvent4_braf_tl_cpu.yml` 실제 실행 중. `experiment/results/reinvent4_tl_cpu/generation_qc_manifest.json`의 성공 상태가 존재하고 SHA/SMILES가 검증될 때만 'TL 완료'로 보고할 것. 시도 실패와 GitHub push 충돌은 성공과 구분. 사전학습 RNN 91/74 성과는 이 별도 TL의 성공 여부와 무관하게 검증됨.
+
+**남은 필수 사용자 단계:** 실제 **Solar Pro4**에서 `skill/screening-report/SKILL.md`를 읽고 `report/final.docx`(본문11pt, 20쪽이하) 생성 및 새 빈 clone과 **새 Solar 세션**에서 재생 확인. 현재 어떤 GitHub source test도 Solar의 보고서 실제 생성/재생까지 대체하지 않음. REINVENT generated 74 분자는 기존 shortlist CHEMBL7312/CHEMBL266979와 별도 확장 세트이며, 실측 BRAF 억제 효능을 주장하지 않음.
+
+
+
 ### 2026-12-05 추가 검증 완료 — ZIP 원본·98개 SDF/로그·신선한 체크아웃
 
 기존 이 문서의 초판에서는 GNINA 원본 ZIP·SDF GitHub 보존과 새 환경 검사가 **미완료**였으나, 같은 날 다음 작업이 실제로 완료되어 아래 표 및 P0 항목을 갱신함.
