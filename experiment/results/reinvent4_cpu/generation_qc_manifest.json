@@ -1,0 +1,25 @@
+{
+  "status": "REAL_REINVENT4_PRIOR_SAMPLING_AND_RDKit_QC_ONLY",
+  "model_family": "REINVENT4_Reinvent_RNN",
+  "official_reinvent4_git_commit": "80a8d21aefd9c0d3ec806377522effb30cfca12a",
+  "checkpoint_url": "https://zenodo.org/records/20701824/files/reinvent_pubchem.prior?download=1",
+  "checkpoint_md5": "75052d5e93b2470e9c6684d369704f5f",
+  "seed": 42,
+  "raw_samples": 91,
+  "raw_sample_file_sha256": "bfc55052b2db4b0f4804f4523b4ade2b495588b788f3343df9efbf44137e85eb",
+  "filtered_candidates": 74,
+  "scaffolds": 72,
+  "removed_breakdown": {
+    "Ro5_gt1": 8,
+    "empty_scaffold": 7,
+    "scaffold_quota_exceeded": 1,
+    "invalid_or_unsuitable_structure": 1
+  },
+  "exclude_all_known_braf_and_current_1200_by_canonical_smiles": true,
+  "note": "No REINVENT transfer learning or reinforcement learning was done. Prior sampled without target-specific conditioning; output is NOT a BRAF inhibitor or a proposed drug. All activity/docking must be independently predicted before lead claims.",
+  "rdkit_version": "2026.09.3",
+  "sources": {
+    "raw": "/home/runner/work/DeeplearningFinal/DeeplearningFinal/experiment/results/reinvent4_cpu/raw_reinvent4_samples.csv",
+    "metadata": "/home/runner/work/DeeplearningFinal/DeeplearningFinal/experiment/results/reinvent4_cpu/prior_provenance.json"
+  }
+}
