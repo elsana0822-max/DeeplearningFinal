@@ -1,5 +1,8 @@
 # Solar Pro4 최종 보고서 — 사용자가 마지막에 직접 실행할 단계
 
+
+**최신 재검산(2026-12-05):** `47530764455`번 GitHub Actions의 `final_submission_preflight.py`에서 **71개/71개 통과**, ChEMBL API 편의표본 규칙·선별 리드 2개 출발 Mol2Mol(20개 유사체)·새 유사체 GNN/MLP/ADMET(104특성·결측0)까지 검사. 이 검증은 **Solar Pro4 최종 보고서 작성·새 Solar 세션 재생 시험을 대신하지 않음**. https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47530764455
+
 ## Must report ChEMBL first 3,000 convenience sample and true Mol2Mol 2 leads
 
 **Sampling correction:** `docs/CHEMBL_3000_SAMPLING_REPORT_EVIDENCE_2026-12-05.md` must be read; ChEMBL 3000 came from 6 contiguous API offsets 0,500,...2500 (500 each), not a random sample and not all 2.92M molecules. Explain resource limitations, filter 3000→2541→1200 (912 scaffolds), max2/scaffold and selection bias.
@@ -11,7 +14,7 @@
 ---
 
 
-**최종 pre-Solar 검산 61/61 통과 (2026-12-05):** 새 GitHub Actions checkout에서 원본 모델·원본 도킹 SDF·ID·예측 지표·REINVENT4 공식 RNN prior 및 BRAF train-only TL checkpoint·생성 물질 74/58개 모델 예측·ADMET 생성74개·실제 그림을 검산했으며, `experiment/results/final_submission_precheck/READINESS_STATUS.json`의 `status`는 `READY_FOR_SOLAR_SOURCE_EVIDENCE_NOT_FINAL_SUBMISSION`, `tests=passed=61`. **유일한 현재 경고는 Solar Pro4 최종 보고서 미생성**이다. 다만 이 검산은 새 환경에서 모든 GNINA 후보를 새로 도킹했다는 증거는 아니며, Solar 새 세션 재생 시험도 아직 미실시다. [성공한 실행](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47523414559).
+**최종 pre-Solar 검산 71/71 통과 (2026-12-05):** 새 GitHub Actions checkout에서 원본 모델·원본 도킹 SDF·ID·예측 지표·REINVENT4 공식 RNN prior 및 BRAF train-only TL checkpoint·생성 물질 74/58개 모델 예측·ADMET 생성74개·실제 그림을 검산했으며, `experiment/results/final_submission_precheck/READINESS_STATUS.json`의 `status`는 `READY_FOR_SOLAR_SOURCE_EVIDENCE_NOT_FINAL_SUBMISSION`, `tests=passed=71`. **유일한 현재 경고는 Solar Pro4 최종 보고서 미생성**이다. 다만 이 검산은 새 환경에서 모든 GNINA 후보를 새로 도킹했다는 증거는 아니며, Solar 새 세션 재생 시험도 아직 미실시다. [성공한 실행](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47523414559).
 
 
 ## 2026-12-05 생성형 가산점 및 재학습 검증 최신 상태
