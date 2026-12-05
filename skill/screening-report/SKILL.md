@@ -94,6 +94,14 @@ description: Reproduce and verify the actual BRAF V600E drug-screening evidence 
 
 모든 분자는 시험관에서 확인된 BRAF 저해제라는 주장을 금지. 시험군 20개와 생성형 74/58개 세트는 출처와 선택 기준이 다르다. 생성형 prior의 성능을 다양한 구조 생성으로 설명하고 신규 화합물에 대한 BRAF 저해 활성·선택성·실험 안전성을 외삽 과장하지 않는다.
 
+## 2026-12-05 lead-seeded REINVENT4 Mol2Mol bonus — actually completed generation
+
+**Course alignment:** The original prior RNN de-novo 74 molecules and train-only BRAF adapted RNN 58 molecules were exploratory structure generation, **NOT directly derived from the final two screened leads**. To follow the professor's REINVENT extension idea more directly, the project **actually ran official REINVENT4 Mol2Mol** using `CHEMBL7312` and `CHEMBL266979` from the exact 20-compound final scorecard as its two `Input_SMILES` seeds. Official pretrained Mol2Mol file from Zenodo 20701824: `pubchem_ecfp4_with_count_with_rank_reinvent4_dict_voc.prior`, SHA256 `3bdf03adb4e77f21a1d344adcb8b2e18f06004cf9b9f276e412c5a7c4468ea31`; REINVENT4 v4.8 git SHA `80a8d21aefd9c0d3ec806377522effb30cfca12a`. CPU, seed42, 48 requested/seed, multinomial, temp 1.0, randomized input SMILES.
+
+**Actual results:** 80 model output SMILES; RDKit validity, Ro5<=1, nonempty Murcko scaffold, similarity to own seed Morgan radius2/2048bits between **0.35 and <1**, max2/scaffold, exclude exact source SMILES from BRAF469, ChEMBL independent1200, prior RNN generated74, BRAF-TL RNN generated58, and two seed molecules, leaves **20 novel-within-project analogues from 14 scaffolds**: CHEMBL7312-origin 13, CHEMBL266979-origin 7. Thus 74 prior + 58 BRAF TL + 20 seed-directed analogues = **152 project-nonduplicated generated structures**, but not automatically 152 proven BRAF inhibitors or all-target-docked structures. The Mol2Mol mode is conditional generation and does not prove optimized BRAF activity or reinforcement learning. Model status `ACTUAL_REINVENT4_MOL2MOL_TWO_SELECTED_LEADS_GENERATION_ONLY`, `experiment/results/reinvent4_lead_mol2mol/mol2mol_generation_manifest.json`. Full inputs and raw outputs `seed_final_two_screening_leads.smi`, `raw_mol2mol_lead_analogues.csv`, `lead_seeded_analogue_candidates.csv`. Ready-to-use Korean text and cautions `docs/REINVENT4_LEAD_SEEDED_MOL2MOL_REPORT_EVIDENCE_2026-12-05.md`.
+
+**Only if verified:** To claim follow-up GNN/MLP or ADMET results for these 20 analogues, require the separate `generated_prediction_manifest.json` / `generated_ADMET_manifest.json` to be present with successful status and exact 20 SMILES mapping. Otherwise state that these **20 analogue structures were generated, but their protein docking is NOT performed**. Never invent GNINA affinity for them. Original ChEMBL final two leads and newly generated analogues must remain separate in all result tables.
+
 ## 6. 세 폴더와 최종 보고서용 권장 구성
 
 - `experiment/`: `source_codex37` 원본, RF/GNN/MLP/ADMET/GNINA 실험, 모든 ID별 예측 CSV·행 수, 실패 이력, 생성형 (실제로 성공한 경우), 2D 분자 및 Matplotlib 그림.
