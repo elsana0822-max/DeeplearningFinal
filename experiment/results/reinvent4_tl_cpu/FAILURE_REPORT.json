@@ -1,0 +1,5 @@
+{
+  "status": "NOT_COMPLETE_BRAF_TL_SAMPLING",
+  "time_utc": "2026-12-05T12:56:39.303791+00:00",
+  "log_tail": "Traceback (most recent call last):\n  File \"/home/runner/work/DeeplearningFinal/DeeplearningFinal/src/reinvent4_tl_cpu.py\", line 9, in <module>\n    import pandas as pd, requests\nModuleNotFoundError: No module named 'pandas'\n"
+}
