@@ -1,0 +1,87 @@
+{
+  "status": "EXPLORATORY_COMPUTATIONAL_FOLLOWUP_PRIORITIZATION_NOT_PROVEN_DRUG",
+  "input_sha256": {
+    "experiment/screening/independent_chembl/gnina_pilot/pilot_20_complete_multimodel_after_retry.csv": "eb118c34e240ee9ba4b19b8c9efc7cd3de52347a5234f689d0dc0a50b343cbcf",
+    "experiment/results/gnina_candidates_20/candidate_docking_results_final_after_retry.csv": "4c6ca46d1e0467adc49683654371420681809571d96b514579c853a218977a89",
+    "experiment/results/gnina_candidates_20/all_docking_pose_scores_final_after_retry.csv": "e644813209ae3572b5863d9cc0aab2bde78b9fe6aa2a449e5c5c9e5c02d02b7c"
+  },
+  "source_n": 20,
+  "pose_count_verified": 100,
+  "rules_are_exploratory_not_clinically_calibrated": {
+    "vina_kcal_mol_le": -6.5,
+    "cnn_pose_ge": 0.7,
+    "mlp_predicted_logS_ge": -5.0,
+    "admet_classifier_probability_lt": 0.5,
+    "qed_ge": 0.35,
+    "brenk_count_le": 1,
+    "pains_count_eq": 0,
+    "ro5_violations_le": 1
+  },
+  "risk_classifier_keys": [
+    "AMES",
+    "hERG",
+    "DILI",
+    "ClinTox"
+  ],
+  "n_evidence_flags": 7,
+  "balanced_followup_ids": [
+    "CHEMBL7312",
+    "CHEMBL266979"
+  ],
+  "conditional_followup_ids": [
+    "CHEMBL7476",
+    "CHEMBL265675",
+    "CHEMBL267190",
+    "CHEMBL6502",
+    "CHEMBL269058",
+    "CHEMBL6954",
+    "CHEMBL268808"
+  ],
+  "sensitivity_scenario_settings": {
+    "strict": {
+      "vina_kcal_mol_le": -7.0,
+      "cnn_pose_ge": 0.75,
+      "mlp_predicted_logS_ge": -4.5,
+      "admet_classifier_probability_lt": 0.45,
+      "qed_ge": 0.35,
+      "brenk_count_le": 1,
+      "pains_count_eq": 0,
+      "ro5_violations_le": 1
+    },
+    "baseline": {
+      "vina_kcal_mol_le": -6.5,
+      "cnn_pose_ge": 0.7,
+      "mlp_predicted_logS_ge": -5.0,
+      "admet_classifier_probability_lt": 0.5,
+      "qed_ge": 0.35,
+      "brenk_count_le": 1,
+      "pains_count_eq": 0,
+      "ro5_violations_le": 1
+    },
+    "relaxed": {
+      "vina_kcal_mol_le": -6.0,
+      "cnn_pose_ge": 0.65,
+      "mlp_predicted_logS_ge": -5.5,
+      "admet_classifier_probability_lt": 0.55,
+      "qed_ge": 0.35,
+      "brenk_count_le": 1,
+      "pains_count_eq": 0,
+      "ro5_violations_le": 1
+    }
+  },
+  "sensitivity_pass_counts": {
+    "strict": 1,
+    "baseline": 2,
+    "relaxed": 3
+  },
+  "rdkit_version": "2026.09.3",
+  "limitations": [
+    "All endpoint values are in-silico predictions, not measured inhibition or toxicology.",
+    "Never sum raw affinity, GNN pIC50, MLP logS, CNN score and heterogeneous ADMET outputs.",
+    "GNN held-out test MAE ~0.84 pIC50; sampled structures are outside the training chemical space.",
+    "MLP ESOL test MAE does not establish BRAF solubility prediction accuracy.",
+    "Potential stereocenters, tautomers/protomers and ligand preparation choices need follow-up.",
+    "The ChEMBL candidate library was generated from initial fixed API offsets and is chemically biased.",
+    "The choice of threshold values is a preliminary visual triage rule, not validated biological cutoffs."
+  ]
+}
