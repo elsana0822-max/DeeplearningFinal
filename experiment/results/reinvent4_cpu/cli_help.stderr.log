@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/bin/reinvent", line 3, in <module>
+    from reinvent.Reinvent import main_script
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/reinvent/Reinvent.py", line 32, in <module>
+    from reinvent import version, runmodes
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/reinvent/runmodes/__init__.py", line 5, in <module>
+    from reinvent.runmodes.samplers.run_sampling import run_sampling
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/reinvent/runmodes/samplers/run_sampling.py", line 16, in <module>
+    from reinvent.runmodes.samplers.reports import (
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/reinvent/runmodes/samplers/reports/__init__.py", line 2, in <module>
+    from .tensorboard import *
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/reinvent/runmodes/samplers/reports/tensorboard.py", line 15, in <module>
+    from reinvent.runmodes.utils.plot import plot_histogram, plot_scatter
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/reinvent/runmodes/utils/plot.py", line 3, in <module>
+    from scipy.stats import gaussian_kde
+ModuleNotFoundError: No module named 'scipy'
