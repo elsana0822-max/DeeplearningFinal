@@ -1,5 +1,8 @@
 # Solar Pro4 최종 보고서 — 사용자가 마지막에 직접 실행할 단계
 
+**최종 pre-Solar 검산 61/61 통과 (2026-12-05):** 새 GitHub Actions checkout에서 원본 모델·원본 도킹 SDF·ID·예측 지표·REINVENT4 공식 RNN prior 및 BRAF train-only TL checkpoint·생성 물질 74/58개 모델 예측·ADMET 생성74개·실제 그림을 검산했으며, `experiment/results/final_submission_precheck/READINESS_STATUS.json`의 `status`는 `READY_FOR_SOLAR_SOURCE_EVIDENCE_NOT_FINAL_SUBMISSION`, `tests=passed=61`. **유일한 현재 경고는 Solar Pro4 최종 보고서 미생성**이다. 다만 이 검산은 새 환경에서 모든 GNINA 후보를 새로 도킹했다는 증거는 아니며, Solar 새 세션 재생 시험도 아직 미실시다. [성공한 실행](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47523414559).
+
+
 ## 2026-12-05 생성형 가산점 및 재학습 검증 최신 상태
 
 기존 "REINVENT 실제 CSV가 있을 때만" 조건은 **다음 파일로 실제 성공 확인되었다**: (1) `experiment/results/reinvent4_cpu/generation_qc_manifest.json`: 공식 사전학습 RNN 샘플 91, 적격 구조74/72 scaffold; (2) `experiment/results/reinvent4_cpu/generated_prediction_manifest.json`, `generated_ADMET_manifest.json`: 생성74개에 원래 GNN/MLP/ADMET-AI 실행·결측0; (3) `experiment/results/reinvent4_tl_cpu/generation_qc_manifest.json`, `prior_and_tl_provenance.json`: 실제 BRAF **293 train / 14 validation / 45 test 제외**, 2-epoch 전이학습 RNN checkpoint, 생성 77 중 유효58/56 scaffold; (4) `experiment/results/reinvent4_tl_cpu/generated_prediction_manifest.json`: 58개 후속 GNN/MLP 예측. **REINVENT 강화학습(RL)과 신규 생성물 GNINA docking은 수행하지 않았다고 명시해야 한다.** 기본 RNN과 TL 모델을 서로 다른 생성 아키텍처 둘로 부풀리지 말 것.
