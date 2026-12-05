@@ -1,5 +1,17 @@
 # DeeplearningFinal | 딥러닝 기말 프로젝트 최신 통합 인수인계서
 
+## 12월 5일 최종 추가 성과 — REINVENT4 BRAF train-only TL 성공
+
+> 인수인계서의 과거 "TL 실행 중/조건부"는 **이후 실제 성공으로 갱신**됨.
+
+- 공식 REINVENT4 v4.8 pretrained RNN PubChem prior 기본 생성 실제 **91 raw → 74 qualified** (72 scaffold); 기존 BRAF 측정/strict469/ChEMBL독립1200 구조 중복 검사.
+- 공식 RNN **BRAF V600E strict train-only 전이학습** 실제 완료: pIC50≥7 기준 train **293**개로 2 epochs, validation **14**개, test **45**개 완전 분리. 실제 저장된 fine-tuned checkpoint `experiment/results/reinvent4_tl_cpu/BRAF_train_adapted_agent.model` SHA256 `76377b3a89c3e5170af99cde7ca2468488fd1eff9826050f67264964f2cf3dad`. 성공한 GitHub Actions `47522862489`.
+- 적응 RNN 실제 생성 **77개 SMILES → RDKit/Ro5/novelty/scaffold 검산 후 58개·56 Murcko scaffold**. `experiment/results/reinvent4_tl_cpu/{generation_qc_manifest.json,generated_qc_candidates.csv}`. 이 58개에 기존 GNN·ESOL MLP를 실제 실행한 `generated_GNN_MLP_predictions.csv`, `generated_prediction_manifest.json`, pIC50 예측 **7.278–9.023** / logS **−6.831–−2.336**. **예측값만** 있으며 새 생성물 실측 IC50·GNINA는 없음.
+- 사전학습 RNN과 BRAF TL RNN은 **같은 모델 계열의 두 실험**이지 별도의 두 아키텍처가 아님. 다만 *비조건부 화학공간 확대*와 *BRAF 데이터 중심 전이학습*을 모두 수행한 실제 추가 실험.
+- 원래 prior 생성 74개의 ADMET-AI v2.0.1 104열 출력(결측0)과 3장 RDKit·Matplotlib 증거 그림도 GitHub 보존 완료. 총 기초 분석의 model family 다양성: RF, GCN GNN, ESOL MLP, ADMET-AI, GNINA CNN, REINVENT4 생성형 RNN (동일한 family의 여러 작업을 중복 개수로 세지 않음).
+- **남은 사용자 필수:** OpenCode+Solar Pro4로 `skill/screening-report/SKILL.md` 읽힌 최종 `report/final.docx` 생성, 11pt/20쪽 이하 확인, 새 clone과 새 Solar 세션에서 다시 생성해 후보 ID·계산 증거 재확인. 참조 `report/SOLAR_PRO4_EXECUTION_GUIDE.md`. 새로운 모든 모델 재훈련/모든 생성물 도킹을 수행했다고 과장 금지.
+
+
 ## 12월 5일 최종 제출 전 보강 업데이트 — REINVENT4 및 재학습
 
 > 이 절은 앞부분에 있는 *당일 이전 시점*의 미진행 설명보다 우선하는 최신 검증 정보다. 단, 전체 연구의 모델 평가 한계·계산 실패 이력은 삭제하지 않는다.
