@@ -1,5 +1,19 @@
 # 모델 활용 다양성 30점 — 실제 사용 모델 및 계산 자원 선택 근거 (2026-12-05)
 
+## 최신 검증 업데이트 — REINVENT4 실제 성공·생성물 후속 추론 (2026-12-05)
+
+> 앞의 조건부 설명을 **최신 실제 성공 상태로 갱신한다**. REINVENT4는 현재 ‘실험 미진행’이 아니다.
+
+- **실제 공식 모델:** `MolecularAI/REINVENT4` **v4.8** RNN pretrained PubChem prior `reinvent_pubchem.prior`, upstream git `80a8d21aefd9c0d3ec806377522effb30cfca12a`, prior SHA256 `fe8cd1678452ad292a8f93e97cb19a85959b729e17113e157180d5e69ae89ef3`. GitHub-hosted **CPU** 사용. [성공한 재현 실행](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47521866258).
+- **실제 생성 출력:** 96개 요청 중 REINVENT4가 **91개 SMILES**를 출력했고, RDKit 유효성·중복·이력 겹침·Ro5·Murcko scaffold 제한 후 **74개 고유 화합물, 72개 scaffold**가 남았다. `experiment/results/reinvent4_cpu/{raw_reinvent4_samples.csv,generated_qc_candidates.csv,generation_qc_manifest.json,prior_provenance.json}`.
+- **진짜 BRAF GNN 및 ESOL MLP 후속 예측:** 생성물 **74개** 전부 체크포인트 기반 추론 성공, 탐색적 pIC50 범위 **7.2845–10.4511**, logS **−6.8941–−1.4107**. [실행 성공](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47522086968), `experiment/results/reinvent4_cpu/generated_GNN_MLP_predictions.csv`.
+- **중요한 해석:** 이것은 **RNN 기반 신규 구조의 비조건부 사전학습 샘플링 + 독립 예측 모델 적용**임. 생성물의 **실측 BRAF V600E 저해 효능, 표적 조건부 RL, GNINA 신규 도킹**을 했다는 뜻이 아니다. 새 구조 SMILES가 기존 BRAF 개발/측정 또는 1,200개 고정 라이브러리와 중복되지 않았다는 검증이지, 문헌·전 세계 화학공간 전체에서 미발견된 신물질이라는 의미도 아님.
+- **모델 활용 계열 다양성 현재:** RF(고전 ML 기준), GCN(GNN), ESOL MLP, ADMET-AI pretrained property predictor, GNINA+CNN, **REINVENT4 RNN generator**. 독립적인 6개 기능/모델 구성요소가 존재하나, GNN·MLP·ADMET/GNINA 산출물을 모델 숫자나 학습 알고리즘 다양성으로 무제한 중복 집계하지 말 것.
+- **재현성 강화:** 별도 GitHub Actions 새 CPU 환경에서 RF·GNN·MLP **재학습 실제 성공** (원본 대비 테스트 MAE 차이 약 0.000191, 0.000169, 0.000000044). [재학습 성공](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47522129116). 또한 source 114 + 78 + **추가 제출 전 50개** 검증 통과 [최신 readiness manifest](../experiment/results/final_submission_precheck/READINESS_STATUS.json).
+- BRAF 학습 분할만 사용하는 REINVENT4 **전이학습**은 별도 실험으로, **성공한 `generation_qc_manifest.json`을 확인했을 때만 TL 추가 성과로 주장**할 것. TL 여부와 관계없이 위 기본 생성 실험은 진짜 실행 성공이다.
+
+
+
 > 교수님의 강의 `W13_기말프로젝트_실습_개선판2.pdf` **29쪽 배점: 모델 활용 다양성 30, 가독성 30, Skill 재현성 20, 추가 점수 20**. 아래는 *현재 실제 사용 증거*에 대한 설명이며 **예상 점수나 30점 만점을 보장하지 않는다**.
 
 ## 1. 실제 실행된 독립 모델 계열과 무엇을 검증했나
