@@ -1,3 +1,7 @@
+> **최종 업데이트 — 2026-12-05 재시도 성공:** 아래 본문 13개 성공/7개 전처리 실패는 **최초 10번 Colab 실행 당시의 역사적 결과**다. 이후 11번 Colab에서 실패 7개의 RDKit MMFF 반복 횟수를 최대 2,000으로 변경해 모두 재준비·GNINA 도킹 성공. 사용자 업로드 `DeeplearningFinal_GNINA_20_RetryPilot.zip` → `DeeplearningFinal_GNINA_20_FinalAfterRetry.zip`을 직접 검산하여 **최종 20개 성공/실패 0개/100개 실제 SDF 자세**를 확인했다. 기존 13개 SDF/로그/65개 점수는 변경되지 않음. [최종 실행 검증](../experiment/results/gnina_candidates_20/validated_retry_2026-12-05.json), [20개 점수 CSV](../experiment/results/gnina_candidates_20/candidate_docking_results_final_after_retry.csv), [100개 자세 점수](../experiment/results/gnina_candidates_20/all_docking_pose_scores_final_after_retry.csv). **최종 신약 후보 선정은 아직 완료되지 않았으며 원본 바이너리 ZIP/SDF는 GitHub에 전체 업로드되지 않았음.**
+
+---
+
 # BRAF V600E — 실제 GNINA 20개 화합물 도킹 결과 (2026-12-05)
 
 > **핵심:** 사용자 제공 `Pilot3`, `Checkpoint5`, `Checkpoint10`, `Checkpoint15`, `Final` ZIP **5개를 실제로 열어서 검증함**. 20개 모두 준비/도킹을 시도했고 **13개 GNINA 도킹 성공, 7개는 RDKit 3D 구조 준비 실패**. 7개는 결합 실패로 해석하지 않는다.
