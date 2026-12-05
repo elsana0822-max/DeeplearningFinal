@@ -3,30 +3,7 @@
   "total_entries": 82,
   "counts": {
     "MISSING_RECOVERABLE": 77,
-    "JSON_SAME_SEMANTICS_DIFFERENT_FORMAT": 3,
-    "IDENTICAL": 2
+    "IDENTICAL": 5
   },
-  "conflicts": [
-    {
-      "origin_zip": "DeeplearningFinal_ESOL_MLP_Result.zip",
-      "path": "experiment/results/solubility_mlp/solubility_mlp_metrics.json",
-      "status": "JSON_SAME_SEMANTICS_DIFFERENT_FORMAT",
-      "expected_sha256": "f565bc72e10bab95c81480950c8cfebcabb9aae5fb39243cce444ab8c12c8a7c",
-      "tracked_sha256": "6930d8ff24f6aa244e5be965ddf18df53a25ada0611a4f795e39478a666060b6"
-    },
-    {
-      "origin_zip": "DeeplearningFinal_RF_Colab_Result.zip",
-      "path": "experiment/results/strict_v600e_rf/rf_baseline_metrics.json",
-      "status": "JSON_SAME_SEMANTICS_DIFFERENT_FORMAT",
-      "expected_sha256": "75a24a6693cb62b00584e82c100036b06aa6aca71e373381938599eef2eceea9",
-      "tracked_sha256": "f93150867cfb066343429842c2395a6e1492496a0cef056726c957a575d72c49"
-    },
-    {
-      "origin_zip": "DeeplearningFinal_Strict_GNN_Result.zip",
-      "path": "experiment/results/gnn_strict_v600e/gnn_metrics.json",
-      "status": "JSON_SAME_SEMANTICS_DIFFERENT_FORMAT",
-      "expected_sha256": "5e0faafff0ee3564488f16eb8f97441403ff4a79554c5317dcf43ba63d1cac2c",
-      "tracked_sha256": "1b5d6e2bf90e1ca3027afa7c0c11932143fdfb0363d92d42dc7d782f2dffdbe7"
-    }
-  ]
+  "conflicts": []
 }

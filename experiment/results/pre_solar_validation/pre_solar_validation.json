@@ -1,0 +1,263 @@
+{
+  "status": "PASS_PRE_SOLAR_SOURCE_INTEGRITY",
+  "date_utc": "2026-12-05T12:36:57.277839+00:00",
+  "purpose": "Project/source reproducibility preflight BEFORE the final Solar Pro4 report; NOT full model retraining or Solar replay",
+  "rdkit_version": "2026.09.3",
+  "tests": 78,
+  "passed": 78,
+  "failures": [],
+  "source_counts": {
+    "model_dev": 469,
+    "independent_screen": 1200,
+    "candidate_docked": 20,
+    "pose_scores": 100,
+    "computational_followup": 2
+  },
+  "scientific_caveats": [
+    "Chemical library is first 3,000 molecules from fixed ChEMBL API offsets, not 2.9 million exhaustive screening",
+    "ChEMBL parent target CHEMBL5145 does not imply every activity was BRAF V600E; strict assay annotation was used",
+    "GNN test MAE 0.84 pIC50, ESOL MLP domain shift and candidate out-of-distribution extrapolation",
+    "ADMET class prediction scores are not measured toxicities or calibrated clinical risk",
+    "GNINA affinity/CNN pose are docking model outputs, not wet-lab inhibition",
+    "Selection flags and thresholds are exploratory, not validated clinical cutoffs",
+    "All screen molecules are historical ChEMBL molecules; new-to-BRAF is not de novo novel chemical entity"
+  ],
+  "expected_next_stage": "Only Solar Pro4 final report authoring and new Solar replay are outside this pre-Solar checklist.",
+  "checks": {
+    "exists:README.md": {
+      "passed": true
+    },
+    "exists:opencode.json": {
+      "passed": true
+    },
+    "exists:skill/screening-report/SKILL.md": {
+      "passed": true
+    },
+    "exists:experiment/results/strict_v600e_rf/strict_v600e_scaffold_split_and_predictions.csv": {
+      "passed": true
+    },
+    "exists:experiment/results/gnn_strict_v600e/model_checkpoint.pt": {
+      "passed": true
+    },
+    "exists:experiment/results/gnn_strict_v600e/predictions.csv": {
+      "passed": true
+    },
+    "exists:experiment/results/solubility_mlp/mlp_checkpoint.pt": {
+      "passed": true
+    },
+    "exists:experiment/results/solubility_mlp/esol_scaffold_split_and_predictions.csv": {
+      "passed": true
+    },
+    "exists:experiment/results/admet_ai/braf469_mlp_plus_admet_predictions.csv": {
+      "passed": true
+    },
+    "exists:experiment/results/gnina_redocking/5i4_bound_B_801.sdf": {
+      "passed": true
+    },
+    "exists:experiment/results/gnina_redocking/5i4_redocked.sdf": {
+      "passed": true
+    },
+    "exists:experiment/screening/independent_chembl/candidate_library.csv": {
+      "passed": true
+    },
+    "exists:experiment/screening/independent_chembl/predictions/candidate_GNN_MLP_predictions.csv": {
+      "passed": true
+    },
+    "exists:experiment/screening/independent_chembl/predictions/admet_ai/independent_1200_with_activity_solubility_ADMET.csv": {
+      "passed": true
+    },
+    "exists:experiment/screening/independent_chembl/gnina_pilot/docking_pilot_20_compounds.csv": {
+      "passed": true
+    },
+    "exists:experiment/screening/independent_chembl/gnina_pilot/pilot_20_complete_multimodel_after_retry.csv": {
+      "passed": true
+    },
+    "exists:experiment/screening/independent_chembl/gnina_pilot/final_selection/balanced_followup_shortlist.csv": {
+      "passed": true
+    },
+    "exists:experiment/screening/independent_chembl/gnina_pilot/final_selection/shortlist_manifest.json": {
+      "passed": true
+    },
+    "exists:experiment/results/gnina_candidates_20/candidate_docking_results_final_after_retry.csv": {
+      "passed": true
+    },
+    "exists:experiment/results/gnina_candidates_20/all_docking_pose_scores_final_after_retry.csv": {
+      "passed": true
+    },
+    "exists:experiment/original_run_zips/DeeplearningFinal_GNINA_20_Final.zip": {
+      "passed": true
+    },
+    "exists:experiment/original_run_zips/DeeplearningFinal_GNINA_20_FinalAfterRetry.zip": {
+      "passed": true
+    },
+    "exists:docs/FINAL_COMPUTATIONAL_SHORTLIST_2026-12-05.md": {
+      "passed": true
+    },
+    "exists:docs/PROJECT_HANDOFF_2026-12-05.md": {
+      "passed": true
+    },
+    "opencode_skill_search_path": {
+      "passed": true
+    },
+    "skill_yaml_front_matter": {
+      "passed": true
+    },
+    "skill_has_preflight_and_stop": {
+      "passed": true
+    },
+    "three_required_folders": {
+      "passed": true
+    },
+    "report_is_yet_to_be_written": {
+      "passed": true,
+      "detail": "expected before Solar Pro4 stage"
+    },
+    "strict_469": {
+      "passed": true
+    },
+    "scaffold_disjoint_split": {
+      "passed": true
+    },
+    "library_unique_1200": {
+      "passed": true
+    },
+    "library_scaffolds_912": {
+      "passed": true
+    },
+    "library_inference_same_ID_set": {
+      "passed": true
+    },
+    "library_source_manifest_3000": {
+      "passed": true
+    },
+    "library_source_hash": {
+      "passed": true
+    },
+    "training_canonical_smiles_not_reused": {
+      "passed": true
+    },
+    "historical_BRAF_ID_exclusion": {
+      "passed": true
+    },
+    "historical_BRAF_smiles_exclusion": {
+      "passed": true
+    },
+    "screening_scaffold_max_2": {
+      "passed": true
+    },
+    "all_RDKIT_valid_1200": {
+      "passed": true
+    },
+    "all_Ro5_violations_le1": {
+      "passed": true
+    },
+    "stored_Ro5_matches_recalculation": {
+      "passed": true
+    },
+    "scaffold_has_ring_for_all": {
+      "passed": true
+    },
+    "pilot_20_unique_and_20_scaffolds": {
+      "passed": true
+    },
+    "pilot_part_of_1200": {
+      "passed": true
+    },
+    "final_docking_IDs_exactly_pilot": {
+      "passed": true
+    },
+    "joint_scorecard_IDs_exactly_pilot": {
+      "passed": true
+    },
+    "scorecard_SMILES_exact_join": {
+      "passed": true
+    },
+    "100_scored_poses_5_per_ID": {
+      "passed": true
+    },
+    "all_pose_index_1_to_5": {
+      "passed": true
+    },
+    "all_candidate_scores_finite": {
+      "passed": true
+    },
+    "all_candidate_pose_scores_0_1": {
+      "passed": true
+    },
+    "jointGNINA20_energy_matches": {
+      "passed": true
+    },
+    "jointGNINA20_pose_matches": {
+      "passed": true
+    },
+    "actual_shortlist_two": {
+      "passed": true
+    },
+    "shortlist_manifest_matches_20": {
+      "passed": true
+    },
+    "shortlist_input_hash:experiment/screening/independent_chembl/gnina_pilot/pilot_20_complete_multimodel_after_retry.csv": {
+      "passed": true
+    },
+    "shortlist_input_hash:experiment/results/gnina_candidates_20/candidate_docking_results_final_after_retry.csv": {
+      "passed": true
+    },
+    "shortlist_input_hash:experiment/results/gnina_candidates_20/all_docking_pose_scores_final_after_retry.csv": {
+      "passed": true
+    },
+    "GNINA_original_first_run_zip_sha": {
+      "passed": true
+    },
+    "GNINA_final_after_retry_zip_sha": {
+      "passed": true
+    },
+    "first_run_ZIP_crc": {
+      "passed": true
+    },
+    "final_run_ZIP_crc": {
+      "passed": true
+    },
+    "final_zip_manifest_all_20": {
+      "passed": true
+    },
+    "original_ZIP_summary_matches_GitHub": {
+      "passed": true
+    },
+    "original_ZIP_100_pose_table_matches_GitHub": {
+      "passed": true
+    },
+    "initial_13_success_7_failed_recorded": {
+      "passed": true
+    },
+    "retry_7_previous_failures_become_successes": {
+      "passed": true
+    },
+    "all_20_molecules_5_SDF_poses": {
+      "passed": true
+    },
+    "all_100_SDF_scores_match_tables": {
+      "passed": true
+    },
+    "original_13_SDF_logs_byte_identical": {
+      "passed": true
+    },
+    "all_7_MMFF2000_converged": {
+      "passed": true
+    },
+    "figure_exists_and_nonempty:experiment/figures/chembl_strict_filter_funnel.png": {
+      "passed": true
+    },
+    "figure_exists_and_nonempty:experiment/figures/rf_vs_gnn_pIC50_mae.png": {
+      "passed": true
+    },
+    "figure_exists_and_nonempty:experiment/figures/gnina_redocking_pose_rmsd.png": {
+      "passed": true
+    },
+    "figure_exists_and_nonempty:experiment/screening/independent_chembl/gnina_pilot/final_selection/20_compound_evidence_matrix.png": {
+      "passed": true
+    },
+    "figure_exists_and_nonempty:experiment/screening/independent_chembl/gnina_pilot/final_selection/priority_2D_structures.png": {
+      "passed": true
+    }
+  }
+}
