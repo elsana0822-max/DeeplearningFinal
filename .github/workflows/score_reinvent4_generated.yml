@@ -1,0 +1,64 @@
+name: Score genuine REINVENT4 generated compounds with archived BRAF GNN MLP
+
+on:
+  push:
+    paths:
+      - '.github/workflows/score_reinvent4_generated.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  score_genuine_generated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU-only molecular graph inference dependencies
+        run: |
+          python -m pip install --disable-pip-version-check 'numpy>=1.26,<3' 'pandas>=2,<3' 'scikit-learn>=1.4,<2' 'matplotlib>=3.8,<4' 'rdkit>=2024.09' 'torch' 'torch-geometric'
+      - name: Restore archived original user-trained GNN and MLP checkpoints
+        run: python scripts/restore_and_verify.py
+      - name: Predict GNN activity and ESOL MLP solubility on actual REINVENT4 SMILES (in silico only)
+        id: scoring
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          python src/score_reinvent4_generated.py --root . 2>&1 | tee /tmp/score_reinvent4.log
+      - name: Record failure without inventing predictions
+        if: steps.scoring.outcome != 'success'
+        run: |
+          python - <<'PY'
+          import datetime,json
+          from pathlib import Path
+          out=Path('experiment/results/reinvent4_cpu');out.mkdir(parents=True,exist_ok=True)
+          log=Path('/tmp/score_reinvent4.log')
+          (out/'PREDICTION_FAILURE.json').write_text(json.dumps({'status':'NO_REINVENT4_GENERATED_PREDICTION_CLAIM','time':datetime.datetime.now(datetime.timezone.utc).isoformat(),'error_log_tail':log.read_text(errors='replace')[-6000:] if log.exists() else ''},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: REINVENT4-GNN-MLP-predictions-${{ github.run_id }}
+          path: experiment/results/reinvent4_cpu/
+          retention-days: 30
+      - name: Commit actual generated-molecule predictions or failure evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiment/results/reinvent4_cpu/
+          if ! git diff --cached --quiet; then
+            git commit -m 'Record actual REINVENT4 generated molecule GNN MLP predictions or failure'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Fail if actual SMILES could not be scored
+        if: steps.scoring.outcome != 'success'
+        run: exit 1
