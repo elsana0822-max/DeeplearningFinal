@@ -1,3 +1,19 @@
+## 2026-12-05 실제 GNINA 20개 후보 도킹 결과 및 7개 재시도 안내
+
+사용자가 10번 Colab에서 직접 실행한 `Pilot3`, `Checkpoint5`, `Checkpoint10`, `Checkpoint15`, `Final` ZIP 5개가 검산되었어. **20개 모두 시도했고, 13개에서 GNINA 점수/5 poses씩 총 65개 SDF가 생성됐어.** 7개는 RDKit 3D 최적화 300회 미수렴으로 GNINA에 입력되지 못함. [검산 결과 전체](../docs/GNINA_20_RESULTS_2026-12-05.md).
+
+**[11. 실패 7개만 재도킹하기 — Colab](https://colab.research.google.com/github/elsana0822-max/DeeplearningFinal/blob/main/colab/11_retry_7_gnina_ligand_preparation.ipynb)**
+
+1. Colab **호스팅 GPU** 런타임 연결.
+2. 위에서부터 실행하고 업로드 화면이 나오면 이미 저장한 **`DeeplearningFinal_GNINA_20_Final.zip`** 파일 하나만 업로드.
+3. 처음 3개 재시도 체크포인트가 자동 다운로드되고, 이어서 나머지 4개 재시도 후 **`DeeplearningFinal_GNINA_20_FinalAfterRetry.zip`**을 다운로드.
+4. **재시도 결과 ZIP을 본 대화에 보내기.** 결과 검산 후 통합 GNN·MLP·ADMET·GNINA 비교를 진행.
+5. 실패가 남아 있으면 오류를 그대로 기록하고, 누락된 도킹 점수를 임의로 생성하지 않음.
+
+이전 성공 13개는 재도킹하지 않고 기존 SDF/점수를 보존함. RDKit에서 실패 7개는 MAXITER 2,000 재준비 시험에서 모두 수렴했으나, **GNINA 성공은 새 Colab 결과를 받아야만 확정**할 수 있음.
+
+---
+
 ## 2026-12-04 이후: GNINA 20개 독립 화합물 후보 도킹 (실행 대기)
 
 **[10번 Colab — GNINA 20개 후보 실제 도킹](https://colab.research.google.com/github/elsana0822-max/DeeplearningFinal/blob/main/colab/10_gnina_20_candidate_docking.ipynb)**
