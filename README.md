@@ -1,3 +1,13 @@
+## Latest CPU-only multimodel candidate comparison (2026-12-05)
+
+**Actual prospective 20-compound GNINA docking finished 20/20 (100 scored poses)**. A separate **CPU-only decision-audit** of 20 ID/SMILES-aligned **GNN pIC50, ESOL MLP predicted logS, ADMET-AI endpoints, GNINA empirical affinity, and CNN pose** was run successfully via [GitHub Actions](https://github.com/elsana0822-max/DeeplearningFinal/actions/workflows/compute_final_shortlist.yml). It uses **seven transparent but uncalibrated exploratory evidence flags**, not an invalid addition of heterogeneous raw scores.
+
+**Two provisional computational follow-up priorities**: [CHEMBL7312](experiment/screening/independent_chembl/gnina_pilot/final_selection/balanced_followup_shortlist.csv) (better predicted solubility/QED and several safety-model signals) and **CHEMBL266979** (stronger GNINA affinity/CNN pose, better geometry contact overlap with native 5I4 pocket). Stricter threshold sensitivity retains only CHEMBL266979; the main criteria retain two; relaxed criteria retain three. **No experimentally validated BRAF inhibition or safety**. The independent library covered fixed first 3,000 ChEMBL API molecules, not the full chemical universe. See [detailed candidate-selection report](docs/FINAL_COMPUTATIONAL_SHORTLIST_2026-12-05.md) and [actual generated figures/results](experiment/screening/independent_chembl/gnina_pilot/final_selection/).
+
+Remaining: human scientific review/structural ambiguity checks, full FinalAfterRetry ZIP/SDF source deposition, optional REINVENT expansion, **Solar Pro4** final report generation (11pt, ≤20 pages), and fresh-clone reproduction check. **No Docker/GPU required for the shortlist analysis.**
+
+---
+
 ## Verified GNINA full-candidate retry (2026-12-05)
 
 After the initial 20-compound GNINA experiment succeeded for 13 molecules and failed during **RDKit 3D ligand preparation** for seven, the student executed [Colab 11](colab/11_retry_7_gnina_ligand_preparation.ipynb) with a **2,000-iteration MMFF** retry for those seven. The actual user-uploaded `RetryPilot` and `FinalAfterRetry` ZIPs were independently inspected.
