@@ -47,7 +47,7 @@ def run():
     from sklearn.metrics import mean_absolute_error
     test_ref=df.loc[df.split=='test']
     test_rf=newrf.loc[newrf.split=='test']
-    observed_rf=metrics(test_rf.pIC50.to_numpy(),test_rf.rf_prediction_pIC50.to_numpy())
+    observed_rf=metrics(test_ref.pIC50.to_numpy(),test_ref.rf_prediction_pIC50.to_numpy())
     rereun_rf=metrics(test_ref.pIC50.to_numpy(),aligned.loc[test_ref.smiles,'rf_prediction_pIC50'].to_numpy())
     # GCN graph-building and 50-epoch model training from original notebook source (exact cells).
     import torch_geometric
