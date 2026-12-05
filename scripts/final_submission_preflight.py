@@ -73,6 +73,19 @@ def run():
     verify('REINVENT4-generated-original-IDs',len(truegen)==reinvent['filtered_candidates'] and truegen.generated_id.is_unique and truegen.canonical_smiles.is_unique)
     gp=load('experiment/results/reinvent4_cpu/generated_prediction_manifest.json')
     verify('REINVENT4-GNN-MLP-inferred',gp['status']=='REAL_REINVENT4_GENERATED_GNN_MLP_EXPLORATORY_INFERENCE' and gp['molecules']==len(truegen))
+    admet_gen=load('experiment/results/reinvent4_cpu/generated_ADMET_manifest.json')
+    verify('REINVENT4-generated-real-ADMET-74',admet_gen['status']=='REAL_REINVENT4_74_GENERATED_GNN_MLP_ADMET_INFERENCE'
+        and admet_gen['molecules']==len(truegen) and admet_gen['admet_columns']==104 and admet_gen['missing_total']==0)
+    admet_csv=ROOT/'experiment/results/reinvent4_cpu/generated_GNN_MLP_ADMET_predictions.csv'
+    admet_df=pd.read_csv(admet_csv)
+    verify('REINVENT4-generated-ADMET-ID-SMILES-and-hash',
+        len(admet_df)==len(truegen) and admet_df.generated_id.tolist()==truegen.generated_id.tolist()
+        and admet_df.canonical_smiles.tolist()==truegen.canonical_smiles.tolist()
+        and sha(admet_csv)==admet_gen['output_SHA256'])
+    figures=ROOT/'experiment/results/reinvent4_cpu/figures'
+    for name in ('reinvent4_real_sampling_counts.png','reinvent4_generated_activity_solubility.png',
+                 'reinvent4_eight_diverse_generated_2D.png','REINVENT_FIGURE_PROVENANCE.csv'):
+        verify('real-REINVENT4-figure-'+name,(figures/name).is_file() and (figures/name).stat().st_size>100)
     tl_file=ROOT/'experiment/results/reinvent4_tl_cpu/generation_qc_manifest.json'
     if tl_file.exists():
         tl=load('experiment/results/reinvent4_tl_cpu/generation_qc_manifest.json')
