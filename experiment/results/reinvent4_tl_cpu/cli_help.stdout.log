@@ -1,0 +1,39 @@
+usage: reinvent [-h] [-f FORMAT] [-d DEV] [-l FILE] [--log-level LEVEL] [-s N]
+                [--dotenv-filename FILE]
+                [--enable-rdkit-log-levels LEVEL [LEVEL ...]] [-V]
+                [FILE]
+
+REINVENT: a molecular design tool for de novo design, scaffold hopping,
+R-group replacement, linker design, molecule optimization, and others
+
+positional arguments:
+  FILE                  Input configuration file with runtime parameters
+                        (default: None)
+
+options:
+  -h, --help            show this help message and exit
+  -f FORMAT, --config-format FORMAT
+                        File format of the configuration file: toml, json,
+                        yaml. This can be used to force a specific format. By
+                        default the format is derived from the file extension.
+                        (default: toml)
+  -d DEV, --device DEV  Device to run on: cuda, cpu. Overwrites setting in the
+                        configuration file. (default: None)
+  -l FILE, --log-filename FILE
+                        File for logging information, otherwise writes to
+                        stderr. (default: None)
+  --log-level LEVEL     Enable this and 'higher' log levels: critical, fatal,
+                        error, warn, warning, info, debug, notset, verbose.
+                        (default: info)
+  -s N, --seed N        Sets the random seeds for reproducibility (default:
+                        None)
+  --dotenv-filename FILE
+                        Dotenv file with environment setup needed for some
+                        scoring components. By default the one from the
+                        installation directory will be loaded. (default: None)
+  --enable-rdkit-log-levels LEVEL [LEVEL ...]
+                        Enable specific RDKit log levels: all, error, warning,
+                        info, debug. (default: None)
+  -V, --version         show program's version number and exit
+
+REINVENT 4.8.24 (C) AstraZeneca 2017, 2023 using PyTorch 2.12.0+cpu

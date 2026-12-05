@@ -1,0 +1,13 @@
+12:58:55 <INFO> Started REINVENT 4.8.24 (C) AstraZeneca 2017, 2023 on 2026-12-05
+12:58:55 <INFO> Command line: /opt/hostedtoolcache/Python/3.11.18/x64/bin/reinvent /home/runner/work/_temp/reinvent4_braf_tl/transfer_learning.toml -l /home/runner/work/DeeplearningFinal/DeeplearningFinal/experiment/results/reinvent4_tl_cpu/transfer_learning.log -s 42
+12:58:55 <INFO> Reading run configuration from /home/runner/work/_temp/reinvent4_braf_tl/transfer_learning.toml using format toml
+12:58:55 <INFO> User runner on host runnervm5g69j
+12:58:55 <INFO> Python version 3.11.18
+12:58:55 <INFO> PyTorch version 2.12.0+cpu git 7661cd9c6b841b62b7f411aa52ec51f05457263b
+12:58:55 <INFO> PyTorch compiled with None
+12:58:55 <INFO> RDKit version 2026.09.3
+12:58:55 <INFO> Platform Linux-7.0.0-1020-azure-x86_64-with-glibc2.43
+12:58:55 <INFO> Using CPU 
+12:58:55 <INFO> Set seed for all random generators to 42
+12:58:55 <INFO> Writing TensorBoard summary to /home/runner/work/_temp/reinvent4_braf_tl/tensorboard_tl
+12:58:55 <INFO> Starting Transfer Learning

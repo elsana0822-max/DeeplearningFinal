@@ -1,0 +1,14 @@
+run_type = "transfer_learning"
+device = "cpu"
+tb_logdir = "/home/runner/work/_temp/reinvent4_braf_tl/tensorboard_tl"
+[parameters]
+input_model_file = "/home/runner/work/_temp/reinvent4_braf_tl/reinvent_pubchem.prior"
+smiles_file = "/home/runner/work/DeeplearningFinal/DeeplearningFinal/experiment/results/reinvent4_tl_cpu/tl_train_BRAF_V600E_pIC50_ge7.smi"
+validation_smiles_file = "/home/runner/work/DeeplearningFinal/DeeplearningFinal/experiment/results/reinvent4_tl_cpu/tl_validation_BRAF_V600E_pIC50_ge7.smi"
+output_model_file = "/home/runner/work/DeeplearningFinal/DeeplearningFinal/experiment/results/reinvent4_tl_cpu/BRAF_train_adapted_agent.model"
+num_epochs = 2
+save_every_n_epochs = 2
+batch_size = 32
+num_refs = 0
+sample_batch_size = 20
+tb_isim = false

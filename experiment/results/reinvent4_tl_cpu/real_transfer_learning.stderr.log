@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/bin/reinvent", line 6, in <module>
+    sys.exit(main_script())
+             ^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/reinvent/Reinvent.py", line 170, in main_script
+    main(args)
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/reinvent/Reinvent.py", line 149, in main
+    runner(
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/reinvent/runmodes/TL/run_transfer_learning.py", line 43, in run_transfer_learning
+    config = TLConfig(**input_config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pydantic/main.py", line 280, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for TLConfig
+parameters.sample_batch_size
+  Input should be greater than or equal to 100 [type=greater_than_equal, input_value=20, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/greater_than_equal

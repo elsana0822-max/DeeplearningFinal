@@ -1,0 +1,97 @@
+Cloning into '/home/runner/work/_temp/reinvent4_braf_tl/REINVENT4'...
+warning: refs/tags/v4.8 a8afcd24a603f5561995cbc20402747e4dd00266 is not a commit!
+Note: switching to '80a8d21aefd9c0d3ec806377522effb30cfca12a'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+Updating files:  25% (823/3289)
+Updating files:  26% (856/3289)
+Updating files:  27% (889/3289)
+Updating files:  28% (921/3289)
+Updating files:  29% (954/3289)
+Updating files:  30% (987/3289)
+Updating files:  31% (1020/3289)
+Updating files:  32% (1053/3289)
+Updating files:  33% (1086/3289)
+Updating files:  34% (1119/3289)
+Updating files:  35% (1152/3289)
+Updating files:  36% (1185/3289)
+Updating files:  37% (1217/3289)
+Updating files:  38% (1250/3289)
+Updating files:  39% (1283/3289)
+Updating files:  40% (1316/3289)
+Updating files:  41% (1349/3289)
+Updating files:  42% (1382/3289)
+Updating files:  43% (1415/3289)
+Updating files:  44% (1448/3289)
+Updating files:  45% (1481/3289)
+Updating files:  46% (1513/3289)
+Updating files:  47% (1546/3289)
+Updating files:  48% (1579/3289)
+Updating files:  49% (1612/3289)
+Updating files:  50% (1645/3289)
+Updating files:  51% (1678/3289)
+Updating files:  52% (1711/3289)
+Updating files:  53% (1744/3289)
+Updating files:  54% (1777/3289)
+Updating files:  55% (1809/3289)
+Updating files:  56% (1842/3289)
+Updating files:  57% (1875/3289)
+Updating files:  58% (1908/3289)
+Updating files:  59% (1941/3289)
+Updating files:  60% (1974/3289)
+Updating files:  61% (2007/3289)
+Updating files:  62% (2040/3289)
+Updating files:  63% (2073/3289)
+Updating files:  64% (2105/3289)
+Updating files:  65% (2138/3289)
+Updating files:  65% (2162/3289)
+Updating files:  66% (2171/3289)
+Updating files:  67% (2204/3289)
+Updating files:  68% (2237/3289)
+Updating files:  69% (2270/3289)
+Updating files:  70% (2303/3289)
+Updating files:  71% (2336/3289)
+Updating files:  72% (2369/3289)
+Updating files:  73% (2401/3289)
+Updating files:  74% (2434/3289)
+Updating files:  75% (2467/3289)
+Updating files:  76% (2500/3289)
+Updating files:  77% (2533/3289)
+Updating files:  78% (2566/3289)
+Updating files:  79% (2599/3289)
+Updating files:  80% (2632/3289)
+Updating files:  81% (2665/3289)
+Updating files:  82% (2697/3289)
+Updating files:  83% (2730/3289)
+Updating files:  84% (2763/3289)
+Updating files:  85% (2796/3289)
+Updating files:  86% (2829/3289)
+Updating files:  87% (2862/3289)
+Updating files:  88% (2895/3289)
+Updating files:  89% (2928/3289)
+Updating files:  90% (2961/3289)
+Updating files:  91% (2993/3289)
+Updating files:  92% (3026/3289)
+Updating files:  93% (3059/3289)
+Updating files:  94% (3092/3289)
+Updating files:  95% (3125/3289)
+Updating files:  96% (3158/3289)
+Updating files:  97% (3191/3289)
+Updating files:  98% (3224/3289)
+Updating files:  99% (3257/3289)
+Updating files: 100% (3289/3289)
+Updating files: 100% (3289/3289), done.
