@@ -1,6 +1,6 @@
 {
   "status": "PASS_PRE_SOLAR_SOURCE_INTEGRITY",
-  "date_utc": "2026-12-05T14:27:05.968833+00:00",
+  "date_utc": "2026-12-05T14:29:20.325568+00:00",
   "purpose": "Project/source reproducibility preflight BEFORE the final Solar Pro4 report; NOT full model retraining or Solar replay",
   "rdkit_version": "2026.09.3",
   "tests": 78,

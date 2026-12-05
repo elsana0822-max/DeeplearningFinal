@@ -1,7 +1,7 @@
 {
   "status": "READY_FOR_SOLAR_SOURCE_EVIDENCE_NOT_FINAL_SUBMISSION",
-  "tests": 61,
-  "passed": 61,
+  "tests": 71,
+  "passed": 71,
   "warnings": [
     "Solar Pro4 final report NOT GENERATED: this is a PRE-SOLAR readiness audit, not final submission."
   ],
@@ -66,7 +66,17 @@
     "REINVENT4-TL-no-test-training": "PASS",
     "REINVENT4-TL-real-agent-checkpoint-sha256": "PASS",
     "REINVENT4-TL-real-58-unique-structure-generation": "PASS",
-    "REINVENT4-TL-58-real-GNN-MLP-inference": "PASS"
+    "REINVENT4-TL-58-real-GNN-MLP-inference": "PASS",
+    "first-3000-NOT-random-API-6x500": "PASS",
+    "ChEMBL-first-3000-2541-Ro5-to-1200-912": "PASS",
+    "report-methodology-explains-nonrandom-first-3000": "PASS",
+    "REINVENT4-authentic-two-lead-Mol2Mol-20": "PASS",
+    "REINVENT4-Mol2Mol-exact-seeds-and-origin-counts": "PASS",
+    "REINVENT4-Mol2Mol-20-analogs-and-14-scaffolds": "PASS",
+    "REINVENT4-Mol2Mol-source-checksum": "PASS",
+    "REINVENT4-Mol2Mol-20-original-GNN-MLP-predicted": "PASS",
+    "REINVENT4-Mol2Mol-comparison-figures-from-real-data": "PASS",
+    "REINVENT4-Mol2Mol-20-ADMET-real-inference": "PASS"
   },
   "scientific_limitations": [
     "No experimental proof of BRAF inhibition/ADMET safety",
