@@ -35,3 +35,15 @@
 > ChEMBL 기반 virtual screening으로 우선 검토한 CHEMBL7312와 CHEMBL266979의 canonical SMILES를 직접 입력으로 사용하여, REINVENT4 Mol2Mol 사전학습 모델에서 유사체를 생성함으로써 **선정 구조 중심의 추가 화학 공간을 탐색**하였다. 공식 모델 가중치의 해시를 확인하고 각 화합물당 48개의 출력을 요청한 결과 총 80개의 구조가 생성되었다. 단일 유효 구조, 기존 학습·스크리닝·생성 화합물과의 중복 배제, Lipinski Ro5, 원래 구조와의 Morgan 유사도(0.35 이상), scaffold당 최대 2개 조건을 적용하여 **CHEMBL7312 유래 13개와 CHEMBL266979 유래 7개**, 총 **20개 고유 유사체(14개 scaffold)**를 확보하였다. 이는 일반 분자 생성 74개 및 BRAF 화합물 기반 전이학습 생성 58개와 별도의 *최종 선별 후보 출발형 구조 확장 실험*이다. 유사체의 BRAF 억제 활성이나 실제 생체 안전성은 측정되지 않았으므로, 생성 성공과 약효 검증을 구분한다.
 
 **GitHub 재현 경로:** `src/reinvent4_mol2mol_lead_cpu.py`; `.github/workflows/reinvent4_mol2mol_two_leads.yml`; `experiment/results/reinvent4_lead_mol2mol/{seed_final_two_screening_leads.smi,raw_mol2mol_lead_analogues.csv,lead_seeded_analogue_candidates.csv,mol2mol_generation_manifest.json,actual_mol2mol_sampling.toml}`. 성공 실행: https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47528908018
+
+## 2026-12-05 추가 후속 예측 완료 — 20개 유사체의 GNN·MLP·ADMET
+
+**생성된 20개 화합물 전체에 실제 후속 모델 추론까지 완료했다.**
+
+- `experiment/results/reinvent4_lead_mol2mol/generated_GNN_MLP_predictions.csv` 및 `generated_prediction_manifest.json`: 실제 저장된 BRAF GCN/GNN과 ESOL MLP checkpoint로 **20개 모두 예측**, GNN pIC50 **9.139–10.350**, MLP logS **−5.194~−1.971**. 신규 측정값 아님.
+- `experiment/results/reinvent4_lead_mol2mol/generated_GNN_MLP_ADMET_predictions.csv` 및 `generated_ADMET_manifest.json`: **ADMET-AI v2.0.1, 20개×104 출력 속성, 결측 0** 실제 추론 성공. 104개 모델을 사용한 것이 아니다.
+- `report_figures/mol2mol_20_vs_own_seed_predicted_deltas.csv` 및 `comparison_manifest.json`: 각 생성물에 실제 원본 seed `CHEMBL7312` 또는 `CHEMBL266979`의 예측값을 ID로 연결. **자신의 seed보다 GNN 예측 pIC50가 높은 9개**, MLP 예측 logS가 높은 **6개**, **두 지표 모두 예측값이 높은 4개**. 이 4개의 pIC50 예측차는 **0.032~0.096** 수준으로 기존 GNN test MAE **약 0.84**보다 훨씬 작으므로 실제 약효 개선의 과학적 증거로 해석할 수 없음.
+- `report_figures/`의 생성물 2D 구조 그림·Tanimoto 유사도–예측 차이 그래프·두 seed와 GNN–logS 비교 그래프도 실제 데이터 SHA에 근거해 작성. **신규 유사체의 GNINA 도킹은 수행하지 않았다.**
+
+**보고서 표현:** “선별 구조를 직접 입력한 REINVENT Mol2Mol 조건부 생성으로 20개의 프로젝트 내부 신규 유사체를 확보하고, 기존 활성·용해도·ADMET 모델로 탐색적 예측을 비교하였다. 일부 유사체의 예측값은 출발 구조보다 높았지만, 차이는 모델 일반화 오차 및 화학공간 외삽을 고려할 때 실제 활성이 개선됐다는 증거가 아니며, 후속 도킹·실험 검증을 수행하지 않았다.”
+
