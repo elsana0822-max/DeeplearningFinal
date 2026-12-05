@@ -73,3 +73,5 @@ jobs:
 # Rerun after actual REINVENT4 pretrained sampling + BRAF TL 77/58, 74 ADMET and 58 GNN/MLP evidence.
 
 # Run final audit including ChEMBL first-3000 nonrandom sampling and verified Mol2Mol 20x104 ADMET.
+
+# Rerun with restored valid Skill YAML frontmatter, nonrandom ChEMBL source and successful lead-seeded Mol2Mol ADMET.
