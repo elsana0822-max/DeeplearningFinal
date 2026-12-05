@@ -90,6 +90,20 @@ def run():
     if tl_file.exists():
         tl=load('experiment/results/reinvent4_tl_cpu/generation_qc_manifest.json')
         verify('real-BRAF-train-only-REINVENT4-TL',tl['status']=='REAL_REINVENT4_BRAF_TL_SAMPLING_AND_RDKit_QC')
+        details=tl['transfer_learning_details']
+        verify('REINVENT4-TL-no-test-training',details['no_test_smiles_used_in_training'] is True
+            and details['train_molecule_count']==293 and details['validation_molecule_count']==14
+            and details['holdout_test_count_excluded']==45 and details['epoch_count']==2)
+        agent=ROOT/'experiment/results/reinvent4_tl_cpu/BRAF_train_adapted_agent.model'
+        verify('REINVENT4-TL-real-agent-checkpoint-sha256',agent.is_file() and sha(agent)==tl['adapted_agent_sha256'])
+        generated_tl=pd.read_csv(ROOT/'experiment/results/reinvent4_tl_cpu/generated_qc_candidates.csv')
+        verify('REINVENT4-TL-real-58-unique-structure-generation',
+               tl['raw_samples']==77 and tl['filtered_candidates']==58 and tl['scaffolds']==56
+               and len(generated_tl)==58 and generated_tl.generated_id.is_unique and generated_tl.canonical_smiles.is_unique)
+        tl_pred=load('experiment/results/reinvent4_tl_cpu/generated_prediction_manifest.json')
+        verify('REINVENT4-TL-58-real-GNN-MLP-inference',
+               tl_pred['status']=='REAL_REINVENT4_BRAF_TL_GENERATED_GNN_MLP_EXPLORATORY_INFERENCE'
+               and tl_pred['molecules']==58)
     else:
         warnings.append('Optional REINVENT4 transfer learning still unverified; do not claim TL completion.')
     report=ROOT/'report/final.docx'
