@@ -1,3 +1,13 @@
+## Verified GNINA full-candidate retry (2026-12-05)
+
+After the initial 20-compound GNINA experiment succeeded for 13 molecules and failed during **RDKit 3D ligand preparation** for seven, the student executed [Colab 11](colab/11_retry_7_gnina_ligand_preparation.ipynb) with a **2,000-iteration MMFF** retry for those seven. The actual user-uploaded `RetryPilot` and `FinalAfterRetry` ZIPs were independently inspected.
+
+**Final result: 20/20 successful GNINA candidate dockings, 0 failures, 100 scored 3D poses (5 per molecule).** The 13 original successful rows, SDFs, logs, and 65 pose scores were preserved unchanged; the seven newly scored candidates all converged at MMFF maxIters=2,000. Full run and checksums: [verified GNINA retry manifest](experiment/results/gnina_candidates_20/validated_retry_2026-12-05.json). [All 20 actual GNINA scores](experiment/results/gnina_candidates_20/candidate_docking_results_final_after_retry.csv) and [GNN/MLP/ADMET + GNINA ID-matched table](experiment/screening/independent_chembl/gnina_pilot/pilot_20_complete_multimodel_after_retry.csv) are now in GitHub. The original results ZIP/SDF binary artifacts still need full repository deposition for complete independent replay.
+
+**Next steps:** scientifically defensible multi-model shortlist and structure analysis, optional REINVENT, reproducibility dry run, then Solar Pro4 final report (11pt, 20 pages max). GNINA scores are computational predictions, not measured drug effectiveness.
+
+---
+
 ## Latest verified GNINA candidate result (2026-12-05)
 
 **Actual 20-compound prospective docking pilot:** GNINA v1.3.3 was executed on all 20 previously selected independent BRAF candidate structures. **13 successful compounds / 65 scored poses**, **7 ligand preparation failures** at RDKit MMFF/UFF max 300 iterations (these 7 never reached GNINA). The five Colab ZIP checkpoints were reopened and reconciled. The 20-row result table, 65-pose score table, and verified GNN/MLP/ADMET + docking scorecard are archived in GitHub. Full binary SDF and all checkpoint ZIPs are still retained separately in the user-provided files, not yet fully deposited in this repository.
