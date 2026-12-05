@@ -1,5 +1,17 @@
 # DeeplearningFinal | 딥러닝 기말 프로젝트 최신 통합 인수인계서
 
+### 2026-12-05 추가 검증 완료 — ZIP 원본·98개 SDF/로그·신선한 체크아웃
+
+기존 이 문서의 초판에서는 GNINA 원본 ZIP·SDF GitHub 보존과 새 환경 검사가 **미완료**였으나, 같은 날 다음 작업이 실제로 완료되어 아래 표 및 P0 항목을 갱신함.
+
+- 원본 `experiment/original_run_zips/DeeplearningFinal_GNINA_20_FinalAfterRetry.zip` (145,849 bytes, SHA256 `4efab4bffc2ccc3d29329c2c14ae7042e7273e7575dbfe1fd333ba54dc87d2a0`) GitHub에 원본 바이트대로 커밋.
+- 원본 98개 파일을 `experiment/results/gnina_candidates_20/final_original/`에 무손실 보관. 20개 도킹 SDF × 5 포즈 = 100개 점수 및 수용체/입력 리간드/로그 검증. `scripts/restore_gnina_final.py`로 재검산 가능.
+- 원본 metric JSON 3개는 같은 의미의 재서식본 대신 원본 ZIP과 *바이트 동일한* 파일로 복구. 실험 성능 수치 변경 없음.
+- GitHub Actions **fresh checkout** `47520567951` 성공: 기존 원본 **114개 검사 통과**, 추가 `pre_solar_preflight.py` **78개 검사 통과**, 실패 0. [원본 복원 매니페스트](../experiment/results/gnina_candidates_20/final_original/RESTORATION_MANIFEST.json), [검증 결과](../experiment/results/pre_solar_validation/pre_solar_validation.json).
+- **검사의 한계:** 원본의 재생·무결성 및 계산 결과의 교차 검산이지, 신규 GNN/MLP/ADMET 학습부터 GNINA 전체 재도킹까지 다시 수행했다는 뜻이 아님. Solar Pro4 최종 보고서·새 Solar 세션 재생 시험은 아직 미실시.
+
+
+
 **작성 기준:** 2026-12-05 (한국시간)  
 **갱신 대상:** 기존 `PROJECT_HANDOFF_2026-12-02.md`를 토대로 12월 4~5일의 작업과 실측된 실행 결과를 반영한 통합 대체본  
 **GitHub:** https://github.com/elsana0822-max/DeeplearningFinal (`main`)  
@@ -17,7 +29,7 @@
 3. **두 화합물은 확정 신약이 아니다.** `CHEMBL7312`, `CHEMBL266979`는 현 모델의 상충된 예측을 비교했을 때 *우선적으로 추가 검토할 후보* 두 개다. 사람에게 투여할 후보, 실험 검증된 저해제, 최종 승인 약물이 아니다.
 4. **과거 실패가 현재 실패를 뜻하지 않는다.** GNINA 재도킹 초반 CUDA 문제와 후보 7개 RDKit 3D 최적화 실패는 원본 실패 기록을 남기고 이후 별도 실행으로 해결됐다. Github Actions 알림의 빨간 X 3개 역시 초기 실패 실행이며 후속 성공 실행이 있다.
 5. **선정 기준은 탐색적이다.** 7개의 컷오프는 결과를 투명하게 비교하려는 *사후 정리된 분석 규칙*이며, 실험 전에 사전등록한 임상적 기준이나 검증된 최적 cutoff가 아니다. 임계값의 민감도 분석까지 보고해야 한다.
-6. **재현성의 남은 공백을 숨기지 않는다.** GitHub에는 완료한 원래 여섯 실험 ZIP, 결과 CSV/요약, 재현 스크립트, 신규 스크리닝 결과가 있다. 하지만 신규 **GNINA `FinalAfterRetry.zip`의 모든 SDF/로그 원본 바이너리는 아직 GitHub에 완전히 커밋되어 있지 않다.** 이 인수인계 ZIP에는 원본을 첨부한다. `report/`에는 최종 보고서가 없다.
+6. **재현성의 남은 공백을 숨기지 않는다.** GitHub에는 완료한 원래 여섯 실험 ZIP, 결과 CSV/요약, 재현 스크립트, 신규 스크리닝 결과가 있다. 신규 **GNINA `FinalAfterRetry.zip`의 전체 바이너리 및 그 안의 SDF·로그 원본 98개도 현재 GitHub에 커밋·검산되었다.** 원본 ZIP SHA256과 20×5 도킹 자세가 일치한다. `report/`에는 최종 보고서가 없다.
 7. **사용자 장비 제약:** Windows 노트북 16GB RAM. 로컬 Docker/GNINA/CUDA/REINVENT 대형 설치 지양. 대형 작업은 **Colab 호스팅 런타임**(사용자 직접 실행)에서, 비교·RDKit·그림·검산은 **GitHub Actions CPU 또는 노트북 CPU**에서 한다. ChatGPT에 Google Drive 연결을 요구하지 않는다.
 
 ## 1. 교수님 과제 요건과 최종 제출 기준
@@ -53,8 +65,8 @@
 | 8 | 독립 20개 GNINA 후보 도킹 | **20/20 성공**, 100 pose | 입체화학·protonation·원본 3D 파일 보존 |
 | 9 | 후보 통합 비교·구조 접촉 분석 | **실행 완료**, 우선 검토 2개 | 선정 기준은 탐색적, 실험 검증 없음 |
 | 10 | Matplotlib/RDKit 비교 시각화 및 Skill 갱신 | **완료된 부분 반영** | 최종 그림·각주·원자료 링크 종합 점검 |
-| 11 | GNINA 최종 ZIP의 GitHub 완전 보관 | **미완료** | FinalAfterRetry SDF·로그·체크섬 원본 커밋 또는 재생성 검증 |
-| 12 | 별도 클린 환경에서 전체 재현 시험 | **미완료** | install → restore → validate → models/docking 재실행 |
+| 11 | GNINA 최종 ZIP의 GitHub 완전 보관 | **완료·검산** | FinalAfterRetry ZIP SHA256 고정, 원본 98개와 도킹 SDF 20개 GitHub 저장 |
+| 12 | 새 GitHub checkout 원본·결과 재현 검사 | **완료(범위 제한)** | 원본 114개 + 추가 78개 검사 통과. 모델 전체 재학습·GNINA 재실행은 별도 미검증 |
 | 13 | REINVENT 분자 생성/확장 | **선택/미진행** | 가능하면 유효성/novelty 및 동일 파이프라인 평가 |
 | 14 | Solar Pro4 최종 보고서·제출 파일 | **미진행** | 11pt/20쪽 이하, Skill 읽혀 생성 및 검산 |
 
@@ -173,7 +185,7 @@
 - **재시도 중간:** 성공 **16**, 실패 **4**, 80 pose. **재시도 최종:** **20/20 성공**, **0 실패**, **100 pose** (20분자 × 5). 일곱 신규 준비 결과는 MMFF 최적화 상태 **0(converged)** 기록. 20개 SDF·100개 pose score·candidate CSV 일치. 최초 성공 13개의 SDF/점수/로그 변경 없음. ZIP CRC 확인.
 - **최종 ZIP SHA256:** `4efab4bffc2ccc3d29329c2c14ae7042e7273e7575dbfe1fd333ba54dc87d2a0`.
 - **CSV 원본 SHA256:** `candidate_docking_results.csv` = `ee75b024d70932c5c1aa78a0769ad78ad8c641714b7e3f112c497b583536847c`; `all_docking_pose_scores.csv` = `23382263900f76646ae3f796b4ff9ef0299432ea2692728510db4a57f280b6e1`.
-- 현재 GitHub의 `experiment/results/gnina_candidates_20/`에는 초기 결과, **최종 20개 점수/100개 pose 점수 CSV 및 검산 manifest**가 있다. **최종 원본 ZIP 안의 모든 3D SDF·GNINA 로그 등 바이너리는 아직 GitHub에 완전히 업로드되어 있지 않음.** 이 인수인계 패키지의 `source_zips/DeeplearningFinal_GNINA_20_FinalAfterRetry.zip`에서 재검증·보관 가능.
+- 현재 GitHub의 `experiment/results/gnina_candidates_20/`에는 초기 결과, **최종 20개 점수/100개 pose 점수 CSV 및 검산 manifest**가 있다. **최종 원본 ZIP·20개 도킹 SDF·20개 준비 SDF·GNINA 로그의 원본이 GitHub에 완전히 업로드되어 있음.** 이 인수인계 패키지의 `source_zips/DeeplearningFinal_GNINA_20_FinalAfterRetry.zip`에서 재검증·보관 가능.
 
 ### 6-4. 후보 도킹 점수 중 예시 (rank1)
 
@@ -292,7 +304,7 @@
 | `DeeplearningFinal_GNINA_20_Final.zip` | 20개 최초 시도: 13 성공/7 준비 실패 | `75b83e1a4f669d490513bcd124237d1b4e8c85c905f57f816e58d82a4097e345` |
 | **`DeeplearningFinal_GNINA_20_FinalAfterRetry.zip`** | **최종 20/20 도킹 성공**, SDF/로그 100 pose | **`4efab4bffc2ccc3d29329c2c14ae7042e7273e7575dbfe1fd333ba54dc87d2a0`** |
 
-**이 새 인수인계 ZIP에는 위 원본 ZIP 8개를 동봉한다.** GitHub에는 앞 6개 원본 ZIP이 이미 있고, 나머지 2개는 **최신 인수인계 패키지**의 원본 자료이며 GitHub에 아직 바이너리 완전 보존되지 않은 상태다. 12/2 인수인계 ZIP은 역사적 기록으로만 보존.
+**이 새 인수인계 ZIP에는 위 원본 ZIP 8개를 동봉한다.** GitHub에는 위 8개 원본 ZIP 전부가 있으며, FinalAfterRetry 원본 98개 파일도 무손실 복원되어 있다. 12/2 인수인계 ZIP은 역사적 기록으로만 보존.
 
 ### 8-4. 실행·검산 명령 (새 담당자 참고)
 
@@ -337,8 +349,8 @@ python src/analyze_gnina_contact_geometry.py \
 
 ### P0. 제출 전에 반드시 막아야 하는 재현성 공백
 
-1. **최종 GNINA 원본 ZIP/SDF GitHub 보존:** 첨부 `DeeplearningFinal_GNINA_20_FinalAfterRetry.zip`을 `experiment/` 적절한 위치에 업로드하거나, 교수님이 clone만으로 정확히 다운로드·검증할 수 있는 안정적인 방법을 만든다. 현재 summary CSV만으로는 20개 3D pose를 새로 확인할 수 없다. 구버전 `Final.zip`은 13/7 오류 이력으로 **덮어쓰지 않고 별도 보존**.
-2. **fresh clone 검산:** 이 저장소를 빈 폴더·독립 환경에서 받아 원본 6 ZIP restore + 114개 검산, 1,200/20 ID 연결, 100 pose 검증, 선택된 2개·그림 재생성까지 실행. 모델·GNINA의 **전체 재학습/재도킹**을 동일 설정으로 끝까지 재실행할 수 있는지는 필요 자원·환경을 고려해 별도로 판단/실험 기록.
+1. **완료 — 최종 GNINA 원본 ZIP/SDF GitHub 보존:** `experiment/original_run_zips/DeeplearningFinal_GNINA_20_FinalAfterRetry.zip`와 `experiment/results/gnina_candidates_20/final_original/`에 원본 ZIP·SDF·로그 저장. `scripts/restore_gnina_final.py`로 98개 파일 및 100개 pose 검산 완료. 이전 `Final.zip`은 13/7 오류 이력으로 별도 유지.
+2. **완료(범위 제한) — fresh checkout 검산:** GitHub Actions 실행 `47520567951`에서 원본 ZIP 복원·114개 검사와 추가 78개 검사 통과. 1,200/20 ID, 100 pose, 최종 2개 우선 검토와 입력 해시 일치 확인. **전체 모델 재학습·GNINA 신규 재실행·Solar 새 세션 재생 시험까지 완료한 것은 아님.** 이 범위 밖 시험은 추후 별도 실행 또는 한계 명시.
 3. **최종 기준 문서 정합성:** 구버전 12/2/12/4의 미진행 문구와 최신 우선순위가 혼동되지 않게 `README.md`, `colab/README.md`, `skill/`, `docs/` 최신 파일 경로를 안내하고, GNINA original 13/7 → final 20/20 이력 유지.
 4. **과학적 의심 검토:** `CHEMBL7312`, `CHEMBL266979`의 미지정 입체중심, 한정된 3D conformer, 가능한 tautomer/protomer, 결합 포즈 접촉의 기하학적 한계, 실제 독성/효능 실험 부재를 명시한다. 필요하면 stereochemistry·protonation variant를 다시 도킹하여 강건성 분석을 수행하되 결과를 실제로 만들기 전에는 주장하지 말 것.
 
