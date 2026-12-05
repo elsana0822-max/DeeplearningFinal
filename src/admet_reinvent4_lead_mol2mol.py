@@ -25,7 +25,7 @@ def main():
         raise RuntimeError("No confirmed generated GNN/MLP predictions")
     if generated.get("status")!="ACTUAL_REINVENT4_MOL2MOL_TWO_SELECTED_LEADS_GENERATION_ONLY":
         raise RuntimeError("Missing verified official RNN generation")
-    if len(x)!=20 or len(x)!=generated["filtered_candidates"] or not x.generated_id.is_unique or not x.canonical_smiles.is_unique:
+    if len(x)!=20 or len(x)!=generated["filtered_analogues"] or not x.generated_id.is_unique or not x.canonical_smiles.is_unique:
         raise RuntimeError("Generated CSV count/uniqueness mismatch")
     import torch
     from admet_ai import ADMETModel
