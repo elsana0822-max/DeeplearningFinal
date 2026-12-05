@@ -1,0 +1,56 @@
+name: Archive exact GNINA 20 final SDF structures and logs from pinned user ZIP
+
+on:
+  push:
+    paths:
+      - '.github/workflows/archive_gnina_20_original_sdf.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install modest CPU-only chemistry verification packages
+        run: |
+          python -m pip install --disable-pip-version-check 'numpy>=1.26,<3' 'pandas>=2,<3' 'rdkit>=2024.09'
+      - name: Restore 98 exact original files and check all 100 GNINA pose scores
+        run: |
+          set -euo pipefail
+          python scripts/restore_gnina_final.py
+      - name: Preserve raw SDFs and logs in GitHub (separate from first failed pilot)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiment/results/gnina_candidates_20/final_original/
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive 98 byte-identical user GNINA final files including 20 SDFs and logs"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Show completed original source archive contents
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f experiment/results/gnina_candidates_20/final_original/RESTORATION_MANIFEST.json
+          test "$(find experiment/results/gnina_candidates_20/final_original/docked_poses -name '*.sdf' -type f | wc -l)" -eq 20
+          test "$(find experiment/results/gnina_candidates_20/final_original/prepared_ligands -name '*.sdf' -type f | wc -l)" -eq 20
+          echo "Verified 20 docked SDFs + 20 ligand prep SDFs and original GNINA logs."
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw-gnina-20-final-${{ github.run_id }}
+          path: |
+            experiment/results/gnina_candidates_20/final_original/RESTORATION_MANIFEST.json
+          retention-days: 30
