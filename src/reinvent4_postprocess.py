@@ -80,6 +80,11 @@ def main(root,raw,metadata,outdir):
      'exclude_all_known_braf_and_current_1200_by_canonical_smiles':True,
      'note':'No REINVENT transfer learning or reinforcement learning was done. Prior sampled without target-specific conditioning; output is NOT a BRAF inhibitor or a proposed drug. All activity/docking must be independently predicted before lead claims.',
      'rdkit_version':rdBase.rdkitVersion,'sources':{'raw':str(raw),'metadata':str(metadata)}}
+    if meta.get('mode')=='BRAF_train_split_transfer_learning':
+        manifest['status']='REAL_REINVENT4_BRAF_TL_SAMPLING_AND_RDKit_QC'
+        manifest['note']='Real REINVENT4 prior adapted by transfer learning on only high-pIC50 BRAF V600E TRAIN split molecules, with validation-only split. No RL, no experimental validation or new docking; this is chemistry-distribution transfer, not verified target activity.'
+        manifest['transfer_learning_details']=meta.get('transfer_learning_details',{})
+        manifest['adapted_agent_sha256']=meta.get('adapted_agent_sha256')
     (outdir/'generation_qc_manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({'status':manifest['status'],'raw':len(original),'filtered':len(ans),'scaffolds':manifest['scaffolds']},indent=2))
     if len(ans)==0:raise RuntimeError('REINVENT4 emitted samples but no molecules passed valid/novel/QC filters; record real failure.')
