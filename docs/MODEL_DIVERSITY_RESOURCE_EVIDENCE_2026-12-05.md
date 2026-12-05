@@ -1,5 +1,16 @@
 # 모델 활용 다양성 30점 — 실제 사용 모델 및 계산 자원 선택 근거 (2026-12-05)
 
+## 검증된 추가 성과: BRAF 분할만 활용한 공식 REINVENT4 RNN 전이학습
+
+이 절은 아래의 **전이학습 조건부 안내를 최신 성공 사실로 갱신**한다. [실제로 완료한 전이학습 실행](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47522862489).
+
+- 모델: REINVENT4 공식 **같은 RNN 아키텍처**를 PubChem prior에서 BRAF V600E strict assay **train 분할(469 중 403개)만** 이용해 조정. 구체적으로 **pIC50≥7인 train 293개**, validation14개, held-out test45개는 **미사용**. **2 epochs, batch size32, seed42**. `experiment/results/reinvent4_tl_cpu/prior_and_tl_provenance.json`, `actual_tl_config.toml`, `BRAF_train_adapted_agent.model`(SHA256 `76377b3a89c3e5170af99cde7ca2468488fd1eff9826050f67264964f2cf3dad`).
+- 학습 모델에서 **80개 요청 → 77개 SMILES 출력 → 실제 58개 고유한 적격 생성 구조 / 56 scaffold**. `generated_qc_candidates.csv`, `generation_qc_manifest.json`(상태 `REAL_REINVENT4_BRAF_TL_SAMPLING_AND_RDKit_QC`). 나머지 제외는 Ro5 위반18, acyclic1. 임의로 만든 생성물 없음.
+- **전이학습 생성 58개에도 기존 BRAF GNN과 ESOL MLP를 실제 실행**. `experiment/results/reinvent4_tl_cpu/generated_GNN_MLP_predictions.csv`, `generated_prediction_manifest.json`(상태 `REAL_REINVENT4_BRAF_TL_GENERATED_GNN_MLP_EXPLORATORY_INFERENCE`). 예측 pIC50 범위 **7.278–9.023**, logS **−6.831–−2.336**. 실제 BRAF 억제 능력 증명 아님.
+- 이는 **기본 RNN + 같은 RNN의 transfer-learning** 두 실험이지 *서로 다른 딥러닝 생성 아키텍처 두 개*가 아니다. 다만 단순 생성과 BRAF train-only 유도 생성으로 **화학공간 확장 방법을 비교**한 점을 가산점 맥락에서 명확하게 설명한다.
+- 원본 REINVENT prior 기본 74개에는 GNN/MLP 외 **ADMET-AI v2.0.1×104열/결측0**도 실제 계산. TL 58개에는 현재 GNN/MLP까지만 수행했고 **ADMET·GNINA 또는 wet-lab은 실행하지 않았다**고 보고. 생성형 RL/CL도 하지 않았다. `REINVENT4`의 출처와 train-only split 증거를 원본 manifest에서 확인한다.
+
+
 ## 최신 검증 업데이트 — REINVENT4 실제 성공·생성물 후속 추론 (2026-12-05)
 
 > 앞의 조건부 설명을 **최신 실제 성공 상태로 갱신한다**. REINVENT4는 현재 ‘실험 미진행’이 아니다.
