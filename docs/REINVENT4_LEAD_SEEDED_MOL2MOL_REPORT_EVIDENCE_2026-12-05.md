@@ -42,8 +42,37 @@
 
 - `experiment/results/reinvent4_lead_mol2mol/generated_GNN_MLP_predictions.csv` 및 `generated_prediction_manifest.json`: 실제 저장된 BRAF GCN/GNN과 ESOL MLP checkpoint로 **20개 모두 예측**, GNN pIC50 **9.139–10.350**, MLP logS **−5.194~−1.971**. 신규 측정값 아님.
 - `experiment/results/reinvent4_lead_mol2mol/generated_GNN_MLP_ADMET_predictions.csv` 및 `generated_ADMET_manifest.json`: **ADMET-AI v2.0.1, 20개×104 출력 속성, 결측 0** 실제 추론 성공. 104개 모델을 사용한 것이 아니다.
-- `report_figures/mol2mol_20_vs_own_seed_predicted_deltas.csv` 및 `comparison_manifest.json`: 각 생성물에 실제 원본 seed `CHEMBL7312` 또는 `CHEMBL266979`의 예측값을 ID로 연결. **자신의 seed보다 GNN 예측 pIC50가 높은 9개**, MLP 예측 logS가 높은 **6개**, **두 지표 모두 예측값이 높은 4개**. 이 4개의 pIC50 예측차는 **0.032~0.096** 수준으로 기존 GNN test MAE **약 0.84**보다 훨씬 작으므로 실제 약효 개선의 과학적 증거로 해석할 수 없음.
+- `report_figures/mol2mol_20_vs_own_seed_predicted_deltas.csv` 및 `comparison_manifest.json`: 각 생성물에 실제 원본 seed `CHEMBL7312` 또는 `CHEMBL266979`의 예측값을 ID로 연결. **자신의 seed보다 GNN 예측 pIC50가 높은 9행**, MLP 예측 logS가 높은 **6행**, **두 지표 모두 예측값이 높은 4행**. 이 4행의 pIC50 예측차는 **0.032~0.096**이며 기존 GNN test MAE **약 0.84**는 전체 시험 집합 오차 크기의 참고값이다. **MAE는 개별 예측의 신뢰구간이나 두 예측차의 통계적 유의성 임계값이 아니다.** 차이에 대한 별도 불확실성 검정과 생물학적 검증을 하지 않았으므로 실제 약효 개선을 주장하지 않는다. 아래 연결성 검산에 따라 이 4행은 **3개 연결성**에 해당한다.
 - `report_figures/`의 생성물 2D 구조 그림·Tanimoto 유사도–예측 차이 그래프·두 seed와 GNN–logS 비교 그래프도 실제 데이터 SHA에 근거해 작성. **신규 유사체의 GNINA 도킹은 수행하지 않았다.**
 
 **보고서 표현:** “선별 구조를 직접 입력한 REINVENT Mol2Mol 조건부 생성으로 20개의 프로젝트 내부 신규 유사체를 확보하고, 기존 활성·용해도·ADMET 모델로 탐색적 예측을 비교하였다. 일부 유사체의 예측값은 출발 구조보다 높았지만, 차이는 모델 일반화 오차 및 화학공간 외삽을 고려할 때 실제 활성이 개선됐다는 증거가 아니며, 후속 도킹·실험 검증을 수행하지 않았다.”
+
+## 복구 후 추가 검산 — 현재 상태, 구조 개수의 정의, ADMET 비교
+
+`scripts/build_mol2mol_current_evidence.py`가 원본 생성·추론·ADMET·비교 CSV, 각 manifest의 입력/출력 SHA256, 원본 가중치 bytes, ID·SMILES·자기 seed 연결을 다시 검증했다. **원래 실험 파일은 수정하지 않았고 새로운 모델 계산을 수행한 것이 아니다.** 별도 파생 결과는 `experiment/results/reinvent4_lead_mol2mol/current_evidence/{scorecard.csv,audit.json,REPORT_NOTES.md}`에 있다.
+
+### 현재 계산 상태와 과거 상태 열의 구분
+
+기존 합본 CSV에는 생성 시점의 `BRAF_GNN_prediction=NOT_INFERRED`, `ADMET_status=NOT_COMPUTED`, `admet_status=NOT_COMPUTED` 문자열이 복사되어 남아 있다. 이는 실제 수치와 성공 manifest를 부정하는 최신 상태가 아니다. 새 scorecard는 이 값을 `legacy_source_*`로 보존하고, 검증한 저장 결과의 현재 상태를 `current_GNN_status`, `current_MLP_status`, `current_ADMET_status`로 구분한다. 세 모델 모두 20행의 저장 추론이 확인되며 **새 유사체 GNINA 도킹은 여전히 미실시**다. Solar는 이 단계 구분을 읽고 생성만 성공했거나 도킹까지 완료했다고 잘못 쓰지 않는다.
+
+### 입체표기와 분자 연결성의 개수
+
+원본 실행과 동일한 **RDKit 2026.09.3**으로 재계산했다. Mol2Mol 결과는 **입체표기 포함 canonical SMILES 20개, 입체표기를 제거한 연결성 18개, Murcko scaffold 14개**다. `0003/0012`는 같은 연결성에서 반대 입체표기이고, `0015/0016`는 같은 연결성에서 입체 미지정/지정 차이이다. 따라서 “20개 서로 다른 골격”으로 쓰면 안 된다. 이전 prior 74개와 TL 58개까지 합친 전체는 **입체표기 기준 152개 / 연결성 기준 150개**다. 이 신규성은 프로젝트 내 비교 집합에 한정되며 전 세계 문헌·특허의 신규성 검증이 아니다.
+
+GNN·MLP 예측이 동시에 높은 **4행은 연결성 3개**이며, `M2M_CHEMBL7312_0015`와 `0016`는 두 모델의 예측값이 각각 같다. 예측값이 높은 행 수, 연결성 개수, scaffold 개수를 구별하여 보고한다.
+
+### 자기 seed와 ADMET 양성 점수 비교
+
+새 scorecard에는 생성물과 자기 seed의 AMES·hERG·DILI·ClinTox 원시 예측 양성 점수 및 `생성물−seed` 차이가 있다. 20행 기준 결과는 다음과 같다.
+
+| endpoint | 자기 seed보다 양성 점수가 낮은 행 | 높은 행 | Δ점수 최솟값 | 최댓값 |
+|---|---:|---:|---:|---:|
+| AMES | 10 | 10 | −0.188295 | +0.177135 |
+| hERG | 7 | 13 | −0.273022 | +0.490307 |
+| DILI | 8 | 12 | −0.039711 | +0.223429 |
+| ClinTox | 6 | 14 | −0.036954 | +0.089969 |
+
+이는 일부 생성물에서 특정 모델 점수가 낮아지고 다른 생성물에서는 높아졌음을 보여준다. **양성 점수 감소를 실제 독성 감소나 안전성 입증으로 해석하지 않는다.** 서로 다른 endpoint의 점수를 합산해 검증되지 않은 안전성 종합점수를 만들지 않는다. 출발 구조에 비해 모든 측면이 개선되었다는 결론은 자료가 지지하지 않는다.
+
+가산점에 제시할 의미는 **실제 선별 구조를 생성 모델 입력으로 연결하여 새로운 구조를 탐색하고, 출발 구조와 모델별 결과를 비교하며 한계를 분석했다는 점**이다. 연구 설계·실행·분석의 근거이며 약효 개선 또는 배점의 보장을 뜻하지 않는다.
 

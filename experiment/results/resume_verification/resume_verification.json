@@ -1,0 +1,42 @@
+{
+  "status": "PASS_RESUME_SOURCE_AUDIT",
+  "verified_utc": "2026-12-05T14:40:10.758302+00:00",
+  "verified_base_commit": "0d578788b4d0805f721435a62318288ff20e8cbc",
+  "verification_scope": "Restoration and integrity of stored results plus a new derivative comparison; not newly rerun model training, generation, inference, docking or Solar report.",
+  "checks": {
+    "original_114": {
+      "path": "experiment/verification_summary.json",
+      "sha256": "51db2c4066a74160a78b088627964f5ae3801d6cf51af3a6626a45ed885d9a03",
+      "status": "VERIFIED_EXPERIMENT_ARTIFACT_INTEGRITY",
+      "passed": 114
+    },
+    "cross_stage_78": {
+      "path": "experiment/results/pre_solar_validation/pre_solar_validation.json",
+      "sha256": "47aeab5119c43065b293c40daa26f0edefc2d4057ebc163971e34e87c32df29b",
+      "status": "PASS_PRE_SOLAR_SOURCE_INTEGRITY",
+      "passed": 78
+    },
+    "raw_GNINA_98_files_100_poses": {
+      "path": "experiment/results/gnina_candidates_20/final_original/RESTORATION_MANIFEST.json",
+      "sha256": "c1f048d83ec96f0ea03d10757a2d6564681366f5845bf2c3be778031be97e8ed",
+      "status": "PASS_RAW_GNINA_RESTORED_ALL_98_FILES_AND_100_POSES"
+    },
+    "pre_Solar_71": {
+      "path": "experiment/results/final_submission_precheck/READINESS_STATUS.json",
+      "sha256": "b2c99590be760b067f0df3f9aa66b4f246eb35308065d652cfdfcd6f31efb68d",
+      "status": "READY_FOR_SOLAR_SOURCE_EVIDENCE_NOT_FINAL_SUBMISSION",
+      "passed": 71
+    },
+    "Mol2Mol_current_evidence_18": {
+      "path": "experiment/results/reinvent4_lead_mol2mol/current_evidence/audit.json",
+      "sha256": "3f3271ec82379252a04b6942335b45a1466d19bbea8ac9122ef7751f3bc85f18",
+      "status": "VERIFIED_STORED_MOL2MOL_CURRENT_EVIDENCE_NOT_NEW_MODEL_EXECUTION",
+      "passed": 18
+    }
+  },
+  "pending": [
+    "Solar Pro4 final report",
+    "New Solar session report replay"
+  ],
+  "input_gap": "Historical raw API first-3000 records not archived; selected1200 are preserved."
+}

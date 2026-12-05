@@ -1,7 +1,8 @@
 # Solar Pro4 최종 보고서 — 사용자가 마지막에 직접 실행할 단계
 
+## 재개 시점의 필수 확인
 
-**최신 재검산(2026-12-05):** `47530764455`번 GitHub Actions의 `final_submission_preflight.py`에서 **71개/71개 통과**, ChEMBL API 편의표본 규칙·선별 리드 2개 출발 Mol2Mol(20개 유사체)·새 유사체 GNN/MLP/ADMET(104특성·결측0)까지 검사. 이 검증은 **Solar Pro4 최종 보고서 작성·새 Solar 세션 재생 시험을 대신하지 않음**. https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47530764455
+`docs/RESUME_CHECKPOINT_2026-12-05.md`와 `experiment/results/reinvent4_lead_mol2mol/current_evidence/REPORT_NOTES.md`를 먼저 읽는다. Mol2Mol20개는 입체표기 포함 기준이며 연결성18개, 세 생성 실험152개는 연결성150개다. 원본CSV의 옛 미추론 상태문구와 후속예측 성공을 구별하고, 현재 scorecard의 ID·해시·endpoint별 비교를 사용한다. API 원본3000행 전체는 보존되지 않았지만 최종1200 입력은 보존됐다는 수집 재현성의 경계도 반드시 설명한다.
 
 ## Must report ChEMBL first 3,000 convenience sample and true Mol2Mol 2 leads
 
@@ -9,12 +10,12 @@
 
 **Lead-centered REINVENT bonus:** A **new actual official Mol2Mol experiment** was run after prior RNN (74) and BRAF TL RNN (58). It used `CHEMBL7312` and `CHEMBL266979` directly as source SMILES, 80 model outputs→20 accepted project-novel analogues/14 Murcko scaffolds (13 and 7 by origin). Full `docs/REINVENT4_LEAD_SEEDED_MOL2MOL_REPORT_EVIDENCE_2026-12-05.md` and `experiment/results/reinvent4_lead_mol2mol/`. Clearly separate from unconditional sampling and BRAF TL; 152 total project-distinct new generated structures, **not** 152 BRAF-validated inhibitors. Only describe GNN/MLP/ADMET analogue forecasts if actual success manifests exist. New GNINA docking was not yet performed for these generated analogues. This distinction directly addresses the professor's structural expansion criterion.
 
-**Document/ZIP archive:** `handoff/BRAF_V600E_2026-12-05_GitHub_인수인계_표본근거_보완.zip` is a public share package intentionally excluding privately supplied lecture PDF. The original complete user-download ZIP includes the lecture PDF; they are not byte-identical.
+**Document/ZIP archive:** `handoff/BRAF_V600E_2026-12-05_Resume_Verified.zip` is a public handoff package. It excludes the privately supplied lecture PDF and two large TL weight files; the exact pinned weight URLs and SHA256 values are listed in EXTERNAL_MODEL_ARTIFACTS.csv. The original complete user-download ZIP includes the lecture PDF; they are not byte-identical.
 
 ---
 
 
-**최종 pre-Solar 검산 71/71 통과 (2026-12-05):** 새 GitHub Actions checkout에서 원본 모델·원본 도킹 SDF·ID·예측 지표·REINVENT4 공식 RNN prior 및 BRAF train-only TL checkpoint·생성 물질 74/58개 모델 예측·ADMET 생성74개·실제 그림을 검산했으며, `experiment/results/final_submission_precheck/READINESS_STATUS.json`의 `status`는 `READY_FOR_SOLAR_SOURCE_EVIDENCE_NOT_FINAL_SUBMISSION`, `tests=passed=71`. **유일한 현재 경고는 Solar Pro4 최종 보고서 미생성**이다. 다만 이 검산은 새 환경에서 모든 GNINA 후보를 새로 도킹했다는 증거는 아니며, Solar 새 세션 재생 시험도 아직 미실시다. [성공한 실행](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47523414559).
+**최종 pre-Solar 검산 71/71 통과 (2026-12-05):** 새 GitHub Actions checkout에서 원본 모델·원본 도킹 SDF·ID·예측 지표·REINVENT4 공식 RNN prior 및 BRAF train-only TL checkpoint·생성 물질 74/58개 모델 예측·ADMET 생성74개·실제 그림을 검산했으며, `experiment/results/final_submission_precheck/READINESS_STATUS.json`의 `status`는 `READY_FOR_SOLAR_SOURCE_EVIDENCE_NOT_FINAL_SUBMISSION`, `tests=passed=71`. **유일한 현재 경고는 Solar Pro4 최종 보고서 미생성**이다. 다만 이 검산은 새 환경에서 모든 GNINA 후보를 새로 도킹했다는 증거는 아니며, Solar 새 세션 재생 시험도 아직 미실시다. [성공한 실행](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47530764455).
 
 
 ## 2026-12-05 생성형 가산점 및 재학습 검증 최신 상태
@@ -37,6 +38,8 @@
    python scripts/verify_all.py
    python scripts/restore_gnina_final.py
    python scripts/pre_solar_preflight.py
+   python scripts/final_submission_preflight.py
+   python scripts/build_mol2mol_current_evidence.py
    ```
    실제 결과 ID/SMILES가 맞지 않거나 파일 복원이 실패하면 **보고서 생성 중단**. 이것은 GPU 도킹·모든 모델 학습을 다시 하라는 뜻이 아니라, 원본 데이터가 일치하는지 확인하는 단계다.
 4. `docs/FINAL_COMPUTATIONAL_SHORTLIST_2026-12-05.md`, `docs/MODEL_DIVERSITY_RESOURCE_EVIDENCE_2026-12-05.md`, `experiment/results/pre_solar_validation/pre_solar_validation.json`을 확인한다. REINVENT4에 최신 성공 manifest가 없다면 가산점 실험 미완료로 표시한다.

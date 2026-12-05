@@ -1,0 +1,63 @@
+{
+  "status": "RESUMABLE_VERIFIED_RESEARCH_EVIDENCE_SOLAR_REPORT_PENDING",
+  "repository": "https://github.com/elsana0822-max/DeeplearningFinal",
+  "baseline_commit_at_recovery": "0d578788b4d0805f721435a62318288ff20e8cbc",
+  "scope": "Recovery, source audit, methodology clarification, analogue-to-seed comparison; no new model generation/inference/docking claimed",
+  "counts": {
+    "strict_development_molecules": 469,
+    "chembl_API_records_examined": 3000,
+    "chembl_eligible": 2541,
+    "independent_library": 1200,
+    "library_scaffolds": 912,
+    "docked_original_candidates": 20,
+    "docking_poses": 100,
+    "selected_seed_leads": 2,
+    "prior_generated_qualified": 74,
+    "TL_generated_qualified": 58,
+    "Mol2Mol_qualified_isomeric": 20,
+    "Mol2Mol_distinct_nonisomeric_connectivity": 18,
+    "Mol2Mol_stored_Murcko_scaffolds": 14,
+    "all_generated_isomeric": 152,
+    "all_generated_nonisomeric_connectivity": 150
+  },
+  "chembl_sampling": {
+    "method": "first_six_contiguous_API_pages_default_order",
+    "offsets": [
+      0,
+      500,
+      1000,
+      1500,
+      2000,
+      2500
+    ],
+    "page_size": 500,
+    "random_sampling": false,
+    "random_seed_used": false,
+    "raw_3000_snapshot_preserved": false,
+    "selected_1200_preserved": true,
+    "hard_16GB_limit_demonstrated": false
+  },
+  "Mol2Mol_latest_status": {
+    "generation": "COMPLETE",
+    "GNN_MLP": "COMPLETE_20",
+    "ADMET": "COMPLETE_20_104_COLUMNS_ZERO_MISSING",
+    "GNINA": "NOT_PERFORMED",
+    "experimental_bioactivity": "NOT_MEASURED",
+    "current_source": "experiment/results/reinvent4_lead_mol2mol/current_evidence/audit.json"
+  },
+  "source_verification": {
+    "previous_original_checks": 114,
+    "previous_cross_stage_checks": 78,
+    "latest_pre_solar_checks": 71,
+    "latest_pre_solar_workflow": "https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47530764455"
+  },
+  "remaining": [
+    "Solar Pro4 final report generation, body11pt, <=20pages",
+    "Independent new Solar Pro4 session report replay"
+  ],
+  "start_here": "docs/RESUME_CHECKPOINT_2026-12-05.md",
+  "scope_warning": "Saved-artifact integrity is not complete rerun of all ML/GNINA or experimental validation; raw 3000 API inputs were not archived.",
+  "recovery_verification": "experiment/results/resume_verification/resume_verification.json",
+  "latest_package": "handoff/BRAF_V600E_2026-12-05_Resume_Verified.zip",
+  "remote_followup_head_preserved": "d99d05a8853f3a355c7843fcdb1427dc08c9a94a"
+}

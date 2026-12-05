@@ -1,17 +1,23 @@
-# 인수인계 패키지 ZIP — GitHub에 실제 보존된 파일
+# 인수인계 ZIP — 최신 공개 패키지
 
-## 공개 저장소용 ZIP
+## 현재 재개용 패키지
 
-[GitHub 공개용 최신 인수인계 ZIP](BRAF_V600E_2026-12-05_GitHub_인수인계_표본근거_보완.zip)
+[BRAF_V600E_2026-12-05_Resume_Verified.zip](BRAF_V600E_2026-12-05_Resume_Verified.zip)
 
-이 경로의 **바이너리 ZIP 파일은 실제 GitHub에 커밋되어 있다**. 기본 인수인계서, 원본 실험 ZIP 8개, 원본 모델 계산 결과·GNINA CSV/그림, 최신 ChEMBL 3,000개 표본 및 REINVENT 수행 범위 설명이 포함돼 있다.
+새 패키지는 **ChEMBL 3,000 선정 방법의 정확한 설명, 두 선별 구조에서 출발한 Mol2Mol20의 실제 생성·GNN/MLP/ADMET 결과, 현재 상태를 구분한 scorecard, 출발 구조 대비 ADMET 비교, 20개 입체표기/18개 연결성 구분**, 최신 Solar 지침과 재개 안내를 함께 담는다. 모델을 새로 실행한 결과라고 주장하지 않으며, 이미 저장된 결과를 감사·비교한 파생 자료다.
 
-**중요:** 학생이 제공한 `W13_기말프로젝트_실습_개선판2.pdf` 수업 자료는 불필요한 공개를 피하려고 GitHub ZIP에서는 제외했다. **사용자에게 별도로 제공되는 개인용 전체 ZIP에는 해당 수업 PDF가 포함되므로 두 파일은 byte-for-byte 같은 ZIP이 아니다.**
+패키지 안의 `00_START_HERE.md`를 먼저 읽고 `CURRENT_VERIFIED_STATE.json`을 확인한다. `CHECKSUMS.csv`와 표준 Python만 사용하는 `verify_package.py`로 파일 목록·크기·SHA256을 검사할 수 있다. 생성 방법은 `scripts/build_resume_handoff.py`에 있다.
 
-연구 최신 상태의 진실 원본은 **이 ZIP 내용보다 GitHub의 최신 `main`에 있는** `docs/PROJECT_HANDOFF_2026-12-05.md`, `skill/screening-report/SKILL.md`, `docs/CHEMBL_3000_SAMPLING_REPORT_EVIDENCE_2026-12-05.md`, `docs/REINVENT4_LEAD_SEEDED_MOL2MOL_REPORT_EVIDENCE_2026-12-05.md`와 각 실험 manifest다. ZIP은 기록을 전달하기 위한 스냅샷이고, 이후 새 계산이 생기면 자동으로 갱신되는 라이브 파일이 아니다.
+### 포함·외부 보존 범위
 
-- **ChEMBL 3,000:** API의 처음 연속 6개 페이지였으며 무작위 대표 표본이 아님
-- **REINVENT:** prior 74 + BRAF train-only RNN TL 58 + 선별된 CHEMBL7312/CHEMBL266979 seed Mol2Mol 20 = 총 152개 내부 비중복 생성 구조
-- **선별 후보:** CHEMBL7312 및 CHEMBL266979, 실험에서 약효가 검증된 약물이 아님
-- **제출:** 최종 보고서 본문 11pt, 20쪽 이하, Solar Pro4가 Skill을 읽어 직접 작성; 새 Solar 세션에서 재생 검증은 아직 별도 단계
+- 코드·스킬·보고서 근거 문서, 실험 CSV/PNG/로그 및 원본 실험 ZIP8개를 포함한다.
+- 기존 인수인계 ZIP을 다시 중첩하지 않는다. 옛 README·인수인계 전문은 `docs/archive/`에 보존한다.
+- 두 대형 BRAF TL 가중치(`BRAF_train_adapted_agent.model`, `.model.2.chkpt`)는 전달 ZIP에서 제외한다. **두 파일은 GitHub에 그대로 있으며**, `EXTERNAL_MODEL_ARTIFACTS.csv`의 고정커밋 URL·크기·SHA256으로 복원할 수 있다. 전체 검증은 Git clone 또는 두 파일을 복원한 환경에서 실행한다.
+- 수업자료 PDF는 공개 ZIP에 넣지 않는다. 개인용 수업자료 포함 ZIP과는 동일 바이트의 파일이 아니다.
+- 당시 ChEMBL API 원본3,000행 전체는 과거에 저장되지 않았다. 최종1,200 입력과 집계·출처는 저장돼 있으며, ZIP이 이 누락을 복구했다고 표현하지 않는다.
 
+## 이전 패키지
+
+[BRAF_V600E_2026-12-05_GitHub_인수인계_표본근거_보완.zip](BRAF_V600E_2026-12-05_GitHub_인수인계_표본근거_보완.zip)은 당시 스냅샷이다. 후속 Mol2Mol 추론·ADMET 비교와 이번 상태 감사가 전부 포함된 것으로 오인하지 않는다. 기존 파일은 이력으로 남겼다.
+
+최신 현재 상태는 `docs/RESUME_CHECKPOINT_2026-12-05.md`와 각 성공 매니페스트를 기준으로 한다. **Solar Pro4 최종 보고서 작성과 새 Solar 세션 재생 시험은 여전히 남아 있다.**

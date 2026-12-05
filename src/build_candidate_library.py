@@ -2,8 +2,8 @@
 """Reproducible CPU-only ChEMBL structure-library builder, NOT a docking or hit finder.
 
 API mode downloads a bounded, systematic set of ChEMBL molecule-record windows,
-then exhaustively downloads parent BRAF (CHEMBL5145) activity molecules to exclude
-known BRAF-tested compounds and any exact overlapping canonical SMILES.
+and uses the pinned historical ChEMBL37 parent BRAF (CHEMBL5145) activity
+snapshot to exclude known BRAF-tested IDs and exact overlapping canonical SMILES.
 No target IC50/pIC50 is imported into the new candidate list; it is not a
 prospective validation, a random universe sample, or a discovered BRAF hit.
 """

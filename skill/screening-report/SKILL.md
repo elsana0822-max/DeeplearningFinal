@@ -3,22 +3,21 @@ name: screening-report
 description: Reproduce and verify the actual BRAF V600E drug-screening evidence and generate a concise, source-grounded Korean final report using Solar Pro4 only; stop instead of inventing missing results.
 ---
 
-
-
-**최신 재검산(2026-12-05):** `47530764455`번 GitHub Actions의 `final_submission_preflight.py`에서 **71개/71개 통과**, ChEMBL API 편의표본 규칙·선별 리드 2개 출발 Mol2Mol(20개 유사체)·새 유사체 GNN/MLP/ADMET(104특성·결측0)까지 검사. 이 검증은 **Solar Pro4 최종 보고서 작성·새 Solar 세션 재생 시험을 대신하지 않음**. https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47530764455
-
-## ChEMBL API 3,000-sample methodology and nonrepresentativeness — mandatory
-
-**Critical report correction: do not call the source 3,000 a random/representative ChEMBL sample.** Verified direct code: `src/build_candidate_library.py` used `offsets=0,500,1000,1500,2000,2500`, page size 500, six *contiguous API pages* in default API ordering (no seed, randomization, `order_by` or chemical stratification). Approximately 2,921,148 ChEMBL molecules were reported by that API snapshot, but only the first 3,000 contiguous entries (~0.103%) were considered. This 3,000 upper bound was chosen for remote API, RDKit and downstream model/docking resource/time constraints of a 16-GB Windows laptop; it is **not a statistically justified representative sample** and not a number mandated by the professor.
-
-Actual code filters: exclude 47 non-small molecules; 134 invalid/multicomponent/unsupported-element structures; 6 previously BRAF-measured by CHEMBL5145 ID or RDKit canonical SMILES; 243 structures with **>1** Lipinski Ro5 violations (MW>500, logP>5, HBD>5, HBA>10); 29 acyclic/no Murcko scaffold. Remaining 2,541 eligible. Sort `(ro5_violations, molecule_chembl_id)`, max **2 per Murcko scaffold**, cap **1,200 input molecules / 912 scaffolds**. This last sorting is not a model-based activity rank. Historical BRAF exclusion data were a pinned ChEMBL37 snapshot whereas general ChEMBL molecule API was live; their version snapshots may differ. Input provenance: `experiment/screening/independent_chembl/library_manifest.json` and URLs; full discussion and ready-to-use Korean methodology paragraph: **`docs/CHEMBL_3000_SAMPLING_REPORT_EVIDENCE_2026-12-05.md`**. An entire ChEMBL 2.9M screen or unbiased representative sample MUST NOT be claimed. Lowered computational scope and selection bias are honest study limitations.
-
-
-**최종 pre-Solar 검산 71/71 통과 (2026-12-05):** 새 GitHub Actions checkout에서 원본 모델·원본 도킹 SDF·ID·예측 지표·REINVENT4 공식 RNN prior 및 BRAF train-only TL checkpoint·생성 물질 74/58개 모델 예측·ADMET 생성74개·실제 그림을 검산했으며, `experiment/results/final_submission_precheck/READINESS_STATUS.json`의 `status`는 `READY_FOR_SOLAR_SOURCE_EVIDENCE_NOT_FINAL_SUBMISSION`, `tests=passed=71`. **유일한 현재 경고는 Solar Pro4 최종 보고서 미생성**이다. 다만 이 검산은 새 환경에서 모든 GNINA 후보를 새로 도킹했다는 증거는 아니며, Solar 새 세션 재생 시험도 아직 미실시다. [성공한 실행](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47523414559).
-
 # BRAF V600E 심층학습 기말프로젝트 — Solar Pro4 최종 보고서 재생 스킬
 
 > **현재 유효 상태는 이 문서의 아래 내용 하나로 확정한다.** 초기 GNINA 실패·13/20 성공 및 12/2 인수인계 기록은 역사를 설명하는 자료이고 최종 상태를 덮어쓰지 않는다. 변경된 데이터가 있으면 반드시 재검산한 후 이 Skill을 갱신한다.
+
+## 재개 후 우선 확인할 현재 근거
+
+`docs/RESUME_CHECKPOINT_2026-12-05.md`와 `docs/RESUME_STATE_2026-12-05.json`을 먼저 읽어 완료·미완료 범위를 확인한다. 과거 이력 문서의 “미실행”이나 원본 CSV에서 복사된 오래된 상태 열을 현재 결과로 해석하지 않는다. 최신 소스 준비 검사는 **71/71 PASS**이며 근거는 `experiment/results/final_submission_precheck/READINESS_STATUS.json`과 [실제 성공 실행](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47530764455)이다. 이 검사는 Solar 보고서 생성·새 세션 재생 완료를 뜻하지 않는다.
+
+**ChEMBL 선정 방법은 보고서 연구방법과 한계에 반드시 쓴다.** `docs/CHEMBL_3000_SAMPLING_REPORT_EVIDENCE_2026-12-05.md`와 `src/build_candidate_library.py`를 대조한다. 당시 API 총2,921,148건 중 첫 연속6페이지×500건(offset0/500/1000/1500/2000/2500)만 조사했다. 무작위·층화·활성순 표본도 아니며 표본선정에 seed42를 사용하지 않았다. 3,000은 최초 계산범위 설정으로 교수님 지정값이나 16GB의 물리적 처리 한계가 아니다. 실제 수집은 원격CPU에서 수행했다. 명시된 비소분자 유형47, 구조문제134, 기존BRAF중복6, Ro5위반>1인243, 빈scaffold29를 제외해2541개를 남기고, Ro5위반수/ChEMBL ID 문자열 정렬·scaffold당최대2·전체1200 상한을 적용했다. 최종1200개/912scaffold를 전체ChEMBL의 대표표본으로 표현하지 않는다.
+
+**수집 재현성의 경계를 명시한다.** 저장된 최종1200 CSV와 당시3000 API 원본행은 다르다. 당시 원본3000행 전체는 보존되지 않았고 API 기본정렬·시점도 고정되지 않아 재호출로 동일3000행을 보장하지 못한다. 적격2541→1200의 차이1341개를 scaffold 정원과 전체상한으로 세분한 로그는 없으므로 임의 분해하지 않는다. 유형필터는 `None`도 허용하고 그 뒤 구조필터를 적용한 사실을 유지한다.
+
+**Mol2Mol 후속 예측과 현재 상태:** `experiment/results/reinvent4_lead_mol2mol/current_evidence/audit.json`, `scorecard.csv`, `REPORT_NOTES.md`를 읽고 원본 성공 매니페스트·해시·분자ID와 대조한다. 원본의 `NOT_INFERRED`/`NOT_COMPUTED`는 입력에서 복사된 과거 상태문구이며, 현재는20개 모두 실제GNN·MLP·ADMET 예측이 있다. 생성20개는 입체표기 포함canonical SMILES 기준이고 연결성 기준은18개, 저장Murcko scaffold 기준14개다. 세 생성 실험 합계는 입체표기 기준152개/연결성 기준150개다. 전 세계 신규성이나152개의 서로 다른 골격을 뜻하지 않는다.
+
+**구조 확장 가산점의 근거와 해석:** 실제 선별 구조CHEMBL7312·CHEMBL266979→Mol2Mol 유사체→동일활성/용해도/ADMET 모델→자기seed와 비교하는 설계를 설명한다. 자기seed 대비 활성예측상승9행, 용해도예측상승6행, 동시상승4행을 실제 약효 개선으로 쓰지 않는다. 동시상승4행 중2행은 동일연결성의 입체표기 차이이고 예측도 같다. ΔpIC50 약0.032–0.096과 testMAE 약0.84의 크기 비교는 참고이며 유의성검정이나 pairwise 불확실성 구간이 아니다. ADMET 원시 endpoint별 방향·변화를 함께 설명하고 서로 다른 모델 점수를 가중합하지 않는다. 생성 유사체GNINA와 실측활성은 미실시다.
 
 ## 반드시 지킬 상위 규칙
 
@@ -36,7 +35,7 @@ Actual code filters: exclude 47 non-small molecules; 134 invalid/multicomponent/
 
 ## 첫 번째로 읽을 현재 검증 원본
 
-- `docs/PROJECT_HANDOFF_2026-12-05.md` (12/2 대비 현재 상태 및 당초 오류)
+- `docs/RESUME_CHECKPOINT_2026-12-05.md` 및 `docs/PROJECT_HANDOFF_2026-12-05.md` (현재 상태·재개 절차; 이전 전문은 docs/archive에 보존)
 - `docs/FINAL_COMPUTATIONAL_SHORTLIST_2026-12-05.md` (화합물 20개 → 우선 검토 2개, 지표와 한계)
 - `docs/MODEL_DIVERSITY_RESOURCE_EVIDENCE_2026-12-05.md` (30점 항목 관련 서로 다른 아키텍처와 16 GB 자원 설계)
 - `experiment/results/pre_solar_validation/pre_solar_validation.json` (새 GitHub Actions checkout의 추가 78 검산)
@@ -49,7 +48,7 @@ Actual code filters: exclude 47 non-small molecules; 134 invalid/multicomponent/
 - Codex ChEMBL37 **BRAF parent activity 25,898 rows** → IC50 **11,017 rows** → 구조화된 V600E 근거 strict **499 rows / 472 unique structures** (74 assays, 57 documents) → assay-level 중재 490 rows, cross-assay pIC50 1 log 초과 이질 구조 3개 제외 → **469 unique training-development molecules / 188 Murcko scaffolds**. Scaffolds 분리한 train **403**, validation **21**, held-out test **45**.
 - 초기에 완화된 필터로 얻은 **3,528 records / 2,755 unique structures**와 strict 자료를 절대로 섞지 않는다. Strict assay description 중 343/499의 'unknown origin' 등의 assay heterogeneous uncertainty를 보고한다.
 - 후향적 BRAF 측정 구조 시범군 3,365개는 **BRAF에 대해 기존에 실험된 화합물**이라 신규 발굴 hit가 아니다.
-- 신규 스크리닝 입력은 ChEMBL 일반 분자 API의 **고정 첫 6×500 = 3,000개 범위**에서 수집한 샘플이다. 기존 BRAF 실험 ID와 canonical 구조를 제외하고 RDKit 단일 유기 분자, **Lipinski Ro5 위반 ≤1**, Murcko scaffold 있으며 scaffold당 최대 2개로 **1,200개/912개 scaffold**를 선정했다. **전체 약 292만 ChEMBL 화합물을 완전 탐색한 것이 아니고 편향된 제한 표본**임을 쓴다.
+- 신규 스크리닝 입력은 ChEMBL 일반 분자 API의 **고정 첫 6×500 = 3,000개 범위**에서 수집한 샘플이다. 기존 BRAF 실험 ID와 canonical 구조를 제외하고 RDKit 허용 원소를 갖춘 단일 유효 구조, **Lipinski Ro5 위반 ≤1**, Murcko scaffold 있으며 scaffold당 최대 2개로 **1,200개/912개 scaffold**를 선정했다. **전체 약 292만 ChEMBL 화합물을 완전 탐색한 것이 아니고 편향된 제한 표본**임을 쓴다.
 - 기존 469 구조와 신규 1,200 후보는 **서로 다른 역할**(학습/스크리닝)이며 학습 데이터의 테스트 화합물을 '새로운 hit'라고 부르지 않는다.
 - 근거: `experiment/source_codex37/` (원본 ZIP 복원), `experiment/results/strict_v600e_rf/`, `experiment/screening/independent_chembl/{candidate_library.csv,library_manifest.json}`.
 

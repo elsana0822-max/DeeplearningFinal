@@ -1,0 +1,226 @@
+{
+  "status": "VERIFIED_STORED_MOL2MOL_CURRENT_EVIDENCE_NOT_NEW_MODEL_EXECUTION",
+  "audited_utc": "2026-12-05T14:39:01.386983+00:00",
+  "repository_base_commit": "0d578788b4d0805f721435a62318288ff20e8cbc",
+  "runtime": {
+    "python": "3.12.16",
+    "rdkit": "2026.09.3",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "source_inference_versions": {
+    "torch": "2.15.0+cu132",
+    "rdkit": "2026.09.3",
+    "admet_ai": "2.0.1"
+  },
+  "code_sha256": {
+    "scripts/build_mol2mol_current_evidence.py": "86f5b6cc2adeffc5e5f77fb3917bf9d99ecf372ad9a909f73bc1993712b8840b",
+    "src/reinvent4_mol2mol_lead_cpu.py": "834a094d4840706c2e705738c944100ccddf28ac230b197ac55c9a3e1dc8ca16",
+    "src/score_reinvent4_lead_mol2mol.py": "4cfe36f9d4b8073691bdb0185e78ee5beafda98259f076ae86d61e441a16f376",
+    "src/admet_reinvent4_lead_mol2mol.py": "8af56995ea04e86594fb0a1c1fa3f8a8b84451a02574706bbfc2b185f8c3afad",
+    "src/compare_mol2mol_leads_and_analogues.py": "3e63dc75e8243e001a2b2dee084d5d501d133b2709ec04b2da7c4207bd561a43"
+  },
+  "inputs": {
+    "experiment/results/reinvent4_lead_mol2mol/mol2mol_generation_manifest.json": {
+      "sha256": "a1b14f054aaa9603dd2c21731f990cb37ee0c0bdbb8a7d22f192d2670cc91b28",
+      "read_from": "experiment/results/reinvent4_lead_mol2mol/mol2mol_generation_manifest.json"
+    },
+    "experiment/results/reinvent4_lead_mol2mol/generated_prediction_manifest.json": {
+      "sha256": "090d19022908f7cd7b9c4b21ad2fcbaa962e92cff8d20668d30e2eba1077c165",
+      "read_from": "experiment/results/reinvent4_lead_mol2mol/generated_prediction_manifest.json"
+    },
+    "experiment/results/reinvent4_lead_mol2mol/generated_ADMET_manifest.json": {
+      "sha256": "106310425e155743e1376d6e926501e87ee85d4515846e2a94e67b130be0f893",
+      "read_from": "experiment/results/reinvent4_lead_mol2mol/generated_ADMET_manifest.json"
+    },
+    "experiment/results/reinvent4_lead_mol2mol/report_figures/comparison_manifest.json": {
+      "sha256": "b9f92a108ad4f3a05f0de6c0dce12d247feaaae9906ed92276d87b2c0bb167a1",
+      "read_from": "experiment/results/reinvent4_lead_mol2mol/report_figures/comparison_manifest.json"
+    },
+    "experiment/results/reinvent4_lead_mol2mol/lead_seeded_analogue_candidates.csv": {
+      "sha256": "1228646b4c4ae2a660a2e7ff352d1bf12dec1ffbf2f014a0052d6533d9e43021",
+      "read_from": "experiment/results/reinvent4_lead_mol2mol/lead_seeded_analogue_candidates.csv"
+    },
+    "experiment/results/reinvent4_lead_mol2mol/raw_mol2mol_lead_analogues.csv": {
+      "sha256": "e3f383f07f5b8ad0ca5364e95721ed5142fdc5b16ce6a1b92ef3501a6e0c4fba",
+      "read_from": "experiment/results/reinvent4_lead_mol2mol/raw_mol2mol_lead_analogues.csv"
+    },
+    "experiment/results/reinvent4_lead_mol2mol/generated_GNN_MLP_predictions.csv": {
+      "sha256": "882c23f4d3ad223dfa140e2eecbf87cb683f32c87fc30cb9a4009f3edead216f",
+      "read_from": "experiment/results/reinvent4_lead_mol2mol/generated_GNN_MLP_predictions.csv"
+    },
+    "experiment/results/reinvent4_lead_mol2mol/generated_GNN_MLP_ADMET_predictions.csv": {
+      "sha256": "ab057b7c3f1809d0946725270299972a5fe050b723189a9ebbbdd952aa6e79c7",
+      "read_from": "experiment/results/reinvent4_lead_mol2mol/generated_GNN_MLP_ADMET_predictions.csv"
+    },
+    "experiment/results/reinvent4_lead_mol2mol/report_figures/mol2mol_20_vs_own_seed_predicted_deltas.csv": {
+      "sha256": "4fdccc929a050d813f536b7b56a1d27f2b834f191617c7ac9483d0bc4893db1a",
+      "read_from": "experiment/results/reinvent4_lead_mol2mol/report_figures/mol2mol_20_vs_own_seed_predicted_deltas.csv"
+    },
+    "experiment/screening/independent_chembl/gnina_pilot/pilot_20_complete_multimodel_after_retry.csv": {
+      "sha256": "eb118c34e240ee9ba4b19b8c9efc7cd3de52347a5234f689d0dc0a50b343cbcf",
+      "read_from": "experiment/screening/independent_chembl/gnina_pilot/pilot_20_complete_multimodel_after_retry.csv"
+    },
+    "experiment/results/reinvent4_lead_mol2mol/seed_final_two_screening_leads.smi": {
+      "sha256": "e9f6841e2180cec8f31f9acab2631ad673784b8cb9ada238a89b88ac3be5a24b",
+      "read_from": "experiment/results/reinvent4_lead_mol2mol/seed_final_two_screening_leads.smi"
+    },
+    "experiment/results/reinvent4_lead_mol2mol/actual_mol2mol_sampling.toml": {
+      "sha256": "98a8220ebbd87af8ed2b2aaa604fed281c925e19c0cce95b6f8c90b060e6ffc3",
+      "read_from": "experiment/results/reinvent4_lead_mol2mol/actual_mol2mol_sampling.toml"
+    },
+    "experiment/results/gnn_strict_v600e/model_checkpoint.pt": {
+      "sha256": "d4faf0e54b60032004a04cc51ab8cb10b49cb99c7c0bbfdfaf509159618b7ca7",
+      "read_from": "experiment/results/gnn_strict_v600e/model_checkpoint.pt"
+    },
+    "experiment/results/solubility_mlp/mlp_checkpoint.pt": {
+      "sha256": "ed7916976dc5524ed75dc75baf35427c4f3f182e972ebfb8fdc7cf415f73842f",
+      "read_from": "experiment/results/solubility_mlp/mlp_checkpoint.pt"
+    },
+    "experiment/results/strict_v600e_rf/strict_v600e_scaffold_split_and_predictions.csv": {
+      "sha256": "9146368cac13c59b603e0fd05045e412105b5b27ce98c504501199f179b40558",
+      "read_from": "experiment/results/strict_v600e_rf/strict_v600e_scaffold_split_and_predictions.csv"
+    },
+    "experiment/screening/independent_chembl/candidate_library.csv": {
+      "sha256": "4d58e760e706e54cc2cabb37f297a9ef3ae178715d3dd84a0de98241d1aba367",
+      "read_from": "experiment/screening/independent_chembl/candidate_library.csv"
+    },
+    "experiment/results/reinvent4_cpu/generated_qc_candidates.csv": {
+      "sha256": "62def10d5c18a121ed75775ce4f023b576639824db4ed9ec34e731119f568d9a",
+      "read_from": "experiment/results/reinvent4_cpu/generated_qc_candidates.csv"
+    },
+    "experiment/results/reinvent4_tl_cpu/generated_qc_candidates.csv": {
+      "sha256": "f31d7706a6a0bf0019dd560300ac4eeab4ad926f863d528906f40f2f2d6c6052",
+      "read_from": "experiment/results/reinvent4_tl_cpu/generated_qc_candidates.csv"
+    }
+  },
+  "checks_passed": [
+    "successful generation and inference manifests",
+    "generation, prediction, ADMET source/output hash chain",
+    "existing comparison input hashes",
+    "archived model checkpoint: experiment/results/gnn_strict_v600e/model_checkpoint.pt",
+    "archived model checkpoint: experiment/results/solubility_mlp/mlp_checkpoint.pt",
+    "80 raw and 20 aligned generated records",
+    "unique IDs and identical ID/SMILES/seed order through all outputs",
+    "two actual selected and docked input leads",
+    "seed file and original screening structures agree",
+    "each selected analogue and its parent are present together in raw model output",
+    "same saved GNN/MLP values in all downstream tables",
+    "104 finite ADMET outputs per molecule and no missing entries",
+    "project-local novelty against development, library, earlier generated and parent structures",
+    "RDKit canonicalization, scaffold, seed association, similarity and stored deltas reproduced",
+    "scaffold quota and generation metadata",
+    "no new molecule incorrectly recorded as docked",
+    "reported relative prediction counts",
+    "all three generated sets contain 152 nonduplicated isomeric records"
+  ],
+  "counts": {
+    "raw_output_records": 80,
+    "analogue_records": 20,
+    "analogue_unique_isomeric_smiles": 20,
+    "analogue_unique_connectivity": 18,
+    "analogue_unique_Murcko_scaffolds": 14,
+    "analogue_connectivity_overlaps_previous_project_structures": 0,
+    "all_generation_records_74_plus_58_plus_20": 152,
+    "all_generation_unique_isomeric_smiles": 152,
+    "all_generation_unique_connectivity": 150,
+    "higher_predicted_GNN_records": 9,
+    "higher_predicted_logS_records": 6,
+    "both_higher_prediction_records": 4,
+    "both_higher_unique_connectivity": 3
+  },
+  "same_connectivity_groups": [
+    [
+      "M2M_CHEMBL7312_0003",
+      "M2M_CHEMBL7312_0012"
+    ],
+    [
+      "M2M_CHEMBL7312_0015",
+      "M2M_CHEMBL7312_0016"
+    ]
+  ],
+  "current_status": {
+    "GNN": "STORED_INFERENCE_VERIFIED",
+    "MLP": "STORED_INFERENCE_VERIFIED",
+    "ADMET": "STORED_INFERENCE_VERIFIED",
+    "new_analogue_GNINA": "NOT_DOCKED",
+    "biological_validation": "NOT_MEASURED"
+  },
+  "ADMET_endpoint_comparisons": {
+    "AMES": {
+      "lower_predicted_positive_score_than_own_seed_records": 10,
+      "higher_predicted_positive_score_than_own_seed_records": 10,
+      "delta_min": -0.18829535,
+      "delta_max": 0.17713542
+    },
+    "hERG": {
+      "lower_predicted_positive_score_than_own_seed_records": 7,
+      "higher_predicted_positive_score_than_own_seed_records": 13,
+      "delta_min": -0.273022025,
+      "delta_max": 0.49030724
+    },
+    "DILI": {
+      "lower_predicted_positive_score_than_own_seed_records": 8,
+      "higher_predicted_positive_score_than_own_seed_records": 12,
+      "delta_min": -0.039710525999999996,
+      "delta_max": 0.223428735
+    },
+    "ClinTox": {
+      "lower_predicted_positive_score_than_own_seed_records": 6,
+      "higher_predicted_positive_score_than_own_seed_records": 14,
+      "delta_min": -0.036954314,
+      "delta_max": 0.08996936999999999
+    }
+  },
+  "both_higher_prediction_rows": [
+    {
+      "generated_id": "M2M_CHEMBL266979_0004",
+      "seed_chembl_id": "CHEMBL266979",
+      "connectivity_group": "CONN_016",
+      "delta_predicted_GNN_pIC50": 0.07814407348632812,
+      "delta_predicted_logS": 0.9576746000000003
+    },
+    {
+      "generated_id": "M2M_CHEMBL7312_0006",
+      "seed_chembl_id": "CHEMBL7312",
+      "connectivity_group": "CONN_010",
+      "delta_predicted_GNN_pIC50": 0.09556102752685547,
+      "delta_predicted_logS": 0.23221269999999983
+    },
+    {
+      "generated_id": "M2M_CHEMBL7312_0015",
+      "seed_chembl_id": "CHEMBL7312",
+      "connectivity_group": "CONN_004",
+      "delta_predicted_GNN_pIC50": 0.031905174255371094,
+      "delta_predicted_logS": 0.23539469999999985
+    },
+    {
+      "generated_id": "M2M_CHEMBL7312_0016",
+      "seed_chembl_id": "CHEMBL7312",
+      "connectivity_group": "CONN_004",
+      "delta_predicted_GNN_pIC50": 0.031905174255371094,
+      "delta_predicted_logS": 0.23539469999999985
+    }
+  ],
+  "count_definitions": {
+    "isomeric": "RDKit canonical SMILES with isomericSmiles=True",
+    "connectivity": "RDKit canonical SMILES with isomericSmiles=False; no tautomer/protonation normalization",
+    "scaffold": "RDKit Bemis-Murcko scaffold with isomeric canonical SMILES"
+  },
+  "numeric_comparison_tolerances": {
+    "saved_prediction_absolute_tolerance": 1e-12,
+    "saved_delta_absolute_tolerance": 1e-09,
+    "rounded_Tanimoto_absolute_tolerance": 1e-06
+  },
+  "limitations": [
+    "Stored results verified; no new generation, retraining, inference, docking or biological experiment.",
+    "Exact canonical isomeric SMILES uniqueness differs from connectivity uniqueness and global novelty.",
+    "Four rows with both higher predictions represent three connectivity groups; predictions do not establish improved potency.",
+    "Legacy NOT_COMPUTED columns are source-stage snapshots, not the verified current inference state.",
+    "ADMET positive-score deltas are endpoint-specific model comparisons, not demonstrated toxicity or safety changes.",
+    "GNN test MAE is not an individual confidence interval or a significance threshold for prediction deltas. No paired uncertainty test was performed."
+  ],
+  "output_sha256": {
+    "experiment/results/reinvent4_lead_mol2mol/current_evidence/scorecard.csv": "1fd3627365ff1a3df2200317ffd8e5637273e886bc26530f42d5d8e6edfe85ef",
+    "experiment/results/reinvent4_lead_mol2mol/current_evidence/REPORT_NOTES.md": "2d98e9d68a367119537698fe08ea4a9dc111626da97033a560a5b75e15764c66"
+  }
+}

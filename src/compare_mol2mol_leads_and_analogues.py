@@ -32,7 +32,7 @@ def run():
     meta=json.loads(manifest.read_text());post=json.loads(info.read_text())
     if meta["status"]!="ACTUAL_REINVENT4_MOL2MOL_TWO_SELECTED_LEADS_GENERATION_ONLY" or post["status"]!="REAL_REINVENT4_LEAD_MOL2MOL_GNN_MLP_EXPLORATORY_INFERENCE":
         raise RuntimeError("Actual Mol2Mol generation/inference not confirmed")
-    if len(gen)!=len(original)==20 or gen.generated_id.tolist()!=original.generated_id.tolist() or gen.canonical_smiles.tolist()!=original.canonical_smiles.tolist():
+    if len(gen)!=20 or len(original)!=20 or gen.generated_id.tolist()!=original.generated_id.tolist() or gen.canonical_smiles.tolist()!=original.canonical_smiles.tolist():
         raise RuntimeError("20 generated IDs/structures not aligned")
     p=parents[parents.molecule_chembl_id.isin(["CHEMBL7312","CHEMBL266979"])]
     assert len(p)==2 and (p.gnina_dock_status=="DOCK_SUCCESS").all()
