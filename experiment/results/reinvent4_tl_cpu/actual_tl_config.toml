@@ -10,5 +10,5 @@ num_epochs = 2
 save_every_n_epochs = 2
 batch_size = 32
 num_refs = 0
-sample_batch_size = 20
+sample_batch_size = 100
 tb_isim = false

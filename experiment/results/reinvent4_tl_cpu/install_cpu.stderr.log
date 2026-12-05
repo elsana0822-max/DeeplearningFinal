@@ -1,4 +1,4 @@
-  /tmp/pip-build-env-17fvbf6_/overlay/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+  /tmp/pip-build-env-1n_50do7/overlay/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
   !!
   
           ********************************************************************************
@@ -12,7 +12,7 @@
   
   !!
     corresp(dist, value, root_dir)
-  /tmp/pip-build-env-17fvbf6_/overlay/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:61: BuildBackendWarning: License classifiers are deprecated.
+  /tmp/pip-build-env-1n_50do7/overlay/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:61: BuildBackendWarning: License classifiers are deprecated.
   !!
   
           ********************************************************************************
@@ -25,7 +25,7 @@
   
   !!
     dist._finalize_license_expression()
-  /tmp/pip-build-env-17fvbf6_/overlay/lib/python3.11/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+  /tmp/pip-build-env-1n_50do7/overlay/lib/python3.11/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
   !!
   
           ********************************************************************************
@@ -38,7 +38,7 @@
   
   !!
     self._finalize_license_expression()
-  /tmp/pip-build-env-17fvbf6_/overlay/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+  /tmp/pip-build-env-1n_50do7/overlay/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
   !!
   
           ********************************************************************************
@@ -52,7 +52,7 @@
   
   !!
     corresp(dist, value, root_dir)
-  /tmp/pip-build-env-17fvbf6_/overlay/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:61: BuildBackendWarning: License classifiers are deprecated.
+  /tmp/pip-build-env-1n_50do7/overlay/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:61: BuildBackendWarning: License classifiers are deprecated.
   !!
   
           ********************************************************************************
@@ -65,7 +65,7 @@
   
   !!
     dist._finalize_license_expression()
-  /tmp/pip-build-env-17fvbf6_/overlay/lib/python3.11/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+  /tmp/pip-build-env-1n_50do7/overlay/lib/python3.11/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
   !!
   
           ********************************************************************************
@@ -78,7 +78,7 @@
   
   !!
     self._finalize_license_expression()
-  /tmp/pip-build-env-17fvbf6_/overlay/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+  /tmp/pip-build-env-1n_50do7/overlay/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
   !!
   
           ********************************************************************************
@@ -92,7 +92,7 @@
   
   !!
     corresp(dist, value, root_dir)
-  /tmp/pip-build-env-17fvbf6_/overlay/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:61: BuildBackendWarning: License classifiers are deprecated.
+  /tmp/pip-build-env-1n_50do7/overlay/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:61: BuildBackendWarning: License classifiers are deprecated.
   !!
   
           ********************************************************************************
@@ -105,7 +105,7 @@
   
   !!
     dist._finalize_license_expression()
-  /tmp/pip-build-env-17fvbf6_/overlay/lib/python3.11/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+  /tmp/pip-build-env-1n_50do7/overlay/lib/python3.11/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
   !!
   
           ********************************************************************************

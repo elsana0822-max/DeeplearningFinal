@@ -1,0 +1,24 @@
+{
+  "checkpoint_verified": true,
+  "model_family": "REINVENT4_Reinvent_RNN",
+  "mode": "BRAF_train_split_transfer_learning",
+  "upstream_git_sha": "80a8d21aefd9c0d3ec806377522effb30cfca12a",
+  "prior_sha256": "fe8cd1678452ad292a8f93e97cb19a85959b729e17113e157180d5e69ae89ef3",
+  "checkpoint_url": "https://zenodo.org/records/20701824/files/reinvent_pubchem.prior?download=1",
+  "checkpoint_md5": "75052d5e93b2470e9c6684d369704f5f",
+  "adapted_agent_sha256": "76377b3a89c3e5170af99cde7ca2468488fd1eff9826050f67264964f2cf3dad",
+  "adapted_agent_bytes": 23529435,
+  "seed": 42,
+  "transfer_learning_details": {
+    "epoch_count": 2,
+    "batch_size": 32,
+    "train_molecule_count": 293,
+    "validation_molecule_count": 14,
+    "holdout_test_count_excluded": 45,
+    "pIC50_train_min": 7.0,
+    "train_file_sha256": "ac2429da7c2b6037aad17295e5429ac21753a51447e8fef226fae0027f16dac7",
+    "validation_file_sha256": "29e2a65205d317bf518cdebda92ca0e2b7d780068f9ef652f8b879956f318da2",
+    "no_test_smiles_used_in_training": true
+  },
+  "note": "TL of PubChem prior on strict BRAF V600E train split high-pIC50 measured compounds, no RL and no generated molecule efficacy proof"
+}

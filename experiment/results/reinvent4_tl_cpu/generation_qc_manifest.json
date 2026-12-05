@@ -1,0 +1,35 @@
+{
+  "status": "REAL_REINVENT4_BRAF_TL_SAMPLING_AND_RDKit_QC",
+  "model_family": "REINVENT4_Reinvent_RNN",
+  "official_reinvent4_git_commit": "80a8d21aefd9c0d3ec806377522effb30cfca12a",
+  "checkpoint_url": "https://zenodo.org/records/20701824/files/reinvent_pubchem.prior?download=1",
+  "checkpoint_md5": "75052d5e93b2470e9c6684d369704f5f",
+  "seed": 42,
+  "raw_samples": 77,
+  "raw_sample_file_sha256": "3416ce2f7e30e15e35ab479c90160038ae6efbc565a3a2c02001252d5d098da2",
+  "filtered_candidates": 58,
+  "scaffolds": 56,
+  "removed_breakdown": {
+    "Ro5_gt1": 18,
+    "empty_scaffold": 1
+  },
+  "exclude_all_known_braf_and_current_1200_by_canonical_smiles": true,
+  "note": "Real REINVENT4 prior adapted by transfer learning on only high-pIC50 BRAF V600E TRAIN split molecules, with validation-only split. No RL, no experimental validation or new docking; this is chemistry-distribution transfer, not verified target activity.",
+  "rdkit_version": "2026.09.3",
+  "sources": {
+    "raw": "/home/runner/work/DeeplearningFinal/DeeplearningFinal/experiment/results/reinvent4_tl_cpu/sampled_from_BRAF_TL_agent.csv",
+    "metadata": "/home/runner/work/DeeplearningFinal/DeeplearningFinal/experiment/results/reinvent4_tl_cpu/prior_and_tl_provenance.json"
+  },
+  "transfer_learning_details": {
+    "epoch_count": 2,
+    "batch_size": 32,
+    "train_molecule_count": 293,
+    "validation_molecule_count": 14,
+    "holdout_test_count_excluded": 45,
+    "pIC50_train_min": 7.0,
+    "train_file_sha256": "ac2429da7c2b6037aad17295e5429ac21753a51447e8fef226fae0027f16dac7",
+    "validation_file_sha256": "29e2a65205d317bf518cdebda92ca0e2b7d780068f9ef652f8b879956f318da2",
+    "no_test_smiles_used_in_training": true
+  },
+  "adapted_agent_sha256": "76377b3a89c3e5170af99cde7ca2468488fd1eff9826050f67264964f2cf3dad"
+}

@@ -1,13 +1,47 @@
-12:58:55 <INFO> Started REINVENT 4.8.24 (C) AstraZeneca 2017, 2023 on 2026-12-05
-12:58:55 <INFO> Command line: /opt/hostedtoolcache/Python/3.11.18/x64/bin/reinvent /home/runner/work/_temp/reinvent4_braf_tl/transfer_learning.toml -l /home/runner/work/DeeplearningFinal/DeeplearningFinal/experiment/results/reinvent4_tl_cpu/transfer_learning.log -s 42
-12:58:55 <INFO> Reading run configuration from /home/runner/work/_temp/reinvent4_braf_tl/transfer_learning.toml using format toml
-12:58:55 <INFO> User runner on host runnervm5g69j
-12:58:55 <INFO> Python version 3.11.18
-12:58:55 <INFO> PyTorch version 2.12.0+cpu git 7661cd9c6b841b62b7f411aa52ec51f05457263b
-12:58:55 <INFO> PyTorch compiled with None
-12:58:55 <INFO> RDKit version 2026.09.3
-12:58:55 <INFO> Platform Linux-7.0.0-1020-azure-x86_64-with-glibc2.43
-12:58:55 <INFO> Using CPU 
-12:58:55 <INFO> Set seed for all random generators to 42
-12:58:55 <INFO> Writing TensorBoard summary to /home/runner/work/_temp/reinvent4_braf_tl/tensorboard_tl
-12:58:55 <INFO> Starting Transfer Learning
+13:04:26 <INFO> Started REINVENT 4.8.24 (C) AstraZeneca 2017, 2023 on 2026-12-05
+13:04:26 <INFO> Command line: /opt/hostedtoolcache/Python/3.11.18/x64/bin/reinvent /home/runner/work/_temp/reinvent4_braf_tl/transfer_learning.toml -l /home/runner/work/DeeplearningFinal/DeeplearningFinal/experiment/results/reinvent4_tl_cpu/transfer_learning.log -s 42
+13:04:26 <INFO> Reading run configuration from /home/runner/work/_temp/reinvent4_braf_tl/transfer_learning.toml using format toml
+13:04:26 <INFO> User runner on host runnervm5g69j
+13:04:26 <INFO> Python version 3.11.18
+13:04:26 <INFO> PyTorch version 2.12.0+cpu git 7661cd9c6b841b62b7f411aa52ec51f05457263b
+13:04:26 <INFO> PyTorch compiled with None
+13:04:26 <INFO> RDKit version 2026.09.3
+13:04:26 <INFO> Platform Linux-7.0.0-1020-azure-x86_64-with-glibc2.43
+13:04:26 <INFO> Using CPU 
+13:04:26 <INFO> Set seed for all random generators to 42
+13:04:26 <INFO> Writing TensorBoard summary to /home/runner/work/_temp/reinvent4_braf_tl/tensorboard_tl
+13:04:26 <INFO> Starting Transfer Learning
+13:04:26 <ERRO> /home/runner/work/_temp/reinvent4_braf_tl/reinvent_pubchem.prior has invalid hash:
+{ 'comments': ['test small batch size', 'TL'],
+  'creation_date': 1741157561.98086,
+  'date_format': 'UNIX epoch',
+  'hash_id': 'cb6c8ae795fefcc07c366041382b353d',
+  'hash_id_format': 'xxhash.xxh3_128_hex 3.4.1',
+  'model_id': UUID('4178afaa-e86f-4baf-a5e1-2c324c401e7f'),
+  'model_id_format': 'uuid.uuid4 3.10.16',
+  'origina_data_source': 'PubChem 2024-06-03',
+  'updates': [1741606576.2719467]}
+13:04:26 <INFO> Number of network parameters: 5,880,195
+13:04:26 <INFO> Network architecture:
+RNN(
+  (_embedding): Embedding(131, 256)
+  (_rnn): LSTM(256, 512, num_layers=3, batch_first=True)
+  (_linear): Linear(in_features=512, out_features=131, bias=True)
+)
+13:04:26 <INFO> Using generator Reinvent
+13:04:26 <INFO> Applying filter default to input SMILES
+13:04:26 <WARN> "default" filter: CCCS(=O)(=O)Nc1ccc(F)c(C(=O)c2c[nH]c3ncc(-c4ccc(C(=O)NCCCCCCOCCCCCOCCCCC(=O)N[C@H](C(=O)N5C[C@H](O)C[C@H]5C(=O)NCc5ccc(-c6scnc6C)cc5)C(C)(C)C)cc4)cc23)c1F is invalid
+13:04:26 <WARN> "default" filter: CCCS(=O)(=O)Nc1ccc(F)c(C(=O)c2c[nH]c3ncc(-c4ccc(CNC(=O)CCCCOCCCCOCCCCOc5cc(-c6scnc6C)ccc5CNC(=O)[C@@H]5C[C@@H](O)CN5C(=O)[C@H](C(C)C)N5Cc6ccccc6C5=O)cc4)cc23)c1F is invalid
+13:04:26 <WARN> "default" filter: CCCS(=O)(=O)Nc1ccc(F)c(C(=O)c2c[nH]c3ncc(-c4ccc(CNC(=O)CCCCOCCOCCOCCOc5cc(-c6scnc6C)ccc5CNC(=O)[C@@H]5C[C@@H](O)CN5C(=O)[C@H](C(C)C)N5Cc6ccccc6C5=O)cc4)cc23)c1F is invalid
+13:04:26 <INFO> Read 290 input SMILES from /home/runner/work/DeeplearningFinal/DeeplearningFinal/experiment/results/reinvent4_tl_cpu/tl_train_BRAF_V600E_pIC50_ge7.smi
+13:04:26 <WARN> "default" filter: CCCS(=O)(=O)Nc1ccc(F)c(C(=O)c2c[nH]c3ncc(-c4ccc(C(=O)NCCOCCOCC(=O)N[C@H](C(=O)N5C[C@H](O)C[C@H]5C(=O)NCc5ccc(-c6scnc6C)cc5)C(C)(C)C)cc4)cc23)c1F is invalid
+13:04:26 <WARN> "default" filter: CCCS(=O)(=O)Nc1ccc(F)c(C(=O)c2c[nH]c3ncc(-c4ccc(C(=O)NCCOCCOCCOCCCCC(=O)N[C@H](C(=O)N5C[C@H](O)C[C@H]5C(=O)NCc5ccc(-c6scnc6C)cc5)C(C)(C)C)cc4)cc23)c1F is invalid
+13:04:26 <WARN> "default" filter: CCCS(=O)(=O)Nc1ccc(F)c(C(=O)c2c[nH]c3ncc(-c4ccc(C(=O)NCCOCCOCCOCCOc5cc(-c6scnc6C)ccc5CNC(=O)[C@@H]5C[C@@H](O)CN5C(=O)[C@H](C(C)C)N5Cc6ccccc6C5=O)cc4)cc23)c1F is invalid
+13:04:26 <INFO> Read 11 validation SMILES from /home/runner/work/DeeplearningFinal/DeeplearningFinal/experiment/results/reinvent4_tl_cpu/tl_validation_BRAF_V600E_pIC50_ge7.smi
+13:04:34 <INFO> Sampled SMILES n1c(-c2c(C)c(-c3cccc(NC(c4c(=O)n(nn4)-c4c(Cl)cccc4Cl)=O)s3)c(Cl)cc2)[nH]cc1 failed to sanitize.
+13:04:34 <INFO> Sampled SMILES c1cc2C(C)(c3c(-c2cc1)c1ccc2c(n4c(c(nc4cc2[nH]3)C)=O)c1C)C failed to sanitize.
+13:04:34 <INFO> Sampled SMILES c12c(ncnc1n(C1OC(C(C1OP(OCC1C(C(NC(=O)C(F)(F)C(F)(F)F)C(O1)CO)(=S)O)O)(C)C)C#C)cn2)N[C@@H](CCSC)C(OC)=O failed to sanitize.
+13:04:35 <INFO> Best validation loss (42.350) was at epoch 2
+13:04:35 <WARN> No clear minimum found in validation loss. Consider training your model for additional epochs.
+13:04:35 <INFO> Peak main memory usage: 940.145 MiB
+13:04:35 <INFO> Finished REINVENT on 2026-12-05

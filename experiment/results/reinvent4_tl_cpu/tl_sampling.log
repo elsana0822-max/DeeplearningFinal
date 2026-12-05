@@ -1,0 +1,40 @@
+13:04:38 <INFO> Started REINVENT 4.8.24 (C) AstraZeneca 2017, 2023 on 2026-12-05
+13:04:38 <INFO> Command line: /opt/hostedtoolcache/Python/3.11.18/x64/bin/reinvent /home/runner/work/_temp/reinvent4_braf_tl/sample_adapted.toml -l /home/runner/work/DeeplearningFinal/DeeplearningFinal/experiment/results/reinvent4_tl_cpu/tl_sampling.log -s 42
+13:04:38 <INFO> Reading run configuration from /home/runner/work/_temp/reinvent4_braf_tl/sample_adapted.toml using format toml
+13:04:38 <INFO> User runner on host runnervm5g69j
+13:04:38 <INFO> Python version 3.11.18
+13:04:38 <INFO> PyTorch version 2.12.0+cpu git 7661cd9c6b841b62b7f411aa52ec51f05457263b
+13:04:38 <INFO> PyTorch compiled with None
+13:04:38 <INFO> RDKit version 2026.09.3
+13:04:38 <INFO> Platform Linux-7.0.0-1020-azure-x86_64-with-glibc2.43
+13:04:38 <INFO> Using CPU 
+13:04:38 <INFO> Set seed for all random generators to 42
+13:04:38 <INFO> Starting Sampling
+13:04:38 <INFO> /home/runner/work/DeeplearningFinal/DeeplearningFinal/experiment/results/reinvent4_tl_cpu/BRAF_train_adapted_agent.model has valid hash:
+{ 'comments': ['test small batch size', 'TL', 'TL', 'TL', 'TL'],
+  'creation_date': 1741157561.98086,
+  'date_format': 'UNIX epoch',
+  'hash_id': 'ad9616ac229c7e13613ba5cfe1761347',
+  'hash_id_format': 'xxhash.xxh3_128_hex 3.8.2',
+  'model_id': UUID('4178afaa-e86f-4baf-a5e1-2c324c401e7f'),
+  'model_id_format': 'uuid.uuid4 3.10.16',
+  'origina_data_source': 'PubChem 2024-06-03',
+  'updates': [ 1741606576.2719467,
+               1796475870.547506,
+               1796475874.092382,
+               1796475875.2024934]}
+13:04:38 <INFO> Number of network parameters: 5,880,195
+13:04:38 <INFO> Network architecture:
+RNN(
+  (_embedding): Embedding(131, 256)
+  (_rnn): LSTM(256, 512, num_layers=3, batch_first=True)
+  (_linear): Linear(in_features=512, out_features=131, bias=True)
+)
+13:04:38 <INFO> Using generator Reinvent
+13:04:38 <INFO> Writing sampled SMILES to CSV file /home/runner/work/DeeplearningFinal/DeeplearningFinal/experiment/results/reinvent4_tl_cpu/sampled_from_BRAF_TL_agent.csv
+13:04:38 <INFO> Sampling 80 SMILES from model /home/runner/work/DeeplearningFinal/DeeplearningFinal/experiment/results/reinvent4_tl_cpu/BRAF_train_adapted_agent.model
+13:04:39 <INFO> Sampled SMILES C1CN(S(=O)(c2ccccc2)=O)CCN1c1c2c3n(cn2)c(c2ccccc2n31)=O failed to sanitize.
+13:04:39 <INFO> Sampled SMILES c1(C)cc(cc2c1[nH]c(n2)-c1ccccc1C)C(Nc1c(cc(C(c2c(n3cc(C)[nH]c3nc2)=O)O)cc1)=O)=O failed to sanitize.
+13:04:39 <INFO> Removed 3 invalid SMILES
+13:04:39 <INFO> Peak main memory usage: 637.957 MiB
+13:04:39 <INFO> Finished REINVENT on 2026-12-05

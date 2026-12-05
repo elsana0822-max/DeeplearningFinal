@@ -1,0 +1,8 @@
+run_type = "sampling"
+device = "cpu"
+[parameters]
+model_file = "/home/runner/work/DeeplearningFinal/DeeplearningFinal/experiment/results/reinvent4_tl_cpu/BRAF_train_adapted_agent.model"
+output_file = "/home/runner/work/DeeplearningFinal/DeeplearningFinal/experiment/results/reinvent4_tl_cpu/sampled_from_BRAF_TL_agent.csv"
+num_smiles = 80
+unique_molecules = true
+randomize_smiles = false
