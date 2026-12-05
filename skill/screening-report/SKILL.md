@@ -59,6 +59,10 @@ Matplotlib figures in `experiment/figures/` have per-figure SHA256 provenance in
 ## Report output
 Once data and all mandatory selection steps exist, have Solar Pro4 save `report/final.docx` or `report/final.pdf` (body 11pt, ≤20 pages), preserving full linkable science evidence. Do not call this a final submission until a fresh GitHub clone and fresh Solar session pass ID/count checks.
 
+## Colab GNINA environment chronology — user confirmation (2026-12-05)
+
+The initial GNINA reference-redocking attempt was blocked at binary dependency preflight (`libcudart.so.12`). A **separate manually pasted CUDA workaround cell also errored** according to the user's subsequent account. After a Colab GPU/session interruption, the user restarted the notebook on the following day **without running that extra workaround cell**, and the original workflow produced the validated 5I4 redocking SDF/RMSD. Hence the extra manual repair cell is **not a proven fix or necessary prerequisite**. A changed hosted Colab runtime may have contributed, but exact cause and before/after CUDA package state were not captured. Reproducers must record the specific runtime and remedial commands actually used, and must not silently rewrite this history. Full evidence: `experiment/results/gnina_redocking/{FAILURE_NOTE.md,SUCCESS_NOTE_2026-12-04.md}`.
+
 ## 2026-12-05 actual GNINA candidate docking audit (new experiment)
 
 Read `docs/GNINA_20_RESULTS_2026-12-05.md` **before writing anything about prospective docking**. For 20 previously selected unmeasured-in-this-pipeline compounds, **all 20 were attempted** using GNINA v1.3.3, 7P3V chain B / native 5I4 pocket, seed 42, exhaustiveness 8, 5 poses requested, CNN rescore. **13 compounds had real GNINA docking poses and scores (65 scored poses)**, and **seven failed during RDKit force-field optimization at max 300 iterations, *before GNINA execution***. The seven failed compounds do NOT have docking affinity or pose score; report the seven IDs and causes, never fill nulls.
