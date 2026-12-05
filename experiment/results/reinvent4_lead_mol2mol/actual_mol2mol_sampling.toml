@@ -1,0 +1,11 @@
+run_type = "sampling"
+device = "cpu"
+[parameters]
+model_file = "/home/runner/work/_temp/reinvent4_braf_lead_mol2mol/mol2mol.prior"
+smiles_file = "/home/runner/work/DeeplearningFinal/DeeplearningFinal/experiment/results/reinvent4_lead_mol2mol/seed_final_two_screening_leads.smi"
+output_file = "/home/runner/work/DeeplearningFinal/DeeplearningFinal/experiment/results/reinvent4_lead_mol2mol/raw_mol2mol_lead_analogues.csv"
+num_smiles = 48
+sample_strategy = "multinomial"
+temperature = 1.0
+unique_molecules = true
+randomize_smiles = true

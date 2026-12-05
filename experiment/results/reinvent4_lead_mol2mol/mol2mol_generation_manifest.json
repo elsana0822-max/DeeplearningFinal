@@ -1,0 +1,42 @@
+{
+  "status": "ACTUAL_REINVENT4_MOL2MOL_TWO_SELECTED_LEADS_GENERATION_ONLY",
+  "upstream_git": "80a8d21aefd9c0d3ec806377522effb30cfca12a",
+  "prior": {
+    "filename": "pubchem_ecfp4_with_count_with_rank_reinvent4_dict_voc.prior",
+    "source_url": "https://zenodo.org/api/records/20701824/files/pubchem_ecfp4_with_count_with_rank_reinvent4_dict_voc.prior/content",
+    "size_bytes": 81205029,
+    "md5": "97a16081c3b5897b9e900d2f448e0bf6",
+    "sha256": "3bdf03adb4e77f21a1d344adcb8b2e18f06004cf9b9f276e412c5a7c4468ea31",
+    "zenodo_record_id": 20701824
+  },
+  "original_seed_ids": [
+    "CHEMBL7312",
+    "CHEMBL266979"
+  ],
+  "seed_smiles_sha256": "e9f6841e2180cec8f31f9acab2631ad673784b8cb9ada238a89b88ac3be5a24b",
+  "original_20_screening_table_sha256": "eb118c34e240ee9ba4b19b8c9efc7cd3de52347a5234f689d0dc0a50b343cbcf",
+  "model_output_sha256": "e3f383f07f5b8ad0ca5364e95721ed5142fdc5b16ce6a1b92ef3501a6e0c4fba",
+  "candidate_csv_sha256": "1228646b4c4ae2a660a2e7ff352d1bf12dec1ffbf2f014a0052d6533d9e43021",
+  "requested_per_seed": 48,
+  "seed": 42,
+  "raw_model_rows": 80,
+  "filtered_analogues": 20,
+  "distinct_scaffolds": 14,
+  "by_seed": {
+    "CHEMBL7312": 13,
+    "CHEMBL266979": 7
+  },
+  "exclusion_counts": {
+    "raw_model_rows": 80,
+    "outside_lead_similarity_window": 12,
+    "scaffold_quota": 48
+  },
+  "rules": "RDKit valid single SMILES, exclude strict BRAF 469/ChEMBL1200/previous REINVENT 74+58 and both seeds, Ro5 <=1, ring Murcko, 0.35<=Morgan ECFP4 Tanimoto to own seed<1, <=2 per scaffold.",
+  "limitations": [
+    "These analogues ARE directly seeded from two chosen ChEMBL virtual-screening priorities.",
+    "No new analogue has a measured BRAF V600E IC50, GNN/MLP/ADMET or GNINA yet.",
+    "Only an exploratory single generation setting; similar SMILES not a validated inhibitor.",
+    "Exclude comparisons are limited to known local project datasets, not global chemical literature."
+  ],
+  "rdkit_version": "2026.09.3"
+}

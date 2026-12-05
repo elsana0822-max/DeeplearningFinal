@@ -1,0 +1,97 @@
+14:11:44 <INFO> Started REINVENT 4.8.24 (C) AstraZeneca 2017, 2023 on 2026-12-05
+14:11:44 <INFO> Command line: /opt/hostedtoolcache/Python/3.11.18/x64/bin/reinvent /home/runner/work/_temp/reinvent4_braf_lead_mol2mol/mol2mol_leads.toml -l /home/runner/work/DeeplearningFinal/DeeplearningFinal/experiment/results/reinvent4_lead_mol2mol/mol2mol_runtime.log -s 42
+14:11:44 <INFO> Reading run configuration from /home/runner/work/_temp/reinvent4_braf_lead_mol2mol/mol2mol_leads.toml using format toml
+14:11:44 <INFO> User runner on host runnervm5g69j
+14:11:44 <INFO> Python version 3.11.18
+14:11:44 <INFO> PyTorch version 2.12.0+cpu git 7661cd9c6b841b62b7f411aa52ec51f05457263b
+14:11:44 <INFO> PyTorch compiled with None
+14:11:44 <INFO> RDKit version 2026.09.3
+14:11:44 <INFO> Platform Linux-7.0.0-1020-azure-x86_64-with-glibc2.43
+14:11:44 <INFO> Using CPU 
+14:11:44 <INFO> Set seed for all random generators to 42
+14:11:44 <INFO> Starting Sampling
+14:11:44 <WARN> /home/runner/work/_temp/reinvent4_braf_lead_mol2mol/mol2mol.prior does not contain metadata
+14:11:44 <INFO> Number of network parameters: 17,713,863
+14:11:44 <INFO> Network architecture:
+EncoderDecoder(
+  (encoder): Encoder(
+    (layers): ModuleList(
+      (0-5): 6 x EncoderLayer(
+        (self_attn): MultiHeadedAttention(
+          (linears): ModuleList(
+            (0-3): 4 x Linear(in_features=256, out_features=256, bias=True)
+          )
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (feed_forward): PositionwiseFeedForward(
+          (w_1): Linear(in_features=256, out_features=2048, bias=True)
+          (w_2): Linear(in_features=2048, out_features=256, bias=True)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (sublayer): ModuleList(
+          (0-1): 2 x SublayerConnection(
+            (norm): LayerNorm()
+            (dropout): Dropout(p=0.1, inplace=False)
+          )
+        )
+      )
+    )
+    (norm): LayerNorm()
+  )
+  (decoder): Decoder(
+    (layers): ModuleList(
+      (0-5): 6 x DecoderLayer(
+        (self_attn): MultiHeadedAttention(
+          (linears): ModuleList(
+            (0-3): 4 x Linear(in_features=256, out_features=256, bias=True)
+          )
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (src_attn): MultiHeadedAttention(
+          (linears): ModuleList(
+            (0-3): 4 x Linear(in_features=256, out_features=256, bias=True)
+          )
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (feed_forward): PositionwiseFeedForward(
+          (w_1): Linear(in_features=256, out_features=2048, bias=True)
+          (w_2): Linear(in_features=2048, out_features=256, bias=True)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (sublayer): ModuleList(
+          (0-2): 3 x SublayerConnection(
+            (norm): LayerNorm()
+            (dropout): Dropout(p=0.1, inplace=False)
+          )
+        )
+      )
+    )
+    (norm): LayerNorm()
+  )
+  (src_embed): Sequential(
+    (0): Embeddings(
+      (lut): Embedding(455, 256)
+    )
+    (1): PositionalEncoding(
+      (dropout): Dropout(p=0.1, inplace=False)
+    )
+  )
+  (tgt_embed): Sequential(
+    (0): Embeddings(
+      (lut): Embedding(455, 256)
+    )
+    (1): PositionalEncoding(
+      (dropout): Dropout(p=0.1, inplace=False)
+    )
+  )
+  (generator): Generator(
+    (proj): Linear(in_features=256, out_features=455, bias=True)
+  )
+)
+14:11:44 <INFO> Using generator Mol2Mol
+14:11:44 <INFO> Writing sampled SMILES to CSV file /home/runner/work/DeeplearningFinal/DeeplearningFinal/experiment/results/reinvent4_lead_mol2mol/raw_mol2mol_lead_analogues.csv
+14:11:44 <WARN> randomize_smiles was set to True but the model was not trained with randomized SMILES.  Setting randomize_smiles to False.
+14:11:44 <INFO> Sampling 96 SMILES from model /home/runner/work/_temp/reinvent4_braf_lead_mol2mol/mol2mol.prior
+14:12:07 <INFO> Removed 16 invalid SMILES
+14:12:07 <INFO> Peak main memory usage: 944.215 MiB
+14:12:07 <INFO> Finished REINVENT on 2026-12-05
