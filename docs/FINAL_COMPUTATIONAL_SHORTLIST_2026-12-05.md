@@ -1,3 +1,5 @@
+> **GNINA source archived — 2026-12-05 verified update:** 원본 ZIP 145,849바이트, SHA256 `4efab4bffc2ccc3d29329c2c14ae7042e7273e7575dbfe1fd333ba54dc87d2a0`, 98개 원본 자료/20개 도킹 SDF/100개 포즈 검산 완료. GitHub fresh-checkout의 원본 114개와 추가 78개 검증 통과. 전체 모델 재학습이나 Solar 보고서 재생성 테스트는 별도 단계임. [실제 성공한 검사](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47520567951).
+
 # BRAF V600E — 다중 모델 통합 후보 선정 결과 (2026-12-05)
 
 > **상태: COMPUTATIONAL FOLLOW-UP PRIORITY, not experimentally validated hit.** 교수 과제의 모델 기반 Virtual Screening 단계에서 추려낸 **컴퓨터 계산상 우선 검토 후보**이며, 실측 BRAF V600E 저해 활성·임상 효능이나 독성 안전성을 입증하지 않는다. 아래의 기준은 **20개 시험군을 설명하기 위한 탐색적 기준**으로, 통계적으로 보정된 최적 절단값이나 절대 합격 조건이 아니다.
@@ -72,7 +74,7 @@
 - **GNN 외삽:** 원래 469개 개발 셋의 GNN 테스트 MAE ≈0.84 pIC50. 20개 새로운 구조와 모델 학습 분자들의 Tanimoto similarity가 0.1~0.3으로 낮음. 높은 예측 pIC50를 실험 활성으로 표현하면 과장이다.
 - **MLP 외삽:** ESOL에서의 logS 정확도는 BRAF 후보에서의 정확도를 보장하지 않음.
 - **안전성:** hERG/AMES/DILI/ClinTox 값은 ADMET-AI 분류 모델 출력이지 실측 유해성의 확인이 아님. 임계값 0.50은 참조용 기준일 뿐 이 샘플에서 성능이 교정된 것은 아님.
-- **원본 보존:** `experiment/results/gnina_candidates_20/`에는 FinalAfterRetry 결과의 요약 CSV 및 모든 pose score가 있음. **실제 3D SDF 20개와 재시도 원본 ZIP은 아직 GitHub에 모두 업로드되지 않았으므로** 별도로 보존 및 제출 전 등록해야 함. 이 누락을 무시하고 '모든 데이터 재현 완벽'이라고 쓰지 않는다.
+- **원본 보존:** `experiment/results/gnina_candidates_20/`에는 FinalAfterRetry 결과의 요약 CSV 및 모든 pose score가 있음. **GNINA 재시도 원본 ZIP과 실제 도킹 SDF 20개·준비 SDF 20개·GNINA 로그 원본이 GitHub에 완전 보존되었다.** 원본 ZIP은 `experiment/original_run_zips/DeeplearningFinal_GNINA_20_FinalAfterRetry.zip`, 무손실 복원본은 `experiment/results/gnina_candidates_20/final_original/`에 있다. 이 누락을 무시하고 '모든 데이터 재현 완벽'이라고 쓰지 않는다.
 - **보고서:** `skill/screening-report/SKILL.md`를 읽힌 **Solar Pro4**에서만 최종 보고서 생성(11pt, 20페이지 이하). 문체 수정은 Skill 조정 후 재생성.
 
 ## 5. 실행과 산출물
