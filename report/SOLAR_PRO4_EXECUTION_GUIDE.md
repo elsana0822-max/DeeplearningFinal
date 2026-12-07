@@ -97,7 +97,9 @@ rank1은 최소 affinity pose가 아닐 수 있다. `M2M_CHEMBL7312_0008`은 ran
 
 ## 5. Solar Pro4에게 붙여넣을 지시문
 
-> `skill/screening-report/SKILL.md`와 `skill/screening-report/references/mandatory_sections.md`를 먼저 읽고 그대로 따라. 질병·타겟 선정, 모델 선정, 최종 두 후보의 구조, 구조 탐색 확장 방법의 필수 네 항목을 모두 실제 근거로 설명해. 최신 현재 상태는 `docs/RESUME_CHECKPOINT_2026-12-07.md`, `docs/RESUME_STATE_2026-12-07.json`, 새 유사체 결과는 `docs/MOL2MOL_GNINA_RESULTS_2026-12-07.md`와 해당 validation/audit.json 및 analysis/ 자료에서 확인해. 원본·ID·SMILES·설정·해시와 검산 성공을 확인한 실제 자료만 사용해. BRAF 개발469개(403/21/45), ChEMBL 첫3,000건→2,541→1,200개/912scaffold, 기존20개 도킹/100poses, 두 출발 구조, prior74/TL58/Mol2Mol20 생성 집합을 구분해. ChEMBL 표본은 무작위가 아니며 당시 원본3,000행 전체가 보존되지 않았다는 한계를 밝혀. Mol2Mol 후속 도킹은 입력22개 중 유사체19+대조2 성공, 준비실패1개, 도킹실패0·미시도0, 실제105poses야. 실패0011을 분모에서 지우거나 점수를 채우지 마. 각 유사체는 같은 새 실행의 자기seed와 비교하고, 원본 rank1을 최소 affinity pose로 바꾸지 마. rank1 affinity는 더 음수이고 CNN pose는 더 높은3행과 GNN·logS 동시상승4행의 교집합0 및 ADMET·용해도·활성의 상충을 설명해. 이전 기준 리간드 RMSD를 새 재도킹 결과나 다른 분자의 RMSD로 쓰지 마. GNN의 테스트MAE가RF보다 높다는 점, ESOL·ADMET·도킹의 외삽·미실측 한계도 설명해. 실제 데이터와 생성 코드에 연결된 표·그림·구조를 사용하여 **본문11pt·최대20쪽의 읽기 쉬운 한국어 최종 보고서를 `report/final.docx`로 작성**해. 필요한 원본이 없거나 검산이 불일치하면 임의 값을 만들지 말고 원인을 알리며 작성을 중단해. 문서화된 준비 실패는 실패 이유와 점수 비교 제외 사유를 보고하고 진행해.
+**[최신 복사 프롬프트](SOLAR_PRO4_REPORT_PROMPT.md)**의 `복사할 프롬프트 — 첫 보고서 작성용` 코드 블록 전체를 사용한다. 최신 저장소의 프로젝트 루트에서 Solar Pro4를 선택한 뒤 붙여넣는다. 지시문 원본은 이 파일 한 곳에서 관리한다.
+
+프롬프트는 필수 네 항목의 설명 깊이, 후보의 실제 구조 근거, ChEMBL 표본 선정의 한계, 세 생성 실험과 새 Mol2Mol 도킹의 범위, 본문11pt·권장8~12쪽·최대20쪽, 실제 문서 생성과 커버리지 감사를 함께 요구한다. 이번 실행은 첫 작성이며 별도의 새 Solar 세션 재생은 아래 §6에 따라 나중에 확인한다.
 
 ## 6. 결과 검사와 새 세션 재생
 
