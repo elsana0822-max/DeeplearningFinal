@@ -6,6 +6,8 @@
 
 ## 이 실험의 과제상 의미
 
+이 자료는 필수 보고 내용 중 **분자 구조 탐색 범위를 넓힌 방법의 추가 설명**에 사용한다. [필수 네 항목 지침](../skill/screening-report/references/mandatory_sections.md)에 따라 최종 두 구조와 생성 입력의 실제 연결, 필터, 후속 평가와 상충 결과까지 설명한다. 최신 소스 준비 검사는 [91/91 PASS](../experiment/results/final_submission_precheck/READINESS_STATUS.json)이며 Solar 최종 보고서·새 세션 재생 완료를 뜻하지 않는다.
+
 교수님 공지의 REINVENT 목적은 기존 ChEMBL 리스트 밖 분자 구조 생성뿐 아니라 **virtual screening을 통해 선별한 구조를 출발점으로 다양한 구조를 만들어 추가 화학 공간을 탐색하는 것**이다. 기존 REINVENT4 비조건부 사전학습 RNN 생성 74개와 BRAF train-only 전이학습 RNN 생성 58개(두 집합 합계 132개)는 **최종 선정한 두 화합물을 직접 seed로 사용한 결과가 아니었다**.
 
 이를 보완하기 위해 공식 REINVENT4 v4.8의 **입력 SMILES 조건부 Mol2Mol 모델**에 실제 우선 검토 후보 **CHEMBL7312와 CHEMBL266979**의 구조를 각각 입력하는 추가 실험을 수행했다. Mol2Mol은 일반 RNN prior sampling과 다른 **seed-to-analogue 조건부 생성 작업**이다. 공식 문서: https://github.com/MolecularAI/REINVENT4/blob/main/contrib/reinvent-doc/tutorials/sampling.md
@@ -30,7 +32,7 @@
 
 - prior de-novo 생성 **74개**, BRAF 활성 데이터 train-only TL 생성 **58개**, 최종 두 seed Mol2Mol 생성 **20개**. 서로 다른 입력·생성 작업이며 재현 파일과 ChEMBL ID의 연결을 보존한다.
 - `lead_seeded_analogue_candidates.csv`는 **선별 구조에 직접 연결된 유사체 20개**임을 보여주는 원본 증거다. 이 단계만으로 ‘20개 신약 후보의 약효/안전성 검증’을 주장하지 않는다.
-- 모델 점수, ADMET, 신규 GNINA 도킹이 뒤따르지 않았다면 **구조 탐색 확장 실험 성공까지만** 보고한다. 실제로 후속 결과가 생성되었다면 `experiment/results/reinvent4_lead_mol2mol/generated_prediction_manifest.json`, `generated_ADMET_manifest.json`을 열어 확인하고, 각 수치를 “계산상 예측”으로만 서술한다.
+- 후속 GNN·MLP·ADMET은20개 모두 완료했고, 새 도킹은19유사체+2대조 성공·1개 준비실패다. `experiment/results/reinvent4_lead_mol2mol/generated_prediction_manifest.json`, `generated_ADMET_manifest.json`과 `experiment/results/mol2mol_gnina_22/validation/audit.json`을 각각 확인한다. 생성·모델 추론·도킹을 분리하여 보고하고 수치를 계산상 예측으로 서술한다.
 
 ## 보고서에 활용할 서술 예시
 
@@ -45,9 +47,9 @@
 - `experiment/results/reinvent4_lead_mol2mol/generated_GNN_MLP_predictions.csv` 및 `generated_prediction_manifest.json`: 실제 저장된 BRAF GCN/GNN과 ESOL MLP checkpoint로 **20개 모두 예측**, GNN pIC50 **9.139–10.350**, MLP logS **−5.194~−1.971**. 신규 측정값 아님.
 - `experiment/results/reinvent4_lead_mol2mol/generated_GNN_MLP_ADMET_predictions.csv` 및 `generated_ADMET_manifest.json`: **ADMET-AI v2.0.1, 20개×104 출력 속성, 결측 0** 실제 추론 성공. 104개 모델을 사용한 것이 아니다.
 - `report_figures/mol2mol_20_vs_own_seed_predicted_deltas.csv` 및 `comparison_manifest.json`: 각 생성물에 실제 원본 seed `CHEMBL7312` 또는 `CHEMBL266979`의 예측값을 ID로 연결. **자신의 seed보다 GNN 예측 pIC50가 높은 9행**, MLP 예측 logS가 높은 **6행**, **두 지표 모두 예측값이 높은 4행**. 이 4행의 pIC50 예측차는 **0.032~0.096**이며 기존 GNN test MAE **약 0.84**는 전체 시험 집합 오차 크기의 참고값이다. **MAE는 개별 예측의 신뢰구간이나 두 예측차의 통계적 유의성 임계값이 아니다.** 차이에 대한 별도 불확실성 검정과 생물학적 검증을 하지 않았으므로 실제 약효 개선을 주장하지 않는다. 아래 연결성 검산에 따라 이 4행은 **3개 연결성**에 해당한다.
-- `report_figures/`의 생성물 2D 구조 그림·Tanimoto 유사도–예측 차이 그래프·두 seed와 GNN–logS 비교 그래프도 실제 데이터 SHA에 근거해 작성. **신규 유사체의 GNINA 도킹은 수행하지 않았다.**
+- `report_figures/`의 생성물 2D 구조 그림·Tanimoto 유사도–예측 차이 그래프·두 seed와 GNN–logS 비교 그래프도 실제 데이터 SHA에 근거해 작성. **2026-12-05 당시에는 신규 도킹 전이었다. 12/07 실제 결과는 유사체19개+대조2개 도킹 성공·1개 준비실패·105poses**이며 [별도 검산·해석](MOL2MOL_GNINA_RESULTS_2026-12-07.md)을 사용한다.
 
-**보고서 표현:** “선별 구조를 직접 입력한 REINVENT Mol2Mol 조건부 생성으로 20개의 프로젝트 내부 신규 유사체를 확보하고, 기존 활성·용해도·ADMET 모델로 탐색적 예측을 비교하였다. 일부 유사체의 예측값은 출발 구조보다 높았지만, 차이는 모델 일반화 오차 및 화학공간 외삽을 고려할 때 실제 활성이 개선됐다는 증거가 아니며, 후속 도킹·실험 검증을 수행하지 않았다.”
+**보고서 표현:** “선별 구조를 직접 입력한 REINVENT Mol2Mol 조건부 생성으로 20개의 프로젝트 내부 신규 유사체를 확보하고, 기존 활성·용해도·ADMET 모델로 탐색적 예측을 비교하였다. 일부 유사체의 예측값은 출발 구조보다 높았지만, 차이는 모델 일반화 오차 및 화학공간 외삽을 고려할 때 실제 활성이 개선됐다는 증거가 아니며, 후속 도킹은19유사체와 같은 실행의 출발 구조2개에서 성공하고1유사체는 준비 실패했다. 생물학적 실험 검증은 수행하지 않았다.”
 
 ## 복구 후 추가 검산 — 현재 상태, 구조 개수의 정의, ADMET 비교
 
@@ -55,7 +57,7 @@
 
 ### 현재 계산 상태와 과거 상태 열의 구분
 
-기존 합본 CSV에는 생성 시점의 `BRAF_GNN_prediction=NOT_INFERRED`, `ADMET_status=NOT_COMPUTED`, `admet_status=NOT_COMPUTED` 문자열이 복사되어 남아 있다. 이는 실제 수치와 성공 manifest를 부정하는 최신 상태가 아니다. 새 scorecard는 이 값을 `legacy_source_*`로 보존하고, 검증한 저장 결과의 현재 상태를 `current_GNN_status`, `current_MLP_status`, `current_ADMET_status`로 구분한다. 세 모델 모두 20행의 저장 추론이 확인되며 **새 유사체 GNINA 도킹은 여전히 미실시**다. Solar는 이 단계 구분을 읽고 생성만 성공했거나 도킹까지 완료했다고 잘못 쓰지 않는다.
+기존 합본 CSV에는 생성 시점의 `BRAF_GNN_prediction=NOT_INFERRED`, `ADMET_status=NOT_COMPUTED`, `admet_status=NOT_COMPUTED` 문자열이 복사되어 남아 있다. 이는 실제 수치와 성공 manifest를 부정하는 최신 상태가 아니다. 새 scorecard는 이 값을 `legacy_source_*`로 보존하고, 검증한 저장 결과의 현재 상태를 `current_GNN_status`, `current_MLP_status`, `current_ADMET_status`로 구분한다. 세 모델 모두20행의 저장 추론이 확인된다. 2026-12-07 갱신된 current evidence는 **19개 DOCK_SUCCESS·1개 PREPARATION_FAILED**를 실제 도킹 감사와 연결한다. 원본 CSV의 `NOT_DOCKED`는 당시 상태를 보존한 열이다. 같은 실행의 대조2개도 성공했으며 합계105poses다. Solar는 전체20개가 모두 도킹 성공했다고 쓰지 않는다.
 
 ### 입체표기와 분자 연결성의 개수
 

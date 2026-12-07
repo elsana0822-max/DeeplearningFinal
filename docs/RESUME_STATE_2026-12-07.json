@@ -211,7 +211,19 @@
     "Independent new Solar Pro4 session and new-clone report replay"
   ],
   "start_here": "docs/RESUME_CHECKPOINT_2026-12-07.md",
-  "latest_package": "handoff/BRAF_V600E_2026-12-07_Mol2Mol_Docking_Verified.zip",
+  "latest_package": "handoff/BRAF_V600E_2026-12-07_Report_Skill_Ready.zip",
   "package_verification": "Use the archive manifest, checksums and verifier after package creation; this state is not itself a publication receipt.",
-  "scope_warning": "Saved-artifact integrity is not full independent model/GPU rerun or biological validation. Old statuses in original generation CSVs remain historical. Raw first 3000 ChEMBL API rows were not archived."
+  "scope_warning": "Saved-artifact integrity is not full independent model/GPU rerun or biological validation. Old statuses in original generation CSVs remain historical. Raw first 3000 ChEMBL API rows were not archived.",
+  "report_skill": {
+    "status": "FOUR_MANDATORY_CONTENTS_EXPLICIT_WITH_SOURCE_EVIDENCE",
+    "skill": "skill/screening-report/SKILL.md",
+    "mandatory_requirements": "skill/screening-report/references/mandatory_sections.md",
+    "target_rationale": "skill/screening-report/references/target_profile.md",
+    "final_candidate_structure_evidence": "experiment/screening/independent_chembl/gnina_pilot/final_selection/structure_evidence/manifest.json",
+    "structure_evidence_command": "python scripts/build_final_candidate_structure_evidence.py",
+    "post_report_coverage_audit": "report/REPORT_COVERAGE_AUDIT.md",
+    "post_report_coverage_audit_created": false,
+    "Solar_report_created": false,
+    "independent_Solar_replay_completed": false
+  }
 }

@@ -25,7 +25,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = "elsana0822-max/DeeplearningFinal"
-DEFAULT_OUTPUT = "handoff/BRAF_V600E_2026-12-07_Mol2Mol_Docking_Verified.zip"
+DEFAULT_OUTPUT = "handoff/BRAF_V600E_2026-12-07_Report_Skill_Ready.zip"
 CHECKPOINT_PATH = "docs/RESUME_CHECKPOINT_2026-12-07.md"
 STATE_PATH = "docs/RESUME_STATE_2026-12-07.json"
 EXTERNAL_MODELS = (
@@ -209,6 +209,8 @@ def excluded_reason(path: PurePosixPath) -> str | None:
         return "Python bytecode"
     if path.parts[0] == "handoff" and path.suffix.lower() == ".zip":
         return "Previous/current handoff ZIP; avoid recursively nesting snapshots"
+    if path.parts[0] == "handoff" and "PACKAGE_MANIFEST" in path.name and path.suffix.lower() == ".json":
+        return "External ZIP receipt; avoid including this package's own future hash"
     if name in EXTERNAL_MODELS:
         return "Large model retained in GitHub; see EXTERNAL_MODEL_ARTIFACTS.csv"
     if (path.name == ".env" or path.name.startswith(".env.")

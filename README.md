@@ -4,6 +4,8 @@
 
 중단 후 이어서 작업할 때는 [재개 확인·최신 작업 안내](docs/RESUME_CHECKPOINT_2026-12-07.md)를 먼저 읽는다. 과거의 미완료 문장과 최신 결과가 섞였던 이전 README는 [변경 전 기록](docs/archive/README_STATUS_HISTORY_BEFORE_RESUME_2026-12-05.md)에 보존했다.
 
+**보고서 Skill 보완:** [필수 네 항목 작성 기준](skill/screening-report/references/mandatory_sections.md)에 질병·타겟 선정 이유, 모델 선정 이유, 최종 후보 구조 설명, 구조 탐색 확장 방법을 명시했다. [실제 두 구조의 검산 근거](experiment/screening/independent_chembl/gnina_pilot/final_selection/structure_evidence/)와 연결하며, 최종 보고서 작성 후에는 실제 절·페이지·그림별 충족 여부를 확인한다. 최신 전달 파일은 [인수인계 안내](handoff/README.md)의 Report_Skill_Ready ZIP이다.
+
 **2026-12-07 실제 결과:** [도킹 결과·보고서용 해석](docs/MOL2MOL_GNINA_RESULTS_2026-12-07.md) · [원본 SDF·로그와 검산](experiment/results/mol2mol_gnina_22/) · [활성·용해도·ADMET·도킹 통합표](experiment/results/mol2mol_gnina_22/analysis/integrated_20_analogue_scorecard.csv). 성공한 유사체 19개 중 자기 seed보다 rank1 affinity가 더 음수이고 CNN pose가 더 높은 것은 3개이며, GNN·용해도·ADMET에는 다른 장단점이 있다. `M2M_CHEMBL7312_0011`은 준비 실패로 유지한다. 입력 22개에 미처리 항목은 없다. 실행을 재현할 때만 [Colab12](https://colab.research.google.com/github/elsana0822-max/DeeplearningFinal/blob/main/colab/12_mol2mol_20_analogues_gnina.ipynb)와 [실행·재개 안내](docs/MOL2MOL_GNINA_COLAB_GUIDE_2026-12-06.md)를 사용한다.
 
 ## 핵심 결과와 범위
@@ -56,6 +58,7 @@ python scripts/pre_solar_preflight.py
 python scripts/verify_mol2mol_gnina_results.py
 python scripts/build_mol2mol_current_evidence.py
 python scripts/analyze_mol2mol_gnina_results.py
+python scripts/build_final_candidate_structure_evidence.py
 python scripts/final_submission_preflight.py
 ```
 

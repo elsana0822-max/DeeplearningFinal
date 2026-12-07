@@ -1,0 +1,46 @@
+{
+  "status": "VERIFIED_STORED_TWO_PRIORITY_MOLECULAR_GRAPHS",
+  "rdkit_version": "2026.09.3",
+  "source_files": {
+    "experiment/screening/independent_chembl/gnina_pilot/final_selection/balanced_followup_shortlist.csv": {
+      "sha256": "7cd6ea6e0c780f00b69959733ca79e44b20419bfb6ac373f41207fb69682e14b",
+      "size_bytes": 2121
+    },
+    "experiment/screening/independent_chembl/gnina_pilot/pilot_20_complete_multimodel_after_retry.csv": {
+      "sha256": "eb118c34e240ee9ba4b19b8c9efc7cd3de52347a5234f689d0dc0a50b343cbcf",
+      "size_bytes": 10200
+    },
+    "experiment/screening/independent_chembl/gnina_pilot/final_selection/priority_2D_structures.png": {
+      "sha256": "07ccf25744926eaf4cfa15a8eb85e7448e2160441210fe020efc03309184e023",
+      "size_bytes": 28930
+    }
+  },
+  "code_path": "scripts/build_final_candidate_structure_evidence.py",
+  "code_sha256": "7e5ac43e2b4f1c83c1aee5f603271b6770a96da5b9699c6a03821f184cd70b2f",
+  "ids": [
+    "CHEMBL7312",
+    "CHEMBL266979"
+  ],
+  "checks": {
+    "exact_two_selected_IDs": true,
+    "exact_SMILES_match_stored_20": true,
+    "MW_HBD_HBA_match_source": true
+  },
+  "new_model_inference_or_docking": false,
+  "formal_name_or_binding_mechanism_assigned": false,
+  "descriptor_definition": "RDKit graph descriptors for the stored neutral SMILES; Strict rotatable-bond option; overlapping SMARTS counts",
+  "outputs": {
+    "README.md": {
+      "sha256": "c281ac5c8fdcb20371856cab164b358933b21eeb458de97c2fa2bfbfa7c091ca",
+      "size_bytes": 5238
+    },
+    "structure_descriptors.csv": {
+      "sha256": "05b7d57b2f64cacdb62f12e03cc0b39fb705badf9ac29ad14faba86aeefde293",
+      "size_bytes": 863
+    },
+    "structure_details.json": {
+      "sha256": "529fc7421d33e7f3b258f07bca1e07eef48e72310bc3434bac5d9be56854b900",
+      "size_bytes": 17496
+    }
+  }
+}

@@ -28,10 +28,11 @@ python scripts/restore_and_verify.py
 python scripts/verify_all.py
 python scripts/restore_gnina_final.py
 python scripts/pre_solar_preflight.py
-python scripts/final_submission_preflight.py
 python scripts/verify_mol2mol_gnina_results.py
 python scripts/build_mol2mol_current_evidence.py
 python scripts/analyze_mol2mol_gnina_results.py
+python scripts/build_final_candidate_structure_evidence.py
+python scripts/final_submission_preflight.py
 ```
 
 이는 원본 파일·ID·설정·해시·실제SDF 점수 및 파생표를 확인하는 절차다. 전체 모델 재학습이나 GPU 도킹 재실행을 뜻하지 않는다. 기존 검산114/78/71 기록은 과거 각 감사의 범위이며, 새 Mol2Mol 결과는 `experiment/results/mol2mol_gnina_22/validation/audit.json`의 **`PASS_MOL2MOL_GNINA_RESULTS`**를 별도로 확인한다.
@@ -52,6 +53,19 @@ python scripts/analyze_mol2mol_gnina_results.py
 최종 `Mol2Mol_GNINA_22_Result.zip`, `Mol2Mol_GNINA_22_Result (1).zip`, `Mol2Mol_GNINA_22_Checkpoint_22.zip`은 SHA256이 같은 바이트 동일 파일이다. 이를3회의 독립 반복실험이나 서로 다른3개 결과로 세지 않는다. 08/13/18 체크포인트는 누적 진행 기록이다.
 
 ## 3. 보고서에서 반드시 설명할 방법과 해석
+
+### 필수 네 항목과 실제 근거 연결
+
+작성 전에 `skill/screening-report/references/mandatory_sections.md`를 반드시 읽는다. 다음 네 항목을 최종 본문에 모두 설명하고, 실제 절·표·그림과 원본 근거를 연결한다. 모델 이름이나 구조 그림을 나열하는 것만으로 설명을 대신하지 않는다.
+
+| 필수 내용 | 반드시 설명할 범위와 근거 |
+|---|---|
+| 1. 질병, 타겟 단백질 선정에 대한 설명 | 질병과 BRAF V600E의 연결, 일반 BRAF와 변이 특이 자료의 차이, 표적 선정 이유. `skill/screening-report/references/target_profile.md` 및 strict assay 출처를 확인한다. |
+| 2. virtual screening에 포함된 모델 선정에 대한 설명 | RF·GNN·ESOL MLP·ADMET·GNINA의 입력·출력·역할·선정 이유·자원·한계를 설명하고 RF보다 GNN test MAE가 높았다는 결과도 포함한다. `docs/MODEL_DIVERSITY_RESOURCE_EVIDENCE_2026-12-05.md`를 사용한다. |
+| 3. 실험 결과 최종적으로 찾아낸 후보 물질의 구조에 대한 설명 | CHEMBL7312·CHEMBL266979의 실제 ID·SMILES·2D 구조·기능기·고리·입체표기와 물성/도킹 선택 근거를 설명한다. `docs/FINAL_COMPUTATIONAL_SHORTLIST_2026-12-05.md`와 아래 구조 검증 자료를 읽고 구조로부터 확인한 특징과 생물학적 추론을 구분한다. |
+| 4. 분자 구조 탐색 범위를 넓힌 경우 해당 방법에 대한 추가 설명 | prior74·train-only TL58·두 출발 구조를 입력한 Mol2Mol20을 구분하고 입력·필터·자기 출발 구조 비교·새 도킹의 성공과 실패·모델 간 상충을 설명한다. `docs/REINVENT4_LEAD_SEEDED_MOL2MOL_REPORT_EVIDENCE_2026-12-05.md`와 새 GNINA 결과를 연결한다. |
+
+최종 두 구조의 검증 근거는 `experiment/screening/independent_chembl/gnina_pilot/final_selection/structure_evidence/`의 `README.md`, `structure_descriptors.csv`, `structure_details.json`, `manifest.json`이다. `scripts/build_final_candidate_structure_evidence.py`가 원본 CSV와 구조 특징을 연결하며, 그림은 상위 `final_selection/priority_2D_structures.png`를 사용한다. 두 ID와 SMILES, 실제 입체표기 및 매니페스트의 그림·원본 해시를 대조한다. 기존 두 후보의 구조 설명과 새 Mol2Mol 유사체 결과는 별도 범위로 서술하며 새 유사체를 자동으로 최종 후보로 교체하지 않는다.
 
 ### ChEMBL 첫3,000건의 선정과 한계
 
@@ -83,9 +97,11 @@ rank1은 최소 affinity pose가 아닐 수 있다. `M2M_CHEMBL7312_0008`은 ran
 
 ## 5. Solar Pro4에게 붙여넣을 지시문
 
-> `skill/screening-report/SKILL.md`를 먼저 읽고 그대로 따라. 최신 현재 상태는 `docs/RESUME_CHECKPOINT_2026-12-07.md`, `docs/RESUME_STATE_2026-12-07.json`, 새 유사체 결과는 `docs/MOL2MOL_GNINA_RESULTS_2026-12-07.md`와 해당 validation/audit.json 및 analysis/ 자료에서 확인해. 원본·ID·SMILES·설정·해시와 검산 성공을 확인한 실제 자료만 사용해. BRAF 개발469개(403/21/45), ChEMBL 첫3,000건→2,541→1,200개/912scaffold, 기존20개 도킹/100poses, 두 출발 구조, prior74/TL58/Mol2Mol20 생성 집합을 구분해. ChEMBL 표본은 무작위가 아니며 당시 원본3,000행 전체가 보존되지 않았다는 한계를 밝혀. Mol2Mol 후속 도킹은 입력22개 중 유사체19+대조2 성공, 준비실패1개, 도킹실패0·미시도0, 실제105poses야. 실패0011을 분모에서 지우거나 점수를 채우지 마. 각 유사체는 같은 새 실행의 자기seed와 비교하고, 원본 rank1을 최소 affinity pose로 바꾸지 마. rank1 affinity는 더 음수이고 CNN pose는 더 높은3행과 GNN·logS 동시상승4행의 교집합0 및 ADMET·용해도·활성의 상충을 설명해. 이전 기준 리간드 RMSD를 새 재도킹 결과나 다른 분자의 RMSD로 쓰지 마. GNN의 테스트MAE가RF보다 높다는 점, ESOL·ADMET·도킹의 외삽·미실측 한계도 설명해. 실제 데이터와 생성 코드에 연결된 표·그림·구조를 사용하여 **본문11pt·최대20쪽의 읽기 쉬운 한국어 최종 보고서를 `report/final.docx`로 작성**해. 필요한 원본이 없거나 검산이 불일치하면 임의 값을 만들지 말고 원인을 알리며 작성을 중단해. 문서화된 준비 실패는 실패 이유와 점수 비교 제외 사유를 보고하고 진행해.
+> `skill/screening-report/SKILL.md`와 `skill/screening-report/references/mandatory_sections.md`를 먼저 읽고 그대로 따라. 질병·타겟 선정, 모델 선정, 최종 두 후보의 구조, 구조 탐색 확장 방법의 필수 네 항목을 모두 실제 근거로 설명해. 최신 현재 상태는 `docs/RESUME_CHECKPOINT_2026-12-07.md`, `docs/RESUME_STATE_2026-12-07.json`, 새 유사체 결과는 `docs/MOL2MOL_GNINA_RESULTS_2026-12-07.md`와 해당 validation/audit.json 및 analysis/ 자료에서 확인해. 원본·ID·SMILES·설정·해시와 검산 성공을 확인한 실제 자료만 사용해. BRAF 개발469개(403/21/45), ChEMBL 첫3,000건→2,541→1,200개/912scaffold, 기존20개 도킹/100poses, 두 출발 구조, prior74/TL58/Mol2Mol20 생성 집합을 구분해. ChEMBL 표본은 무작위가 아니며 당시 원본3,000행 전체가 보존되지 않았다는 한계를 밝혀. Mol2Mol 후속 도킹은 입력22개 중 유사체19+대조2 성공, 준비실패1개, 도킹실패0·미시도0, 실제105poses야. 실패0011을 분모에서 지우거나 점수를 채우지 마. 각 유사체는 같은 새 실행의 자기seed와 비교하고, 원본 rank1을 최소 affinity pose로 바꾸지 마. rank1 affinity는 더 음수이고 CNN pose는 더 높은3행과 GNN·logS 동시상승4행의 교집합0 및 ADMET·용해도·활성의 상충을 설명해. 이전 기준 리간드 RMSD를 새 재도킹 결과나 다른 분자의 RMSD로 쓰지 마. GNN의 테스트MAE가RF보다 높다는 점, ESOL·ADMET·도킹의 외삽·미실측 한계도 설명해. 실제 데이터와 생성 코드에 연결된 표·그림·구조를 사용하여 **본문11pt·최대20쪽의 읽기 쉬운 한국어 최종 보고서를 `report/final.docx`로 작성**해. 필요한 원본이 없거나 검산이 불일치하면 임의 값을 만들지 말고 원인을 알리며 작성을 중단해. 문서화된 준비 실패는 실패 이유와 점수 비교 제외 사유를 보고하고 진행해.
 
 ## 6. 결과 검사와 새 세션 재생
+
+실제 Solar 보고서를 생성한 뒤 Solar가 `report/REPORT_COVERAGE_AUDIT.md`를 작성한다. 필수 네 항목 각각에 **실제 보고서 절 제목·쪽수·표/그림 번호·근거 파일**을 매핑하고, 후보 구조 ID/SMILES 일치, 본문 11pt·전체 쪽수, 사용 모델·생성 실행 근거를 기록한다. 별도 새 세션 재생은 실행 후에만 그 결과를 기록한다. 이 감사 파일을 보고서 생성 전에 완료 표시하거나 예상 쪽수를 실제 쪽수처럼 채우지 않는다.
 
 - Word 본문11pt, 전체20쪽 이내인지 확인한다. 20쪽을 채우기보다 표·그림과 구체적인 근거로 설명한다.
 - ChEMBL 단계별 수, 모델별 test 성능, 두 출발 구조의 ID·SMILES, 기존20/100poses, 새 유사체19+대조2/105poses와 실패1개를 원본표와 대조한다.
@@ -96,4 +112,4 @@ rank1은 최소 affinity pose가 아닐 수 있다. `M2M_CHEMBL7312_0008`은 ran
 
 첫 Solar 보고서가 나온 뒤 **새 빈 clone 폴더와 새 Solar Pro4 세션**에서 같은 Skill을 사용해 다시 작성한다. 문장 완전 일치는 필요 없지만 타겟, 자료 수, 모델 성능, 두 출발 구조, 새 유사체 성공·실패와 비교, 그림의 데이터 근거가 일치해야 한다. 불일치 시 제출 본문만 고쳐 맞추지 말고 Skill 또는 검산 코드를 수정한 뒤 새 세션에서 재생성한다.
 
-기존 소스 감사114/78/71과 새 Mol2Mol 원본 감사는 저장 자료의 검증이다. 실제 Solar 보고서 작성·두 번째 세션 재생 성공을 대신하지 않는다.
+기존 소스 감사114/78, 과거71 및 최신91개 소스 준비 검사와 새 Mol2Mol 원본 감사25개는 저장 자료의 검증이다. 실제 Solar 보고서 작성·두 번째 세션 재생 성공을 대신하지 않는다.

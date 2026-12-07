@@ -1,8 +1,14 @@
-# 인수인계 ZIP — 최신 실제 도킹 근거
+# 인수인계 ZIP — 보고서 작성용 최신 근거
 
-## 2026-12-07 전체 인수인계
+## 현재 사용: 필수 네 항목을 보완한 보고서 Skill 포함판
 
-최신 전체 인수인계는 [BRAF_V600E_2026-12-07_Mol2Mol_Docking_Verified.zip](BRAF_V600E_2026-12-07_Mol2Mol_Docking_Verified.zip)이다. **Mol2Mol 실제 도킹 19유사체+2대조 성공, 1개 준비 실패, 미처리 0개, 105 poses**의 원본과 검산·분석을 기존 연구 근거에 연결한다. 결과·지침 게시 커밋 `396e322be2c8679f37df3d263e3869ad88fc9889`를 기준으로 생성했으며, ZIP 내부와 압축 해제 후 파일 검증이 모두 통과했다.
+현재 최신 전체 인수인계는 [BRAF_V600E_2026-12-07_Report_Skill_Ready.zip](BRAF_V600E_2026-12-07_Report_Skill_Ready.zip)이다. 기존 계산 결과와 실제 도킹 자료에 **질병·타겟 선정 이유, 모델 선정 이유, 최종 후보의 실제 구조 설명, 구조 탐색 확장 방법**의 필수 작성 기준을 추가했다. 두 후보의 고리·작용기·입체화학을 원본 SMILES에서 검산한 자료와 생성 코드도 포함한다.
+
+패키지의 크기·SHA256·고정 소스 커밋·압축 및 압축 해제 검증은 [보고서 Skill 패키지 매니페스트](https://github.com/elsana0822-max/DeeplearningFinal/blob/main/handoff/REPORT_SKILL_PACKAGE_MANIFEST_2026-12-07.json)를 확인한다. 외부 ZIP 매니페스트는 자기 해시 참조를 피하기 위해 ZIP 안에 다시 넣지 않는다. 패키지 안의 `CHECKSUMS.csv`와 `verify_package.py`로 포함 파일을 확인한다. `Report_Skill_Ready`는 작성 근거가 준비됐다는 뜻이며 Solar 최종 보고서 작성·새 세션 재생은 아직 남아 있다.
+
+## 이전 전체 인수인계: 2026-12-07 도킹 수신 직후
+
+도킹 수신 직후의 전체 인수인계는 [BRAF_V600E_2026-12-07_Mol2Mol_Docking_Verified.zip](BRAF_V600E_2026-12-07_Mol2Mol_Docking_Verified.zip)이다. **Mol2Mol 실제 도킹 19유사체+2대조 성공, 1개 준비 실패, 미처리 0개, 105 poses**의 원본과 검산·분석을 기존 연구 근거에 연결한다. 결과·지침 게시 커밋 `396e322be2c8679f37df3d263e3869ad88fc9889`를 기준으로 생성했으며, ZIP 내부와 압축 해제 후 파일 검증이 모두 통과했다. 위의 보고서 필수 네 항목 보완은 이 이전 ZIP 이후의 변경이다.
 
 [패키지 검증 매니페스트](DOCKING_PACKAGE_MANIFEST_2026-12-07.json)에 7,693,889바이트·689개 ZIP 항목·SHA256 `13422c89b3cbed0d040de90642e9bc2d414764634ee5301570c3ef2f20b3b053`을 기록했다. `CHECKSUMS.csv` 자체를 제외한 688파일의 크기와 SHA256을 대조했다. 이 외부 매니페스트와 최신 안내 문장은 ZIP 생성 후 덧붙인 게시 기록이며 ZIP 내부에 다시 넣지 않는다.
 

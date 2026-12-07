@@ -4,6 +4,8 @@
 
 ## 먼저 읽을 자료
 
+**보고서 필수 네 항목 보완:** `skill/screening-report/SKILL.md` 첫 부분과 `references/mandatory_sections.md`를 읽는다. 질병·타겟과 모델의 선정 이유, 두 최종 후보의 고리·작용기·입체화학, 구조 탐색 확장 방법을 필수 본문으로 요구한다. 실제 구조 설명 근거는 `experiment/screening/independent_chembl/gnina_pilot/final_selection/structure_evidence/`이며 `python scripts/build_final_candidate_structure_evidence.py`로 원본 SMILES에서 재생한다. Solar 보고서가 나온 뒤 실제 절·페이지·그림과 대응한 `report/REPORT_COVERAGE_AUDIT.md`를 작성해야 하며 아직 생성 전이다.
+
 1. [현재 상태 JSON](RESUME_STATE_2026-12-07.json): 완료 범위·분모·출처·남은 작업.
 2. [새 Mol2Mol GNINA 결과](MOL2MOL_GNINA_RESULTS_2026-12-07.md): 수신 ZIP 관계, 실제 실행 조건, 실패와 자기 출발 구조 비교.
 3. [도킹 감사](../experiment/results/mol2mol_gnina_22/validation/audit.json)와 [20행 통합표](../experiment/results/mol2mol_gnina_22/analysis/integrated_20_analogue_scorecard.csv): 원본 SDF·CSV 검산과 GNN·MLP·ADMET 결합.
@@ -38,6 +40,6 @@ python scripts/analyze_mol2mol_gnina_results.py
 
 ## 인수인계와 다음 실제 작업
 
-이번 자료를 묶는 전체 인수인계 경로는 [BRAF_V600E_2026-12-07_Mol2Mol_Docking_Verified.zip](../handoff/BRAF_V600E_2026-12-07_Mol2Mol_Docking_Verified.zip)이다. 포함 범위·체크섬은 패키지 매니페스트를 확인하며, 이전 12/06 ZIP은 도킹 실행 준비 당시 자료다. [handoff 안내](../handoff/README.md)를 함께 읽는다. 이 정리의 기존 저장소 기준 커밋은 `a6ccdab24c0d0b122d440578cee12b75fe99ae4a`이며 신규 결과의 GitHub 게시 완료는 별도로 검증한다.
+현재 최신 전체 인수인계 경로는 [BRAF_V600E_2026-12-07_Report_Skill_Ready.zip](../handoff/BRAF_V600E_2026-12-07_Report_Skill_Ready.zip)이다. 포함 범위·체크섬은 패키지 매니페스트를 확인하며, 이전12/07 Mol2Mol_Docking_Verified ZIP에는 이번 필수 네 항목 보완 전 Skill이 있다. 이전12/06 ZIP은 도킹 실행 준비 당시 자료다. [handoff 안내](../handoff/README.md)를 함께 읽는다. 기존 도킹 결과 게시 커밋은 `9d09f13394bb35c0cb23b00b5fd251c29a7678fc`이며 새 Skill과 패키지의 게시 식별자는 별도 매니페스트를 따른다.
 
 남은 필수 작업은 **Solar Pro4가 스킬과 검산된 실제 근거를 읽고 한국어 최종 보고서를 직접 생성하는 것(본문 11pt, 총 20쪽 이내)**과 **별도의 새 Solar 세션·새 clone에서 보고서 재생을 확인하는 것**이다. 새 도킹 결과가 있어도 실측 약효·안전성 검증 완료로 쓰지 않는다. 문서화된 준비 실패는 결과로 보고하고, 원본·ID·해시 불일치나 필수 근거 누락은 해결한 뒤 최종 보고서를 생성한다.

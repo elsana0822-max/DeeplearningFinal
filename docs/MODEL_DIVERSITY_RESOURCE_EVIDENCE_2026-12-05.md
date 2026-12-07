@@ -1,5 +1,9 @@
 # 모델 활용 다양성 30점 — 실제 사용 모델 및 계산 자원 선택 근거 (2026-12-05)
 
+> **2026-12-07 현재 상태:** 아래 날짜별 성공 이력을 보존하며 최신 준비 검사는 [91/91 PASS](../experiment/results/final_submission_precheck/READINESS_STATUS.json)다. Mol2Mol 유사체19개와 같은 실행의 대조2개가 실제 GNINA에 성공했다(준비실패1, 미처리0, 105poses). prior74·TL58의 GNINA 미실시와 구분한다. [최신 결과·해석](MOL2MOL_GNINA_RESULTS_2026-12-07.md), [현재 상태](RESUME_STATE_2026-12-07.json)를 우선한다. Solar 최종 보고서와 새 세션 재생은 미완료다.
+
+이 문서는 필수 보고 내용 중 **virtual screening에 포함된 모델 선정 이유**의 근거다. [필수 네 항목 지침](../skill/screening-report/references/mandatory_sections.md)에 따라 입력·출력·역할·선정 이유·평가 결과·외삽 한계를 설명한다. 모델 개수나 예정 점수로 선정 이유를 대신하지 않는다.
+
 ## 검증된 추가 성과: BRAF 분할만 활용한 공식 REINVENT4 RNN 전이학습
 
 이 절은 아래의 **전이학습 조건부 안내를 최신 성공 사실로 갱신**한다. [실제로 완료한 전이학습 실행](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47522862489).
@@ -20,7 +24,7 @@
 - **진짜 BRAF GNN 및 ESOL MLP 후속 예측:** 생성물 **74개** 전부 체크포인트 기반 추론 성공, 탐색적 pIC50 범위 **7.2845–10.4511**, logS **−6.8941–−1.4107**. [실행 성공](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47522086968), `experiment/results/reinvent4_cpu/generated_GNN_MLP_predictions.csv`.
 - **중요한 해석:** 이것은 **RNN 기반 신규 구조의 비조건부 사전학습 샘플링 + 독립 예측 모델 적용**임. 생성물의 **실측 BRAF V600E 저해 효능, 표적 조건부 RL, GNINA 신규 도킹**을 했다는 뜻이 아니다. 새 구조 SMILES가 기존 BRAF 개발/측정 또는 1,200개 고정 라이브러리와 중복되지 않았다는 검증이지, 문헌·전 세계 화학공간 전체에서 미발견된 신물질이라는 의미도 아님.
 - **모델 활용 계열 다양성 현재:** RF(고전 ML 기준), GCN(GNN), ESOL MLP, ADMET-AI pretrained property predictor, GNINA+CNN, **REINVENT4 RNN generator**. 독립적인 6개 기능/모델 구성요소가 존재하나, GNN·MLP·ADMET/GNINA 산출물을 모델 숫자나 학습 알고리즘 다양성으로 무제한 중복 집계하지 말 것.
-- **재현성 강화:** 별도 GitHub Actions 새 CPU 환경에서 RF·GNN·MLP **재학습 실제 성공** (원본 대비 테스트 MAE 차이 약 0.000191, 0.000169, 0.000000044). [재학습 성공](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47522129116). 또한 source 114 + 78 + **추가 제출 전 50개** 검증 통과 [최신 readiness manifest](../experiment/results/final_submission_precheck/READINESS_STATUS.json).
+- **재현성 강화:** 별도 GitHub Actions 새 CPU 환경에서 RF·GNN·MLP **재학습 실제 성공** (원본 대비 테스트 MAE 차이 약 0.000191, 0.000169, 0.000000044). [재학습 성공](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47522129116). 당시 제출 전 50개 검사는 과거 범위다. 현재 원본114·추가78·새 Mol2Mol 원본25개와 **최신 소스 준비91개**를 각각 검산했다([readiness manifest](../experiment/results/final_submission_precheck/READINESS_STATUS.json)). 이 수를 합쳐 독립 실험 횟수로 세지 않는다.
 - BRAF 학습 분할만 사용하는 REINVENT4 **전이학습**은 별도 실험으로, **성공한 `generation_qc_manifest.json`을 확인했을 때만 TL 추가 성과로 주장**할 것. TL 여부와 관계없이 위 기본 생성 실험은 진짜 실행 성공이다.
 
 
@@ -35,17 +39,17 @@
 | BRAF V600E 활성 | PyTorch Geometric 2-layer GCNConv 64 channels, graph mean pooling | **그래프 신경망(GNN/GCN)** | 같은 테스트 45 MAE 0.840512, RMSE 1.067663, R² 0.246802. RF보다 나쁨 | `experiment/results/gnn_strict_v600e/`, `colab/06_...`; 469가 적고 assay heterogeneity 존재 |
 | 용해도 | PyTorch 6→32→16→1 MLP, six RDKit descriptors | **완전연결 신경망(MLP)** | measured ESOL post-QC 1116; test MAE 0.872921 logS, R² 0.760617; BRAF 및 신규 1,200 logS는 *예측값* | `experiment/results/solubility_mlp/`, `colab/07_...`; ESOL→BRAF domain shift |
 | 다중 물성 | ADMET-AI v2.0.1 pretrained property predictors | **외부 사전학습 ADMET 예측 시스템** | BRAF 469와 신규 1200에 실제 실행, 속성 104개 출력/결측 0 | **104개 독립 모델 아님**: 52 성질/분류·회귀 출력 + 52 DrugBank percentile. endpoint별 의미 다름 |
-| 결합 평가 | GNINA v1.3.3, empirical docking search + CNN pose rescoring | **물리/경험적 점수 결합 + CNN 포즈 평가** | PDB7P3V chain B/5I4 redocking top1 RMSD 0.407596 Å; 신규 20/20 후보 100 poses | `experiment/results/gnina_redocking/`, `experiment/results/gnina_candidates_20/`; 점수는 실제 IC50·결합 ΔG가 아님 |
+| 결합 평가 | GNINA v1.3.3, empirical docking search + CNN pose rescoring | **물리/경험적 점수 결합 + CNN 포즈 평가** | PDB7P3V chain B/5I4 과거 redocking top1 RMSD 0.407596 Å; 기존20후보100poses 및 새 Mol2Mol19유사체+2대조105poses | `experiment/results/gnina_redocking/`, `experiment/results/gnina_candidates_20/`; 점수는 실제 IC50·결합 ΔG가 아님 |
 
 **현재 점검 가능한 핵심:** 서로 다른 목적에 단순 같은 GNN을 여러 번 호출한 것이 아니라 RF vs GNN **동일 45개 테스트 비교**, 별도 **MLP**, 외부 **다중 property 예측**, **GNINA CNN 포즈 검증**을 조합했음. GNN보다 RF가 조금 낫다는 부정적 결과도 그대로 제시해야 함.
 
-## 2. REINVENT4: 성공한 실행일 때만 계열 추가
+## 2. REINVENT4: 실제 실행 증거로 생성 작업을 구분
 
 REINVENT4는 **RNN 또는 Transformer 생성형 모델**의 독립 계열이며 화학 공간 확장을 위한 선택 사항. 실제 조건:
 - 공식 `MolecularAI/REINVENT4` 소스, 특정 Git commit 및 **공식 pretrained prior 가중치 파일 해시** 고정.
-- 실행 모드 `sampling`이면 **RNN prior 기반 신물질 SMILES 생성**일 뿐, BRAF 타겟 맞춤 RL/finetuning이 아니다. SMILES 유효성·중복·scaffold·Ro5·실측 이력 배제를 검증해야 한다.
+- 기본 RNN prior sampling, BRAF train-only 전이학습 RNN sampling, 두 선별 구조를 직접 입력한 Mol2Mol 조건부 생성을 구분한다. `sampling`이라는 실행 모드만으로 전이학습 여부나 모델 아키텍처를 판정하지 않는다. 실제 checkpoint·설정·입력 manifest를 확인하고 SMILES 유효성·중복·scaffold·Ro5·이력 배제를 검증한다. 표적 맞춤 RL은 수행하지 않았다.
 - **완료 판단:** `experiment/results/reinvent4_cpu/raw_reinvent4_samples.csv`, `generation_qc_manifest.json`에 실제 모형 출력과 체크포인트 해시가 존재하고 생성 valid 수 확인. 실패 로그만 있으면 **미실행/실패 기록이지 REINVENT 활용 성과가 아님**.
-- 모델이 생성한 구조에 GNN/MLP/ADMET/GNINA를 적용하지 않았다면 'REINVENT 생성물의 활성/도킹 평가까지 끝남'으로 표현하지 않는다.
+- 후속 계산은 집합별로 구분한다. prior74는 GNN·MLP·ADMET, TL58은 GNN·MLP, Mol2Mol20은 GNN·MLP·ADMET을 완료했다. Mol2Mol 도킹은 입력20유사체+2대조 중19유사체+2대조 성공·1준비실패다. 성공한 계산을 생성 집합 전체의 약효·안전성 검증으로 확대하지 않는다.
 
 ## 3. 계산 자원 제약을 이용해 합리적으로 도구 선정
 

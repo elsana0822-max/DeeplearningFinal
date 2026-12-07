@@ -7,9 +7,24 @@ description: Reproduce and verify the actual BRAF V600E drug-screening evidence 
 
 > **현재 유효 상태는 이 문서의 아래 내용 하나로 확정한다.** 초기 GNINA 실패·13/20 성공 및 12/2 인수인계 기록은 역사를 설명하는 자료이고 최종 상태를 덮어쓰지 않는다. 변경된 데이터가 있으면 반드시 재검산한 후 이 Skill을 갱신한다.
 
+## 보고서의 필수 네 항목 — 본문에서 빠지면 작성 미완료
+
+작성 전에 [필수 항목별 근거·작성 기준](references/mandatory_sections.md)과 [질병·타겟 선정 근거](references/target_profile.md)를 읽는다. 다음 네 항목을 **최종 보고서 본문의 식별 가능한 절**로 작성한다. 제목이나 모델명·화합물 ID 목록만 적는 것으로 충족했다고 판단하지 않는다.
+
+| 교수님 필수 항목 | 본문에 반드시 들어갈 설명 | 확인할 근거 |
+|---|---|---|
+| 1. 질병·타겟 단백질 선정 | 왜 BRAF V600E 변이 양성 흑색종인가 → 질병과 표적의 관계 → 활성 자료와 공결정 구조를 활용할 수 있는 이유 → 왜 7P3V chain B·5I4인가 | `references/target_profile.md`, 원본 구조·변이 감사, NCI·RCSB 출처 |
+| 2. Virtual screening 모델 선정 | 모델마다 입력·출력·선정 이유·다른 모델과의 보완 관계·계산 자원·실제 검증 결과를 설명. RF는 비교용 고전 ML로 구분 | 아래 모델 표, 코드·평가 manifest, 모델 다양성 근거 문서 |
+| 3. 최종 후보 물질의 구조 | 두 후보의 ID와 정확한 2D 구조를 함께 제시하고 고리 골격·주요 작용기·연결 순서·입체화학을 설명. 구조적 특징과 실제 예측 지표의 장단점을 구분해 선정 이유를 연결 | `final_selection/structure_evidence/`의 구조 검산 자료, 원본 SMILES·선정표·2D 그림 |
+| 4. 분자 구조 탐색 범위 확장 | prior·전이학습·Mol2Mol의 차이, 두 출발 구조의 직접 입력, 생성·필터·유사도 조건·중복 기준, 같은 모델 및 자기 출발 구조와의 비교를 설명 | REINVENT 원본과 Mol2Mol 생성·후속 예측·실제 도킹 감사 |
+
+위 표의 `final_selection/`은 `experiment/screening/independent_chembl/gnina_pilot/final_selection/`을 뜻한다. 구조 설명 자료는 `python scripts/build_final_candidate_structure_evidence.py`로 실제 원본 SMILES에서 재생한다. 후보 구조를 보고 검증되지 않은 결합기전·구조활성관계·신규성을 만들어내지 않는다.
+
+보고서 생성 후 **`report/REPORT_COVERAGE_AUDIT.md`**에 네 항목의 실제 절·페이지·그림/표 번호·근거 경로를 기록한다. 아직 생성하지 않은 보고서에 대해 PASS나 페이지 번호를 미리 채우지 않는다. 본문 11pt·전체 20쪽 이내·Solar Pro4 작성과 새 세션 재생 여부도 실제 확인 범위대로 기록한다. 파일 해시 검사 PASS만으로 이 네 항목의 설명 품질이나 보고서 재현성이 검증됐다고 쓰지 않는다.
+
 ## 재개 후 우선 확인할 현재 근거
 
-`docs/RESUME_CHECKPOINT_2026-12-07.md`와 `docs/RESUME_STATE_2026-12-07.json`에서 현재 상태를 확인하고, `docs/MOL2MOL_GNINA_RESULTS_2026-12-07.md`와 `experiment/results/mol2mol_gnina_22/validation/audit.json`을 읽는다. 날짜가 이전인 이력 문서의 “미실행”이나 원본 CSV에서 복사된 오래된 상태 열을 현재 결과로 해석하지 않는다. **2026-12-05 당시 소스 준비 검사는 71/71 PASS**였으며 근거는 `experiment/results/final_submission_precheck/READINESS_STATUS.json`과 [실제 성공 실행](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47530764455)이다. 새 Mol2Mol 도킹은 별도 `PASS_MOL2MOL_GNINA_RESULTS` 감사를 확인한다. 두 검사는 Solar 보고서 생성·새 세션 재생 완료를 뜻하지 않는다.
+`docs/RESUME_CHECKPOINT_2026-12-07.md`와 `docs/RESUME_STATE_2026-12-07.json`에서 현재 상태를 확인하고, `docs/MOL2MOL_GNINA_RESULTS_2026-12-07.md`와 `experiment/results/mol2mol_gnina_22/validation/audit.json`을 읽는다. 날짜가 이전인 이력 문서의 “미실행”이나 원본 CSV에서 복사된 오래된 상태 열을 현재 결과로 해석하지 않는다. **2026-12-05 당시 71/71 검사의 근거는 [당시 성공 실행](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47530764455)**이다. 현재 `experiment/results/final_submission_precheck/READINESS_STATUS.json`은 새 도킹 근거 검사를 포함한 **91/91** 기록이며 과거 검사 수와 구분한다. 새 Mol2Mol 도킹은 별도 `PASS_MOL2MOL_GNINA_RESULTS` 감사를 확인한다. 이 검사들은 Solar 보고서 생성·새 세션 재생 완료를 뜻하지 않는다.
 
 **ChEMBL 선정 방법은 보고서 연구방법과 한계에 반드시 쓴다.** `docs/CHEMBL_3000_SAMPLING_REPORT_EVIDENCE_2026-12-05.md`와 `src/build_candidate_library.py`를 대조한다. 당시 API 총2,921,148건 중 첫 연속6페이지×500건(offset0/500/1000/1500/2000/2500)만 조사했다. 무작위·층화·활성순 표본도 아니며 표본선정에 seed42를 사용하지 않았다. 3,000은 최초 계산범위 설정으로 교수님 지정값이나 16GB의 물리적 처리 한계가 아니다. 실제 수집은 원격CPU에서 수행했다. 명시된 비소분자 유형47, 구조문제134, 기존BRAF중복6, Ro5위반>1인243, 빈scaffold29를 제외해2541개를 남기고, Ro5위반수/ChEMBL ID 문자열 정렬·scaffold당최대2·전체1200 상한을 적용했다. 최종1200개/912scaffold를 전체ChEMBL의 대표표본으로 표현하지 않는다.
 
@@ -30,7 +45,7 @@ description: Reproduce and verify the actual BRAF V600E drug-screening evidence 
 1. **최종 제출용 보고서 본문은 Solar Pro4가 이 SKILL.md를 읽고 생성해야 한다.** 다른 AI가 코드를 작성하고 통계·표·그림을 검산하거나 Skill을 고쳐도 되지만, 제출할 DOCX/PDF 보고서 전문을 대신 작성했다고 주장하지 않는다. 출력 경로 `report/final.docx` 또는 `report/final.pdf`; 본문 **11pt**, **20쪽 이내**, 가능하면 8~12쪽의 간결한 한국어 문장.
 2. 임의의 화합물·IC50·pIC50·logS·ADMET값·도킹 점수·RMSD·모델 성능·REINVENT 분자를 만들어내거나 결측값으로 채우지 않는다. **실제 측정값과 모델 예측값을 구분한다.**
 3. 스크리닝 대상은 `CHEMBL5145` *일반 BRAF parent target*의 모든 assay가 V600E mutant라고 가정해서는 안 된다. V600E strict 499 assay rows의 변이 근거를 별도로 확인했다. 표본 외삽·활성 선택성 미검증.
-4. 작성 전 `python scripts/restore_and_verify.py`, `python scripts/verify_all.py`, `python scripts/restore_gnina_final.py`, `python scripts/pre_solar_preflight.py`로 기존 원본을 확인하고, `python scripts/verify_mol2mol_gnina_results.py` → `python scripts/build_mol2mol_current_evidence.py` → `python scripts/analyze_mol2mol_gnina_results.py` 순서로 새 원본·현재상태·통합분석을 검사한다. 기존 **원본 114 + 추가 78** 검사 PASS 기록과 새 Mol2Mol 결과 검산을 구분한다. 결과 파일 검산을 **전모델 독립 재학습/전체 GNINA 재도킹 또는 새 Solar 보고서 재생 성공**으로 과장하지 않는다.
+4. 작성 전 `python scripts/restore_and_verify.py`, `python scripts/verify_all.py`, `python scripts/restore_gnina_final.py`, `python scripts/pre_solar_preflight.py`로 기존 원본을 확인하고, `python scripts/verify_mol2mol_gnina_results.py` → `python scripts/build_mol2mol_current_evidence.py` → `python scripts/analyze_mol2mol_gnina_results.py` → `python scripts/build_final_candidate_structure_evidence.py` → `python scripts/final_submission_preflight.py` 순서로 새 원본·현재상태·통합분석·최종 구조 설명 근거를 검사한다. 기존 **원본 114 + 추가 78** 검사 PASS 기록과 새 Mol2Mol 결과 검산을 구분한다. 결과 파일 검산을 **전모델 독립 재학습/전체 GNINA 재도킹 또는 새 Solar 보고서 재생 성공**으로 과장하지 않는다.
 5. 분석에 필요한 원본 증빙이 없거나 ID·설정·해시 검산이 불일치하면 모델명·단계·실제 오류·누락된 상대경로를 명시하고 **보고서 최종 생성을 중단**한다. 원본 로그로 확인된 준비 실패와 그에 따른 점수 공란은 실패·제외 사유와 원래 분모를 보고하며 임의로 채우지 않는다. 새 실행 결과가 도착하면 검산하고 Skill 문구를 갱신한 다음 새로운 Solar 세션에서 보고서를 다시 생성한다. 보고서 본문 수작업 조작으로 결과를 맞추지 않는다.
 
 ## 프로젝트 정체와 제출 요구
@@ -98,6 +113,7 @@ description: Reproduce and verify the actual BRAF V600E drug-screening evidence 
 - `src/select_multimodel_shortlist.py`는 **미검증 경험적 통과 flag 7개**를 사용했다. Empirical affinity ≤**-6.5** kcal/mol, CNN pose ≥**0.70**, MLP logS ≥**-5.0**, AMES·hERG·DILI·ClinTox 점수 각 **<0.50**, 구조 PAINS=0·BRENK≤1, QED ≥**0.35**, Ro5 위반≤1. 임계값과 모델 확률은 임상 판정선이 아니다.
 - 기본 기준 **2개**: **CHEMBL7312**(물성·QED·ADMET 예측 균형 우위), **CHEMBL266979**(GNINA affinity/CNN pose/5I4 기하학적 접촉 양상 우위). 엄격 기준 1개(266979) / 완화 기준 3개(7312, 266979, 6502) 민감도. **최종 임상 약물 후보로 확정한 게 아니라 추가 검토 우선순위**.
 - 두 물질 모두 미지정 입체중심 **1개**; 개발용 BRAF 화합물과 Morgan 최고 유사도 약 0.15로 **GNN 외삽 매우 큼**. 독성 분류와 docking 점수는 실제 약효·안전성 증명 아님.
+- 두 후보별로 2D 구조에서 확인한 고리·작용기·연결 순서·입체 표기를 3~5문장으로 설명한다. `final_selection/structure_evidence/`의 원본 SMILES 기반 계산과 패턴 매칭 근거를 사용하고, 에스터와 아마이드, 케톤과 알코올을 혼동하지 않는다. 도킹 접촉을 실제 수소결합·필수 약효단으로 단정하거나 두 구조만으로 인과적 SAR을 주장하지 않는다. 7개 선정 flag는 저장된 결과에 적용한 탐색적 분류 규칙이며 도킹 전 사전등록된 기준이라고 쓰지 않는다.
 - 실제 7P3V 단백질 포켓 heavy-atom 4 Å 접촉 잔기: CHEMBL7312 **11개**(5I4 native 접촉과 공통 9개), CHEMBL266979 **15개**(공통 14개). 접촉 수는 실측 결합력·H-bond 확정이 아니다.
 - 필수 표/그림: `experiment/screening/independent_chembl/gnina_pilot/final_selection/{20_compounds_evidence_flags.csv,balanced_followup_shortlist.csv,cutoff_sensitivity.csv,shortlist_manifest.json,priority_2D_structures.png,gnina_two_score_comparison.png,20_compound_evidence_matrix.png,gnina_top1_contact_geometry.csv}`. `src/analyze_gnina_contact_geometry.py`로 기하학적 접촉 재생 가능.
 
