@@ -1,0 +1,52 @@
+{
+  "status": "VERIFIED_HANDOFF_ARCHIVE_AND_EXTRACTED_FILES",
+  "date_kst": "2026-12-07",
+  "repository": "https://github.com/elsana0822-max/DeeplearningFinal",
+  "source_commit": "396e322be2c8679f37df3d263e3869ad88fc9889",
+  "package_path": "handoff/BRAF_V600E_2026-12-07_Mol2Mol_Docking_Verified.zip",
+  "size_bytes": 7693889,
+  "sha256": "13422c89b3cbed0d040de90642e9bc2d414764634ee5301570c3ef2f20b3b053",
+  "github_blob_sha1": "3e80cef02ea746e8109755dd132c82cab8bc95e2",
+  "package_members": 689,
+  "external_model_artifacts": 2,
+  "archive_verification": {
+    "status": "PASS",
+    "mode": "archive",
+    "verified_files": 688,
+    "verified_bytes": 17640649,
+    "zip_members": 689
+  },
+  "extracted_verification": {
+    "status": "PASS",
+    "mode": "directory",
+    "verified_files": 688,
+    "verified_bytes": 17640649
+  },
+  "root_entry_links_verified": [
+    "docs/RESUME_CHECKPOINT_2026-12-07.md",
+    "CURRENT_VERIFIED_STATE.json",
+    "report/SOLAR_PRO4_EXECUTION_GUIDE.md",
+    "skill/screening-report/SKILL.md",
+    "PACKAGE_BUILD_INFO.json",
+    "EXTERNAL_MODEL_ARTIFACTS.csv"
+  ],
+  "source_publication_verification": {
+    "core_commit": "396e322be2c8679f37df3d263e3869ad88fc9889",
+    "changed_or_added_file_blobs_verified": 183,
+    "unmodified_previous_file_blobs_preserved": 428
+  },
+  "scope": "Entire current project evidence snapshot including restored original data, the new Mol2Mol docking archives and actual results, derived comparisons, code and report instructions. Excludes older handoff ZIPs, two large TL model weights (pinned links included), and course PDF files.",
+  "scientific_status": {
+    "mol2mol_analogue_docking_success": 19,
+    "same_run_seed_control_success": 2,
+    "preparation_failed": 1,
+    "pending_inputs": 0,
+    "actual_poses": 105,
+    "overall_source_preflight_passed": 91
+  },
+  "remaining": [
+    "Solar Pro4 final report (11pt, at most 20 pages)",
+    "Fresh Solar session report replay"
+  ],
+  "manifest_scope": "External receipt for this immutable ZIP. It is not included inside the ZIP because including the ZIP hash in its own contents would be circular."
+}

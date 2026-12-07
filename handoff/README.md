@@ -2,7 +2,9 @@
 
 ## 2026-12-07 전체 인수인계
 
-이번 전체 인수인계 경로는 [BRAF_V600E_2026-12-07_Mol2Mol_Docking_Verified.zip](BRAF_V600E_2026-12-07_Mol2Mol_Docking_Verified.zip)이다. **Mol2Mol 실제 도킹 19유사체+2대조 성공, 1개 준비 실패, 미처리 0개, 105 poses**의 원본과 검산·분석을 기존 연구 근거에 연결한다. 패키지 생성·게시 성공과 바이트 검증은 별도 확인하며 이 안내 자체를 GitHub 업로드의 증명으로 쓰지 않는다.
+최신 전체 인수인계는 [BRAF_V600E_2026-12-07_Mol2Mol_Docking_Verified.zip](BRAF_V600E_2026-12-07_Mol2Mol_Docking_Verified.zip)이다. **Mol2Mol 실제 도킹 19유사체+2대조 성공, 1개 준비 실패, 미처리 0개, 105 poses**의 원본과 검산·분석을 기존 연구 근거에 연결한다. 결과·지침 게시 커밋 `396e322be2c8679f37df3d263e3869ad88fc9889`를 기준으로 생성했으며, ZIP 내부와 압축 해제 후 파일 검증이 모두 통과했다.
+
+[패키지 검증 매니페스트](DOCKING_PACKAGE_MANIFEST_2026-12-07.json)에 7,693,889바이트·689개 ZIP 항목·SHA256 `13422c89b3cbed0d040de90642e9bc2d414764634ee5301570c3ef2f20b3b053`을 기록했다. `CHECKSUMS.csv` 자체를 제외한 688파일의 크기와 SHA256을 대조했다. 이 외부 매니페스트와 최신 안내 문장은 ZIP 생성 후 덧붙인 게시 기록이며 ZIP 내부에 다시 넣지 않는다.
 
 시작점은 [최신 재개 안내](../docs/RESUME_CHECKPOINT_2026-12-07.md), [현재 상태 JSON](../docs/RESUME_STATE_2026-12-07.json), [실제 결과 해석](../docs/MOL2MOL_GNINA_RESULTS_2026-12-07.md)이다. 패키지 안에서는 `00_START_HERE.md`와 `CURRENT_VERIFIED_STATE.json`을 먼저 읽고, `CHECKSUMS.csv`·`verify_package.py`로 포함 파일의 목록·크기·SHA256을 확인한다. 생성 코드는 [build_resume_handoff.py](../scripts/build_resume_handoff.py)에 있다.
 
