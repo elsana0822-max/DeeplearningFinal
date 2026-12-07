@@ -1,0 +1,1 @@
+ValueError: ETKDGv3 failed or MMFF/UFF did not converge across the recorded retries; input stereochemistry was not changed

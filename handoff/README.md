@@ -1,29 +1,27 @@
-# 인수인계 ZIP — 최신 공개 패키지
+# 인수인계 ZIP — 최신 실제 도킹 근거
 
-## 2026-12-06 추가 실행 준비 패키지
+## 2026-12-07 전체 인수인계
 
-[BRAF_V600E_2026-12-06_Mol2Mol_GNINA_Colab_Update.zip](BRAF_V600E_2026-12-06_Mol2Mol_GNINA_Colab_Update.zip)은 새 Colab12, 실행 코드와 노트북 생성 코드, 입력22개, CPU 준비·재개 검증 근거, 후속 안내와 보고서 지침 보완을 담는다. **신규 GNINA 결과 ZIP이 아니며 새 도킹은 아직 미실행**이다. 유사체19개와 부모2개의 CPU 준비 성공, 유사체1개의 준비 실패를 보존한다.
+이번 전체 인수인계 경로는 [BRAF_V600E_2026-12-07_Mol2Mol_Docking_Verified.zip](BRAF_V600E_2026-12-07_Mol2Mol_Docking_Verified.zip)이다. **Mol2Mol 실제 도킹 19유사체+2대조 성공, 1개 준비 실패, 미처리 0개, 105 poses**의 원본과 검산·분석을 기존 연구 근거에 연결한다. 패키지 생성·게시 성공과 바이트 검증은 별도 확인하며 이 안내 자체를 GitHub 업로드의 증명으로 쓰지 않는다.
 
-아래 기존 전체 패키지 이후의 변경 파일 묶음이다. 패키지의 `00_START_HERE.md`와 `PACKAGE_MANIFEST.json`에서 범위·원본 커밋·파일별 SHA256을 확인한다. [Colab 바로 열기](https://colab.research.google.com/github/elsana0822-max/DeeplearningFinal/blob/main/colab/12_mol2mol_20_analogues_gnina.ipynb)와 [실행 안내](../docs/MOL2MOL_GNINA_COLAB_GUIDE_2026-12-06.md)를 따른다.
+시작점은 [최신 재개 안내](../docs/RESUME_CHECKPOINT_2026-12-07.md), [현재 상태 JSON](../docs/RESUME_STATE_2026-12-07.json), [실제 결과 해석](../docs/MOL2MOL_GNINA_RESULTS_2026-12-07.md)이다. 패키지 안에서는 `00_START_HERE.md`와 `CURRENT_VERIFIED_STATE.json`을 먼저 읽고, `CHECKSUMS.csv`·`verify_package.py`로 포함 파일의 목록·크기·SHA256을 확인한다. 생성 코드는 [build_resume_handoff.py](../scripts/build_resume_handoff.py)에 있다.
 
-## 기존 연구 재개용 전체 패키지
+사용자가 보낸 6개 파일명 중 `Result.zip`, `Result (1).zip`, `Checkpoint_22.zip`은 동일 바이트이므로 최종 결과 한 복사본과 중간 체크포인트 08·13·18의 **고유 ZIP 4개**를 보존한다. 수신명 대응과 원본 해시는 [수신 매니페스트](../experiment/original_run_zips/mol2mol_gnina_22/RECEIVED_ARCHIVES_2026-12-07.json)에 있다. 중복 다운로드를 반복실험으로 세지 않는다.
 
-[BRAF_V600E_2026-12-05_Resume_Verified.zip](BRAF_V600E_2026-12-05_Resume_Verified.zip)
+### 포함 범위와 복원
 
-새 패키지는 **ChEMBL 3,000 선정 방법의 정확한 설명, 두 선별 구조에서 출발한 Mol2Mol20의 실제 생성·GNN/MLP/ADMET 결과, 현재 상태를 구분한 scorecard, 출발 구조 대비 ADMET 비교, 20개 입체표기/18개 연결성 구분**, 최신 Solar 지침과 재개 안내를 함께 담는다. 모델을 새로 실행한 결과라고 주장하지 않으며, 이미 저장된 결과를 감사·비교한 파생 자료다.
+- 코드·보고서 작성 지침·근거 문서, 기존 연구 결과, 이번 원본 ZIP·SDF·로그·환경·실패 기록, 검산 자료, 20행 통합표와 비교 그림을 함께 전달한다. 정확한 파일 목록은 패키지 매니페스트를 따른다.
+- 기존 인수인계 ZIP을 새 ZIP에 다시 중첩하지 않는다. 날짜가 이전인 문서는 당시 이력으로 구분한다.
+- 두 대형 BRAF TL 가중치(`BRAF_train_adapted_agent.model`, `.model.2.chkpt`)는 전달 ZIP에서 제외한다. 기존 GitHub에 보존된 파일을 `EXTERNAL_MODEL_ARTIFACTS.csv`의 고정 커밋 URL·크기·SHA256으로 복원한다. 전체 검산은 Git clone 또는 두 파일을 복원한 환경에서 실행한다.
+- 수업 PDF는 공개용 ZIP에 넣지 않는다. 이 패키지를 개인용 수업자료 포함 ZIP과 동일 파일이라고 설명하지 않는다.
+- 당시 ChEMBL API 원본 3,000행 전체는 과거에 저장되지 않았다. 최종 1,200 입력과 집계·출처는 보존돼 있으며 새 ZIP이 과거 미보존 자료를 복구했다고 표현하지 않는다.
 
-패키지 안의 `00_START_HERE.md`를 먼저 읽고 `CURRENT_VERIFIED_STATE.json`을 확인한다. `CHECKSUMS.csv`와 표준 Python만 사용하는 `verify_package.py`로 파일 목록·크기·SHA256을 검사할 수 있다. 생성 방법은 `scripts/build_resume_handoff.py`에 있다.
+## 이전 패키지의 위치와 의미
 
-### 포함·외부 보존 범위
+| 파일 | 보존한 시점과 범위 |
+|---|---|
+| [2026-12-06 Mol2Mol GNINA Colab Update](BRAF_V600E_2026-12-06_Mol2Mol_GNINA_Colab_Update.zip) | Colab12, 입력 22개와 CPU 준비·재개 점검. 실제 도킹 수신 전의 추가 실행 준비 자료이며 새 결과의 근거는 12/07 자료를 사용한다. |
+| [2026-12-05 Resume Verified](BRAF_V600E_2026-12-05_Resume_Verified.zip) | 기존 연구·ChEMBL 선정 근거·Mol2Mol20 생성과 GNN/MLP/ADMET 비교를 묶은 당시 전체 패키지. 새 유사체 도킹 결과는 포함하지 않는다. |
+| [2026-12-05 표본 근거 보완](BRAF_V600E_2026-12-05_GitHub_인수인계_표본근거_보완.zip) | 더 이전 공개 스냅샷. 후속 추론·비교와 이번 도킹 근거가 모두 포함된 것으로 해석하지 않는다. |
 
-- 코드·스킬·보고서 근거 문서, 실험 CSV/PNG/로그 및 원본 실험 ZIP8개를 포함한다.
-- 기존 인수인계 ZIP을 다시 중첩하지 않는다. 옛 README·인수인계 전문은 `docs/archive/`에 보존한다.
-- 두 대형 BRAF TL 가중치(`BRAF_train_adapted_agent.model`, `.model.2.chkpt`)는 전달 ZIP에서 제외한다. **두 파일은 GitHub에 그대로 있으며**, `EXTERNAL_MODEL_ARTIFACTS.csv`의 고정커밋 URL·크기·SHA256으로 복원할 수 있다. 전체 검증은 Git clone 또는 두 파일을 복원한 환경에서 실행한다.
-- 수업자료 PDF는 공개 ZIP에 넣지 않는다. 개인용 수업자료 포함 ZIP과는 동일 바이트의 파일이 아니다.
-- 당시 ChEMBL API 원본3,000행 전체는 과거에 저장되지 않았다. 최종1,200 입력과 집계·출처는 저장돼 있으며, ZIP이 이 누락을 복구했다고 표현하지 않는다.
-
-## 이전 패키지
-
-[BRAF_V600E_2026-12-05_GitHub_인수인계_표본근거_보완.zip](BRAF_V600E_2026-12-05_GitHub_인수인계_표본근거_보완.zip)은 당시 스냅샷이다. 후속 Mol2Mol 추론·ADMET 비교와 이번 상태 감사가 전부 포함된 것으로 오인하지 않는다. 기존 파일은 이력으로 남겼다.
-
-기존 결과는 `docs/RESUME_CHECKPOINT_2026-12-05.md`와 각 성공 매니페스트를 기준으로 하고, 이번 추가 작업은 `docs/PROJECT_CONTINUATION_2026-12-06.md`를 함께 읽는다. **새 유사체 GNINA 실행, Solar Pro4 최종 보고서 작성과 새 Solar 세션 재생 시험은 여전히 남아 있다.**
+기존 독립 후보 20개·100 poses와 이번 19유사체+2대조·105 poses는 별도 실험이다. prior74와 TL58의 GNINA는 여전히 미실시다. 최신 전체 소스 준비 검사는 91/91 PASS이나 **남은 제출 단계는 Solar Pro4 최종 보고서 생성(본문 11pt, 20쪽 이내)과 별도의 새 Solar 세션 재생**이다. 이 인수인계 문서나 결과 검산이 그 완료를 대신하지 않는다.

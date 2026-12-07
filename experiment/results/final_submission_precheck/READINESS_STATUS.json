@@ -1,7 +1,7 @@
 {
   "status": "READY_FOR_SOLAR_SOURCE_EVIDENCE_NOT_FINAL_SUBMISSION",
-  "tests": 71,
-  "passed": 71,
+  "tests": 91,
+  "passed": 91,
   "warnings": [
     "Solar Pro4 final report NOT GENERATED: this is a PRE-SOLAR readiness audit, not final submission."
   ],
@@ -76,7 +76,40 @@
     "REINVENT4-Mol2Mol-source-checksum": "PASS",
     "REINVENT4-Mol2Mol-20-original-GNN-MLP-predicted": "PASS",
     "REINVENT4-Mol2Mol-comparison-figures-from-real-data": "PASS",
-    "REINVENT4-Mol2Mol-20-ADMET-real-inference": "PASS"
+    "REINVENT4-Mol2Mol-20-ADMET-real-inference": "PASS",
+    "Mol2Mol-GNINA-original-audit-25-of-25": "PASS",
+    "Mol2Mol-GNINA-auditor-and-runner-source-hashes": "PASS",
+    "Mol2Mol-GNINA-canonical-result-ZIP-hash": "PASS",
+    "Mol2Mol-GNINA-139-original-files-byte-exact-to-canonical-ZIP": "PASS",
+    "Mol2Mol-GNINA-nine-locked-source-files-and-protocol": "PASS",
+    "Mol2Mol-GNINA-22-exact-input-identities-and-roles": "PASS",
+    "Mol2Mol-GNINA-19-analogue-plus-two-seed-success-one-preparation-failure": "PASS",
+    "Mol2Mol-GNINA-105-actual-pose-rows-95-analogues-10-seeds": "PASS",
+    "Mol2Mol-GNINA-failed-0011-retains-six-embedding-failures-and-no-docking-score": "PASS",
+    "Mol2Mol-GNINA-current-evidence-source-code-and-output-hashes": "PASS",
+    "Mol2Mol-GNINA-current-20-identities-and-statuses": "PASS",
+    "Mol2Mol-GNINA-current-actual-scores-match-original-with-failure-blank": "PASS",
+    "Mol2Mol-GNINA-analysis-source-and-code-SHA-integrity": "PASS",
+    "Mol2Mol-GNINA-analysis-output-SHA-integrity": "PASS",
+    "Mol2Mol-GNINA-integrated-20-identities-and-current-statuses": "PASS",
+    "Mol2Mol-GNINA-integrated-rank1-and-best-scores-match-original": "PASS",
+    "Mol2Mol-GNINA-comparison-uses-own-seed-from-same-new-run": "PASS",
+    "Mol2Mol-GNINA-recount-eight-affinity-three-CNN-three-both": "PASS",
+    "Mol2Mol-GNINA-no-overlap-with-four-GNN-and-logS-direction-improvements": "PASS",
+    "Mol2Mol-GNINA-positive-rank1-0008-preserved-separately-from-pose2-minimum": "PASS"
+  },
+  "verified_actual_Mol2Mol_GNINA": {
+    "input_records": 22,
+    "analogue_success": 19,
+    "seed_control_success": 2,
+    "preparation_failed": 1,
+    "docking_failed": 0,
+    "not_run": 0,
+    "actual_pose_rows": 105,
+    "rank1_affinity_direction_better": 8,
+    "rank1_CNNpose_direction_better": 3,
+    "both_docking_directions_better": 3,
+    "overlap_with_prior_four_GNN_and_logS_direction_improvements": 0
   },
   "scientific_limitations": [
     "No experimental proof of BRAF inhibition/ADMET safety",
@@ -84,6 +117,7 @@
     "GNINA docking values are computational, not binding-free energy",
     "REINVENT4 prior sampling is not BRAF-target RL or experimental assay",
     "No full 20-molecule fresh GNINA redocking across independent GPU environment, but verified raw SDFs and original input scripts exist.",
+    "The new Mol2Mol run has 19 analogue and 2 seed-control docking successes plus 1 preparation failure; it is one Colab run, not an independent repeated uncertainty experiment.",
     "Solar report generation plus second new Solar session reproduction remains a required student action"
   ]
 }

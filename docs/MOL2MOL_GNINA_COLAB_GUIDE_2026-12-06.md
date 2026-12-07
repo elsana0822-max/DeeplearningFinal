@@ -1,5 +1,7 @@
 # 새 Mol2Mol 유사체 GNINA — Colab 실행 안내
 
+> **2026-12-07 실행 완료:** 이 안내로 실행한 최종 ZIP을 수신·검산했다. 유사체19/20 + 부모2/2 성공, 준비실패1,105poses,미처리0이다. 이번 결과 확인을 위해 다시 실행할 필요는 없다. [결과와 해석](MOL2MOL_GNINA_RESULTS_2026-12-07.md)을 먼저 읽고, 아래 절차는 새 계산을 재현할 때 사용한다. 아래의 실행 전 상태 설명은 12/06 시점 기록이다.
+
 **[Google Colab에서 바로 열기](https://colab.research.google.com/github/elsana0822-max/DeeplearningFinal/blob/main/colab/12_mol2mol_20_analogues_gnina.ipynb)**. 또는 [노트북 파일](../colab/12_mol2mol_20_analogues_gnina.ipynb)을 내려받아 Colab의 파일→노트북 업로드로 연다. 새 실행 코드와 입력계획은 노트북 안에 포함되어 있다. 기존 실험 데이터는 GitHub의 고정 커밋 `975d5c3c7401fc507c2b5fae72ec3bf6cb8387eb`에서 가져온다.
 
 ## 왜 추가로 수행하는가

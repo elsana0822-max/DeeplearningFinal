@@ -9,25 +9,29 @@ description: Reproduce and verify the actual BRAF V600E drug-screening evidence 
 
 ## 재개 후 우선 확인할 현재 근거
 
-`docs/RESUME_CHECKPOINT_2026-12-05.md`와 `docs/RESUME_STATE_2026-12-05.json`을 먼저 읽어 완료·미완료 범위를 확인한다. 과거 이력 문서의 “미실행”이나 원본 CSV에서 복사된 오래된 상태 열을 현재 결과로 해석하지 않는다. 최신 소스 준비 검사는 **71/71 PASS**이며 근거는 `experiment/results/final_submission_precheck/READINESS_STATUS.json`과 [실제 성공 실행](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47530764455)이다. 이 검사는 Solar 보고서 생성·새 세션 재생 완료를 뜻하지 않는다.
+`docs/RESUME_CHECKPOINT_2026-12-07.md`와 `docs/RESUME_STATE_2026-12-07.json`에서 현재 상태를 확인하고, `docs/MOL2MOL_GNINA_RESULTS_2026-12-07.md`와 `experiment/results/mol2mol_gnina_22/validation/audit.json`을 읽는다. 날짜가 이전인 이력 문서의 “미실행”이나 원본 CSV에서 복사된 오래된 상태 열을 현재 결과로 해석하지 않는다. **2026-12-05 당시 소스 준비 검사는 71/71 PASS**였으며 근거는 `experiment/results/final_submission_precheck/READINESS_STATUS.json`과 [실제 성공 실행](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47530764455)이다. 새 Mol2Mol 도킹은 별도 `PASS_MOL2MOL_GNINA_RESULTS` 감사를 확인한다. 두 검사는 Solar 보고서 생성·새 세션 재생 완료를 뜻하지 않는다.
 
 **ChEMBL 선정 방법은 보고서 연구방법과 한계에 반드시 쓴다.** `docs/CHEMBL_3000_SAMPLING_REPORT_EVIDENCE_2026-12-05.md`와 `src/build_candidate_library.py`를 대조한다. 당시 API 총2,921,148건 중 첫 연속6페이지×500건(offset0/500/1000/1500/2000/2500)만 조사했다. 무작위·층화·활성순 표본도 아니며 표본선정에 seed42를 사용하지 않았다. 3,000은 최초 계산범위 설정으로 교수님 지정값이나 16GB의 물리적 처리 한계가 아니다. 실제 수집은 원격CPU에서 수행했다. 명시된 비소분자 유형47, 구조문제134, 기존BRAF중복6, Ro5위반>1인243, 빈scaffold29를 제외해2541개를 남기고, Ro5위반수/ChEMBL ID 문자열 정렬·scaffold당최대2·전체1200 상한을 적용했다. 최종1200개/912scaffold를 전체ChEMBL의 대표표본으로 표현하지 않는다.
 
 **수집 재현성의 경계를 명시한다.** 저장된 최종1200 CSV와 당시3000 API 원본행은 다르다. 당시 원본3000행 전체는 보존되지 않았고 API 기본정렬·시점도 고정되지 않아 재호출로 동일3000행을 보장하지 못한다. 적격2541→1200의 차이1341개를 scaffold 정원과 전체상한으로 세분한 로그는 없으므로 임의 분해하지 않는다. 유형필터는 `None`도 허용하고 그 뒤 구조필터를 적용한 사실을 유지한다.
 
-**Mol2Mol 후속 예측과 현재 상태:** `experiment/results/reinvent4_lead_mol2mol/current_evidence/audit.json`, `scorecard.csv`, `REPORT_NOTES.md`를 읽고 원본 성공 매니페스트·해시·분자ID와 대조한다. 원본의 `NOT_INFERRED`/`NOT_COMPUTED`는 입력에서 복사된 과거 상태문구이며, 현재는20개 모두 실제GNN·MLP·ADMET 예측이 있다. 생성20개는 입체표기 포함canonical SMILES 기준이고 연결성 기준은18개, 저장Murcko scaffold 기준14개다. 세 생성 실험 합계는 입체표기 기준152개/연결성 기준150개다. 전 세계 신규성이나152개의 서로 다른 골격을 뜻하지 않는다.
+**Mol2Mol 후속 예측과 현재 상태:** `experiment/results/reinvent4_lead_mol2mol/current_evidence/audit.json`, `scorecard.csv`, `REPORT_NOTES.md`를 읽고 원본 성공 매니페스트·해시·분자ID와 대조한다. 원본의 `NOT_INFERRED`/`NOT_COMPUTED`/`NOT_DOCKED`는 입력에서 복사된 과거 상태문구이며, 현재는20개 모두 실제GNN·MLP·ADMET 예측이 있고 새 GNINA는19개 성공·1개 준비실패다. 최신 current_evidence와 새 Mol2Mol 도킹 감사·통합표를 함께 읽는다. 생성20개는 입체표기 포함canonical SMILES 기준이고 연결성 기준은18개, 저장Murcko scaffold 기준14개다. 세 생성 실험 합계는 입체표기 기준152개/연결성 기준150개다. 전 세계 신규성이나152개의 서로 다른 골격을 뜻하지 않는다.
 
-**구조 확장 가산점의 근거와 해석:** 실제 선별 구조CHEMBL7312·CHEMBL266979→Mol2Mol 유사체→동일활성/용해도/ADMET 모델→자기seed와 비교하는 설계를 설명한다. 자기seed 대비 활성예측상승9행, 용해도예측상승6행, 동시상승4행을 실제 약효 개선으로 쓰지 않는다. 동시상승4행 중2행은 동일연결성의 입체표기 차이이고 예측도 같다. ΔpIC50 약0.032–0.096과 testMAE 약0.84의 크기 비교는 참고이며 유의성검정이나 pairwise 불확실성 구간이 아니다. ADMET 원시 endpoint별 방향·변화를 함께 설명하고 서로 다른 모델 점수를 가중합하지 않는다. 생성 유사체GNINA와 실측활성은 미실시다.
+**구조 확장 가산점의 근거와 해석:** 실제 선별 구조CHEMBL7312·CHEMBL266979→Mol2Mol 유사체→동일활성/용해도/ADMET 모델→새 GNINA 평가→자기seed와 비교하는 설계를 설명한다. 자기seed 대비 활성예측상승9행, 용해도예측상승6행, 동시상승4행을 실제 약효 개선으로 쓰지 않는다. 동시상승4행 중2행은 동일연결성의 입체표기 차이이고 예측도 같다. ΔpIC50 약0.032–0.096과 testMAE 약0.84의 크기 비교는 참고이며 유의성검정이나 pairwise 불확실성 구간이 아니다. ADMET 원시 endpoint별 방향·변화를 함께 설명하고 서로 다른 모델 점수를 가중합하지 않는다. **Mol2Mol 유사체19개에는 실제 GNINA 결과가 생겼지만 실측활성은 여전히 없다.**
 
 ## 반드시 지킬 상위 규칙
 
-**2026-12-06 Mol2Mol 도킹 추가 평가 준비:** `docs/MOL2MOL_GNINA_COLAB_GUIDE_2026-12-06.md`, `experiment/plans/mol2mol_gnina_22/`, `experiment/results/mol2mol_gnina_preparation_check/`를 확인한다. 출발 구조 대조2개와 생성 유사체20개, 총22개를 같은 새 GNINA 실행으로 비교하도록 Colab12를 준비했다. 실제 CPU 준비는 **21/22개 성공(유사체19/20, 대조2/2)**이며 `M2M_CHEMBL7312_0011`은 지정 입체화학을 보존한 여섯 번의 ETKDG 시도에서 준비 실패했다. 이를 임의 구조변경이나 입력삭제로 숨기지 않는다. 화학적 불가능성을 확정하는 증거도 아니다. **이 준비 결과는 신규 도킹 성공0·실제 pose0인 사전점검**이다. 사용자 Colab 결과 ZIP이 도착하여 실제 SDF·설정·ID·성공/실패·해시를 검산하기 전까지 생성물 GNINA를 미실시로 유지한다. 비교는 같은 새 실행의 seed 점수를 사용하고 과거20개 도킹값을 새 계산값으로 복사하지 않는다. num_modes5는 상한이므로 총pose수를 미리110으로 쓰지 않는다. 교수 공지·강의자료는 생성구조의 평가 기준을 요구하지만 생성물 전부의 도킹을 명시적 필수사항으로 단정하지 않는다.
+새 Mol2Mol 결과를 설명하는 아래의 축약 경로 `analysis/`, `validation/`, `final_original/`는 모두 저장소 루트의 `experiment/results/mol2mol_gnina_22/`를 기준으로 한다. `analysis/` 안에서 열거한 CSV·JSON 파일명도 같은 분석 폴더에 있다.
+
+**최신 소스 준비 검사는 91/91 PASS**다. `experiment/results/final_submission_precheck/READINESS_STATUS.json`의 상태는 `READY_FOR_SOLAR_SOURCE_EVIDENCE_NOT_FINAL_SUBMISSION`이며 과거 71개 검사에 새 실제 도킹 근거 검사 20개를 추가한 범위다. 원본 114개·추가 78개·새 Mol2Mol 25개 감사와 범위를 구분하며 Solar 보고서와 새 세션 재생은 아직 미완료다.
+
+**2026-12-07 Mol2Mol 실제 도킹 결과:** 사용자 Colab의 최종 ZIP은 **총22입력 모두 시도, 실제 도킹성공21개(유사체19/20, 대조2/2), 준비실패1개, 도킹실패0개, 미시도0개, 실제105poses**를 기록한다. 새 결과의 원본은 `experiment/results/mol2mol_gnina_22/final_original/`, 검산은 `validation/audit.json`을 확인하고 검산 실패 시 그 값을 최종 보고서에 확정하지 않는다. `M2M_CHEMBL7312_0011`은 지정 입체화학을 보존한 여섯 번의 ETKDG 시도에서 준비 실패했다. 입력22개 분모와 실패 행을 유지하고, 점수 공란을 0점으로 바꾸거나 입체표기를 고쳐 다른 물질의 점수를 채우지 않는다. 화학적 불가능성을 확정하는 증거도 아니다. 이전 `experiment/results/mol2mol_gnina_preparation_check/`는 도킹성공0·pose0의 **12/06 CPU 사전점검**이며, 새 실제 도킹 결과와 구별한다. 비교는 같은 새 실행의 seed 점수로 하고 과거20개 도킹값을 새 계산값으로 복사하지 않는다. num_modes5는 상한이며105는 실제SDF에서 확인한 수다. 교수 공지·강의자료는 생성구조의 평가 기준을 요구하지만 생성물 전부의 도킹을 명시적 필수사항으로 단정하지 않는다.
 
 1. **최종 제출용 보고서 본문은 Solar Pro4가 이 SKILL.md를 읽고 생성해야 한다.** 다른 AI가 코드를 작성하고 통계·표·그림을 검산하거나 Skill을 고쳐도 되지만, 제출할 DOCX/PDF 보고서 전문을 대신 작성했다고 주장하지 않는다. 출력 경로 `report/final.docx` 또는 `report/final.pdf`; 본문 **11pt**, **20쪽 이내**, 가능하면 8~12쪽의 간결한 한국어 문장.
 2. 임의의 화합물·IC50·pIC50·logS·ADMET값·도킹 점수·RMSD·모델 성능·REINVENT 분자를 만들어내거나 결측값으로 채우지 않는다. **실제 측정값과 모델 예측값을 구분한다.**
 3. 스크리닝 대상은 `CHEMBL5145` *일반 BRAF parent target*의 모든 assay가 V600E mutant라고 가정해서는 안 된다. V600E strict 499 assay rows의 변이 근거를 별도로 확인했다. 표본 외삽·활성 선택성 미검증.
-4. 작성 전 `python scripts/restore_and_verify.py`, `python scripts/verify_all.py`, `python scripts/restore_gnina_final.py`, `python scripts/pre_solar_preflight.py`가 새 clone에서 정상 실행되는지 검사. 최근 **원본 114 + 추가 78** 검사 PASS 기록이 있지만, **전모델 독립 재학습/전체 GNINA 재도킹 또는 새 Solar 보고서 재생 성공**으로 과장하지 않는다.
-5. 결과가 없으면 모델명·단계·실제 오류·누락된 상대경로를 명시하고 **보고서 최종 생성을 중단**한다. 새 실행 결과가 도착한 후 검산하고 Skill 문구를 고친 다음 새로운 Solar 세션에서 보고서를 다시 생성한다. 보고서 본문 수작업 조작으로 결과를 맞추지 않는다.
+4. 작성 전 `python scripts/restore_and_verify.py`, `python scripts/verify_all.py`, `python scripts/restore_gnina_final.py`, `python scripts/pre_solar_preflight.py`로 기존 원본을 확인하고, `python scripts/verify_mol2mol_gnina_results.py` → `python scripts/build_mol2mol_current_evidence.py` → `python scripts/analyze_mol2mol_gnina_results.py` 순서로 새 원본·현재상태·통합분석을 검사한다. 기존 **원본 114 + 추가 78** 검사 PASS 기록과 새 Mol2Mol 결과 검산을 구분한다. 결과 파일 검산을 **전모델 독립 재학습/전체 GNINA 재도킹 또는 새 Solar 보고서 재생 성공**으로 과장하지 않는다.
+5. 분석에 필요한 원본 증빙이 없거나 ID·설정·해시 검산이 불일치하면 모델명·단계·실제 오류·누락된 상대경로를 명시하고 **보고서 최종 생성을 중단**한다. 원본 로그로 확인된 준비 실패와 그에 따른 점수 공란은 실패·제외 사유와 원래 분모를 보고하며 임의로 채우지 않는다. 새 실행 결과가 도착하면 검산하고 Skill 문구를 갱신한 다음 새로운 Solar 세션에서 보고서를 다시 생성한다. 보고서 본문 수작업 조작으로 결과를 맞추지 않는다.
 
 ## 프로젝트 정체와 제출 요구
 
@@ -37,7 +41,8 @@ description: Reproduce and verify the actual BRAF V600E drug-screening evidence 
 
 ## 첫 번째로 읽을 현재 검증 원본
 
-- `docs/RESUME_CHECKPOINT_2026-12-05.md` 및 `docs/PROJECT_HANDOFF_2026-12-05.md` (현재 상태·재개 절차; 이전 전문은 docs/archive에 보존)
+- `docs/MOL2MOL_GNINA_RESULTS_2026-12-07.md`, `experiment/results/mol2mol_gnina_22/{validation/audit.json,analysis/summary.json,analysis/integrated_20_analogue_scorecard.csv}` (새 유사체 실제 도킹, 실패와 자기seed 비교)
+- `docs/RESUME_CHECKPOINT_2026-12-07.md`, `docs/RESUME_STATE_2026-12-07.json` (최신 현재 상태·재개 절차), `docs/PROJECT_HANDOFF_2026-12-05.md` (기존 단계의 이력)
 - `docs/FINAL_COMPUTATIONAL_SHORTLIST_2026-12-05.md` (화합물 20개 → 우선 검토 2개, 지표와 한계)
 - `docs/MODEL_DIVERSITY_RESOURCE_EVIDENCE_2026-12-05.md` (30점 항목 관련 서로 다른 아키텍처와 16 GB 자원 설계)
 - `experiment/results/pre_solar_validation/pre_solar_validation.json` (새 GitHub Actions checkout의 추가 78 검산)
@@ -62,7 +67,7 @@ description: Reproduce and verify the actual BRAF V600E drug-screening evidence 
 | 타겟 활성 | **GNN GCNConv 2층**, 64 hidden/mean pooling, seed42/50 epochs | 동일 test45 **MAE 0.840512 pIC50, R² 0.246802**. RF보다 안 좋음 | `experiment/results/gnn_strict_v600e/` |
 | 용해도 | **MLP** 6 RDKit 물성→32→16→1, ESOL logS | ESOL 1,116 QC 구조 test36 **MAE 0.872921 logS, R² 0.760617**. BRAF 후보 logS는 **예측값** | `experiment/results/solubility_mlp/` |
 | ADMET | **ADMET-AI v2.0.1** pretrained 물성·독성·ADME | strict469 및 신규1200 실제 inference. **104개 출력 열 중 52개는 DrugBank percentile**; 104 독립 모델이 아니다 | `experiment/results/admet_ai/`, `experiment/screening/independent_chembl/predictions/admet_ai/` |
-| 구조 도킹 | **GNINA v1.3.3**, 경험적 affinity + CNN pose score | 기준 리간드 5I4 재도킹 top1 **RMSD 0.407596 Å**. 후보 **20/20 실제 도킹, 100 poses** | `experiment/results/gnina_redocking/`, `experiment/results/gnina_candidates_20/` |
+| 구조 도킹 | **GNINA v1.3.3**, 경험적 affinity + CNN pose score | 기준 리간드 5I4 재도킹 top1 **RMSD 0.407596 Å**. 기존 후보20/20·100poses. 별도 Mol2Mol 실행은 유사체19+대조2 성공·105poses | `experiment/results/gnina_redocking/`, `experiment/results/gnina_candidates_20/`, `experiment/results/mol2mol_gnina_22/` |
 
 - 모델 선택의 계산 자원 이유: 사용자 노트북 **Windows 16 GB RAM**. RDKit·RF·MLP·시각화·검산은 CPU로 실행 가능. GNN·ADMET 대량 inference는 Colab/원격 GitHub CPU, GNINA 큰 CUDA Linux binary는 Colab 호스팅 GPU에서. 로컬 GNINA Docker 이미지(강의자료에서 약 22 GB) 설치 강요하지 않는다. 성능과 실제 실행 조건을 분명히 적는다.
 - GNN 성능이 RF보다 나쁨을 숨기지 않고 단일 분할·작은 45개 test/assay 이질성·화학공간 외삽을 한계로 언급한다. ESOL 훈련 물성 범위와 BRAF 후보 간 **domain shift**가 커서 logS 경계만으로 기계적 탈락 금지.
@@ -76,6 +81,16 @@ description: Reproduce and verify the actual BRAF V600E drug-screening evidence 
 - 실제 rank1 affinity / CNNpose 예: CHEMBL6435 **-8.82084 / 0.45689**, CHEMBL266979 **-7.74104 / 0.82454**, CHEMBL7312 **-6.84746 / 0.72115**. 가장 음수 값(6435)은 높은 pose 점수나 좋은 물성을 뜻하지 않는다.
 - 원본 `experiment/original_run_zips/DeeplearningFinal_GNINA_20_FinalAfterRetry.zip`, 정확한 98파일 `experiment/results/gnina_candidates_20/final_original/`, 검증 `experiment/results/gnina_candidates_20/validated_retry_2026-12-05.json`, 후속 점수표 `experiment/results/gnina_candidates_20/{candidate_docking_results_final_after_retry.csv,all_docking_pose_scores_final_after_retry.csv}`.
 - Colab에서 CUDA `libcudart.so.12` 문제 후 **별도로 제안된 수동 수정 셀은 오히려 오류**, 나중에 그 추가 셀 없이 성공한 것으로 사용자가 보고. 정확한 성공 당시 노트북 revision/환경차이는 불명. 수동 수정 셀이 해결했다는 서술 금지.
+
+### 3.1 Mol2Mol 유사체 후속 도킹과 같은 실행의 seed 비교
+
+- 기존 ChEMBL20/100poses와 새 Mol2Mol22입력/21성공/105poses를 별도 표로 보고한다. 두 seed는 새 실행의 대조군이므로 새 유사체에 포함하지 않는다. 과거20개와 새 성공21개를 더해41개의 서로 다른 분자를 도킹했다고 쓰지 않는다.
+- 새로운21성공 중 유사체19개는95poses, 대조2개는10poses다. 실패1개 `M2M_CHEMBL7312_0011`은 GNINA 실행 전 준비 단계 실패다. 기존 생성·GNN·MLP·ADMET 평가20행은 유지하고, 도킹 비교는 실제 성공19행만 분모로 삼는다.
+- `analysis/integrated_20_analogue_scorecard.csv`, `seed_control_comparison.csv`, `summary.json`을 원본 SDF·`final_original/comparison_to_current_seeds.csv`와 대조한다. 비교한19행은 연결성17개다. 같은 실행의 자기seed보다 **rank1 affinity가 더 음수인8행(연결성7개), rank1 CNN pose score가 높은3행, 두 방향 모두 해당하는3행(연결성3개)**을 각각 보고한다. 동시3행은 `M2M_CHEMBL7312_0001`, `M2M_CHEMBL266979_0002`, `M2M_CHEMBL7312_0010`이다. 단일 준비 구조·단일 실행의 계산 비교이며 통계적 유의성이나 실제 약효 개선을 뜻하지 않는다.
+- 기존 GNN pIC50·MLP logS 동시상승4행과 위 도킹 두 지표 동시상승3행의 교집합은0이다. `analysis/three_docking_improved_tradeoffs.csv`의 GNN·용해도·각 ADMET endpoint 변화를 함께 읽어 상충하는 평가를 설명한다. 이3개를 전체 지표가 개선된 최종 약물 후보로 확정하지 않는다.
+- 도킹 두 지표가 좋은 방향인3행은 모두 자기seed보다 GNN pIC50 예측이 낮다. 0001은 logS와 hERG 예측 방향이 좋아졌지만 DILI 양성점수는 높아졌다. 0002는 주요독성4개 양성점수가 모두 낮아졌지만 GNN pIC50와 logS가 낮고 BRENK alert2개다. 0010은 affinity 변화가 세 행 중 가장 크지만 GNN pIC50·logS가 낮아지고 hERG 양성점수0.7171749가 seed0.2493262보다 높다. 각 값은 탐색적 예측이므로 실제 독성 증가·감소나 임상 통과·탈락으로 단정하지 않는다.
+- GNINA 출력 **rank1**은 최소 affinity pose와 다를 수 있다. `M2M_CHEMBL7312_0008`의 rank1 affinity **+6.64231 kcal/mol**을 더 좋은 pose2의 **−7.57984 kcal/mol**로 바꾸지 않는다. 원본 rank1과 best-affinity 값을 별도 열로 유지한다. CNN pose, CNNaffinity, 경험적 affinity, GNN pIC50를 같은 점수로 취급하지 않는다.
+- 과거 기준 리간드5I4의 RMSD0.407596Å는 재사용한 포켓 검증 근거다. 이번 Colab에서 기준 리간드를 다시 도킹하여 같은 RMSD를 얻었다고 주장하거나 다른 분자 사이의 RMSD로 전용하지 않는다. 서로 다른 모델 원시점수를 합산하지 않고, 미지정 입체중심·단일컨포머·protonation/tautomer 미열거·학습공간 외삽을 한계로 보고한다.
 
 ## 4. 20개 → 우선 후속 검토 후보 2개 (분류값은 **탐색적**)
 
@@ -104,7 +119,7 @@ description: Reproduce and verify the actual BRAF V600E drug-screening evidence 
 
 **Actual results:** 80 model output SMILES; RDKit validity, Ro5<=1, nonempty Murcko scaffold, similarity to own seed Morgan radius2/2048bits between **0.35 and <1**, max2/scaffold, exclude exact source SMILES from BRAF469, ChEMBL independent1200, prior RNN generated74, BRAF-TL RNN generated58, and two seed molecules, leaves **20 novel-within-project analogues from 14 scaffolds**: CHEMBL7312-origin 13, CHEMBL266979-origin 7. Thus 74 prior + 58 BRAF TL + 20 seed-directed analogues = **152 project-nonduplicated generated structures**, but not automatically 152 proven BRAF inhibitors or all-target-docked structures. The Mol2Mol mode is conditional generation and does not prove optimized BRAF activity or reinforcement learning. Model status `ACTUAL_REINVENT4_MOL2MOL_TWO_SELECTED_LEADS_GENERATION_ONLY`, `experiment/results/reinvent4_lead_mol2mol/mol2mol_generation_manifest.json`. Full inputs and raw outputs `seed_final_two_screening_leads.smi`, `raw_mol2mol_lead_analogues.csv`, `lead_seeded_analogue_candidates.csv`. Ready-to-use Korean text and cautions `docs/REINVENT4_LEAD_SEEDED_MOL2MOL_REPORT_EVIDENCE_2026-12-05.md`.
 
-**Only if verified:** To claim follow-up GNN/MLP or ADMET results for these 20 analogues, require the separate `generated_prediction_manifest.json` / `generated_ADMET_manifest.json` to be present with successful status and exact 20 SMILES mapping. Otherwise state that these **20 analogue structures were generated, but their protein docking is NOT performed**. Never invent GNINA affinity for them. Original ChEMBL final two leads and newly generated analogues must remain separate in all result tables.
+**Verify each stage separately:** GNN/MLP and ADMET forecasts for all20 analogues require their own `generated_prediction_manifest.json` / `generated_ADMET_manifest.json` and exact ID/SMILES mapping. Actual docking is a later experiment: read `experiment/results/mol2mol_gnina_22/validation/audit.json` and report19 successfully docked analogues, one documented preparation failure, and two same-run seed controls. A missing prediction manifest does not establish that docking was never attempted; name the specific missing evidence and stop final report generation if required sources cannot be verified. Never invent the failed analogue's affinity or use the historic seed score in place of its new control score. Keep original screened leads and generated analogues distinct.
 
 ## 6. 세 폴더와 최종 보고서용 권장 구성
 
@@ -112,8 +127,8 @@ description: Reproduce and verify the actual BRAF V600E drug-screening evidence 
 - `skill/`: 본 SKILL.md 및 정확한 상대경로. `opencode.json`에서 인식되는지 새 세션 확인.
 - `report/`: Solar가 결과를 실제로 작성하는 위치. 아직 `report/final.docx`가 없으면 '최종 제출 완료'라고 쓰지 않는다.
 
-**보고서 목차 권장(짧게):** (1) 질병/타겟/구조 근거, (2) ChEMBL strict 필터 25,898→11,017→499→469 및 독립 3,000→1,200의 한계, (3) 모델 다양성·선정 이유·CPU/GPU 자원 분담, (4) RF 대 GNN test45 실측 비교, (5) ESOL MLP/ADMET 지표 뜻, (6) reference redocking 0.408 Å와 독립 20/100 pose GNINA 결과 및 7 실패→복구, (7) 탐색적 7 flag/민감도/2개 구조·결합 포켓 분석, (8) REINVENT **성공했을 때만**, (9) 과학적 한계와 결론, (10) 출처.
+**보고서 목차 권장(짧게):** (1) 질병/타겟/구조 근거, (2) ChEMBL strict 필터25,898→11,017→499→469 및 독립3,000→2,541→1,200의 한계, (3) 모델 다양성·선정 이유·CPU/GPU 자원 분담, (4) RF 대 GNN test45 실측 비교, (5) ESOL MLP/ADMET 지표 뜻, (6) reference redocking0.408Å와 기존20/100poses 및7실패→복구, (7) 탐색적7flag/민감도/두 출발 구조·결합 포켓 분석, (8) REINVENT 세 생성 실험과 Mol2Mol 유사체19+대조2의 실제 도킹·실패1개·자기seed 비교 및 지표 상충, (9) 과학적 한계와 결론, (10) 출처.
 
-**보고서에 유용한 그래프:** `experiment/figures/chembl_strict_filter_funnel.png`, `rf_vs_gnn_pIC50_mae.png`, `esol_braf_mw_domain_shift.png`, `gnina_redocking_pose_rmsd.png` 및 `experiment/screening/independent_chembl/gnina_pilot/final_selection/*.png`. 그림 출처는 `experiment/figures/FIGURE_PROVENANCE.csv`와 생성용 코드에서 확인할 것. 실제 구조 그림 사용·ID 오배치 금지.
+**보고서에 유용한 그래프:** `experiment/figures/chembl_strict_filter_funnel.png`, `rf_vs_gnn_pIC50_mae.png`, `esol_braf_mw_domain_shift.png`, `gnina_redocking_pose_rmsd.png`, `experiment/screening/independent_chembl/gnina_pilot/final_selection/*.png`, `experiment/results/mol2mol_gnina_22/analysis/figures/{mol2mol_rank1_docking_deltas.png,mol2mol_three_docking_improved_tradeoffs.png}`. 그림 출처는 각 분석 manifest와 생성용 코드에서 확인할 것. 실제 구조 그림 사용·ID 오배치 금지.
 
-**최종 검산:** 새 clone → 모든 source restore/ID·hash·pose tests → Solar 새 세션에서 SKILL 인식 → `report/final.docx` 생성(11pt, 최대20쪽) → 별도 새 Solar 세션에서 다시 생성하여 **최종 후보 2개와 ChEMBL 분리 단계·20/100·성능 값·그림의 데이터 근거가 동일한지** 비교. 문장 완전 일치는 필요 없다. 실패 시 생성물 수정이 아니라 **Skill 또는 입력 코드**를 고치고 재생성하라.
+**최종 검산:** 새 clone → 기존과 새 Mol2Mol의 원본 복원·ID·hash·pose 검산 및 분석 재생 → Solar 새 세션에서 SKILL 인식 → `report/final.docx` 생성(11pt, 최대20쪽) → 별도 새 Solar 세션에서 다시 생성하여 **두 출발 구조, ChEMBL 분리 단계, 기존20/100poses, 새 유사체19+대조2/105poses와 실패1개, seed대비 지표별 비교, 모델 성능과 그림 출처가 동일한지** 비교. 문장 완전 일치는 필요 없다. 실패 시 Skill 또는 입력 코드를 고치고 재생성하라. 저장된 결과 검산과 실제 Solar 두 세션의 작성·재생 성공을 구분한다.

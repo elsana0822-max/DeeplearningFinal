@@ -1,0 +1,5 @@
+﻿archive,sha256,updated_utc,total,success,preparation_failed,docking_failed,not_run,prepared_not_docked,interrupted,attempted,preparation_attempted,actual_pose_rows
+Mol2Mol_GNINA_22_Checkpoint_08.zip,cc6dfaeef2c0f999371482ddbc61781f366deef83314dedbeb227ff93c964c6e,2026-12-07T03:15:25.742667+00:00,22,8,0,0,14,0,0,8,8,40
+Mol2Mol_GNINA_22_Checkpoint_13.zip,42db0289e62563e9ff91115b809e74eb43c90f7a86264ee70f98faec43d71a07,2026-12-07T03:22:31.021200+00:00,22,12,1,0,9,0,0,13,13,60
+Mol2Mol_GNINA_22_Checkpoint_18.zip,f5aaa06a8356d703dad2f8da681f63343e8fa8788cd2209e45c331692929aec5,2026-12-07T03:29:17.301243+00:00,22,17,1,0,4,0,0,18,18,85
+Mol2Mol_GNINA_22_Result.zip,607597f024b01b728f379258ba25c1c7dae20bd103b13ed9bcf9787b837bd7f6,2026-12-07T03:36:21.228354+00:00,22,21,1,0,0,0,0,22,22,105

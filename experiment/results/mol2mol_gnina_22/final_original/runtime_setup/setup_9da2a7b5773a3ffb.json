@@ -1,0 +1,28 @@
+{
+  "recorded_utc": "2026-12-07T03:01:53.127962+00:00",
+  "existing_data_commit": "975d5c3c7401fc507c2b5fae72ec3bf6cb8387eb",
+  "embedded_file_sha256": {
+    "src/run_mol2mol_gnina.py": "e839f4f7e36a7f1aa7055b3fcd6f6a419f53733a5deb651fb5b41b1f9f1fd68d",
+    "experiment/plans/mol2mol_gnina_22/input_compounds.csv": "23a86b30b677bbc3986d5bdf7c1ac41543e56bd82b5756aec997593fed35eb7a",
+    "experiment/plans/mol2mol_gnina_22/input_manifest.json": "1264b9afa680da422fb42d5c7ee4182bd80b9761594bd3cf6d44ff823dca81f9"
+  },
+  "gpu": "Tesla T4, 580.82.07",
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "rdkit": "2026.09.3",
+  "gnina_sha256": "3340c1f49cd3c7c84d8699182a1c6af13c7fa2a22448d1204640446106f72172",
+  "gnina_version": "gnina v1.3.3 master:6fe1ce2   Built Jun 30 2026.",
+  "gnina_version_returncode": 0,
+  "installed_cuda12_wheels": [],
+  "cuda_loader_paths": [
+    "/usr/local/lib/python3.13/dist-packages/nvidia/cu13/lib",
+    "/usr/local/lib/python3.13/dist-packages/nvidia/cublas/lib",
+    "/usr/local/lib/python3.13/dist-packages/nvidia/cuda_cupti/lib",
+    "/usr/local/lib/python3.13/dist-packages/nvidia/cuda_nvrtc/lib",
+    "/usr/local/lib/python3.13/dist-packages/nvidia/cuda_runtime/lib",
+    "/usr/local/lib/python3.13/dist-packages/nvidia/cudnn/lib",
+    "/usr/local/lib/python3.13/dist-packages/nvidia/cufft/lib",
+    "/usr/local/lib/python3.13/dist-packages/nvidia/cusolver/lib",
+    "/usr/local/lib/python3.13/dist-packages/nvidia/cusparse/lib",
+    "/usr/local/lib/python3.13/dist-packages/nvidia/nvjitlink/lib"
+  ]
+}

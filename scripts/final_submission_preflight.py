@@ -24,6 +24,169 @@ def load(rel):
     if not p.is_file():raise FileNotFoundError(rel)
     return json.loads(p.read_text())
 
+def verify_actual_mol2mol_gnina(analogs):
+    """Bind the completed analogue run, current evidence and analysis to raw bytes."""
+    rel='experiment/results/mol2mol_gnina_22'
+    base=ROOT/rel
+    rawdir=base/'final_original'
+    audit=load(rel+'/validation/audit.json')
+    verify('Mol2Mol-GNINA-original-audit-25-of-25',
+        audit['status']=='PASS_MOL2MOL_GNINA_RESULTS'
+        and audit['checks_passed']==25 and audit['checks_failed']==0)
+    verify('Mol2Mol-GNINA-auditor-and-runner-source-hashes',
+        audit['verifier_source_sha256']==sha(ROOT/'scripts/verify_mol2mol_gnina_results.py')
+        and audit['runner_source_sha256']==sha(ROOT/'src/run_mol2mol_gnina.py'))
+    canonical=ROOT/'experiment/original_run_zips/mol2mol_gnina_22/Mol2Mol_GNINA_22_Result.zip'
+    expected_zip='607597f024b01b728f379258ba25c1c7dae20bd103b13ed9bcf9787b837bd7f6'
+    verify('Mol2Mol-GNINA-canonical-result-ZIP-hash',
+        canonical.is_file() and sha(canonical)==expected_zip==audit['final_archive']['sha256'])
+    with ZipFile(canonical) as z:
+        names=z.namelist()
+        archive_inventory=json.loads(z.read('archive_manifest.json'))
+        exact_names=set(archive_inventory['files'])|{'archive_manifest.json'}
+        actual_files={str(p.relative_to(rawdir)) for p in rawdir.rglob('*') if p.is_file()}
+        all_bytes=(len(names)==len(set(names))==139 and set(names)==exact_names==actual_files
+            and z.testzip() is None
+            and all((rawdir/name).read_bytes()==z.read(name) for name in names)
+            and all((rawdir/name).stat().st_size==record['size_bytes']
+                and sha(rawdir/name)==record['sha256'] for name,record in archive_inventory['files'].items()))
+    verify('Mol2Mol-GNINA-139-original-files-byte-exact-to-canonical-ZIP',all_bytes)
+    protocol=load(rel+'/final_original/protocol.json')
+    protocol_hash=hashlib.sha256(json.dumps(protocol,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    runmeta=load(rel+'/final_original/run_manifest.json')
+    verify('Mol2Mol-GNINA-nine-locked-source-files-and-protocol',
+        len(protocol['source_sha256'])==9
+        and all(sha(ROOT/path)==digest for path,digest in protocol['source_sha256'].items())
+        and protocol_hash==audit['protocol_sha256']==runmeta['protocol_sha256']==archive_inventory['protocol_sha256'])
+    raw=pd.read_csv(rawdir/'candidate_results.csv')
+    raw_by_id=raw.set_index('compound_id')
+    generated_ids=analogs.generated_id.tolist()
+    seed_ids=['CHEMBL7312','CHEMBL266979']
+    verify('Mol2Mol-GNINA-22-exact-input-identities-and-roles',
+        len(raw)==22 and raw.compound_id.is_unique and raw.compound_id.tolist()==seed_ids+generated_ids
+        and raw.loc[raw.role=='SEED_CONTROL','compound_id'].tolist()==seed_ids
+        and raw.loc[raw.role=='MOL2MOL_ANALOGUE','compound_id'].tolist()==generated_ids
+        and raw_by_id.loc[generated_ids,'canonical_smiles'].tolist()==analogs.canonical_smiles.tolist()
+        and raw_by_id.loc[generated_ids,'seed_chembl_id'].tolist()==analogs.seed_chembl_id.tolist())
+    counts=runmeta['counts']
+    verify('Mol2Mol-GNINA-19-analogue-plus-two-seed-success-one-preparation-failure',
+        runmeta['mode']=='actual_GNINA' and runmeta['status']=='DOCKING_ATTEMPTED_ALL_WITH_FAILURES'
+        and counts==audit['counts']
+        and counts['total']==counts['attempted']==22 and counts['success']==21
+        and counts['preparation_failed']==1
+        and counts['docking_failed']==counts['not_run']==counts['prepared_not_docked']==counts['interrupted']==0
+        and (raw_by_id.loc[generated_ids,'status']=='DOCK_SUCCESS').sum()==19
+        and (raw_by_id.loc[seed_ids,'status']=='DOCK_SUCCESS').all()
+        and (raw.status=='PREPARATION_FAILED').sum()==1)
+    raw_poses=pd.read_csv(rawdir/'all_pose_scores.csv')
+    successful_ids=raw.loc[raw.status=='DOCK_SUCCESS','compound_id'].tolist()
+    verify('Mol2Mol-GNINA-105-actual-pose-rows-95-analogues-10-seeds',
+        len(raw_poses)==counts['actual_pose_rows']==105
+        and set(raw_poses.compound_id)==set(successful_ids)
+        and not raw_poses.duplicated(['compound_id','pose_rank']).any()
+        and raw_poses.groupby('compound_id').size().between(1,5).all()
+        and (raw_poses.role=='MOL2MOL_ANALOGUE').sum()==95
+        and (raw_poses.role=='SEED_CONTROL').sum()==10
+        and np.isfinite(raw_poses[['minimizedAffinity','CNNscore','CNNaffinity']].to_numpy()).all())
+    failed=raw_by_id.loc['M2M_CHEMBL7312_0011']
+    preparation=load(rel+'/final_original/preparation/M2M_CHEMBL7312_0011.attempt001.json')
+    verify('Mol2Mol-GNINA-failed-0011-retains-six-embedding-failures-and-no-docking-score',
+        failed['status']=='PREPARATION_FAILED'
+        and failed[['rank1_affinity_kcal_mol','rank1_cnn_pose_score','rank1_cnn_affinity','num_poses']].isna().all()
+        and len(preparation['attempts'])==6
+        and all(a['embed_return_code']==-1 for a in preparation['attempts'])
+        and preparation['original_smiles']==failed['canonical_smiles'])
+
+    currel='experiment/results/reinvent4_lead_mol2mol/current_evidence'
+    current=pd.read_csv(ROOT/currel/'scorecard.csv')
+    current_audit=load(currel+'/audit.json')
+    verify('Mol2Mol-GNINA-current-evidence-source-code-and-output-hashes',
+        current_audit['code_sha256']['scripts/build_mol2mol_current_evidence.py']==sha(ROOT/'scripts/build_mol2mol_current_evidence.py')
+        and current_audit['inputs'][rel+'/validation/audit.json']['sha256']==sha(base/'validation/audit.json')
+        and current_audit['inputs'][rel+'/final_original/candidate_results.csv']['sha256']==sha(rawdir/'candidate_results.csv')
+        and all(sha(ROOT/path)==digest for path,digest in current_audit['output_sha256'].items()))
+    verify('Mol2Mol-GNINA-current-20-identities-and-statuses',
+        len(current)==20 and current.generated_id.is_unique and current.generated_id.tolist()==generated_ids
+        and current.current_GNINA_status.tolist()==raw_by_id.loc[generated_ids,'status'].tolist()
+        and (current.legacy_source_GNINA_status=='NOT_DOCKED').all()
+        and (current.legacy_source_protein_docking_status=='NOT_DOCKED').all())
+    score_fields=[('current_GNINA_rank1_affinity_kcal_mol','rank1_affinity_kcal_mol'),
+                  ('current_GNINA_rank1_CNNscore','rank1_cnn_pose_score'),
+                  ('current_GNINA_rank1_CNNaffinity','rank1_cnn_affinity')]
+    verify('Mol2Mol-GNINA-current-actual-scores-match-original-with-failure-blank',
+        all(np.allclose(current[c].to_numpy(dtype=float),raw_by_id.loc[generated_ids,b].to_numpy(dtype=float),
+                        rtol=0,atol=1e-12,equal_nan=True) for c,b in score_fields))
+
+    analysis=base/'analysis'
+    summary=load(rel+'/analysis/summary.json')
+    verify('Mol2Mol-GNINA-analysis-source-and-code-SHA-integrity',
+        summary['status']=='ACTUAL_MOL2MOL_GNINA_AND_STORED_MODEL_PREDICTIONS_JOINED'
+        and summary['GNINA_reexecuted_for_this_analysis'] is False
+        and summary['original_GNN_MLP_ADMET_predictions_recomputed'] is False
+        and summary['code_sha256']==sha(ROOT/'scripts/analyze_mol2mol_gnina_results.py')
+        and all(sha(ROOT/path)==record['sha256'] and (ROOT/path).stat().st_size==record['size_bytes']
+                for path,record in summary['source_files'].items()))
+    verify('Mol2Mol-GNINA-analysis-output-SHA-integrity',
+        all(sha(analysis/path)==record['sha256'] and (analysis/path).stat().st_size==record['size_bytes']
+                for path,record in summary['output_files'].items()))
+    integrated=pd.read_csv(analysis/'integrated_20_analogue_scorecard.csv')
+    verify('Mol2Mol-GNINA-integrated-20-identities-and-current-statuses',
+        len(integrated)==20 and integrated.generated_id.is_unique
+        and integrated.generated_id.tolist()==generated_ids
+        and integrated.canonical_isomeric_smiles.tolist()==analogs.canonical_smiles.tolist()
+        and integrated.seed_chembl_id.tolist()==analogs.seed_chembl_id.tolist()
+        and integrated.current_GNINA_status.tolist()==raw_by_id.loc[generated_ids,'status'].tolist()
+        and integrated.source_current_evidence_GNINA_status.tolist()==current.current_GNINA_status.tolist())
+    actual_score_fields=[('actual_GNINA_rank1_affinity_kcal_mol','rank1_affinity_kcal_mol'),
+                         ('actual_GNINA_rank1_cnn_pose_score','rank1_cnn_pose_score'),
+                         ('actual_GNINA_rank1_cnn_affinity','rank1_cnn_affinity'),
+                         ('actual_GNINA_best_affinity_kcal_mol','best_affinity_kcal_mol'),
+                         ('actual_GNINA_best_affinity_pose_rank','best_affinity_pose_rank')]
+    verify('Mol2Mol-GNINA-integrated-rank1-and-best-scores-match-original',
+        all(np.allclose(integrated[c].to_numpy(dtype=float),raw_by_id.loc[generated_ids,b].to_numpy(dtype=float),
+                        rtol=0,atol=1e-12,equal_nan=True) for c,b in actual_score_fields))
+    evaluated=integrated[integrated.current_GNINA_status=='DOCK_SUCCESS'].copy()
+    parent_aff=np.array([raw_by_id.loc[cid,'rank1_affinity_kcal_mol'] for cid in evaluated.seed_chembl_id])
+    parent_cnn=np.array([raw_by_id.loc[cid,'rank1_cnn_pose_score'] for cid in evaluated.seed_chembl_id])
+    delta_aff=evaluated.actual_GNINA_rank1_affinity_kcal_mol.to_numpy()-parent_aff
+    delta_cnn=evaluated.actual_GNINA_rank1_cnn_pose_score.to_numpy()-parent_cnn
+    verify('Mol2Mol-GNINA-comparison-uses-own-seed-from-same-new-run',
+        len(evaluated)==19
+        and np.allclose(evaluated.current_seed_rank1_affinity_kcal_mol,parent_aff,rtol=0,atol=1e-12)
+        and np.allclose(evaluated.current_seed_rank1_cnn_pose_score,parent_cnn,rtol=0,atol=1e-12)
+        and np.allclose(evaluated.delta_rank1_affinity_kcal_mol_vs_current_seed,delta_aff,rtol=0,atol=1e-12)
+        and np.allclose(evaluated.delta_rank1_CNNpose_vs_current_seed,delta_cnn,rtol=0,atol=1e-12))
+    affinity_ids=evaluated.loc[delta_aff<0,'generated_id'].tolist()
+    cnn_ids=evaluated.loc[delta_cnn>0,'generated_id'].tolist()
+    both_ids=evaluated.loc[(delta_aff<0)&(delta_cnn>0),'generated_id'].tolist()
+    expected_both=['M2M_CHEMBL7312_0001','M2M_CHEMBL266979_0002','M2M_CHEMBL7312_0010']
+    comparison=summary['same_run_rank1_comparison']
+    verify('Mol2Mol-GNINA-recount-eight-affinity-three-CNN-three-both',
+        len(affinity_ids)==8 and len(cnn_ids)==3 and both_ids==expected_both
+        and comparison['evaluated_records']==19
+        and comparison['rank1_affinity_more_negative']['record_count']==8
+        and comparison['rank1_affinity_more_negative']['ids']==affinity_ids
+        and comparison['rank1_CNNpose_higher']['record_count']==3
+        and comparison['rank1_CNNpose_higher']['ids']==cnn_ids
+        and comparison['both_rank1_affinity_and_CNNpose_directionally_better']['record_count']==3
+        and comparison['both_rank1_affinity_and_CNNpose_directionally_better']['ids']==both_ids)
+    earlier_ids=current.loc[(current.delta_predicted_GNN_pIC50>0)&(current.delta_predicted_logS>0),'generated_id'].tolist()
+    verify('Mol2Mol-GNINA-no-overlap-with-four-GNN-and-logS-direction-improvements',
+        len(earlier_ids)==4 and set(earlier_ids).isdisjoint(both_ids)
+        and summary['prior_GNN_and_logS_both_higher']['ids']==earlier_ids
+        and summary['prior_GNN_and_logS_both_higher']['also_both_rank1_docking_directions_better_count']==0)
+    positive=integrated.set_index('generated_id').loc['M2M_CHEMBL7312_0008']
+    verify('Mol2Mol-GNINA-positive-rank1-0008-preserved-separately-from-pose2-minimum',
+        positive['actual_GNINA_rank1_affinity_kcal_mol']==raw_by_id.loc['M2M_CHEMBL7312_0008','rank1_affinity_kcal_mol']==6.64231
+        and positive['actual_GNINA_best_affinity_kcal_mol']==raw_by_id.loc['M2M_CHEMBL7312_0008','best_affinity_kcal_mol']==-7.57984
+        and positive['actual_GNINA_best_affinity_pose_rank']==raw_by_id.loc['M2M_CHEMBL7312_0008','best_affinity_pose_rank']==2
+        and str(positive['rank1_affinity_positive_review_flag']).lower()=='true'
+        and positive['actual_GNINA_rank1_affinity_kcal_mol']!=positive['actual_GNINA_best_affinity_kcal_mol'])
+    return {'input_records':22,'analogue_success':19,'seed_control_success':2,'preparation_failed':1,
+            'docking_failed':0,'not_run':0,'actual_pose_rows':105,'rank1_affinity_direction_better':8,
+            'rank1_CNNpose_direction_better':3,'both_docking_directions_better':3,
+            'overlap_with_prior_four_GNN_and_logS_direction_improvements':0}
+
 def run():
     for directory in ('experiment','skill','report'):
         verify('required-folder-'+directory,(ROOT/directory).is_dir())
@@ -154,16 +317,19 @@ def run():
             and a['molecules']==20 and a['missing_total']==0)
     else:
         warnings.append('No verified generated Mol2Mol analogue ADMET-AI in this checkout; do not claim it.')
+    mol2mol_gnina=verify_actual_mol2mol_gnina(analogs)
     report=ROOT/'report/final.docx'
     if not report.exists():warnings.append('Solar Pro4 final report NOT GENERATED: this is a PRE-SOLAR readiness audit, not final submission.')
     else:warnings.append('Solar report exists; still require 11pt/pages and independent new-Solar-session replay verification.')
     data={'status':'READY_FOR_SOLAR_SOURCE_EVIDENCE_NOT_FINAL_SUBMISSION',
           'tests':len(checks),'passed':len(checks),'warnings':warnings,'checks':checks,
+          'verified_actual_Mol2Mol_GNINA':mol2mol_gnina,
           'scientific_limitations':['No experimental proof of BRAF inhibition/ADMET safety',
              'Molecules derived from biased first fixed ChEMBL API 3000; 1200 sampling not comprehensive',
              'GNINA docking values are computational, not binding-free energy',
              'REINVENT4 prior sampling is not BRAF-target RL or experimental assay',
              'No full 20-molecule fresh GNINA redocking across independent GPU environment, but verified raw SDFs and original input scripts exist.',
+             'The new Mol2Mol run has 19 analogue and 2 seed-control docking successes plus 1 preparation failure; it is one Colab run, not an independent repeated uncertainty experiment.',
              'Solar report generation plus second new Solar session reproduction remains a required student action']}
     (O/'READINESS_STATUS.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({'status':data['status'],'checks':len(checks),'warnings':warnings},indent=2,ensure_ascii=False))

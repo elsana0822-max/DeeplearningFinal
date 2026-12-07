@@ -25,14 +25,14 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = "elsana0822-max/DeeplearningFinal"
-DEFAULT_OUTPUT = "handoff/BRAF_V600E_2026-12-05_Resume_Verified.zip"
-CHECKPOINT_PATH = "docs/RESUME_CHECKPOINT_2026-12-05.md"
-STATE_PATH = "docs/RESUME_STATE_2026-12-05.json"
+DEFAULT_OUTPUT = "handoff/BRAF_V600E_2026-12-07_Mol2Mol_Docking_Verified.zip"
+CHECKPOINT_PATH = "docs/RESUME_CHECKPOINT_2026-12-07.md"
+STATE_PATH = "docs/RESUME_STATE_2026-12-07.json"
 EXTERNAL_MODELS = (
     "experiment/results/reinvent4_tl_cpu/BRAF_train_adapted_agent.model",
     "experiment/results/reinvent4_tl_cpu/BRAF_train_adapted_agent.model.2.chkpt",
 )
-FIXED_ZIP_TIME = (2026, 12, 5, 0, 0, 0)
+FIXED_ZIP_TIME = (2026, 12, 7, 0, 0, 0)
 GENERATED_NAMES = {
     "00_START_HERE.md", "CURRENT_VERIFIED_STATE.json", "CHECKSUMS.csv",
     "EXTERNAL_MODEL_ARTIFACTS.csv", "PACKAGE_BUILD_INFO.json",
@@ -287,7 +287,21 @@ def build_package(root: Path, source_commit: str, output: Path) -> dict:
             "raw_url": f"https://raw.githubusercontent.com/{REPOSITORY}/{commit}/{encoded_name}",
         })
 
-    package["00_START_HERE.md"] = checkpoint
+    # The checkpoint lives in docs/ and uses links relative to that directory.
+    # A byte-for-byte copy at ZIP root would make those links point outside the
+    # extracted package. Keep the original in place and add a root entry page.
+    package["00_START_HERE.md"] = (
+        "# BRAF V600E 프로젝트 — 최신 인수인계 시작\n\n"
+        f"먼저 [최신 재개 안내]({CHECKPOINT_PATH})를 읽는다. "
+        "실제 완료 범위, 실패 기록, 보고서용 근거와 다음 작업이 정리되어 있다.\n\n"
+        "- [현재 검증 상태](CURRENT_VERIFIED_STATE.json)\n"
+        "- [Solar Pro4 실행 안내](report/SOLAR_PRO4_EXECUTION_GUIDE.md)\n"
+        "- [보고서 작성 Skill](skill/screening-report/SKILL.md)\n"
+        "- [패키지 구성과 제외 파일](PACKAGE_BUILD_INFO.json)\n"
+        "- [외부 모델 파일의 고정 주소·SHA256](EXTERNAL_MODEL_ARTIFACTS.csv)\n\n"
+        "압축을 푼 폴더에서 `python verify_package.py`로 파일의 크기와 SHA256을 검사한다. "
+        "이는 저장 파일의 무결성 검사이며 모델 재학습이나 최종 보고서 재생은 아니다.\n"
+    ).encode("utf-8")
     package["CURRENT_VERIFIED_STATE.json"] = state
     package["EXTERNAL_MODEL_ARTIFACTS.csv"] = csv_bytes(
         ["path", "size_bytes", "sha256", "source_commit", "permalink", "raw_url"], model_rows)
@@ -298,7 +312,7 @@ def build_package(root: Path, source_commit: str, output: Path) -> dict:
         "source_commit": commit,
         "source_commit_role": "Immutable baseline and external-model download reference; included files are the current checkout bytes.",
         "inventory_command": "git ls-files -z --cached --others --exclude-standard",
-        "deterministic_zip_timestamp": "2026-12-05T00:00:00",
+        "deterministic_zip_timestamp": "2026-12-07T00:00:00",
         "checkpoint_source": CHECKPOINT_PATH,
         "state_source": STATE_PATH,
         "excluded_files": excluded,

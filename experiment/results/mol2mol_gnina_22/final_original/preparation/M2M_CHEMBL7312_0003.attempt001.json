@@ -1,0 +1,18 @@
+{
+  "compound_id": "M2M_CHEMBL7312_0003",
+  "original_smiles": "CC(C)(C)NC[C@@H](O)COC(=O)C1CCCCCC1",
+  "attempts": [
+    {
+      "seed": 42,
+      "useRandomCoords": false,
+      "maxIterations": 200,
+      "embed_return_code": 0,
+      "embedding_failure_counts": {
+        "INITIAL_COORDS": 1
+      },
+      "force_field": "MMFF",
+      "force_field_max_iterations": 2000,
+      "optimization_return_code": 0
+    }
+  ]
+}

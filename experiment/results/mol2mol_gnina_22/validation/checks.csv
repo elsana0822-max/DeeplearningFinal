@@ -1,0 +1,26 @@
+﻿check,status,details
+Original project inputs,PASS,"Checked stored 20 generated records, two original seeds and all 9 immutable source hashes"
+Mol2Mol_GNINA_22_Checkpoint_08.zip: archive integrity,PASS,"CRC, safe regular paths and 58 inventory hashes"
+Mol2Mol_GNINA_22_Checkpoint_13.zip: archive integrity,PASS,"CRC, safe regular paths and 84 inventory hashes"
+Mol2Mol_GNINA_22_Checkpoint_18.zip: archive integrity,PASS,"CRC, safe regular paths and 114 inventory hashes"
+Mol2Mol_GNINA_22_Result.zip: archive integrity,PASS,"CRC, safe regular paths and 138 inventory hashes"
+Mol2Mol_GNINA_22_Checkpoint_08.zip: input and protocol,PASS,"22 exact input records, 9 source hashes, preserved reference bytes, runner and recorded binary identity"
+Mol2Mol_GNINA_22_Checkpoint_08.zip: runtime setup,PASS,1 preserved setup record(s); no GNINA executed by verifier
+"Mol2Mol_GNINA_22_Checkpoint_08.zip: structure, execution and scores",PASS,"8 prepared/docked SDFs, 40 actual poses, command/return-code/stdout/table agreement; failures preserved"
+Mol2Mol_GNINA_22_Checkpoint_08.zip: candidate and seed comparisons,PASS,All candidate and pose rows match; analogue-minus-own-current-seed deltas independently recalculated
+Mol2Mol_GNINA_22_Checkpoint_13.zip: input and protocol,PASS,"22 exact input records, 9 source hashes, preserved reference bytes, runner and recorded binary identity"
+Mol2Mol_GNINA_22_Checkpoint_13.zip: runtime setup,PASS,1 preserved setup record(s); no GNINA executed by verifier
+"Mol2Mol_GNINA_22_Checkpoint_13.zip: structure, execution and scores",PASS,"12 prepared/docked SDFs, 60 actual poses, command/return-code/stdout/table agreement; failures preserved"
+Mol2Mol_GNINA_22_Checkpoint_13.zip: candidate and seed comparisons,PASS,All candidate and pose rows match; analogue-minus-own-current-seed deltas independently recalculated
+Mol2Mol_GNINA_22_Checkpoint_18.zip: input and protocol,PASS,"22 exact input records, 9 source hashes, preserved reference bytes, runner and recorded binary identity"
+Mol2Mol_GNINA_22_Checkpoint_18.zip: runtime setup,PASS,1 preserved setup record(s); no GNINA executed by verifier
+"Mol2Mol_GNINA_22_Checkpoint_18.zip: structure, execution and scores",PASS,"17 prepared/docked SDFs, 85 actual poses, command/return-code/stdout/table agreement; failures preserved"
+Mol2Mol_GNINA_22_Checkpoint_18.zip: candidate and seed comparisons,PASS,All candidate and pose rows match; analogue-minus-own-current-seed deltas independently recalculated
+Mol2Mol_GNINA_22_Result.zip: input and protocol,PASS,"22 exact input records, 9 source hashes, preserved reference bytes, runner and recorded binary identity"
+Mol2Mol_GNINA_22_Result.zip: runtime setup,PASS,1 preserved setup record(s); no GNINA executed by verifier
+"Mol2Mol_GNINA_22_Result.zip: structure, execution and scores",PASS,"21 prepared/docked SDFs, 105 actual poses, command/return-code/stdout/table agreement; failures preserved"
+Mol2Mol_GNINA_22_Result.zip: candidate and seed comparisons,PASS,All candidate and pose rows match; analogue-minus-own-current-seed deltas independently recalculated
+Checkpoint progression,PASS,Same run identity; terminal rows and exact completed artifact bytes unchanged across all unique checkpoints
+Received file alias mapping,PASS,All 6 uploaded names map to preserved exact-byte ZIPs
+Limited publication text scan,PASS,No known token/private-key/email patterns in final archive; this is not a general guarantee about all personal information
+Byte-exact final restoration,PASS,"All 139 original ZIP members preserved, including original inventory"

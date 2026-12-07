@@ -1,0 +1,346 @@
+{
+  "status": "ACTUAL_MOL2MOL_GNINA_AND_STORED_MODEL_PREDICTIONS_JOINED",
+  "source_files": {
+    "experiment/original_run_zips/mol2mol_gnina_22/Mol2Mol_GNINA_22_Result.zip": {
+      "sha256": "607597f024b01b728f379258ba25c1c7dae20bd103b13ed9bcf9787b837bd7f6",
+      "size_bytes": 189199
+    },
+    "experiment/results/reinvent4_lead_mol2mol/current_evidence/scorecard.csv": {
+      "sha256": "09be6ad7a89d4f22da7c4eb9b6a4f21a02f672485d052ce4deefdffe6c42b54c",
+      "size_bytes": 14266
+    },
+    "experiment/results/reinvent4_lead_mol2mol/generated_GNN_MLP_ADMET_predictions.csv": {
+      "sha256": "ab057b7c3f1809d0946725270299972a5fe050b723189a9ebbbdd952aa6e79c7",
+      "size_bytes": 39916
+    },
+    "experiment/screening/independent_chembl/gnina_pilot/pilot_20_complete_multimodel_after_retry.csv": {
+      "sha256": "eb118c34e240ee9ba4b19b8c9efc7cd3de52347a5234f689d0dc0a50b343cbcf",
+      "size_bytes": 10200
+    }
+  },
+  "code_sha256": "532bbdafa1caf86220750d93fdd780be3d67a8ac880a3ac3f398fe369c5008d4",
+  "rdkit_version": "2026.09.3",
+  "original_GNN_MLP_ADMET_predictions_recomputed": false,
+  "GNINA_reexecuted_for_this_analysis": false,
+  "counts": {
+    "input_records": 22,
+    "analogue_records": 20,
+    "seed_controls": 2,
+    "analogue_isomeric_smiles": 20,
+    "analogue_connectivities": 18,
+    "analogue_docking_success": 19,
+    "seed_docking_success": 2,
+    "preparation_failed": 1,
+    "docking_failed": 0,
+    "total_actual_poses": 105,
+    "analogue_actual_poses": 95,
+    "seed_actual_poses": 10,
+    "stored_ADMET_output_columns": 104
+  },
+  "same_run_rank1_comparison": {
+    "evaluated_records": 19,
+    "evaluated_connectivities": 17,
+    "rank1_affinity_more_negative": {
+      "record_count": 8,
+      "connectivity_count": 7,
+      "ids": [
+        "M2M_CHEMBL7312_0001",
+        "M2M_CHEMBL266979_0002",
+        "M2M_CHEMBL7312_0003",
+        "M2M_CHEMBL7312_0010",
+        "M2M_CHEMBL7312_0012",
+        "M2M_CHEMBL266979_0013",
+        "M2M_CHEMBL266979_0014",
+        "M2M_CHEMBL266979_0018"
+      ]
+    },
+    "rank1_CNNpose_higher": {
+      "record_count": 3,
+      "connectivity_count": 3,
+      "ids": [
+        "M2M_CHEMBL7312_0001",
+        "M2M_CHEMBL266979_0002",
+        "M2M_CHEMBL7312_0010"
+      ]
+    },
+    "rank1_CNNaffinity_higher": {
+      "record_count": 13,
+      "connectivity_count": 12,
+      "ids": [
+        "M2M_CHEMBL7312_0001",
+        "M2M_CHEMBL266979_0002",
+        "M2M_CHEMBL7312_0003",
+        "M2M_CHEMBL7312_0006",
+        "M2M_CHEMBL7312_0007",
+        "M2M_CHEMBL7312_0008",
+        "M2M_CHEMBL266979_0009",
+        "M2M_CHEMBL7312_0010",
+        "M2M_CHEMBL7312_0012",
+        "M2M_CHEMBL266979_0013",
+        "M2M_CHEMBL7312_0017",
+        "M2M_CHEMBL266979_0018",
+        "M2M_CHEMBL7312_0019"
+      ]
+    },
+    "both_rank1_affinity_and_CNNpose_directionally_better": {
+      "record_count": 3,
+      "connectivity_count": 3,
+      "ids": [
+        "M2M_CHEMBL7312_0001",
+        "M2M_CHEMBL266979_0002",
+        "M2M_CHEMBL7312_0010"
+      ]
+    }
+  },
+  "by_seed": {
+    "CHEMBL7312": {
+      "evaluated_records": 12,
+      "evaluated_connectivities": 10,
+      "rank1_affinity_more_negative": {
+        "record_count": 4,
+        "connectivity_count": 3,
+        "ids": [
+          "M2M_CHEMBL7312_0001",
+          "M2M_CHEMBL7312_0003",
+          "M2M_CHEMBL7312_0010",
+          "M2M_CHEMBL7312_0012"
+        ]
+      },
+      "rank1_CNNpose_higher": {
+        "record_count": 2,
+        "connectivity_count": 2,
+        "ids": [
+          "M2M_CHEMBL7312_0001",
+          "M2M_CHEMBL7312_0010"
+        ]
+      },
+      "rank1_CNNaffinity_higher": {
+        "record_count": 9,
+        "connectivity_count": 8,
+        "ids": [
+          "M2M_CHEMBL7312_0001",
+          "M2M_CHEMBL7312_0003",
+          "M2M_CHEMBL7312_0006",
+          "M2M_CHEMBL7312_0007",
+          "M2M_CHEMBL7312_0008",
+          "M2M_CHEMBL7312_0010",
+          "M2M_CHEMBL7312_0012",
+          "M2M_CHEMBL7312_0017",
+          "M2M_CHEMBL7312_0019"
+        ]
+      },
+      "both_rank1_affinity_and_CNNpose_directionally_better": {
+        "record_count": 2,
+        "connectivity_count": 2,
+        "ids": [
+          "M2M_CHEMBL7312_0001",
+          "M2M_CHEMBL7312_0010"
+        ]
+      }
+    },
+    "CHEMBL266979": {
+      "evaluated_records": 7,
+      "evaluated_connectivities": 7,
+      "rank1_affinity_more_negative": {
+        "record_count": 4,
+        "connectivity_count": 4,
+        "ids": [
+          "M2M_CHEMBL266979_0002",
+          "M2M_CHEMBL266979_0013",
+          "M2M_CHEMBL266979_0014",
+          "M2M_CHEMBL266979_0018"
+        ]
+      },
+      "rank1_CNNpose_higher": {
+        "record_count": 1,
+        "connectivity_count": 1,
+        "ids": [
+          "M2M_CHEMBL266979_0002"
+        ]
+      },
+      "rank1_CNNaffinity_higher": {
+        "record_count": 4,
+        "connectivity_count": 4,
+        "ids": [
+          "M2M_CHEMBL266979_0002",
+          "M2M_CHEMBL266979_0009",
+          "M2M_CHEMBL266979_0013",
+          "M2M_CHEMBL266979_0018"
+        ]
+      },
+      "both_rank1_affinity_and_CNNpose_directionally_better": {
+        "record_count": 1,
+        "connectivity_count": 1,
+        "ids": [
+          "M2M_CHEMBL266979_0002"
+        ]
+      }
+    }
+  },
+  "prior_GNN_and_logS_both_higher": {
+    "record_count": 4,
+    "connectivity_count": 3,
+    "ids": [
+      "M2M_CHEMBL266979_0004",
+      "M2M_CHEMBL7312_0006",
+      "M2M_CHEMBL7312_0015",
+      "M2M_CHEMBL7312_0016"
+    ],
+    "also_both_rank1_docking_directions_better_count": 0
+  },
+  "three_docking_direction_examples": [
+    {
+      "generated_id": "M2M_CHEMBL7312_0001",
+      "seed_chembl_id": "CHEMBL7312",
+      "connectivity_smiles": "CC(COCc1nc[nH]n1)NCC(O)COC(=O)C1CCCC1",
+      "actual_GNINA_rank1_affinity_kcal_mol": -7.28796,
+      "current_seed_rank1_affinity_kcal_mol": -6.84746,
+      "delta_rank1_affinity_kcal_mol_vs_current_seed": -0.4405000000000001,
+      "actual_GNINA_rank1_cnn_pose_score": 0.7472078204,
+      "current_seed_rank1_cnn_pose_score": 0.7211511135,
+      "delta_rank1_CNNpose_vs_current_seed": 0.02605670689999995,
+      "actual_GNINA_rank1_cnn_affinity": 5.2371602058,
+      "delta_rank1_CNNaffinity_vs_current_seed": 0.5793199539000007,
+      "GNN_predicted_pIC50_NOT_MEASURED": "9.252544403076172",
+      "delta_predicted_GNN_pIC50": "-0.8899631500244141",
+      "ESOL_MLP_predicted_logS_NOT_MEASURED": "-1.9829351",
+      "delta_predicted_logS": "0.22354279999999993",
+      "ADMET_AI__AMES_predicted_positive_score": "0.08592763",
+      "seed_ADMET_AI__AMES_predicted_positive_score": "0.07089262",
+      "delta_ADMET_AI__AMES_predicted_positive_score": "0.015035010000000001",
+      "ADMET_AI__hERG_predicted_positive_score": "0.1580878",
+      "seed_ADMET_AI__hERG_predicted_positive_score": "0.2493262",
+      "delta_ADMET_AI__hERG_predicted_positive_score": "-0.0912384",
+      "ADMET_AI__DILI_predicted_positive_score": "0.24531503",
+      "seed_ADMET_AI__DILI_predicted_positive_score": "0.021886295",
+      "delta_ADMET_AI__DILI_predicted_positive_score": "0.223428735",
+      "ADMET_AI__ClinTox_predicted_positive_score": "0.04718589",
+      "seed_ADMET_AI__ClinTox_predicted_positive_score": "0.031554483",
+      "delta_ADMET_AI__ClinTox_predicted_positive_score": "0.015631407",
+      "ADMET_AI__QED": "0.5336890516037374",
+      "ADMET_AI__PAINS_alert": "0",
+      "ADMET_AI__BRENK_alert": "0",
+      "all_four_toxicity_positive_scores_lower_than_seed": false
+    },
+    {
+      "generated_id": "M2M_CHEMBL266979_0002",
+      "seed_chembl_id": "CHEMBL266979",
+      "connectivity_smiles": "CCCCC(C)(O)CC=CC1C(O)CC(=O)C1CC=CCCCC(=O)O",
+      "actual_GNINA_rank1_affinity_kcal_mol": -7.83672,
+      "current_seed_rank1_affinity_kcal_mol": -7.74104,
+      "delta_rank1_affinity_kcal_mol_vs_current_seed": -0.09567999999999977,
+      "actual_GNINA_rank1_cnn_pose_score": 0.8842122555,
+      "current_seed_rank1_cnn_pose_score": 0.8245393038,
+      "delta_rank1_CNNpose_vs_current_seed": 0.05967295170000009,
+      "actual_GNINA_rank1_cnn_affinity": 6.9118065834,
+      "delta_rank1_CNNaffinity_vs_current_seed": 0.4315147399999999,
+      "GNN_predicted_pIC50_NOT_MEASURED": "10.174939155578613",
+      "delta_predicted_GNN_pIC50": "-0.042107582092285156",
+      "ESOL_MLP_predicted_logS_NOT_MEASURED": "-4.365948",
+      "delta_predicted_logS": "-0.10120940000000012",
+      "ADMET_AI__AMES_predicted_positive_score": "0.14291835",
+      "seed_ADMET_AI__AMES_predicted_positive_score": "0.3312137",
+      "delta_ADMET_AI__AMES_predicted_positive_score": "-0.18829535",
+      "ADMET_AI__hERG_predicted_positive_score": "0.108564675",
+      "seed_ADMET_AI__hERG_predicted_positive_score": "0.3815867",
+      "delta_ADMET_AI__hERG_predicted_positive_score": "-0.273022025",
+      "ADMET_AI__DILI_predicted_positive_score": "0.07192608",
+      "seed_ADMET_AI__DILI_predicted_positive_score": "0.097449526",
+      "delta_ADMET_AI__DILI_predicted_positive_score": "-0.02552344599999999",
+      "ADMET_AI__ClinTox_predicted_positive_score": "0.120447695",
+      "seed_ADMET_AI__ClinTox_predicted_positive_score": "0.12118502",
+      "delta_ADMET_AI__ClinTox_predicted_positive_score": "-0.0007373250000000109",
+      "ADMET_AI__QED": "0.36197844659331085",
+      "ADMET_AI__PAINS_alert": "0",
+      "ADMET_AI__BRENK_alert": "2",
+      "all_four_toxicity_positive_scores_lower_than_seed": true
+    },
+    {
+      "generated_id": "M2M_CHEMBL7312_0010",
+      "seed_chembl_id": "CHEMBL7312",
+      "connectivity_smiles": "CC(C)(C)NCC(O)COC(=O)C1CC=CC(c2ccco2)=CC1",
+      "actual_GNINA_rank1_affinity_kcal_mol": -8.38124,
+      "current_seed_rank1_affinity_kcal_mol": -6.84746,
+      "delta_rank1_affinity_kcal_mol_vs_current_seed": -1.5337800000000001,
+      "actual_GNINA_rank1_cnn_pose_score": 0.7594673634,
+      "current_seed_rank1_cnn_pose_score": 0.7211511135,
+      "delta_rank1_CNNpose_vs_current_seed": 0.03831624989999993,
+      "actual_GNINA_rank1_cnn_affinity": 5.9421944618,
+      "delta_rank1_CNNaffinity_vs_current_seed": 1.2843542099,
+      "GNN_predicted_pIC50_NOT_MEASURED": "9.139191627502441",
+      "delta_predicted_GNN_pIC50": "-1.0033159255981445",
+      "ESOL_MLP_predicted_logS_NOT_MEASURED": "-3.711892",
+      "delta_predicted_logS": "-1.5054141000000003",
+      "ADMET_AI__AMES_predicted_positive_score": "0.08857288",
+      "seed_ADMET_AI__AMES_predicted_positive_score": "0.07089262",
+      "delta_ADMET_AI__AMES_predicted_positive_score": "0.017680260000000003",
+      "ADMET_AI__hERG_predicted_positive_score": "0.7171749",
+      "seed_ADMET_AI__hERG_predicted_positive_score": "0.2493262",
+      "delta_ADMET_AI__hERG_predicted_positive_score": "0.46784869999999995",
+      "ADMET_AI__DILI_predicted_positive_score": "0.08475123",
+      "seed_ADMET_AI__DILI_predicted_positive_score": "0.021886295",
+      "delta_ADMET_AI__DILI_predicted_positive_score": "0.062864935",
+      "ADMET_AI__ClinTox_predicted_positive_score": "0.116962254",
+      "seed_ADMET_AI__ClinTox_predicted_positive_score": "0.031554483",
+      "delta_ADMET_AI__ClinTox_predicted_positive_score": "0.085407771",
+      "ADMET_AI__QED": "0.7833268546773564",
+      "ADMET_AI__PAINS_alert": "0",
+      "ADMET_AI__BRENK_alert": "0",
+      "all_four_toxicity_positive_scores_lower_than_seed": false
+    }
+  ],
+  "rank1_positive_affinity_records": [
+    {
+      "generated_id": "M2M_CHEMBL7312_0008",
+      "actual_GNINA_rank1_affinity_kcal_mol": 6.64231,
+      "actual_GNINA_rank1_cnn_pose_score": 0.4873874784,
+      "actual_GNINA_best_affinity_kcal_mol": -7.57984,
+      "actual_GNINA_best_affinity_pose_rank": 2.0
+    }
+  ],
+  "rank1_vs_min_affinity_different_analogue_count": 10,
+  "failed_ids_retained": [
+    "M2M_CHEMBL7312_0011"
+  ],
+  "interpretation": [
+    "All deltas compare an analogue with its own seed docked in the same run; historical scores are reference only.",
+    "Affinity more negative, CNN pose score higher and CNN affinity higher are separately reported numerical directions. No raw-score sum is used.",
+    "Three analogues improve both chosen rank-1 docking directions but all three have lower GNN predicted pIC50 than their own seed.",
+    "The former four records with higher GNN pIC50 and MLP logS do not improve both rank-1 docking directions.",
+    "M2M_CHEMBL7312_0008 has positive rank-1 empirical affinity and is flagged for review, not replaced by its lower-affinity second pose.",
+    "One preparation failed; it remains in the denominator and has no docking score. Readable output is computational completion, not a favorable molecular result.",
+    "Single run/conformer, incompletely assigned stereochemistry and no comprehensive protonation/tautomer enumeration limit interpretation. No uncertainty or significance test was performed.",
+    "Stored GNN, MLP and ADMET outputs are reused predictions, not new measurements. ADMET output columns are not 104 independently trained models.",
+    "No newly generated molecule replaces the original two computational priorities as an experimentally validated superior candidate."
+  ],
+  "output_files": {
+    "README.md": {
+      "sha256": "bf8ee1925859b3b0d3b6b2993727281af5a9846871d64cd512673adc2c2ed9fe",
+      "size_bytes": 4392
+    },
+    "data_dictionary.md": {
+      "sha256": "e77617e96722bb89275806b3f6ce2a725f99446fffdd5da88bd9c5410af4db15",
+      "size_bytes": 1944
+    },
+    "figures/mol2mol_rank1_docking_deltas.png": {
+      "sha256": "bd3066224f23649eb8a43d2a9e0b9c2057f31c0b0ca5a0ee1a582b7a39844707",
+      "size_bytes": 261998
+    },
+    "figures/mol2mol_three_docking_improved_tradeoffs.png": {
+      "sha256": "5476ea52f0f07cf4d209e51d28386e3f00ecc44df806ef6ca559589613b80807",
+      "size_bytes": 153074
+    },
+    "integrated_20_analogue_scorecard.csv": {
+      "sha256": "6ab15a5fe8ce878d27600ef6a8be801a61ec66d311960920eb3da3b2e9ce9256",
+      "size_bytes": 54673
+    },
+    "seed_control_comparison.csv": {
+      "sha256": "f26c7775da084cb9ec3794d29faaf0242444b7355ea0aceba6ea700641e52248",
+      "size_bytes": 765
+    },
+    "three_docking_improved_tradeoffs.csv": {
+      "sha256": "50a78518ffc8f758441db07e829dfc8fcc0708ba00c0b362667fea9881a1f618",
+      "size_bytes": 2420
+    }
+  }
+}

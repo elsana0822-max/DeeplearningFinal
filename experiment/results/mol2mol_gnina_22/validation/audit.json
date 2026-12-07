@@ -1,0 +1,197 @@
+{
+  "status": "PASS_MOL2MOL_GNINA_RESULTS",
+  "checks_passed": 25,
+  "checks_failed": 0,
+  "scope": "Verify existing uploaded evidence and restore exact bytes; no new GNINA or model inference performed by this verifier.",
+  "final_archive": {
+    "path": "experiment/original_run_zips/mol2mol_gnina_22/Mol2Mol_GNINA_22_Result.zip",
+    "sha256": "607597f024b01b728f379258ba25c1c7dae20bd103b13ed9bcf9787b837bd7f6",
+    "size_bytes": 189199,
+    "members": 139
+  },
+  "protocol_sha256": "bb63a0309581de8f829e2a5542cc2c70646dc53c4d03b480e30b4f7666a01b24",
+  "runner_source_sha256": "e839f4f7e36a7f1aa7055b3fcd6f6a419f53733a5deb651fb5b41b1f9f1fd68d",
+  "verifier_source_sha256": "94608c36564d2d99231510b66c94d23414de4e736dee0a2e6de7b5aebad75864",
+  "verifier_rdkit_version": "2026.09.3",
+  "counts": {
+    "total": 22,
+    "success": 21,
+    "preparation_failed": 1,
+    "docking_failed": 0,
+    "not_run": 0,
+    "prepared_not_docked": 0,
+    "interrupted": 0,
+    "attempted": 22,
+    "preparation_attempted": 22,
+    "actual_pose_rows": 105
+  },
+  "by_role": {
+    "SEED_CONTROL": {
+      "total": 2,
+      "success": 2
+    },
+    "MOL2MOL_ANALOGUE": {
+      "total": 20,
+      "success": 19
+    }
+  },
+  "failures": [
+    {
+      "compound_id": "M2M_CHEMBL7312_0011",
+      "stage": "PREPARATION_FAILED",
+      "embedding_attempts": 6,
+      "error": "ValueError: ETKDGv3 failed or MMFF/UFF did not converge across the recorded retries; input stereochemistry was not changed"
+    }
+  ],
+  "unique_checkpoint_archives_verified": 4,
+  "received_upload_name_count": 6,
+  "run_created_utc": "2026-12-07T03:02:17.815473+00:00",
+  "run_completed_utc": "2026-12-07T03:36:21.228354+00:00",
+  "runtime_setups": [
+    {
+      "recorded_utc": "2026-12-07T03:01:53.127962+00:00",
+      "existing_data_commit": "975d5c3c7401fc507c2b5fae72ec3bf6cb8387eb",
+      "embedded_file_sha256": {
+        "src/run_mol2mol_gnina.py": "e839f4f7e36a7f1aa7055b3fcd6f6a419f53733a5deb651fb5b41b1f9f1fd68d",
+        "experiment/plans/mol2mol_gnina_22/input_compounds.csv": "23a86b30b677bbc3986d5bdf7c1ac41543e56bd82b5756aec997593fed35eb7a",
+        "experiment/plans/mol2mol_gnina_22/input_manifest.json": "1264b9afa680da422fb42d5c7ee4182bd80b9761594bd3cf6d44ff823dca81f9"
+      },
+      "gpu": "Tesla T4, 580.82.07",
+      "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+      "rdkit": "2026.09.3",
+      "gnina_sha256": "3340c1f49cd3c7c84d8699182a1c6af13c7fa2a22448d1204640446106f72172",
+      "gnina_version": "gnina v1.3.3 master:6fe1ce2   Built Jun 30 2026.",
+      "gnina_version_returncode": 0,
+      "installed_cuda12_wheels": [],
+      "cuda_loader_paths": [
+        "/usr/local/lib/python3.13/dist-packages/nvidia/cu13/lib",
+        "/usr/local/lib/python3.13/dist-packages/nvidia/cublas/lib",
+        "/usr/local/lib/python3.13/dist-packages/nvidia/cuda_cupti/lib",
+        "/usr/local/lib/python3.13/dist-packages/nvidia/cuda_nvrtc/lib",
+        "/usr/local/lib/python3.13/dist-packages/nvidia/cuda_runtime/lib",
+        "/usr/local/lib/python3.13/dist-packages/nvidia/cudnn/lib",
+        "/usr/local/lib/python3.13/dist-packages/nvidia/cufft/lib",
+        "/usr/local/lib/python3.13/dist-packages/nvidia/cusolver/lib",
+        "/usr/local/lib/python3.13/dist-packages/nvidia/cusparse/lib",
+        "/usr/local/lib/python3.13/dist-packages/nvidia/nvjitlink/lib"
+      ]
+    }
+  ],
+  "nonfatal_search_log_warnings": [
+    {
+      "compound_id": "CHEMBL7312",
+      "search_box_warning_lines": 7,
+      "stderr_nonempty": false
+    },
+    {
+      "compound_id": "CHEMBL266979",
+      "search_box_warning_lines": 1,
+      "stderr_nonempty": false
+    },
+    {
+      "compound_id": "M2M_CHEMBL7312_0001",
+      "search_box_warning_lines": 1,
+      "stderr_nonempty": false
+    },
+    {
+      "compound_id": "M2M_CHEMBL266979_0002",
+      "search_box_warning_lines": 1,
+      "stderr_nonempty": false
+    },
+    {
+      "compound_id": "M2M_CHEMBL7312_0003",
+      "search_box_warning_lines": 1,
+      "stderr_nonempty": false
+    },
+    {
+      "compound_id": "M2M_CHEMBL266979_0004",
+      "search_box_warning_lines": 7,
+      "stderr_nonempty": false
+    },
+    {
+      "compound_id": "M2M_CHEMBL7312_0005",
+      "search_box_warning_lines": 1,
+      "stderr_nonempty": false
+    },
+    {
+      "compound_id": "M2M_CHEMBL7312_0006",
+      "search_box_warning_lines": 1,
+      "stderr_nonempty": false
+    },
+    {
+      "compound_id": "M2M_CHEMBL7312_0007",
+      "search_box_warning_lines": 1,
+      "stderr_nonempty": false
+    },
+    {
+      "compound_id": "M2M_CHEMBL7312_0008",
+      "search_box_warning_lines": 5,
+      "stderr_nonempty": false
+    },
+    {
+      "compound_id": "M2M_CHEMBL266979_0009",
+      "search_box_warning_lines": 1,
+      "stderr_nonempty": false
+    },
+    {
+      "compound_id": "M2M_CHEMBL7312_0010",
+      "search_box_warning_lines": 1,
+      "stderr_nonempty": false
+    },
+    {
+      "compound_id": "M2M_CHEMBL7312_0012",
+      "search_box_warning_lines": 1,
+      "stderr_nonempty": false
+    },
+    {
+      "compound_id": "M2M_CHEMBL266979_0013",
+      "search_box_warning_lines": 8,
+      "stderr_nonempty": false
+    },
+    {
+      "compound_id": "M2M_CHEMBL266979_0014",
+      "search_box_warning_lines": 1,
+      "stderr_nonempty": false
+    },
+    {
+      "compound_id": "M2M_CHEMBL7312_0015",
+      "search_box_warning_lines": 1,
+      "stderr_nonempty": false
+    },
+    {
+      "compound_id": "M2M_CHEMBL7312_0016",
+      "search_box_warning_lines": 1,
+      "stderr_nonempty": false
+    },
+    {
+      "compound_id": "M2M_CHEMBL7312_0017",
+      "search_box_warning_lines": 1,
+      "stderr_nonempty": false
+    },
+    {
+      "compound_id": "M2M_CHEMBL266979_0018",
+      "search_box_warning_lines": 1,
+      "stderr_nonempty": false
+    },
+    {
+      "compound_id": "M2M_CHEMBL7312_0019",
+      "search_box_warning_lines": 1,
+      "stderr_nonempty": false
+    },
+    {
+      "compound_id": "M2M_CHEMBL266979_0020",
+      "search_box_warning_lines": 1,
+      "stderr_nonempty": false
+    }
+  ],
+  "positive_rank1_affinity_ids": [
+    "M2M_CHEMBL7312_0008"
+  ],
+  "limits": [
+    "Recorded binary SHA/version checked against locked protocol; the 2GB executable was not rerun or independently downloaded in this audit.",
+    "Original reference-ligand redocking RMSD is historical; this Colab experiment does not perform a new native-ligand redocking.",
+    "Search-box warnings are preserved; process success and readable poses do not imply good binding or validated potency.",
+    "Failed preparation retains original stereochemical input; failure alone does not prove chemical impossibility.",
+    "Docking/CNN/GNN/MLP/ADMET values are computational predictions, not experimental efficacy or safety measurements."
+  ]
+}

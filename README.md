@@ -1,10 +1,10 @@
 # DeeplearningFinal — BRAF V600E 딥러닝 기말프로젝트
 
-**현재 상태: 기존 실험과 후속 예측 근거 보존·검산 완료. 새 Mol2Mol 유사체 GNINA용 Colab 준비 완료, 실제 GPU 도킹은 미실행. Solar Pro4 최종 보고서 및 새 Solar 세션 재생은 아직 미완료.**
+**현재 상태: 새 Mol2Mol 유사체 GNINA 실제 결과까지 수신·검산 완료. 유사체19/20개와 출발 구조 대조2/2개 도킹 성공, 준비 실패1개, 총105poses. Solar Pro4 최종 보고서 및 새 Solar 세션 재생은 아직 미완료.**
 
-중단 후 이어서 작업할 때는 [재개 확인·최신 작업 안내](docs/RESUME_CHECKPOINT_2026-12-05.md)를 먼저 읽는다. 과거의 미완료 문장과 최신 결과가 섞였던 이전 README는 [변경 전 기록](docs/archive/README_STATUS_HISTORY_BEFORE_RESUME_2026-12-05.md)에 보존했다.
+중단 후 이어서 작업할 때는 [재개 확인·최신 작업 안내](docs/RESUME_CHECKPOINT_2026-12-07.md)를 먼저 읽는다. 과거의 미완료 문장과 최신 결과가 섞였던 이전 README는 [변경 전 기록](docs/archive/README_STATUS_HISTORY_BEFORE_RESUME_2026-12-05.md)에 보존했다.
 
-**2026-12-06 추가 작업:** [Colab에서 새 Mol2Mol 도킹 노트북 바로 열기](https://colab.research.google.com/github/elsana0822-max/DeeplearningFinal/blob/main/colab/12_mol2mol_20_analogues_gnina.ipynb) · [실행·중단 후 재개 안내](docs/MOL2MOL_GNINA_COLAB_GUIDE_2026-12-06.md). 유사체20개와 출발 구조 대조2개를 같은 조건으로 평가한다. CPU 3D 준비 사전점검은21/22개 성공(유사체19, 대조2)이고, `M2M_CHEMBL7312_0011`의 준비 실패를 보존했다. 이 수는 GNINA 성공 수가 아니다. [사전점검 원본과 검증 근거](experiment/results/mol2mol_gnina_preparation_check/)와 [이번 대화 이후의 진행·저장 안내](docs/PROJECT_CONTINUATION_2026-12-06.md)를 참조한다.
+**2026-12-07 실제 결과:** [도킹 결과·보고서용 해석](docs/MOL2MOL_GNINA_RESULTS_2026-12-07.md) · [원본 SDF·로그와 검산](experiment/results/mol2mol_gnina_22/) · [활성·용해도·ADMET·도킹 통합표](experiment/results/mol2mol_gnina_22/analysis/integrated_20_analogue_scorecard.csv). 성공한 유사체 19개 중 자기 seed보다 rank1 affinity가 더 음수이고 CNN pose가 더 높은 것은 3개이며, GNN·용해도·ADMET에는 다른 장단점이 있다. `M2M_CHEMBL7312_0011`은 준비 실패로 유지한다. 입력 22개에 미처리 항목은 없다. 실행을 재현할 때만 [Colab12](https://colab.research.google.com/github/elsana0822-max/DeeplearningFinal/blob/main/colab/12_mol2mol_20_analogues_gnina.ipynb)와 [실행·재개 안내](docs/MOL2MOL_GNINA_COLAB_GUIDE_2026-12-06.md)를 사용한다.
 
 ## 핵심 결과와 범위
 
@@ -17,9 +17,9 @@
 | REINVENT prior | 91 출력 → 74개; GNN·MLP·ADMET 완료 |
 | REINVENT BRAF train-only TL | 77 출력 → 58개; GNN·MLP 완료 |
 | REINVENT 두 구조 출발 Mol2Mol | 80 출력 → 20개, 14 scaffold, seed별 13/7; GNN·MLP·ADMET 전부 완료 |
-| Mol2Mol GNINA 추가 평가 | 입력22개·공식 바이너리·조건 고정, 분자별 체크포인트/ZIP 재개 구현; CPU 준비21/22, 새 실제 도킹0 |
-| 검산 | 기존 원본114, 추가78, 최종71 검사 통과 기록; 별도 최신 Mol2Mol 상태·출처·예측 비교 감사 |
-| 남은 단계 | 새 유사체 GNINA 추가 평가·결과 검산, Solar Pro4 보고서 작성(11pt, 20쪽 이내) 및 새 Solar 세션 재생 |
+| Mol2Mol GNINA 추가 평가 | 유사체19/20 + 같은 실행의 부모2/2 성공, 준비실패1, GNINA실행실패0, 미처리0,105poses |
+| 검산 | 원본 114/114, 추가 출처 검산 78/78, 새 Mol2Mol 도킹 검산 25/25, 최신 제출 준비 검산 91/91 통과; 최종 보고서 작성 완료를 뜻하지 않음 |
+| 남은 단계 | Solar Pro4 보고서 작성(11pt, 20쪽 이내) 및 새 Solar 세션 재생 |
 
 ## 반드시 보고서에 설명할 두 가지
 
@@ -31,16 +31,16 @@ API 기본 순서의 첫 여섯 페이지를 수집했다(500건씩, offset 0/50
 
 ### REINVENT는 최종 두 구조에서 실제 유사체를 생성하고 비교
 
-CHEMBL7312와 CHEMBL266979의 구조를 Mol2Mol에 직접 입력했다. 생성 결과를 같은 GNN·MLP·ADMET 모델로 평가하고 각 출발 구조와 비교했다. 입체표기 기준 20개는 연결성 기준 18개이며, 전체 세 생성 실험은 입체표기 기준 152개/연결성 기준 150개다. 자기 seed보다 활성·용해도 예측이 모두 높은 4행은 실제 약효 개선을 입증하지 않는다. 생성 유사체의 GNINA 도킹은 아직 없다.
+CHEMBL7312와 CHEMBL266979의 구조를 Mol2Mol에 직접 입력했다. 생성 결과를 같은 GNN·MLP·ADMET 모델로 평가하고 각 출발 구조와 비교한 뒤, 유사체19개와 부모2개를 실제 GNINA로 평가했다. 입체표기 기준20개는 연결성 기준18개이며, 전체 세 생성 실험은 입체표기 기준152개/연결성 기준150개다. 자기 seed보다 활성·용해도 예측이 모두 높은4행과 두 도킹 지표가 함께 좋아진3행은 서로 다른 집합이며 교집합은0이다. 구조 확장과 다중 지표 비교의 결과이며 실제 약효 개선을 입증하지 않는다.
 
 → [구조 확장 실험의 근거·해석](docs/REINVENT4_LEAD_SEEDED_MOL2MOL_REPORT_EVIDENCE_2026-12-05.md) · [최신 상태와 ADMET 비교](experiment/results/reinvent4_lead_mol2mol/current_evidence/)
 
 ## 파일 안내
 
-- [최신 인수인계](docs/PROJECT_HANDOFF_2026-12-05.md), [기계 판독용 재개 상태](docs/RESUME_STATE_2026-12-05.json)
+- [최신 재개·인수인계 안내](docs/RESUME_CHECKPOINT_2026-12-07.md), [기계 판독용 재개 상태](docs/RESUME_STATE_2026-12-07.json)
 - [공개용 인수인계 ZIP 및 포함 범위](handoff/README.md)
 - [새 Mol2Mol GNINA 노트북](colab/12_mol2mol_20_analogues_gnina.ipynb), [고정 입력·설정](experiment/plans/mol2mol_gnina_22/), [노트북 생성 코드](scripts/build_mol2mol_gnina_notebook.py) — 12/05 인수인계 ZIP 이후 추가된 자료다.
-- [원본 실험 ZIP 8개](experiment/original_run_zips/), [전체 실험 자료](experiment/)
+- [기존 원본 실험 ZIP8개](experiment/original_run_zips/), [새 Mol2Mol 도킹 고유ZIP4개·수신6파일명 매핑](experiment/original_run_zips/mol2mol_gnina_22/), [전체 실험 자료](experiment/)
 - [Solar 보고서 작성 지침](skill/screening-report/SKILL.md), [Solar 실행·재생 안내](report/SOLAR_PRO4_EXECUTION_GUIDE.md)
 - [모델 다양성과 자원 분담 근거](docs/MODEL_DIVERSITY_RESOURCE_EVIDENCE_2026-12-05.md), [20개→2개 검토 기준](docs/FINAL_COMPUTATIONAL_SHORTLIST_2026-12-05.md)
 
@@ -53,8 +53,10 @@ python scripts/restore_and_verify.py
 python scripts/verify_all.py
 python scripts/restore_gnina_final.py
 python scripts/pre_solar_preflight.py
-python scripts/final_submission_preflight.py
+python scripts/verify_mol2mol_gnina_results.py
 python scripts/build_mol2mol_current_evidence.py
+python scripts/analyze_mol2mol_gnina_results.py
+python scripts/final_submission_preflight.py
 ```
 
 계산 결과를 다시 검사하는 것과 모든 모델의 재학습·도킹·Solar 보고서 재생은 서로 다른 검증이다. 새로 측정하지 않은 IC50·logS·독성값을 만들어 넣지 않는다. 과거 실패 기록은 보존하며 최신 성공 매니페스트와 함께 읽는다.

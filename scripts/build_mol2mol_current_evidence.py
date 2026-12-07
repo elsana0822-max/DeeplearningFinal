@@ -79,6 +79,30 @@ def main():
     old_deltas = table(local("report_figures/mol2mol_20_vs_own_seed_predicted_deltas.csv"))
     parent_path = "experiment/screening/independent_chembl/gnina_pilot/pilot_20_complete_multimodel_after_retry.csv"
     original_20 = table(parent_path)
+    docking_root = "experiment/results/mol2mol_gnina_22"
+    docking_table_path = docking_root + "/final_original/candidate_results.csv"
+    docking_by_id, docking_counts = {}, None
+    if (ROOT / docking_table_path).is_file():
+        docking_audit = manifest(docking_root + "/validation/audit.json")
+        docking_manifest = manifest(docking_root + "/final_original/run_manifest.json")
+        check("actual Mol2Mol GNINA source audit passed",
+              docking_audit.get("status") == "PASS_MOL2MOL_GNINA_RESULTS"
+              and docking_manifest["mode"] == "actual_GNINA")
+        docking_rows = table(docking_table_path)
+        docking_by_id = {r["compound_id"]: r for r in docking_rows}
+        check("actual docking inputs retain two seeds and all twenty analogues",
+              len(docking_rows) == len(docking_by_id) == 22
+              and set(docking_by_id) == set(SEED_IDS) | {r["generated_id"] for r in candidates}
+              and all(docking_by_id[r["generated_id"]]["canonical_smiles"] == r["canonical_smiles"]
+                      and docking_by_id[r["generated_id"]]["seed_chembl_id"] == r["seed_chembl_id"]
+                      and docking_by_id[r["generated_id"]]["role"] == "MOL2MOL_ANALOGUE"
+                      for r in candidates))
+        docking_counts = {
+            "analogue_success": sum(docking_by_id[r["generated_id"]]["status"] == "DOCK_SUCCESS" for r in candidates),
+            "analogue_preparation_failed": sum(docking_by_id[r["generated_id"]]["status"] == "PREPARATION_FAILED" for r in candidates),
+            "seed_control_success": sum(docking_by_id[cid]["status"] == "DOCK_SUCCESS" for cid in SEED_IDS),
+            "actual_total_pose_rows": docking_manifest["counts"]["actual_pose_rows"],
+        }
     seed_lines = data(local("seed_final_two_screening_leads.smi")).decode().splitlines()
     data(local("actual_mol2mol_sampling.toml"))
     check("successful generation and inference manifests",
@@ -183,13 +207,24 @@ def main():
             "current_GNN_status": "STORED_INFERENCE_VERIFIED",
             "current_MLP_status": "STORED_INFERENCE_VERIFIED",
             "current_ADMET_status": "STORED_INFERENCE_VERIFIED",
-            "current_GNINA_status": "NOT_DOCKED",
+            "current_GNINA_status": docking_by_id[candidate["generated_id"]]["status"] if docking_by_id else "NOT_DOCKED",
             "experimental_BRAF_activity_status": "NOT_MEASURED",
             ACTIVITY: activity, "seed_GNN_predicted_pIC50": number(parent, "GNN_predicted_pIC50"),
             "delta_predicted_GNN_pIC50": delta_activity,
             SOLUBILITY: solubility, "seed_ESOL_MLP_predicted_logS": number(parent, "ESOL_MLP_predicted_logS"),
             "delta_predicted_logS": delta_solubility,
             "both_predictions_higher_than_own_seed": delta_activity > 0 and delta_solubility > 0}
+        if docking_by_id:
+            docking = docking_by_id[candidate["generated_id"]]
+            row["legacy_source_GNINA_status"] = actual_admet["GNINA_status"]
+            row["legacy_source_protein_docking_status"] = actual_admet["protein_docking_status"]
+            for source, dest in (
+                ("rank1_affinity_kcal_mol", "current_GNINA_rank1_affinity_kcal_mol"),
+                ("rank1_cnn_pose_score", "current_GNINA_rank1_CNNscore"),
+                ("rank1_cnn_affinity", "current_GNINA_rank1_CNNaffinity"),
+            ):
+                row[dest] = number(docking, source) if docking["status"] == "DOCK_SUCCESS" else None
+            row["current_GNINA_error"] = docking["error"]
         for endpoint in ENDPOINTS:
             col = "ADMET_AI__" + endpoint
             score, parent_score = number(actual_admet, col), number(parent, col)
@@ -202,7 +237,7 @@ def main():
           max(Counter(r["Murcko_scaffold"] for r in rows).values()) <= 2
           and len({r["Murcko_scaffold"] for r in rows}) == meta["distinct_scaffolds"] == 14
           and dict(Counter(r["seed_chembl_id"] for r in rows)) == meta["by_seed"])
-    check("no new molecule incorrectly recorded as docked",
+    check("original generation-stage docking status preserved as a historical snapshot",
           all(r["GNINA_status"] == r["protein_docking_status"] == "NOT_DOCKED" for r in admet))
     higher_activity = [r for r in rows if r["delta_predicted_GNN_pIC50"] > 0]
     higher_solubility = [r for r in rows if r["delta_predicted_logS"] > 0]
@@ -238,6 +273,14 @@ def main():
             "delta_min": min(r["delta_ADMET_AI__" + endpoint + "_predicted_positive_score"] for r in rows),
             "delta_max": max(r["delta_ADMET_AI__" + endpoint + "_predicted_positive_score"] for r in rows)}
         for endpoint in ENDPOINTS}
+    docking_status_note = (
+        f"2026-12-07의 별도 실제 GNINA 결과를 검산하여 유사체 {docking_counts['analogue_success']}/20개 성공, "
+        f"유사체 준비 실패 {docking_counts['analogue_preparation_failed']}개, 같은 실행의 출발 구조 "
+        f"{docking_counts['seed_control_success']}/2개 성공, 실제 총 {docking_counts['actual_total_pose_rows']} poses를 확인했다. "
+        "현재 도킹 상태·점수는 별도 원본 SDF와 연결하며, 원본 생성 CSV의 NOT_DOCKED는 과거 상태로 보존한다. "
+        "전체 통합 비교는 experiment/results/mol2mol_gnina_22/analysis/를 함께 읽는다."
+        if docking_counts else "새로운 유사체의 GNINA 도킹은 미실시다."
+    )
     notes = f"""# Mol2Mol 구조 확장: 현재 상태와 보고서 해석
 
 이 문서는 기존 원본 CSV·manifest·가중치의 해시, 화합물 ID/SMILES, 원래 seed와의 연결을 검산해 만든 **별도 파생 자료**다. 모델을 새로 실행하거나 원본 결과를 수정한 것이 아니다.
@@ -246,7 +289,7 @@ def main():
 
 CHEMBL7312·CHEMBL266979 → 공식 REINVENT4 Mol2Mol 조건부 생성 → 80개 출력 → 입체표기 포함 고유 SMILES 20개 → 기존 GNN·MLP·ADMET-AI 저장 추론 결과 검증 → 각 자기 seed와 수치 비교.
 
-생성물 20개 모두 GNN·MLP·ADMET-AI 추론 결과가 있고, ADMET는 104개 속성 열/결측 0이다. 원본 최종 합본에 남아 있는 NOT_INFERRED/NOT_COMPUTED는 생성 단계에서 복사된 **옛 상태 열**이다. 원본은 보존했으며 scorecard.csv의 legacy_source_*와 current_* 열을 구분한다. 새로운 유사체의 GNINA 도킹은 여전히 미실시다. BRAF 억제 활성·독성은 실험으로 측정하지 않았다.
+생성물 20개 모두 GNN·MLP·ADMET-AI 추론 결과가 있고, ADMET는 104개 속성 열/결측 0이다. 원본 최종 합본에 남아 있는 NOT_INFERRED/NOT_COMPUTED는 생성 단계에서 복사된 **옛 상태 열**이다. 원본은 보존했으며 scorecard.csv의 legacy_source_*와 current_* 열을 구분한다. {docking_status_note} BRAF 억제 활성·독성은 실험으로 측정하지 않았다.
 
 ## 구조 수를 세는 기준
 
@@ -277,7 +320,7 @@ GNN 예측 pIC50가 더 높은 행은 **9개**, MLP 예측 logS가 더 높은 �
     notes += """
 ## 보고서에 쓰는 의미
 
-선정한 두 구조를 실제 입력으로 사용해 구조를 확장하고, 생성물과 출발 구조의 여러 예측값을 비교했다는 점이 이 추가 실험의 근거다. 실험 목적은 구조 탐색과 비교의 재현이며, 모델 예측이 소폭 높아진 것을 약효 개선 성공으로 바꾸어 쓰지 않는다. 강화학습, 새 유사체 도킹, 생물학적 실험은 수행하지 않았다.
+선정한 두 구조를 실제 입력으로 사용해 구조를 확장하고, 생성물과 출발 구조의 여러 예측값을 비교했다는 점이 이 추가 실험의 근거다. 실험 목적은 구조 탐색과 비교의 재현이며, 모델 예측이 소폭 높아진 것을 약효 개선 성공으로 바꾸어 쓰지 않는다. 강화학습과 생물학적 실험은 수행하지 않았다. 새 유사체 도킹은 위의 실제 검산 상태와 별도 원본 결과를 따른다.
 
 재생 명령: python scripts/build_mol2mol_current_evidence.py (RDKit 필요). audit.json에는 실제 런타임 버전, 코드·원본 데이터·출력 SHA256, 입체표기와 연결성 정의, 단계별 완료 범위 및 검산 항목을 저장한다. 엄격 개발 데이터와 모델 가중치가 아직 복원되지 않았으면 원본 ZIP의 해당 member bytes를 읽어 검증하며 원본을 덮어쓰지 않는다.
 """
@@ -289,7 +332,8 @@ GNN 예측 pIC50가 더 높은 행은 **9개**, MLP 예측 logS가 더 높은 �
         "source_inference_versions": {"torch": pred_meta["torch_version"], "rdkit": pred_meta["rdkit_version"], "admet_ai": admet_meta["admet_ai_version"]},
         "code_sha256": fingerprint, "inputs": inputs, "checks_passed": checks, "counts": counts,
         "same_connectivity_groups": [ids for ids in groups.values() if len(ids) > 1],
-        "current_status": {"GNN": "STORED_INFERENCE_VERIFIED", "MLP": "STORED_INFERENCE_VERIFIED", "ADMET": "STORED_INFERENCE_VERIFIED", "new_analogue_GNINA": "NOT_DOCKED", "biological_validation": "NOT_MEASURED"},
+        "current_status": {"GNN": "STORED_INFERENCE_VERIFIED", "MLP": "STORED_INFERENCE_VERIFIED", "ADMET": "STORED_INFERENCE_VERIFIED", "new_analogue_GNINA": "VERIFIED_STORED_DOCKING_WITH_DOCUMENTED_PREPARATION_FAILURE" if docking_counts else "NOT_DOCKED", "biological_validation": "NOT_MEASURED"},
+        "actual_GNINA_counts": docking_counts,
         "ADMET_endpoint_comparisons": admet_summary,
         "both_higher_prediction_rows": [
             {k: r[k] for k in ("generated_id", "seed_chembl_id", "connectivity_group", "delta_predicted_GNN_pIC50", "delta_predicted_logS")} for r in both],

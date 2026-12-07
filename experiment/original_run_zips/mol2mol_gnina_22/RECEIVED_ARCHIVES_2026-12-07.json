@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "received_date_kst": "2026-12-07",
+  "source": "User-provided Colab run ZIP attachments; files read from the supplied workspace copies.",
+  "source_repository_commit": "a6ccdab24c0d0b122d440578cee12b75fe99ae4a",
+  "uploaded_file_count": 6,
+  "distinct_archive_bytes_count": 4,
+  "canonical_final_archive": "experiment/original_run_zips/mol2mol_gnina_22/Mol2Mol_GNINA_22_Result.zip",
+  "canonical_final_sha256": "607597f024b01b728f379258ba25c1c7dae20bd103b13ed9bcf9787b837bd7f6",
+  "deduplication": "Result.zip, Result (1).zip and Checkpoint_22.zip are byte-identical. Preserve one exact byte copy and retain all uploaded names in this mapping. Intermediate checkpoints08/13/18 are distinct exact copies. No uploaded file was edited.",
+  "uploads": [
+    {
+      "uploaded_name": "Mol2Mol_GNINA_22_Checkpoint_08.zip",
+      "size_bytes": 104831,
+      "sha256": "cc6dfaeef2c0f999371482ddbc61781f366deef83314dedbeb227ff93c964c6e",
+      "stored_path": "experiment/original_run_zips/mol2mol_gnina_22/Mol2Mol_GNINA_22_Checkpoint_08.zip",
+      "updated_utc": "2026-12-07T03:15:25.742667+00:00",
+      "run_status": "DOCKING_PARTIAL",
+      "counts": {
+        "total": 22,
+        "success": 8,
+        "preparation_failed": 0,
+        "docking_failed": 0,
+        "not_run": 14,
+        "prepared_not_docked": 0,
+        "interrupted": 0,
+        "attempted": 8,
+        "preparation_attempted": 8,
+        "actual_pose_rows": 40
+      }
+    },
+    {
+      "uploaded_name": "Mol2Mol_GNINA_22_Checkpoint_13.zip",
+      "size_bytes": 131889,
+      "sha256": "42db0289e62563e9ff91115b809e74eb43c90f7a86264ee70f98faec43d71a07",
+      "stored_path": "experiment/original_run_zips/mol2mol_gnina_22/Mol2Mol_GNINA_22_Checkpoint_13.zip",
+      "updated_utc": "2026-12-07T03:22:31.021200+00:00",
+      "run_status": "DOCKING_PARTIAL",
+      "counts": {
+        "total": 22,
+        "success": 12,
+        "preparation_failed": 1,
+        "docking_failed": 0,
+        "not_run": 9,
+        "prepared_not_docked": 0,
+        "interrupted": 0,
+        "attempted": 13,
+        "preparation_attempted": 13,
+        "actual_pose_rows": 60
+      }
+    },
+    {
+      "uploaded_name": "Mol2Mol_GNINA_22_Checkpoint_18.zip",
+      "size_bytes": 163247,
+      "sha256": "f5aaa06a8356d703dad2f8da681f63343e8fa8788cd2209e45c331692929aec5",
+      "stored_path": "experiment/original_run_zips/mol2mol_gnina_22/Mol2Mol_GNINA_22_Checkpoint_18.zip",
+      "updated_utc": "2026-12-07T03:29:17.301243+00:00",
+      "run_status": "DOCKING_PARTIAL",
+      "counts": {
+        "total": 22,
+        "success": 17,
+        "preparation_failed": 1,
+        "docking_failed": 0,
+        "not_run": 4,
+        "prepared_not_docked": 0,
+        "interrupted": 0,
+        "attempted": 18,
+        "preparation_attempted": 18,
+        "actual_pose_rows": 85
+      }
+    },
+    {
+      "uploaded_name": "Mol2Mol_GNINA_22_Checkpoint_22.zip",
+      "size_bytes": 189199,
+      "sha256": "607597f024b01b728f379258ba25c1c7dae20bd103b13ed9bcf9787b837bd7f6",
+      "stored_path": "experiment/original_run_zips/mol2mol_gnina_22/Mol2Mol_GNINA_22_Result.zip",
+      "updated_utc": "2026-12-07T03:36:21.228354+00:00",
+      "run_status": "DOCKING_ATTEMPTED_ALL_WITH_FAILURES",
+      "counts": {
+        "total": 22,
+        "success": 21,
+        "preparation_failed": 1,
+        "docking_failed": 0,
+        "not_run": 0,
+        "prepared_not_docked": 0,
+        "interrupted": 0,
+        "attempted": 22,
+        "preparation_attempted": 22,
+        "actual_pose_rows": 105
+      }
+    },
+    {
+      "uploaded_name": "Mol2Mol_GNINA_22_Result (1).zip",
+      "size_bytes": 189199,
+      "sha256": "607597f024b01b728f379258ba25c1c7dae20bd103b13ed9bcf9787b837bd7f6",
+      "stored_path": "experiment/original_run_zips/mol2mol_gnina_22/Mol2Mol_GNINA_22_Result.zip",
+      "updated_utc": "2026-12-07T03:36:21.228354+00:00",
+      "run_status": "DOCKING_ATTEMPTED_ALL_WITH_FAILURES",
+      "counts": {
+        "total": 22,
+        "success": 21,
+        "preparation_failed": 1,
+        "docking_failed": 0,
+        "not_run": 0,
+        "prepared_not_docked": 0,
+        "interrupted": 0,
+        "attempted": 22,
+        "preparation_attempted": 22,
+        "actual_pose_rows": 105
+      }
+    },
+    {
+      "uploaded_name": "Mol2Mol_GNINA_22_Result.zip",
+      "size_bytes": 189199,
+      "sha256": "607597f024b01b728f379258ba25c1c7dae20bd103b13ed9bcf9787b837bd7f6",
+      "stored_path": "experiment/original_run_zips/mol2mol_gnina_22/Mol2Mol_GNINA_22_Result.zip",
+      "updated_utc": "2026-12-07T03:36:21.228354+00:00",
+      "run_status": "DOCKING_ATTEMPTED_ALL_WITH_FAILURES",
+      "counts": {
+        "total": 22,
+        "success": 21,
+        "preparation_failed": 1,
+        "docking_failed": 0,
+        "not_run": 0,
+        "prepared_not_docked": 0,
+        "interrupted": 0,
+        "attempted": 22,
+        "preparation_attempted": 22,
+        "actual_pose_rows": 105
+      }
+    }
+  ]
+}

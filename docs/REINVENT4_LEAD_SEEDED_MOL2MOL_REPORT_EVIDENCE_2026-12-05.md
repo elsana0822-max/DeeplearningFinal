@@ -1,5 +1,7 @@
 # 보고서 근거: 최종 선별 후보 2개 직접 입력 → REINVENT4 Mol2Mol 유사체 생성
 
+> **최신 상태는 2026-12-07 기준:** Mol2Mol 유사체19/20개와 같은 실행의 부모2/2개가 실제 GNINA에 성공했다(준비실패1,105poses,미처리0). [최신 재개 안내](RESUME_CHECKPOINT_2026-12-07.md)와 [도킹 결과·해석](MOL2MOL_GNINA_RESULTS_2026-12-07.md)을 우선한다. 아래의 미도킹·결과 수신 전 설명은 이 문서 작성 당시의 이력이다.
+
 **실제 실행·검산된 추가 실험:** `experiment/results/reinvent4_lead_mol2mol/mol2mol_generation_manifest.json`의 `status=ACTUAL_REINVENT4_MOL2MOL_TWO_SELECTED_LEADS_GENERATION_ONLY`.
 
 ## 이 실험의 과제상 의미

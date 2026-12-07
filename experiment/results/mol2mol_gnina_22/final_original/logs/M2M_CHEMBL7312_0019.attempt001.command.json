@@ -1,0 +1,25 @@
+{
+  "arguments": [
+    "/content/GNINA_binary/gnina",
+    "-r",
+    "/content/BRAF_Mol2Mol_GNINA_22/reference/receptor_B.pdb",
+    "-l",
+    "/content/BRAF_Mol2Mol_GNINA_22/prepared_ligands/M2M_CHEMBL7312_0019.attempt001.sdf",
+    "--autobox_ligand",
+    "/content/BRAF_Mol2Mol_GNINA_22/reference/5i4_bound_B_801.sdf",
+    "--seed",
+    "42",
+    "--exhaustiveness",
+    "8",
+    "--num_modes",
+    "5",
+    "--cnn_scoring",
+    "rescore",
+    "--cpu",
+    "2",
+    "-o",
+    "/content/BRAF_Mol2Mol_GNINA_22/docked_poses/M2M_CHEMBL7312_0019.attempt001.sdf"
+  ],
+  "started_utc": "2026-12-07T03:33:38.769051+00:00",
+  "binary_sha256": "3340c1f49cd3c7c84d8699182a1c6af13c7fa2a22448d1204640446106f72172"
+}

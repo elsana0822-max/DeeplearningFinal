@@ -1,7 +1,7 @@
 {
   "status": "VERIFIED_STORED_MOL2MOL_CURRENT_EVIDENCE_NOT_NEW_MODEL_EXECUTION",
-  "audited_utc": "2026-12-05T14:39:01.386983+00:00",
-  "repository_base_commit": "0d578788b4d0805f721435a62318288ff20e8cbc",
+  "audited_utc": "2026-12-07T03:45:53.511815+00:00",
+  "repository_base_commit": "a6ccdab24c0d0b122d440578cee12b75fe99ae4a",
   "runtime": {
     "python": "3.12.16",
     "rdkit": "2026.09.3",
@@ -13,7 +13,7 @@
     "admet_ai": "2.0.1"
   },
   "code_sha256": {
-    "scripts/build_mol2mol_current_evidence.py": "86f5b6cc2adeffc5e5f77fb3917bf9d99ecf372ad9a909f73bc1993712b8840b",
+    "scripts/build_mol2mol_current_evidence.py": "789649b5a7874a2babb8337a24f67418951e3d7f7f746b7244c4c4657f0ada7c",
     "src/reinvent4_mol2mol_lead_cpu.py": "834a094d4840706c2e705738c944100ccddf28ac230b197ac55c9a3e1dc8ca16",
     "src/score_reinvent4_lead_mol2mol.py": "4cfe36f9d4b8073691bdb0185e78ee5beafda98259f076ae86d61e441a16f376",
     "src/admet_reinvent4_lead_mol2mol.py": "8af56995ea04e86594fb0a1c1fa3f8a8b84451a02574706bbfc2b185f8c3afad",
@@ -60,6 +60,18 @@
       "sha256": "eb118c34e240ee9ba4b19b8c9efc7cd3de52347a5234f689d0dc0a50b343cbcf",
       "read_from": "experiment/screening/independent_chembl/gnina_pilot/pilot_20_complete_multimodel_after_retry.csv"
     },
+    "experiment/results/mol2mol_gnina_22/validation/audit.json": {
+      "sha256": "044e8740a24d7fa7e64c60c666d0ca4ce3d8bb069abcc76f966d9d05c2d32cf2",
+      "read_from": "experiment/results/mol2mol_gnina_22/validation/audit.json"
+    },
+    "experiment/results/mol2mol_gnina_22/final_original/run_manifest.json": {
+      "sha256": "f9196fcc51adf5d74e8fe1529a2e97c9304dbe453a092d74f4fca255f42592d5",
+      "read_from": "experiment/results/mol2mol_gnina_22/final_original/run_manifest.json"
+    },
+    "experiment/results/mol2mol_gnina_22/final_original/candidate_results.csv": {
+      "sha256": "f78c76f91973d8e7702f8e7ed0f0724850aadb176f383da78f9ff012508e013d",
+      "read_from": "experiment/results/mol2mol_gnina_22/final_original/candidate_results.csv"
+    },
     "experiment/results/reinvent4_lead_mol2mol/seed_final_two_screening_leads.smi": {
       "sha256": "e9f6841e2180cec8f31f9acab2631ad673784b8cb9ada238a89b88ac3be5a24b",
       "read_from": "experiment/results/reinvent4_lead_mol2mol/seed_final_two_screening_leads.smi"
@@ -68,17 +80,29 @@
       "sha256": "98a8220ebbd87af8ed2b2aaa604fed281c925e19c0cce95b6f8c90b060e6ffc3",
       "read_from": "experiment/results/reinvent4_lead_mol2mol/actual_mol2mol_sampling.toml"
     },
+    "experiment/original_run_zips/DeeplearningFinal_Strict_GNN_Result.zip": {
+      "sha256": "e7e58b2038844682bb4480bceb089ea2e94be1b7a6e42dfacf1805f0d9c4b09f",
+      "source": "archived original ZIP"
+    },
     "experiment/results/gnn_strict_v600e/model_checkpoint.pt": {
       "sha256": "d4faf0e54b60032004a04cc51ab8cb10b49cb99c7c0bbfdfaf509159618b7ca7",
-      "read_from": "experiment/results/gnn_strict_v600e/model_checkpoint.pt"
+      "read_from": "experiment/original_run_zips/DeeplearningFinal_Strict_GNN_Result.zip::experiment/results/gnn_strict_v600e/model_checkpoint.pt"
+    },
+    "experiment/original_run_zips/DeeplearningFinal_ESOL_MLP_Result.zip": {
+      "sha256": "933f0011ef7c70049bbbba6ebe2214eeb8412a86332fc20b2c8d37a08ced5a7f",
+      "source": "archived original ZIP"
     },
     "experiment/results/solubility_mlp/mlp_checkpoint.pt": {
       "sha256": "ed7916976dc5524ed75dc75baf35427c4f3f182e972ebfb8fdc7cf415f73842f",
-      "read_from": "experiment/results/solubility_mlp/mlp_checkpoint.pt"
+      "read_from": "experiment/original_run_zips/DeeplearningFinal_ESOL_MLP_Result.zip::experiment/results/solubility_mlp/mlp_checkpoint.pt"
+    },
+    "experiment/original_run_zips/DeeplearningFinal_RF_Colab_Result.zip": {
+      "sha256": "77a48e20d82eed92d60543e0a1043711c5871824f3b18bbc62d5afab02c80d34",
+      "source": "archived original ZIP"
     },
     "experiment/results/strict_v600e_rf/strict_v600e_scaffold_split_and_predictions.csv": {
       "sha256": "9146368cac13c59b603e0fd05045e412105b5b27ce98c504501199f179b40558",
-      "read_from": "experiment/results/strict_v600e_rf/strict_v600e_scaffold_split_and_predictions.csv"
+      "read_from": "experiment/original_run_zips/DeeplearningFinal_RF_Colab_Result.zip::experiment/results/strict_v600e_rf/strict_v600e_scaffold_split_and_predictions.csv"
     },
     "experiment/screening/independent_chembl/candidate_library.csv": {
       "sha256": "4d58e760e706e54cc2cabb37f297a9ef3ae178715d3dd84a0de98241d1aba367",
@@ -94,6 +118,8 @@
     }
   },
   "checks_passed": [
+    "actual Mol2Mol GNINA source audit passed",
+    "actual docking inputs retain two seeds and all twenty analogues",
     "successful generation and inference manifests",
     "generation, prediction, ADMET source/output hash chain",
     "existing comparison input hashes",
@@ -109,7 +135,7 @@
     "project-local novelty against development, library, earlier generated and parent structures",
     "RDKit canonicalization, scaffold, seed association, similarity and stored deltas reproduced",
     "scaffold quota and generation metadata",
-    "no new molecule incorrectly recorded as docked",
+    "original generation-stage docking status preserved as a historical snapshot",
     "reported relative prediction counts",
     "all three generated sets contain 152 nonduplicated isomeric records"
   ],
@@ -142,8 +168,14 @@
     "GNN": "STORED_INFERENCE_VERIFIED",
     "MLP": "STORED_INFERENCE_VERIFIED",
     "ADMET": "STORED_INFERENCE_VERIFIED",
-    "new_analogue_GNINA": "NOT_DOCKED",
+    "new_analogue_GNINA": "VERIFIED_STORED_DOCKING_WITH_DOCUMENTED_PREPARATION_FAILURE",
     "biological_validation": "NOT_MEASURED"
+  },
+  "actual_GNINA_counts": {
+    "analogue_success": 19,
+    "analogue_preparation_failed": 1,
+    "seed_control_success": 2,
+    "actual_total_pose_rows": 105
   },
   "ADMET_endpoint_comparisons": {
     "AMES": {
@@ -220,7 +252,7 @@
     "GNN test MAE is not an individual confidence interval or a significance threshold for prediction deltas. No paired uncertainty test was performed."
   ],
   "output_sha256": {
-    "experiment/results/reinvent4_lead_mol2mol/current_evidence/scorecard.csv": "1fd3627365ff1a3df2200317ffd8e5637273e886bc26530f42d5d8e6edfe85ef",
-    "experiment/results/reinvent4_lead_mol2mol/current_evidence/REPORT_NOTES.md": "2d98e9d68a367119537698fe08ea4a9dc111626da97033a560a5b75e15764c66"
+    "experiment/results/reinvent4_lead_mol2mol/current_evidence/scorecard.csv": "09be6ad7a89d4f22da7c4eb9b6a4f21a02f672485d052ce4deefdffe6c42b54c",
+    "experiment/results/reinvent4_lead_mol2mol/current_evidence/REPORT_NOTES.md": "56dba1b79a4ed4a1822c3e970254a726fe9c6f6e498789e58a16bcc80da106e6"
   }
 }
