@@ -1,0 +1,55 @@
+{
+  "status": "VERIFIED_REPORT_SKILL_HANDOFF_ARCHIVE_AND_EXTRACTED_FILES",
+  "date_kst": "2026-12-07",
+  "repository": "https://github.com/elsana0822-max/DeeplearningFinal",
+  "source_commit": "51afa1a2b102434cd88063eddfe3e8cf375a3d8b",
+  "package_path": "handoff/BRAF_V600E_2026-12-07_Report_Skill_Ready.zip",
+  "size_bytes": 7717759,
+  "sha256": "397a6c8fe06c2db0e38284ff14e5f22cf9b795d63f0166f2286e038f6823d54b",
+  "github_blob_sha1": "63d5fd61eece9a5aa340715e3c56f67cb2229ee8",
+  "package_members": 694,
+  "external_model_artifacts": 2,
+  "archive_verification": {
+    "status": "PASS",
+    "mode": "archive",
+    "verified_files": 693,
+    "verified_bytes": 17707410,
+    "zip_members": 694
+  },
+  "extracted_verification": {
+    "status": "PASS",
+    "mode": "directory",
+    "verified_files": 693,
+    "verified_bytes": 17707410
+  },
+  "root_entry_links_verified": [
+    "docs/RESUME_CHECKPOINT_2026-12-07.md",
+    "CURRENT_VERIFIED_STATE.json",
+    "report/SOLAR_PRO4_EXECUTION_GUIDE.md",
+    "skill/screening-report/SKILL.md",
+    "PACKAGE_BUILD_INFO.json",
+    "EXTERNAL_MODEL_ARTIFACTS.csv"
+  ],
+  "source_publication_verification": {
+    "changed_or_added_file_blobs_verified": 17,
+    "unmodified_previous_file_blobs_preserved": 602
+  },
+  "skill_scope": [
+    "Disease and target selection rationale with sources",
+    "Model input/output, selection rationale, complementary roles and resource choices",
+    "Final candidate structures verified from original SMILES",
+    "Chemical-space expansion method, filters and same-seed comparisons"
+  ],
+  "source_checks": {
+    "final_submission_preflight_passed": 91,
+    "candidate_structure_evidence": "experiment/screening/independent_chembl/gnina_pilot/final_selection/structure_evidence/manifest.json",
+    "independent_skill_readthrough": "Four required sections can be traced to actual evidence; this is not a Solar-authored report test"
+  },
+  "remaining": [
+    "Solar Pro4 final report, body11pt, maximum20pages",
+    "Post-generation four-section coverage and format review",
+    "Fresh Solar session report replay"
+  ],
+  "scope": "Complete current project evidence snapshot with refined report Skill; excludes old handoff ZIPs, external ZIP receipts, two large TL model weights (pinned download links provided), and course PDFs. No new model inference or GPU docking.",
+  "manifest_scope": "External receipt; excluded from the archive to prevent a self-referential ZIP hash."
+}
