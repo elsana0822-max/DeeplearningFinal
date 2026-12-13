@@ -23,6 +23,7 @@ jobs:
           (
             set -e
             python scripts/audit_original_archive_fingerprint.py
+            python scripts/reconcile_original_archive.py
             python scripts/restore_and_verify.py
             python scripts/verify_all.py
             python scripts/restore_gnina_final.py
@@ -89,7 +90,11 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add report/refresh/ report/figures/ report/figures_split/ || true
+          git add -f report/refresh/
+          for p in report/figures report/figures_split; do
+            if [ -d "$p" ]; then git add -f "$p"; fi
+          done
+          git add -u experiment/source_codex37
           if ! git diff --cached --quiet; then
             git commit -m "Record actual final report evidence refresh"
             git pull --rebase origin main
