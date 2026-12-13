@@ -197,3 +197,11 @@ description: Reproduce and verify the actual BRAF V600E drug-screening evidence 
 7. 질병 선정은 MAPK 지속 활성 및 기존 치료 내성 등 확인된 문헌 근거를 보완한다. RF, GCN, ESOL, ADMET-AI, GNINA, REINVENT4, Ro5 원 논문의 정확한 서지와 DOI를 확인 후 인용한다. 미확인 서지 금지. 학술 문체를 사용하고 '숨기지 말아야 할 예외' 등 프롬프트 문구를 제거한다.
 8. 서식: 제목 중복 제거, 본문11pt, 최대20쪽, 별도 표지/목차 금지. 그림 아래 단일 캡션 및 출처, 모든 표 순차 번호, 표 헤더 반복과 행 분할 방지, 소제목과 다음 문단 연결, 그림과 캡션 함께 배치, 긴 경로는 짧은 출처 키와 부록 매핑으로 추적 가능하게 유지. 12~15쪽은 권장이지 강제 조건 아님.
 9. 재생성 후 실제 DOCX/PDF 전 페이지 렌더링 검사, 그림 내용-캡션 대조, 원본 수치/ID 검산, DOCX/PDF 일치, 본문 글자 크기/페이지 수 확인을 별도로 기록한다. 기존 15쪽 파일은 검토 기준이며 수정 완료본이 아니다. Solar 한도 복구 후 독립 새 세션 재현 전에는 재현 완료를 주장하지 않는다.
+
+
+## 2026-12-14 verified update (supersedes older output instructions)
+- Final submission is DOCX only, body 11 pt, maximum 20 pages. PDF is optional, not required.
+- Solar Pro4 must author the revised report from this skill and actual evidence. Root generate_report.py, generate_report_v3.py and generate_report_pdf.py are historical draft builders, not the official regeneration entry point. Do not run them over the final report.
+- Fresh remote audit https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/49130116880 passed 82 original files, 114 integrity checks, 78 pre-Solar checks, 98 GNINA files/100 poses, 25 Mol2Mol checks. All 20 archive conflicts were semantically identical; exact bytes restored and prior bytes retained under report/refresh/previous_bytes.
+- Use report/figures/independent_screening_flow.png and its JSON provenance. Historical 3000 and 2541 counts are manifest evidence, not raw recounts; saved 1200 library verified. Do not claim full historical API replay.
+- First Solar draft exists; revised Solar DOCX and fresh Solar replay remain pending.
