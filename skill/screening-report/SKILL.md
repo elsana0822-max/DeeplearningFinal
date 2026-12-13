@@ -137,6 +137,28 @@ description: Reproduce and verify the actual BRAF V600E drug-screening evidence 
 
 **Verify each stage separately:** GNN/MLP and ADMET forecasts for all20 analogues require their own `generated_prediction_manifest.json` / `generated_ADMET_manifest.json` and exact ID/SMILES mapping. Actual docking is a later experiment: read `experiment/results/mol2mol_gnina_22/validation/audit.json` and report19 successfully docked analogues, one documented preparation failure, and two same-run seed controls. A missing prediction manifest does not establish that docking was never attempted; name the specific missing evidence and stop final report generation if required sources cannot be verified. Never invent the failed analogue's affinity or use the historic seed score in place of its new control score. Keep original screened leads and generated analogues distinct.
 
+## 보고서 서식·레이아웃·금지 문구 규칙
+
+1. **불필요한 서두·결미 메타 문구 금지:**
+   - 보고서 첫 페이지 제목·부제목 아래에 작성 원칙 안내 문단("본 보고서는 공개 GitHub 저장소 자료를 근거로 작성되었다 / 자료에 없는 값을 만들어 넣지 않았다" 등)이나 `본문 글자 크기: 11pt`, `분량: 최대 20쪽 이내` 같은 규격 메타 문구를 넣지 않는다. 상단에는 보고서 제목, 부제목, 핵심 식별 정보(작성 모델·저장소·타겟 등)만 간결히 둔다.
+   - 보고서 끝(참고문헌 아래 등)에 `※ 본 보고서의 모든 수치·구조·그림은 저장소에서 읽었으며, 외부 강의자료는 인용하지 않았다` 같은 자기검증·면책 주석 문단을 붙이지 않는다.
+
+2. **제목·본문 글자 크기 및 여백 통일:**
+   - 본문은 **11pt**를 고정한다.
+   - 불필요한 쪽수 증가를 막기 위해 대제목(H1)은 **12pt 굵게**, 중제목(H2)은 **11pt 굵게**로 통일하고, 제목과 문단 앞뒤 여백을 최소화한다.
+
+3. **그림·표 출처 표기 통일:**
+   - 모든 그림·표의 출처(`출처: ...`)는 반드시 해당 그림·표 바로 아래의 **9pt 회색 캡션 문단 끝에만 동일한 형식으로** 적는다.
+   - 그림 아래에 별도의 11pt 본문 문단으로 `출처: ...`를 따로 빼서 적지 않는다. (절 전체의 문헌 출처는 참고문헌 절에 모은다.)
+
+4. **세로형 2D 격자 그림의 안전 분할 및 과도한 페이지 여백 방지:**
+   - 큰 그림이 현재 페이지의 남은 공간에 들어가지 않아 페이지 하단에 과도한 빈 공간이 남지 않도록 배치한다.
+   - `experiment/` 안의 원본 PNG는 절대 수정·덮어쓰기하지 않는다. 대신 아래 두 세로형 2×4 RDKit 격자 그림은 보고서 생성 스크립트에서 Pillow(`PIL.Image`)로 `report/figures_split/` 아래에 안전하게 분할·재배치한 보조 이미지를 만들어 사용한다.
+     - `experiment/results/reinvent4_cpu/figures/reinvent4_eight_diverse_generated_2D.png` (원본 `940×1220`, 공용 제목 없는 정확한 2열×4행 격자, 행 높이 `h//4 = 305`px): 상단 2행(4개 구조, `y=0 .. h//2`)과 하단 2행(4개 구조, `y=h//2 .. h`)으로 **2×2 격자 2장**으로 분할하거나, **4열×2행 가로형 1장**으로 재배치한다.
+     - `experiment/results/reinvent4_lead_mol2mol/report_figures/mol2mol_2_seeds_6_analogue_2D.png` (원본 `1000×1400`, 공용 제목 없는 정확한 2열×4행 격자, 행 높이 `h//4 = 350`px): 상단 2행(`CHEMBL7312` seed + 유사체 3개, `y=0 .. h//2`)과 하단 2행(`CHEMBL266979` seed + 유사체 3개, `y=h//2 .. h`)으로 **seed별 2장**으로 분할하거나 가로형으로 재배치한다.
+   - 분할 시 반드시 `h // 4` 및 `w // 2`의 정확한 격자 경계에서만 잘라 분자 구조와 ID 라벨이 잘리지 않게 하며(예: `row_h = h // 4; top4 = im.crop((0, 0, w, row_h * 2)); bot4 = im.crop((0, row_h * 2, w, h))`; 가로형은 `wide = Image.new("RGB", (w * 2, row_h * 2), "white")`에 `top4`와 `bot4`를 좌우 배치), 분할 이미지의 캡션 끝에도 **원본 파일 경로(`experiment/...png`)**를 출처로 명시한다.
+   - 분할한 이미지들은 앞 페이지 남은 공간에 이어 붙이거나, 여백 상황에 맞게 폭·높이를 조절하고 무테두리 1행 2열 표로 나란히 배치해 과도한 빈 공간을 없앤다.
+
 ## 6. 세 폴더와 최종 보고서용 권장 구성
 
 - `experiment/`: `source_codex37` 원본, RF/GNN/MLP/ADMET/GNINA 실험, 모든 ID별 예측 CSV·행 수, 실패 이력, 생성형 (실제로 성공한 경우), 2D 분자 및 Matplotlib 그림.
