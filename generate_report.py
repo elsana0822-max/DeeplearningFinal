@@ -14,7 +14,8 @@ from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 from PIL import Image
 
-ROOT = r"C:\Users\elsan\DeeplearningFinal"
+from pathlib import Path
+ROOT = str(Path(__file__).resolve().parent)
 REPORT_DIR = os.path.join(ROOT, "report")
 FIGURES_SPLIT_DIR = os.path.join(REPORT_DIR, "figures_split")
 os.makedirs(FIGURES_SPLIT_DIR, exist_ok=True)
