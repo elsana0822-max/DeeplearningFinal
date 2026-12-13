@@ -17,7 +17,8 @@ from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 from PIL import Image as PILImage
 
-ROOT = r"C:\Users\elsan\DeeplearningFinal"
+from pathlib import Path
+ROOT = str(Path(__file__).resolve().parent)
 REPORT_DIR = os.path.join(ROOT, "report")
 
 doc = Document()
