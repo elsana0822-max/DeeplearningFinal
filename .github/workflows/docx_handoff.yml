@@ -1,0 +1,45 @@
+name: DOCX tooling and cumulative handoff
+on:
+  push:
+    paths:
+      - '.github/workflows/docx_handoff.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install python-docx pillow
+      - name: Test historical DOCX builder in isolated copy
+        run: |
+          mkdir -p report/refresh
+          python -m py_compile generate_report.py generate_report_v3.py generate_report_pdf.py verify_report.py
+          tmp=$(mktemp -d)
+          git archive HEAD | tar -x -C "$tmp"
+          (cd "$tmp" && python generate_report_v3.py && python verify_report.py) > report/refresh/docx_tooling_test.log 2>&1
+      - name: Build and verify cumulative ZIP
+        if: always()
+        run: |
+          python scripts/build_resume_handoff.py --source-commit "$(git rev-parse HEAD)" > report/refresh/handoff_build.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cumulative-handoff
+          path: |
+            handoff/BRAF_V600E_2026-12-14_Report_Skill_Ready.zip
+            report/refresh/docx_tooling_test.log
+            report/refresh/handoff_build.json
+      - name: Publish
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f report/refresh/docx_tooling_test.log report/refresh/handoff_build.json
+          p=handoff/BRAF_V600E_2026-12-14_Report_Skill_Ready.zip
+          if [ -f "$p" ]; then git add -f "$p"; fi
+          if ! git diff --cached --quiet; then git commit -m "Preserve cumulative handoff and isolated DOCX test"; git pull --rebase origin main; git push; fi
