@@ -1,0 +1,15 @@
+{
+  "output": "/home/runner/work/DeeplearningFinal/DeeplearningFinal/handoff/BRAF_V600E_2026-12-14_Report_Skill_Ready.zip",
+  "source_commit": "95b6c81b3a4669d1341a63fa7a67a30c007843e2",
+  "size_bytes": 9296731,
+  "sha256": "9e30a27cc980139629780a51ee25233d0770ef2d98d512edcfcac92914d80df3",
+  "package_members": 688,
+  "external_model_artifacts": 2,
+  "verification": {
+    "status": "PASS",
+    "mode": "archive",
+    "verified_files": 687,
+    "verified_bytes": 19097565,
+    "zip_members": 688
+  }
+}
