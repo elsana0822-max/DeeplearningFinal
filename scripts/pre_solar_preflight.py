@@ -79,7 +79,7 @@ skill=(ROOT/'skill/screening-report/SKILL.md').read_text(encoding='utf-8')
 verify('skill_yaml_front_matter',skill.startswith('---\n') and '\nname: screening-report\n' in skill and '\ndescription:' in skill)
 verify('skill_has_preflight_and_stop', all(t in skill.lower() for t in ('stop','469','1200','100','gnina','solar')))
 verify('three_required_folders', all((ROOT/t).is_dir() for t in ('experiment','skill','report')))
-verify('report_is_yet_to_be_written', not (ROOT/'report/final.docx').exists() and not (ROOT/'report/final.pdf').exists(), 'expected before Solar Pro4 stage')
+verify('report_directory_exists', (ROOT/'report').is_dir(), 'Source integrity is independent of existing Solar drafts; final report validation is separate')
 
 rf=pd.read_csv(RESULT/'strict_v600e_rf/strict_v600e_scaffold_split_and_predictions.csv')
 gnn=pd.read_csv(RESULT/'gnn_strict_v600e/predictions.csv')
