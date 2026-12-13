@@ -12,3 +12,6 @@
 - 루트의 generate_report.py, generate_report_v3.py, generate_report_pdf.py는 작성 과정의 보존 코드이며 서로 다른 버전이다. 최종 산출물의 생성 버전은 아직 확정하지 않았다. 임의로 실행하여 기존 파일을 덮어쓰지 않는다.
 - 그림 분할은 `python skill/screening-report/scripts/split_grid_figures.py`로 재생한다. PDF는 최종 DOCX 변환을 우선한다.
 - 검증 스크립트의 키워드 확인은 보조 검사이며 원본 데이터 대조와 실제 페이지 검사를 대체하지 않는다.
+
+## 2026-12-13 실물 보고서 검토 후속 조치
+`report/REPORT_REVISION_REVIEW_2026-12-13.md`와 SKILL.md의 최신 재생성 규칙을 반드시 확인한다. 사용자 제공 15쪽 DOCX에서 그림1 데이터-캡션 불일치, REINVENT 도킹 표기 오류, 분할 그림 미적용을 확인했다. 기존 final 파일은 보존된 초안이며 수정 완료본이 아니다. 수정 보고서 생성과 실제 렌더링, 원본 대조, DOCX/PDF 일치 및 독립 Solar 재생은 미완료다.
