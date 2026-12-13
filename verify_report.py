@@ -4,7 +4,8 @@ import os
 from docx import Document
 from docx.shared import Pt
 
-ROOT = r"C:\Users\elsan\DeeplearningFinal"
+from pathlib import Path
+ROOT = str(Path(__file__).resolve().parent)
 docx_path = os.path.join(ROOT, "report", "final.docx")
 doc = Document(docx_path)
 
@@ -66,3 +67,6 @@ for section, keywords in checks.items():
 print(f"\n전체 문자 수: {len(full_text):,}")
 print(f"예상 페이지 수 (대략): 문서 길이 기준 약 9~13쪽 추정")
 print(f"\n종합: {'모든 필수 항목 포함 확인' if all_ok else '일부 항목 누락'}")
+
+if not all_ok:
+    raise SystemExit(1)
