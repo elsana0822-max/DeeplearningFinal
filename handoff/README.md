@@ -33,3 +33,11 @@
 | [2026-12-05 표본 근거 보완](BRAF_V600E_2026-12-05_GitHub_인수인계_표본근거_보완.zip) | 더 이전 공개 스냅샷. 후속 추론·비교와 이번 도킹 근거가 모두 포함된 것으로 해석하지 않는다. |
 
 기존 독립 후보 20개·100 poses와 이번 19유사체+2대조·105 poses는 별도 실험이다. prior74와 TL58의 GNINA는 여전히 미실시다. 최신 전체 소스 준비 검사는 91/91 PASS이나 **남은 제출 단계는 Solar Pro4 최종 보고서 생성(본문 11pt, 20쪽 이내)과 별도의 새 Solar 세션 재생**이다. 이 인수인계 문서나 결과 검산이 그 완료를 대신하지 않는다.
+
+
+## 2026-12-14 verified update (supersedes older output instructions)
+- Final submission is DOCX only, body 11 pt, maximum 20 pages. PDF is optional, not required.
+- Solar Pro4 must author the revised report from this skill and actual evidence. Root generate_report.py, generate_report_v3.py and generate_report_pdf.py are historical draft builders, not the official regeneration entry point. Do not run them over the final report.
+- Fresh remote audit https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/49130116880 passed 82 original files, 114 integrity checks, 78 pre-Solar checks, 98 GNINA files/100 poses, 25 Mol2Mol checks. All 20 archive conflicts were semantically identical; exact bytes restored and prior bytes retained under report/refresh/previous_bytes.
+- Use report/figures/independent_screening_flow.png and its JSON provenance. Historical 3000 and 2541 counts are manifest evidence, not raw recounts; saved 1200 library verified. Do not claim full historical API replay.
+- First Solar draft exists; revised Solar DOCX and fresh Solar replay remain pending.
