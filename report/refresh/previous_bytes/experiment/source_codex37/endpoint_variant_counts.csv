@@ -1,0 +1,77 @@
+﻿standard_type,variant_class,rows,compounds,assays
+% Control,V600E,108,108,1
+% Control,unknown,108,108,1
+% Ctrl,legacy_numbering_review,2,2,2
+% Ctrl,unknown,2,2,2
+% Residual activity with Skepinone-L,V600E,1,1,1
+% Residual activity with Skepinone-L,WT_explicit,1,1,1
+% binding,V600E,1,1,1
+% binding,unknown,1,1,1
+% inhibition,unknown,6,6,1
+% of control,V600E,22,19,22
+% of control,unknown,21,18,21
+% of engagement,unknown,1,1,1
+% of inhibition,V600E,2,2,2
+% of inhibition,unknown,15,6,15
+% residual kinase activity,unknown,2,2,2
+Activity,V600E,127,120,60
+Activity,WT_explicit,45,40,11
+Activity,legacy_numbering_review,9,8,7
+Activity,other_variant,16,8,10
+Activity,unknown,377,338,99
+Delta Tm,unknown,52,51,6
+EC50,V600E,116,107,17
+EC50,WT_explicit,39,39,2
+EC50,other_variant,3,1,3
+EC50,unknown,28,22,12
+ED50,unknown,2,2,1
+Effect,unknown,2,1,1
+Emax,unknown,1,1,1
+FC,V600E,18,3,6
+FC,unknown,7,4,7
+GI50,V600E,2,2,2
+IC5,V600E,1,1,1
+IC50,V600E,4523,3258,285
+IC50,WT_explicit,319,295,54
+IC50,conflict_review,3888,1870,23
+IC50,legacy_numbering_review,42,40,13
+IC50,other_variant,41,33,9
+IC50,unknown,2204,1998,212
+INH,V600E,2,2,1
+INH,WT_explicit,2,2,1
+Inhibition,V600E,637,537,94
+Inhibition,WT_explicit,128,114,27
+Inhibition,legacy_numbering_review,772,400,24
+Inhibition,other_variant,4,1,4
+Inhibition,unknown,1258,832,229
+Kd,V600E,200,155,14
+Kd,WT_explicit,5,5,2
+Kd,unknown,1278,778,31
+Ki,V600E,18,17,4
+Ki,WT_explicit,2,2,1
+Ki,unknown,27,21,9
+Occupancy,V600E,2,1,1
+Ratio,V600E,1,1,1
+Ratio,WT_explicit,133,7,19
+Ratio,unknown,1,1,1
+Ratio IC50,V600E,45,42,9
+Ratio IC50,unknown,3,2,2
+Ratio Ki,unknown,1,1,1
+Residual activity,V600E,9,3,3
+Residual activity,WT_explicit,9,3,3
+"S20,w",other_variant,1,1,1
+Selectivity,unknown,1,1,1
+T1/2,unknown,2,2,2
+Tm,unknown,6,4,4
+activity,unknown,1,1,1
+dTM,unknown,2,2,2
+delta Tm Staurosporine positive control,unknown,6,5,5
+fold selectivity,unknown,1,1,1
+k_off,V600E,82,60,5
+k_off,conflict_review,3553,1723,16
+k_off,other_variant,6,3,2
+k_off,unknown,952,531,12
+kon,V600E,82,60,5
+kon,conflict_review,3553,1723,16
+kon,other_variant,6,3,2
+kon,unknown,952,531,12

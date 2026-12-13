@@ -1,0 +1,83 @@
+{
+  "passed": true,
+  "environment": {
+    "utc": "2026-12-02T04:46:46.308903+00:00",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "executable": "C:\\Users\\elsan\\.venv-feasibility\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "requests": "2.34.2",
+      "pandas": "3.0.5",
+      "numpy": "2.3.5",
+      "rdkit": "2026.9.3",
+      "biopython": "1.88"
+    },
+    "argv": [
+      "src/verify_replay.py",
+      "--out",
+      "experiment/data/20261202T042938Z"
+    ]
+  },
+  "csv_files_compared": 36,
+  "changed_csv_files": [],
+  "executions": [
+    {
+      "argv": [
+        "C:\\Users\\elsan\\.venv-feasibility\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "C:\\Users\\elsan\\src\\fetch_chembl.py",
+        "--out",
+        "C:\\Users\\elsan\\experiment\\data\\20261202T042938Z",
+        "--offline"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "C:\\Users\\elsan\\.venv-feasibility\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "C:\\Users\\elsan\\src\\collect_references.py",
+        "--out",
+        "C:\\Users\\elsan\\experiment\\data\\20261202T042938Z",
+        "--offline"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "C:\\Users\\elsan\\.venv-feasibility\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "C:\\Users\\elsan\\src\\audit_chembl.py",
+        "--out",
+        "C:\\Users\\elsan\\experiment\\data\\20261202T042938Z"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "C:\\Users\\elsan\\.venv-feasibility\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "C:\\Users\\elsan\\src\\audit_structures.py",
+        "--out",
+        "C:\\Users\\elsan\\experiment\\data\\20261202T042938Z"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "C:\\Users\\elsan\\.venv-feasibility\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "C:\\Users\\elsan\\src\\verify_outputs.py",
+        "--out",
+        "C:\\Users\\elsan\\experiment\\data\\20261202T042938Z"
+      ],
+      "returncode": 0
+    }
+  ],
+  "network_used_in_replay": false
+}

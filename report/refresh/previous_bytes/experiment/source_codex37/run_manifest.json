@@ -1,0 +1,38 @@
+{
+  "created_utc": "2026-12-02T04:52:55.930691+00:00",
+  "stage": "1_feasibility_only",
+  "project_root": "C:\\Users\\elsan\\Downloads\\딥러닝기말프로젝트",
+  "inputs": "C:\\Users\\elsan\\Downloads\\딥러닝기말프로젝트\\experiment\\data\\20261202T042938Z\\raw",
+  "outputs": "C:\\Users\\elsan\\Downloads\\딥러닝기말프로젝트\\experiment\\data\\20261202T042938Z",
+  "environment": {
+    "utc": "2026-12-02T04:52:55.940621+00:00",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "executable": "C:\\Users\\elsan\\Downloads\\딥러닝기말프로젝트\\.venv-feasibility\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "requests": "2.34.2",
+      "pandas": "3.0.5",
+      "numpy": "2.3.5",
+      "rdkit": "2026.9.3",
+      "biopython": "1.88"
+    },
+    "argv": [
+      "src/finalize_artifacts.py",
+      "--out",
+      "experiment/data/20261202T042938Z"
+    ]
+  },
+  "training_executed": false,
+  "docking_executed": false,
+  "sources": {
+    "ChEMBL": "ChEMBL_37",
+    "UniProt": "P15056 entry 270 sequence 4",
+    "OpenTargets": "26.09; API 26.9.0",
+    "RCSB": [
+      "7P3V",
+      "3IDP",
+      "5I4",
+      "L1E"
+    ]
+  }
+}

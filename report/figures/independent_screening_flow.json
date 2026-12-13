@@ -1,0 +1,12 @@
+{
+  "values": {
+    "API records (historical manifest)": 3000,
+    "Eligible (historical manifest)": 2541,
+    "Saved library": 1200,
+    "Docking pilot": 20,
+    "Follow-up shortlist": 2
+  },
+  "source_manifest": "experiment/screening/independent_chembl/library_manifest.json",
+  "source_csv_sha256": "4d58e760e706e54cc2cabb37f297a9ef3ae178715d3dd84a0de98241d1aba367",
+  "limitation": "Historical 3000 raw records not preserved; first two counts from manifest, not independent raw recount."
+}

@@ -2,8 +2,151 @@
   "status": "ARCHIVE_AUDIT_NON_MUTATING",
   "total_entries": 82,
   "counts": {
-    "MISSING_RECOVERABLE": 77,
+    "MISSING_RECOVERABLE": 57,
+    "JSON_SAME_SEMANTICS_DIFFERENT_FORMAT": 7,
+    "CONFLICT_DIFFERENT_BYTES": 13,
     "IDENTICAL": 5
   },
-  "conflicts": []
+  "conflicts": [
+    {
+      "origin_zip": "DeeplearningFinal_Codex_stage1_compact.zip",
+      "path": "experiment/source_codex37/audit_summary.json",
+      "status": "JSON_SAME_SEMANTICS_DIFFERENT_FORMAT",
+      "expected_sha256": "fdf8d46a18063e02a84e0cdf0a91395aa60139fd5632196ff22a64912a6e47a2",
+      "tracked_sha256": "1b090f840c99c24949ac38db5528c61c9040c059364c5c6c0577dc964074ad01"
+    },
+    {
+      "origin_zip": "DeeplearningFinal_Codex_stage1_compact.zip",
+      "path": "experiment/source_codex37/run_manifest.json",
+      "status": "JSON_SAME_SEMANTICS_DIFFERENT_FORMAT",
+      "expected_sha256": "8c5a3e0c3f6cb6b73931aff1ba30ed176ec27fe0e94e4cff31f54d96b1173fad",
+      "tracked_sha256": "482b3b38075083df7da47c0d1727bd85dcaec7db5b540f0cd191aafea833f25d"
+    },
+    {
+      "origin_zip": "DeeplearningFinal_Codex_stage1_compact.zip",
+      "path": "experiment/source_codex37/verification_summary.json",
+      "status": "JSON_SAME_SEMANTICS_DIFFERENT_FORMAT",
+      "expected_sha256": "f3192480d87f166014b413c7476a099023eb73c71b47847b0280cf115270d1e7",
+      "tracked_sha256": "9e79361bbc1b40163daf5d265f43774ed99795df9b8e347d82c4c862f21b64be"
+    },
+    {
+      "origin_zip": "DeeplearningFinal_Codex_stage1_compact.zip",
+      "path": "experiment/source_codex37/replay_verification.json",
+      "status": "JSON_SAME_SEMANTICS_DIFFERENT_FORMAT",
+      "expected_sha256": "fd3d92b7a471d731fd7725b950b4e214fca7b09c188d40f1fef439933b025d2a",
+      "tracked_sha256": "670ffc54db5c33826d725f36d2ef8ce5dc14520d217c3fa6065e974db05a8d3b"
+    },
+    {
+      "origin_zip": "DeeplearningFinal_Codex_stage1_compact.zip",
+      "path": "experiment/source_codex37/fetch_status.json",
+      "status": "JSON_SAME_SEMANTICS_DIFFERENT_FORMAT",
+      "expected_sha256": "d0d76d6a33b6326eaa1e02251c63c2151637fd8b95f87fc2c8fcad490df31730",
+      "tracked_sha256": "5b65820eae887f445b5344764fdb52778a6e866b2f35ef046d9e2c7e40f2f0f1"
+    },
+    {
+      "origin_zip": "DeeplearningFinal_Codex_stage1_compact.zip",
+      "path": "experiment/source_codex37/filter_counts.csv",
+      "status": "CONFLICT_DIFFERENT_BYTES",
+      "expected_sha256": "03a42c750ea9b56c448987ea763e819e4efa433063dbfedfa2c965066d1e34c8",
+      "tracked_sha256": "bc4e8384123556c7df10db40fc21164afaee33de247f771097eec221212e69ed"
+    },
+    {
+      "origin_zip": "DeeplearningFinal_Codex_stage1_compact.zip",
+      "path": "experiment/source_codex37/filter_variant_counts.csv",
+      "status": "CONFLICT_DIFFERENT_BYTES",
+      "expected_sha256": "1cf13ac56cf9d9d15a4bfc7125713d3e514d9c3c51830997c50149665739fe89",
+      "tracked_sha256": "1a76557e190f6ac1eed1583023db58397c1ec18ced471b76c85508b9bae8edd4"
+    },
+    {
+      "origin_zip": "DeeplearningFinal_Codex_stage1_compact.zip",
+      "path": "experiment/source_codex37/endpoint_variant_counts.csv",
+      "status": "CONFLICT_DIFFERENT_BYTES",
+      "expected_sha256": "4ec99c96beda5534e4406d8b3e888847b41e1935e23caec6b1fc8f3e5590eb37",
+      "tracked_sha256": "305b43f9aecbd7f67ad33ad0a6e2b1d61b8009a6378dc579be3c6d570d5a576f"
+    },
+    {
+      "origin_zip": "DeeplearningFinal_Codex_stage1_compact.zip",
+      "path": "experiment/source_codex37/v600e_assay_level_preliminary.csv",
+      "status": "CONFLICT_DIFFERENT_BYTES",
+      "expected_sha256": "5d3880e2a34458a5ec34fd73f215577d0caf89f6d6232578f8e947a947d5db9e",
+      "tracked_sha256": "b0ca68089b201597e6d577118dc80ec585babee84e2983fd3d41af6e60db84d9"
+    },
+    {
+      "origin_zip": "DeeplearningFinal_Codex_stage1_compact.zip",
+      "path": "experiment/source_codex37/v600e_compound_audit.csv",
+      "status": "CONFLICT_DIFFERENT_BYTES",
+      "expected_sha256": "a61141d4ac51b470af95c92cbab0eb9ef7d45b0a571e3083753ffc1caa21b06b",
+      "tracked_sha256": "76dd028629ff074e0b1636e2135ea5c6f6be20d47ca1e0016119aa5b73337566"
+    },
+    {
+      "origin_zip": "DeeplearningFinal_Codex_stage1_compact.zip",
+      "path": "experiment/source_codex37/ic50_v600e_candidates.csv",
+      "status": "CONFLICT_DIFFERENT_BYTES",
+      "expected_sha256": "84a750806f1a626d7aabcbaab9440e8459320c40ce36b8712ace1fd37d3639ce",
+      "tracked_sha256": "c18890f86489243b14f983d4df2b4f2f74eaa9497397c37fc8ef6e34c5825035"
+    },
+    {
+      "origin_zip": "DeeplearningFinal_Codex_stage1_compact.zip",
+      "path": "experiment/source_codex37/v600e_scaffold_counts.csv",
+      "status": "CONFLICT_DIFFERENT_BYTES",
+      "expected_sha256": "edeed480296309a68ce6de0691c3bf3930b8610689df0e6e12cd8aee1a1fe890",
+      "tracked_sha256": "b30ce871eee2b5743f3f123c526d96cdc8e2c2be57f9c266fa1c412dd787c6f6"
+    },
+    {
+      "origin_zip": "DeeplearningFinal_Codex_stage1_compact.zip",
+      "path": "experiment/source_codex37/assay_variant_audit.csv",
+      "status": "CONFLICT_DIFFERENT_BYTES",
+      "expected_sha256": "1efd793a59fb9de78c24c63ef078b87bd0cc3979eb1b52c66f6e6413de6d3d68",
+      "tracked_sha256": "af600944c8d3dd69afa0c3ef63e1fc0247f7f362e1d1c1997870b2228a0f4c57"
+    },
+    {
+      "origin_zip": "DeeplearningFinal_Codex_stage1_compact.zip",
+      "path": "experiment/source_codex37/structure_audit.json",
+      "status": "JSON_SAME_SEMANTICS_DIFFERENT_FORMAT",
+      "expected_sha256": "4e9b2e2a096cdd0bd130e31b66beef822adc98b62a054b612bf37a2566651707",
+      "tracked_sha256": "f4cb88a5db22188f30a604843d5dfeb94b89cd2e5e4de467aadfc68f316d77bb"
+    },
+    {
+      "origin_zip": "DeeplearningFinal_Codex_stage1_compact.zip",
+      "path": "experiment/source_codex37/structure_chain_audit.csv",
+      "status": "CONFLICT_DIFFERENT_BYTES",
+      "expected_sha256": "bb0d7f5e2b2746da2e530b9aab2b44978661b5212b37aec92baf74793d3d25d8",
+      "tracked_sha256": "da64633bb6d4c18d819eaae191d1daf10c2c788a631640cfd71bb748d1ac79a3"
+    },
+    {
+      "origin_zip": "DeeplearningFinal_Codex_stage1_compact.zip",
+      "path": "experiment/source_codex37/structure_ligand_contacts_5A.csv",
+      "status": "CONFLICT_DIFFERENT_BYTES",
+      "expected_sha256": "c510510ebd05be69e95ccf481bd125810cb04253a9b41a797a5e45eab6c646ac",
+      "tracked_sha256": "bd0d14bc64ec3958b03a832e964dc6130e4f8a81ea5164255c738b45c7ca1091"
+    },
+    {
+      "origin_zip": "DeeplearningFinal_Codex_stage1_compact.zip",
+      "path": "experiment/source_codex37/structure_missing_residues.csv",
+      "status": "CONFLICT_DIFFERENT_BYTES",
+      "expected_sha256": "0b181e96e50c372cf5b73a080f8fa5a3865805d77d08b2990dc3fab81346266a",
+      "tracked_sha256": "93e792949413802e4285a8ed354ca1ec7ed1b2f69a784a3d8aa2550e2df2890a"
+    },
+    {
+      "origin_zip": "DeeplearningFinal_Codex_stage1_compact.zip",
+      "path": "experiment/source_codex37/structure_sequence_differences.csv",
+      "status": "CONFLICT_DIFFERENT_BYTES",
+      "expected_sha256": "4c2cb80c5e9a6bd5de8551f0e7c34007e7ab7bf4fe547e03d719ee7429e6b08b",
+      "tracked_sha256": "89c9c94ce6befbae1d175f10c5562d58efc78061a8b66f6b5cdb981e4146c9ce"
+    },
+    {
+      "origin_zip": "DeeplearningFinal_Codex_stage1_compact.zip",
+      "path": "experiment/source_codex37/reference_status.json",
+      "status": "JSON_SAME_SEMANTICS_DIFFERENT_FORMAT",
+      "expected_sha256": "c0693182068c3e9f611d3087cada894533839b000c9a5c0778238490216e015e",
+      "tracked_sha256": "f8fc3c810b7ba5becf68d42b3e265005a303a1aa1ff1a7d0262f1be447cf9080"
+    },
+    {
+      "origin_zip": "DeeplearningFinal_Codex_stage1_compact.zip",
+      "path": "experiment/source_codex37/sensitivity_counts.csv",
+      "status": "CONFLICT_DIFFERENT_BYTES",
+      "expected_sha256": "134a736d243e6a018426bb2d0abdef462ab4ceb7942d114132face76f7e5231a",
+      "tracked_sha256": "f0b824721bf5817b7d576862ae11b5099019f457424f4b700325ad83c5091435"
+    }
+  ]
 }
