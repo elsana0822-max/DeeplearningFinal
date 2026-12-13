@@ -1,6 +1,6 @@
 # REPORT_COVERAGE_AUDIT.md — Solar Pro4 최종 보고서 검증 기록
 
-> **상태: 첫 Solar Pro4 보고서 작성 완료, 새 세션 재생 미실행.**
+> **상태: 첫 작성 산출물 보존, 최신 파일 검수 및 새 세션 재생 미실행.**
 > 이 파일은 `report/final.docx` 및 `report/final.pdf` 생성 후 작성된 커버리지 감사 기록이다.
 > 새 세션 재생은 별도의 Solar Pro4 세션에서 동일한 Skill을 사용해 재생성 후 확인해야 한다.
 
@@ -67,7 +67,7 @@
 - **새 Solar Pro4 세션 재생:** 미실행. 첫 작성 세션 결과이며, 별도 새 세션에서 동일 Skill로 재생성 후 일치 확인이 필요하다.
 - **REPORT_COVERAGE_AUDIT.md 작성 시점:** 첫 보고서 생성 후 작성되었으며, 새 세션 재생 완료 후 갱신해야 한다.
 - **PDF 렌더링 확정 페이지 수:** 현재 PDF 뷰어에서 확인하지 않았으므로 추정값으로만 표기한다. 렌더링 후 실제 페이지 수·본문 11pt·그림 잘림을 확인해 갱신한다.
-- **수치 범위:** 모든 수치는 저장소 실제 파일과 일치함을 확인했다(검증 스크립트와 사전 검토에서 확인). 임의 생성 수치 없음.
+- **수치 범위:** 이전 작성 세션의 검토 기록이다. 최신 DOCX/PDF의 원본 수치 대조는 독립적으로 재검증해야 한다.
 
 ## 수치 대조 확인 목록
 
@@ -90,12 +90,15 @@
 
 ## 기존 자료 보존 확인
 
-- `experiment/`, `skill/`, `report/SOLAR_PRO4_REPORT_PROMPT.md`, `SOLAR_PRO4_EXECUTION_GUIDE.md`, `SKILL.md` 및 모든 참조·실험 파일은 수정·삭제되지 않았다.
+- 기존 실험 파일은 기준 커밋 05aea840 대비 수정·삭제되지 않았고 source_codex37 자료 20개가 추가되었다. SKILL.md는 서식 및 재현성 지침이 갱신되었다.
 - 새로 생성된 파일: `report/final.docx`, `report/final.pdf`, `report/REPORT_COVERAGE_AUDIT.md`, `report/figures_split/` (그림 분할 보조 파일).
-- `report/final.docx`와 `report/final.pdf`는 동일 내용으로 생성되었으며, 수치·구조·그림 출처가 저장소 실제 파일과 일치한다.
+- DOCX와 PDF는 별도 생성 코드가 존재하므로 최신 두 파일의 내용 일치는 미확인이다.
 
 ## 남은 작업
 
 1. **PDF 렌더링 확인:** PDF 뷰어에서 실제 페이지 수·본문 11pt·그림/표 잘림·가독성 확인 후 필요 시 DOCX 조정.
 2. **새 Solar Pro4 세션 재생:** 별도 새 clone + 새 Solar Pro4 세션에서 `skill/screening-report/SKILL.md`를 읽고 `report/final.docx` 재생성 → 핵심 수치·구조·그림 근거 일치 확인 → 불일치 시 Skill 또는 검산 코드 수정 후 재생성.
-3. **GitHub 반영:** 생성 완료 파일을 GitHub에 업로드(push)하여 교수가 접근할 수 있도록 반영.
+3. **GitHub 반영:** DOCX/PDF 및 감사 기록은 이미 업로드되었다. 최종 검수 후 갱신 필요.
+
+## 2026-12-13 갱신 주의
+위 절별 페이지·그림 번호·파일 크기는 이전 작성 세션 기록으로, 최신 파일의 확정 감사 결과가 아니다. 별도 표지 금지 지침과 실제 레이아웃 일치 여부, 분할 그림의 실제 삽입 여부를 렌더링 후 확인한다. Solar 사용 한도로 독립 재생은 보류 중이다.
