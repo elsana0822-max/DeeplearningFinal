@@ -1,0 +1,273 @@
+{
+  "raw_activities": 25898,
+  "raw_assays": 1399,
+  "IC50_rows": 11017,
+  "endpoint_counts": {
+    "IC50": 11017,
+    "kon": 4593,
+    "k_off": 4593,
+    "Inhibition": 2799,
+    "Kd": 1483,
+    "Activity": 574,
+    "% Control": 216,
+    "EC50": 186,
+    "Ratio": 135,
+    "Delta Tm": 52,
+    "Ratio IC50": 48,
+    "Ki": 47,
+    "% of control": 43,
+    "FC": 25,
+    "Residual activity": 18,
+    "% of inhibition": 17,
+    "Tm": 6,
+    "% inhibition": 6,
+    "delta Tm Staurosporine positive control": 6,
+    "INH": 4,
+    "% Ctrl": 4,
+    "GI50": 2,
+    "T1/2": 2,
+    "% residual kinase activity": 2,
+    "% Residual activity with Skepinone-L": 2,
+    "% binding": 2,
+    "dTM": 2,
+    "ED50": 2,
+    "Occupancy": 2,
+    "Effect": 2,
+    "Selectivity": 1,
+    "Ratio Ki": 1,
+    "S20,w": 1,
+    "Emax": 1,
+    "IC5": 1,
+    "fold selectivity": 1,
+    "% of engagement": 1,
+    "activity": 1
+  },
+  "variant_counts_all": {
+    "conflict_review": 10994,
+    "unknown": 7320,
+    "V600E": 5999,
+    "legacy_numbering_review": 825,
+    "WT_explicit": 683,
+    "other_variant": 77
+  },
+  "curated_variant_counts": {
+    "V600E": 499,
+    "unknown": 425,
+    "WT_explicit": 188,
+    "conflict_review": 131,
+    "other_variant": 20,
+    "legacy_numbering_review": 5
+  },
+  "v600e_rows": 499,
+  "v600e_unique_molecule_ids": 472,
+  "v600e_unique_parent_ids": 472,
+  "v600e_unique_rdkit_structures": 472,
+  "v600e_assays": 74,
+  "v600e_documents": 57,
+  "v600e_evidence_counts": {
+    "structured_variant": 499
+  },
+  "v600e_nonempty_scaffolds": 189,
+  "v600e_largest_scaffold_fraction": 0.05084745762711865,
+  "v600e_pIC50_quantiles": {
+    "0": 4.059483515067432,
+    "0.05": 5.432389110236797,
+    "0.25": 6.882728704344236,
+    "0.5": 7.638272163982407,
+    "0.75": 8.254950497468347,
+    "0.95": 9.096910013008056,
+    "1": 10.18045606445813
+  },
+  "v600e_activity_bins": {
+    "IC50_le_100nM": 362,
+    "IC50_gt100_lt1000nM": 90,
+    "IC50_ge_1000nM": 47
+  },
+  "v600e_cross_assay_range_gt1log_structures": 3,
+  "v600e_within_assay_groups": 490,
+  "v600e_within_assay_discordant_groups": 0,
+  "v600e_preliminary_assay_level_groups": 490,
+  "v600e_preliminary_unique_structures": 472,
+  "mutation_metadata_mismatch_rows": 0,
+  "IC50_raw_exact_duplicate_groups": 101,
+  "IC50_raw_exact_duplicate_extra_rows": 114,
+  "sensitivity_counts": [
+    {
+      "scenario": "strict_confidence9_known_single_protein",
+      "variant_class": "V600E",
+      "rows": 499,
+      "unique_structures": 472,
+      "assays": 74
+    },
+    {
+      "scenario": "strict_confidence9_known_single_protein",
+      "variant_class": "WT_explicit",
+      "rows": 188,
+      "unique_structures": 179,
+      "assays": 33
+    },
+    {
+      "scenario": "strict_confidence9_known_single_protein",
+      "variant_class": "conflict_review",
+      "rows": 131,
+      "unique_structures": 130,
+      "assays": 2
+    },
+    {
+      "scenario": "strict_confidence9_known_single_protein",
+      "variant_class": "legacy_numbering_review",
+      "rows": 5,
+      "unique_structures": 5,
+      "assays": 3
+    },
+    {
+      "scenario": "strict_confidence9_known_single_protein",
+      "variant_class": "other_variant",
+      "rows": 20,
+      "unique_structures": 20,
+      "assays": 1
+    },
+    {
+      "scenario": "strict_confidence9_known_single_protein",
+      "variant_class": "unknown",
+      "rows": 425,
+      "unique_structures": 410,
+      "assays": 71
+    },
+    {
+      "scenario": "allow_confidence8_homolog_mapping",
+      "variant_class": "V600E",
+      "rows": 1382,
+      "unique_structures": 1355,
+      "assays": 80
+    },
+    {
+      "scenario": "allow_confidence8_homolog_mapping",
+      "variant_class": "WT_explicit",
+      "rows": 197,
+      "unique_structures": 187,
+      "assays": 38
+    },
+    {
+      "scenario": "allow_confidence8_homolog_mapping",
+      "variant_class": "conflict_review",
+      "rows": 1455,
+      "unique_structures": 1269,
+      "assays": 12
+    },
+    {
+      "scenario": "allow_confidence8_homolog_mapping",
+      "variant_class": "legacy_numbering_review",
+      "rows": 5,
+      "unique_structures": 5,
+      "assays": 3
+    },
+    {
+      "scenario": "allow_confidence8_homolog_mapping",
+      "variant_class": "other_variant",
+      "rows": 20,
+      "unique_structures": 20,
+      "assays": 1
+    },
+    {
+      "scenario": "allow_confidence8_homolog_mapping",
+      "variant_class": "unknown",
+      "rows": 1197,
+      "unique_structures": 1160,
+      "assays": 98
+    },
+    {
+      "scenario": "allow_unspecified_format_with_biochemical_text",
+      "variant_class": "V600E",
+      "rows": 760,
+      "unique_structures": 719,
+      "assays": 99
+    },
+    {
+      "scenario": "allow_unspecified_format_with_biochemical_text",
+      "variant_class": "WT_explicit",
+      "rows": 198,
+      "unique_structures": 188,
+      "assays": 34
+    },
+    {
+      "scenario": "allow_unspecified_format_with_biochemical_text",
+      "variant_class": "conflict_review",
+      "rows": 131,
+      "unique_structures": 130,
+      "assays": 2
+    },
+    {
+      "scenario": "allow_unspecified_format_with_biochemical_text",
+      "variant_class": "legacy_numbering_review",
+      "rows": 6,
+      "unique_structures": 6,
+      "assays": 4
+    },
+    {
+      "scenario": "allow_unspecified_format_with_biochemical_text",
+      "variant_class": "other_variant",
+      "rows": 22,
+      "unique_structures": 21,
+      "assays": 3
+    },
+    {
+      "scenario": "allow_unspecified_format_with_biochemical_text",
+      "variant_class": "unknown",
+      "rows": 443,
+      "unique_structures": 426,
+      "assays": 78
+    },
+    {
+      "scenario": "confidence8_and_biochemical_unspecified_format",
+      "variant_class": "V600E",
+      "rows": 1648,
+      "unique_structures": 1607,
+      "assays": 106
+    },
+    {
+      "scenario": "confidence8_and_biochemical_unspecified_format",
+      "variant_class": "WT_explicit",
+      "rows": 207,
+      "unique_structures": 196,
+      "assays": 39
+    },
+    {
+      "scenario": "confidence8_and_biochemical_unspecified_format",
+      "variant_class": "conflict_review",
+      "rows": 1618,
+      "unique_structures": 1425,
+      "assays": 16
+    },
+    {
+      "scenario": "confidence8_and_biochemical_unspecified_format",
+      "variant_class": "legacy_numbering_review",
+      "rows": 32,
+      "unique_structures": 32,
+      "assays": 5
+    },
+    {
+      "scenario": "confidence8_and_biochemical_unspecified_format",
+      "variant_class": "other_variant",
+      "rows": 22,
+      "unique_structures": 21,
+      "assays": 3
+    },
+    {
+      "scenario": "confidence8_and_biochemical_unspecified_format",
+      "variant_class": "unknown",
+      "rows": 1215,
+      "unique_structures": 1175,
+      "assays": 105
+    }
+  ],
+  "assumptions": [
+    "No missing mutation is treated as WT",
+    "No IC50/Ki/Kd/EC50 mixing",
+    "Only equality relations are regression candidates; censored rows are preserved",
+    "Median only within same assay, structure, and variant; no pooling across assays",
+    "No molecular parent/tautomer/charge standardization beyond RDKit canonical isomeric SMILES",
+    "Description-only mutation evidence is provisional; structured fields also need original-paper spot checks",
+    "Scaffold statistics are descriptive; no scaffold split, training or docking performed"
+  ]
+}

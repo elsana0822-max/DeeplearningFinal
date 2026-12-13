@@ -1,0 +1,149 @@
+{
+  "environment": {
+    "utc": "2026-12-02T04:52:36.597378+00:00",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "executable": "C:\\Users\\elsan\\Downloads\\딥러닝기말프로젝트\\.venv-feasibility\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "requests": "2.34.2",
+      "pandas": "3.0.5",
+      "numpy": "2.3.5",
+      "rdkit": "2026.9.3",
+      "biopython": "1.88"
+    },
+    "argv": [
+      "src/verify_outputs.py",
+      "--out",
+      "experiment/data/20261202T042938Z"
+    ]
+  },
+  "passed": true,
+  "checks": [
+    {
+      "check": "activity_count_matches_API_total",
+      "passed": true,
+      "detail": 25898
+    },
+    {
+      "check": "unique_activity_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "all_assays_join",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "only_requested_target",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "IC50_scope_complete",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "IC50_partition_disjoint_complete",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "exclusion_reasons_present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "no_endpoint_mixing",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "no_censored_regression_values",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "single_protein_direct_B_assays",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "only_V600E_evidence",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "current_candidates_have_structured_P15056_V600E",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "no_null_or_nonpositive_activities",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "no_flagged_potential_duplicates",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "rdkit_valid_single_component",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "candidate_unique_structures_match_summary",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "pIC50_calculation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "pChEMBL_matches_IC50_with_rounding",
+      "passed": true,
+      "detail": {
+        "compared_rows": 499,
+        "max_abs_difference": 0.005431808509263725
+      }
+    },
+    {
+      "check": "filter_arithmetic",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "filter_chain",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "unknown_and_WT_not_pooled",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "7P3V_B_Glu600_observed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "7P3V_A_and_3IDP_Glu600_unobserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "archived_responses_match_download_SHA256",
+      "passed": true,
+      "detail": {
+        "files": 49,
+        "mismatches": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+﻿pdb_id,auth_chain,label_chains,modeled_residues,residue_600,residues_594_596,alternate_location_atoms,occupancy_below1_atoms,mean_B_factor
+7P3V,A,A,258,,594:ASP;595:PHE;596:GLY,0,154,68.79276736070382
+7P3V,B,B,272,GLU,594:ASP;595:PHE;596:GLY,0,134,71.21245945920747
+3IDP,A,B,255,,594:ASP;595:PHE;596:GLY,0,0,43.54414334806087
+3IDP,B,A,256,,594:ASP;595:PHE;596:GLY,0,0,43.90095703125

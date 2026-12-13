@@ -1,0 +1,92 @@
+{
+  "finished_utc": "2026-12-02T04:46:25.555311+00:00",
+  "sources": [
+    {
+      "key": "nci_melanoma.html",
+      "url": "https://www.cancer.gov/types/skin/hp/melanoma-treatment-pdq",
+      "status": "success"
+    },
+    {
+      "key": "uniprot_P15056.json",
+      "url": "https://rest.uniprot.org/uniprotkb/P15056.json",
+      "status": "success"
+    },
+    {
+      "key": "chembl_data_faq.md",
+      "url": "https://chembl.gitbook.io/chembl-interface-documentation/frequently-asked-questions/chembl-data-questions.md",
+      "status": "success"
+    },
+    {
+      "key": "chembl_target_faq.md",
+      "url": "https://chembl.gitbook.io/chembl-interface-documentation/frequently-asked-questions/target-questions.md",
+      "status": "success"
+    },
+    {
+      "key": "rcsb_7P3V_entry.json",
+      "url": "https://data.rcsb.org/rest/v1/core/entry/7P3V",
+      "status": "success"
+    },
+    {
+      "key": "rcsb_7P3V_polymer_1.json",
+      "url": "https://data.rcsb.org/rest/v1/core/polymer_entity/7P3V/1",
+      "status": "success"
+    },
+    {
+      "key": "rcsb_7P3V_nonpolymer_2.json",
+      "url": "https://data.rcsb.org/rest/v1/core/nonpolymer_entity/7P3V/2",
+      "status": "success"
+    },
+    {
+      "key": "rcsb_5I4_chemcomp.json",
+      "url": "https://data.rcsb.org/rest/v1/core/chemcomp/5I4",
+      "status": "success"
+    },
+    {
+      "key": "7P3V.cif",
+      "url": "https://files.rcsb.org/download/7P3V.cif",
+      "status": "success"
+    },
+    {
+      "key": "7P3V.pdb",
+      "url": "https://files.rcsb.org/download/7P3V.pdb",
+      "status": "success"
+    },
+    {
+      "key": "rcsb_3IDP_entry.json",
+      "url": "https://data.rcsb.org/rest/v1/core/entry/3IDP",
+      "status": "success"
+    },
+    {
+      "key": "rcsb_3IDP_polymer_1.json",
+      "url": "https://data.rcsb.org/rest/v1/core/polymer_entity/3IDP/1",
+      "status": "success"
+    },
+    {
+      "key": "rcsb_3IDP_nonpolymer_2.json",
+      "url": "https://data.rcsb.org/rest/v1/core/nonpolymer_entity/3IDP/2",
+      "status": "success"
+    },
+    {
+      "key": "rcsb_L1E_chemcomp.json",
+      "url": "https://data.rcsb.org/rest/v1/core/chemcomp/L1E",
+      "status": "success"
+    },
+    {
+      "key": "3IDP.cif",
+      "url": "https://files.rcsb.org/download/3IDP.cif",
+      "status": "success"
+    },
+    {
+      "key": "3IDP.pdb",
+      "url": "https://files.rcsb.org/download/3IDP.pdb",
+      "status": "success"
+    },
+    {
+      "key": "opentargets_braf_associations.json",
+      "status": "success",
+      "returned": 2928,
+      "total": 2928,
+      "melanoma_rows": 37
+    }
+  ]
+}
