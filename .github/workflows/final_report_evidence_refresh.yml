@@ -95,8 +95,9 @@ jobs:
             if [ -d "$p" ]; then git add -f "$p"; fi
           done
           git add -u experiment/source_codex37
+          git add -f experiment/results/pre_solar_validation/original_archive_audit.json
           if ! git diff --cached --quiet; then
             git commit -m "Record actual final report evidence refresh"
-            git pull --rebase origin main
+            git -c rebase.autoStash=true pull --rebase origin main
             git push origin HEAD:main
           fi
