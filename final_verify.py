@@ -3,7 +3,8 @@
 import os, fitz
 from docx import Document
 
-ROOT = r"C:\Users\elsan\DeeplearningFinal"
+from pathlib import Path
+ROOT = str(Path(__file__).resolve().parent)
 R = os.path.join(ROOT, "report")
 DOCX = os.path.join(R, "final.docx")
 PDF = os.path.join(R, "final.pdf")
@@ -82,3 +83,6 @@ for kw, desc in checks:
 
 print(f"\n{'모든 핵심 수치·핵심어 확인' if all_ok else '일부 누락!'}")
 pdf.close()
+
+if not all_ok:
+    raise SystemExit(1)
