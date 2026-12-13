@@ -25,14 +25,14 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = "elsana0822-max/DeeplearningFinal"
-DEFAULT_OUTPUT = "handoff/BRAF_V600E_2026-12-07_Report_Skill_Ready.zip"
-CHECKPOINT_PATH = "docs/RESUME_CHECKPOINT_2026-12-07.md"
-STATE_PATH = "docs/RESUME_STATE_2026-12-07.json"
+DEFAULT_OUTPUT = "handoff/BRAF_V600E_2026-12-14_Report_Skill_Ready.zip"
+CHECKPOINT_PATH = "docs/RESUME_CHECKPOINT_2026-12-14.md"
+STATE_PATH = "docs/RESUME_STATE_2026-12-14.json"
 EXTERNAL_MODELS = (
     "experiment/results/reinvent4_tl_cpu/BRAF_train_adapted_agent.model",
     "experiment/results/reinvent4_tl_cpu/BRAF_train_adapted_agent.model.2.chkpt",
 )
-FIXED_ZIP_TIME = (2026, 12, 7, 0, 0, 0)
+FIXED_ZIP_TIME = (2026, 12, 14, 0, 0, 0)
 GENERATED_NAMES = {
     "00_START_HERE.md", "CURRENT_VERIFIED_STATE.json", "CHECKSUMS.csv",
     "EXTERNAL_MODEL_ARTIFACTS.csv", "PACKAGE_BUILD_INFO.json",
@@ -314,7 +314,7 @@ def build_package(root: Path, source_commit: str, output: Path) -> dict:
         "source_commit": commit,
         "source_commit_role": "Immutable baseline and external-model download reference; included files are the current checkout bytes.",
         "inventory_command": "git ls-files -z --cached --others --exclude-standard",
-        "deterministic_zip_timestamp": "2026-12-07T00:00:00",
+        "deterministic_zip_timestamp": "2026-12-14T00:00:00",
         "checkpoint_source": CHECKPOINT_PATH,
         "state_source": STATE_PATH,
         "excluded_files": excluded,
