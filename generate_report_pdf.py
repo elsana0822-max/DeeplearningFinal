@@ -17,7 +17,8 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfbase.pdfmetrics import registerFontFamily
 from PIL import Image as PILImage
 
-ROOT = r"C:\Users\elsan\DeeplearningFinal"
+from pathlib import Path
+ROOT = str(Path(__file__).resolve().parent)
 REPORT_DIR = os.path.join(ROOT, "report")
 
 try:
@@ -26,8 +27,7 @@ try:
     registerFontFamily('MG', normal='MG', bold='MGB')
     F, FB = 'MG', 'MGB'
 except Exception:
-    F, FB = 'Helvetica', 'Helvetica-Bold'
-    print("경고: Malgun Gothic 미등록, Helvetica 사용")
+    raise RuntimeError('Korean font unavailable; install Malgun Gothic or convert the final DOCX to PDF.')
 
 PW, PH = A4
 M = 1.8 * cm
