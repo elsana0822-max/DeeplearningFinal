@@ -1,0 +1,15 @@
+{
+  "scope": "Direct recount of GitHub CSV, not model retraining or raw API recovery",
+  "source": "experiment/screening/independent_chembl/candidate_library.csv",
+  "source_git_blob": "097d6d3d3a0911f94048a21921223c55175058d1",
+  "counts": {
+    "rows": 1200,
+    "unique_ids": 1200,
+    "unique_smiles": 1200,
+    "scaffolds": 912,
+    "ro5_over_one": 0,
+    "max_per_scaffold": 2
+  },
+  "raw_3000": "Historical full response not preserved per repository README; exact recovery not demonstrable from current API",
+  "limitations": "Simple comma split used; molecular CSV fields checked by column positions; full audit still requires CSV parser and source restoration."
+}
