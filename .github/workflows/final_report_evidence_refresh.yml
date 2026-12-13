@@ -1,0 +1,97 @@
+name: Final report evidence refresh
+on:
+  push:
+    paths:
+      - '.github/workflows/final_report_evidence_refresh.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy pandas scipy scikit-learn matplotlib rdkit pillow python-docx requests
+      - name: Restore and independently verify
+        run: |
+          set -o pipefail
+          mkdir -p report/refresh
+          (
+            set -e
+            python scripts/audit_original_archive_fingerprint.py
+            python scripts/restore_and_verify.py
+            python scripts/verify_all.py
+            python scripts/restore_gnina_final.py
+            python scripts/pre_solar_preflight.py
+            python scripts/verify_mol2mol_gnina_results.py
+            python scripts/build_mol2mol_current_evidence.py
+            python scripts/analyze_mol2mol_gnina_results.py
+            python scripts/build_final_candidate_structure_evidence.py
+            python scripts/final_submission_preflight.py
+          ) 2>&1 | tee report/refresh/audit.log
+      - name: Generate independent screening flow from saved evidence
+        run: |
+          python - <<'PY'
+          import json, hashlib
+          from pathlib import Path
+          import pandas as pd
+          import matplotlib
+          matplotlib.use('Agg')
+          import matplotlib.pyplot as plt
+          p=Path('experiment/screening/independent_chembl')
+          m=json.loads((p/'library_manifest.json').read_text())
+          c=m['counts']
+          f=p/'candidate_library.csv'
+          assert hashlib.sha256(f.read_bytes()).hexdigest()==m['candidate_file_sha256']
+          d=pd.read_csv(f)
+          s=pd.read_csv(p/'gnina_pilot/docking_pilot_20_compounds.csv')
+          t=pd.read_csv(p/'gnina_pilot/final_selection/balanced_followup_shortlist.csv')
+          assert len(d)==d.molecule_chembl_id.nunique()==1200
+          assert d.murcko_scaffold.nunique()==912
+          assert len(s)==20 and len(t)==2
+          assert set(t.molecule_chembl_id)<=set(s.molecule_chembl_id)<=set(d.molecule_chembl_id)
+          assert c['api_molecule_records']-sum(c[k] for k in ['ro5_gt_1','known_braf_tested_exclusion','acyclic_without_murcko_scaffold','invalid_or_multicomponent_or_nonorganic','not_small_molecule'])==c['eligible_after_structure_and_ro5']
+          values=[c['api_molecule_records'],c['eligible_after_structure_and_ro5'],len(d),len(s),len(t)]
+          labels=['API records (historical manifest)','Eligible (historical manifest)','Saved library','Docking pilot','Follow-up shortlist']
+          fig,ax=plt.subplots(figsize=(8,4))
+          bars=ax.barh(labels,values,color='#416b89')
+          ax.invert_yaxis()
+          ax.bar_label(bars,padding=4)
+          ax.set_xlim(0,max(values)*1.16)
+          ax.set_xlabel('Records / compounds (stage-specific)')
+          ax.set_title('Independent ChEMBL screening flow')
+          fig.tight_layout()
+          out=Path('report/figures');out.mkdir(exist_ok=True)
+          fig.savefig(out/'independent_screening_flow.png',dpi=200)
+          plt.close(fig)
+          (out/'independent_screening_flow.json').write_text(json.dumps({'values':dict(zip(labels,values)),'source_manifest':str(p/'library_manifest.json'),'source_csv_sha256':m['candidate_file_sha256'],'limitation':'Historical 3000 raw records not preserved; first two counts from manifest, not independent raw recount.'},indent=2))
+          PY
+          python skill/screening-report/scripts/split_grid_figures.py
+      - name: Inventory report generation scripts
+        if: always()
+        run: |
+          mkdir -p report/refresh
+          git ls-files '*.py' | grep -Ei 'report|docx|pdf' > report/refresh/report_script_inventory.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-report-evidence
+          path: |
+            report/refresh/
+            report/figures/
+            report/figures_split/
+      - name: Preserve generated evidence
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add report/refresh/ report/figures/ report/figures_split/ || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Record actual final report evidence refresh"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
