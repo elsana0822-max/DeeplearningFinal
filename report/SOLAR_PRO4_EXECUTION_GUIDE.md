@@ -115,3 +115,11 @@ rank1은 최소 affinity pose가 아닐 수 있다. `M2M_CHEMBL7312_0008`은 ran
 첫 Solar 보고서가 나온 뒤 **새 빈 clone 폴더와 새 Solar Pro4 세션**에서 같은 Skill을 사용해 다시 작성한다. 문장 완전 일치는 필요 없지만 타겟, 자료 수, 모델 성능, 두 출발 구조, 새 유사체 성공·실패와 비교, 그림의 데이터 근거가 일치해야 한다. 불일치 시 제출 본문만 고쳐 맞추지 말고 Skill 또는 검산 코드를 수정한 뒤 새 세션에서 재생성한다.
 
 기존 소스 감사114/78, 과거71 및 최신91개 소스 준비 검사와 새 Mol2Mol 원본 감사25개는 저장 자료의 검증이다. 실제 Solar 보고서 작성·두 번째 세션 재생 성공을 대신하지 않는다.
+
+
+## 2026-12-14 verified update (supersedes older output instructions)
+- Final submission is DOCX only, body 11 pt, maximum 20 pages. PDF is optional, not required.
+- Solar Pro4 must author the revised report from this skill and actual evidence. Root generate_report.py, generate_report_v3.py and generate_report_pdf.py are historical draft builders, not the official regeneration entry point. Do not run them over the final report.
+- Fresh remote audit https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/49130116880 passed 82 original files, 114 integrity checks, 78 pre-Solar checks, 98 GNINA files/100 poses, 25 Mol2Mol checks. All 20 archive conflicts were semantically identical; exact bytes restored and prior bytes retained under report/refresh/previous_bytes.
+- Use report/figures/independent_screening_flow.png and its JSON provenance. Historical 3000 and 2541 counts are manifest evidence, not raw recounts; saved 1200 library verified. Do not claim full historical API replay.
+- First Solar draft exists; revised Solar DOCX and fresh Solar replay remain pending.
