@@ -7,6 +7,19 @@ description: Reproduce and verify the actual BRAF V600E drug-screening evidence 
 
 > **현재 유효 상태는 이 문서의 아래 내용 하나로 확정한다.** 초기 GNINA 실패·13/20 성공 및 12/2 인수인계 기록은 역사를 설명하는 자료이고 최종 상태를 덮어쓰지 않는다. 변경된 데이터가 있으면 반드시 재검산한 후 이 Skill을 갱신한다.
 
+## 최우선 실행 계약 — 2026-12-16 (간단한 요청에도 자동 적용)
+
+이 Skill은 독립 실행 가능한 보고서 작성 지침이다. 사용자 프롬프트에 세부 조건이 없어도 아래 전체 절차를 수행한다. 계획·목차·기존 보고서 복사로 종료하지 않는다. 최신 지침이 과거 이력 및 예시보다 우선한다.
+
+1. **읽기:** 프로젝트 루트에서 이 SKILL.md 전체와 [필수 작성 계약](references/report_authoring_contract.md), [필수 항목](references/mandatory_sections.md), [표적 근거](references/target_profile.md), [최신 검토 명세](../../report/REPORT_REVISION_REVIEW_2026-12-13.md), [최신 상태](../../docs/RESUME_STATE_2026-12-14.json), [실행 안내](../../report/SOLAR_PRO4_EXECUTION_GUIDE.md)를 실제로 읽는다. 계약은 선택적 참고자료가 아니라 필수 규칙이다. 파일 경로는 저장소 루트 기준으로 해석한다.
+2. **검산:** 아래 원본 복원·검산 순서를 실행한다. 원본 충돌 시 reconcile 스크립트의 의미 동일성 검증 및 백업 규칙을 따른다. 불일치 시 중단한다. 저장 PASS와 이번 실행 PASS를 구분한다. 전체 재학습/GPU 재도킹은 요구하지 않는다.
+3. **근거 매핑:** 네 필수 항목별 실제 CSV/JSON/SDF/그림 및 문헌을 확인하고 수치·단위·분모·ID를 대조한다. 기존 15쪽 초안의 오류 목록을 수정 완료 체크리스트로 사용한다. 그림은 실제 이미지 내용까지 확인한다.
+4. **작성:** Solar Pro4가 새 한국어 본문을 작성한다. 기존 root 생성 스크립트는 이력이며 실행하여 본문을 대신하지 않는다. 모델 비교표에는 RF/GNN/MLP/ADMET/GNINA/REINVENT4의 입력·출력·선정 이유·보완 관계·자원·검증·한계를 포함한다. 후보 각각 3~5문장 구조 설명과 실제 2D/SMILES/지표 비교를 포함한다. 본문 11pt, 참고문헌 포함 최대20쪽, 12~15쪽 권장(강제 아님). DOCX만 필수. PDF 생성은 별도 요청 시에만 한다.
+5. **검사 및 수정:** 실제 DOCX 생성 후 페이지 렌더링과 모든 필수 항목, 수치, 그림-캡션, ID, 글자 크기, 표 잘림을 확인한다. 렌더링 불가 시 실제 페이지 수를 추정으로 대체하지 않는다. 발견한 내용·문체 문제는 Skill에도 반영하고 재생성한다. 기존 제출본과 원본 실험은 보존한다.
+6. **종료 조건:** report/final.docx와 REPORT_COVERAGE_AUDIT.md를 실제 생성하고 검사 결과를 기록한다. 감사에는 필수 항목/절/실제 페이지/그림·표/근거 경로/판정, 모델과 reasoning 설정(확인 가능한 경우), 미검증 사항을 기록한다. 별도 새 세션 시험 전에는 재현 PASS 금지. 최종 응답은 파일, 검사 결과, 남은 문제만 간결히 전달한다. GitHub push는 사용자 요청 및 권한이 있을 때만 한다.
+
+**재현 시험:** 상세 프롬프트 없이 이 Skill을 사용한다. Medium과 Max는 각각 별도 새 세션/checkout에서 실행하고 제출본을 덮어쓰지 않는다. 핵심 수치·ID·구조·해석·필수 항목·그림 근거·서식 일치를 비교한다. 문장 동일성은 요구하지 않는다. 높은 reasoning 설정만으로 성공을 가정하지 않는다.
+
 ## 보고서의 필수 네 항목 — 본문에서 빠지면 작성 미완료
 
 작성 전에 [필수 항목별 근거·작성 기준](references/mandatory_sections.md)과 [질병·타겟 선정 근거](references/target_profile.md)를 읽는다. 다음 네 항목을 **최종 보고서 본문의 식별 가능한 절**로 작성한다. 제목이나 모델명·화합물 ID 목록만 적는 것으로 충족했다고 판단하지 않는다.
@@ -24,7 +37,7 @@ description: Reproduce and verify the actual BRAF V600E drug-screening evidence 
 
 ## 재개 후 우선 확인할 현재 근거
 
-`docs/RESUME_CHECKPOINT_2026-12-07.md`와 `docs/RESUME_STATE_2026-12-07.json`에서 현재 상태를 확인하고, `docs/MOL2MOL_GNINA_RESULTS_2026-12-07.md`와 `experiment/results/mol2mol_gnina_22/validation/audit.json`을 읽는다. 날짜가 이전인 이력 문서의 “미실행”이나 원본 CSV에서 복사된 오래된 상태 열을 현재 결과로 해석하지 않는다. **2026-12-05 당시 71/71 검사의 근거는 [당시 성공 실행](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47530764455)**이다. 현재 `experiment/results/final_submission_precheck/READINESS_STATUS.json`은 새 도킹 근거 검사를 포함한 **91/91** 기록이며 과거 검사 수와 구분한다. 새 Mol2Mol 도킹은 별도 `PASS_MOL2MOL_GNINA_RESULTS` 감사를 확인한다. 이 검사들은 Solar 보고서 생성·새 세션 재생 완료를 뜻하지 않는다.
+`docs/RESUME_CHECKPOINT_2026-12-14.md`와 `docs/RESUME_STATE_2026-12-14.json`에서 현재 상태를 확인하고, `docs/MOL2MOL_GNINA_RESULTS_2026-12-07.md`와 `experiment/results/mol2mol_gnina_22/validation/audit.json`을 읽는다. 날짜가 이전인 이력 문서의 “미실행”이나 원본 CSV에서 복사된 오래된 상태 열을 현재 결과로 해석하지 않는다. **2026-12-05 당시 71/71 검사의 근거는 [당시 성공 실행](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47530764455)**이다. 현재 `experiment/results/final_submission_precheck/READINESS_STATUS.json`은 새 도킹 근거 검사를 포함한 **91/91** 기록이며 과거 검사 수와 구분한다. 새 Mol2Mol 도킹은 별도 `PASS_MOL2MOL_GNINA_RESULTS` 감사를 확인한다. 이 검사들은 Solar 보고서 생성·새 세션 재생 완료를 뜻하지 않는다.
 
 **ChEMBL 선정 방법은 보고서 연구방법과 한계에 반드시 쓴다.** `docs/CHEMBL_3000_SAMPLING_REPORT_EVIDENCE_2026-12-05.md`와 `src/build_candidate_library.py`를 대조한다. 당시 API 총2,921,148건 중 첫 연속6페이지×500건(offset0/500/1000/1500/2000/2500)만 조사했다. 무작위·층화·활성순 표본도 아니며 표본선정에 seed42를 사용하지 않았다. 3,000은 최초 계산범위 설정으로 교수님 지정값이나 16GB의 물리적 처리 한계가 아니다. 실제 수집은 원격CPU에서 수행했다. 명시된 비소분자 유형47, 구조문제134, 기존BRAF중복6, Ro5위반>1인243, 빈scaffold29를 제외해2541개를 남기고, Ro5위반수/ChEMBL ID 문자열 정렬·scaffold당최대2·전체1200 상한을 적용했다. 최종1200개/912scaffold를 전체ChEMBL의 대표표본으로 표현하지 않는다.
 
@@ -42,10 +55,10 @@ description: Reproduce and verify the actual BRAF V600E drug-screening evidence 
 
 **2026-12-07 Mol2Mol 실제 도킹 결과:** 사용자 Colab의 최종 ZIP은 **총22입력 모두 시도, 실제 도킹성공21개(유사체19/20, 대조2/2), 준비실패1개, 도킹실패0개, 미시도0개, 실제105poses**를 기록한다. 새 결과의 원본은 `experiment/results/mol2mol_gnina_22/final_original/`, 검산은 `validation/audit.json`을 확인하고 검산 실패 시 그 값을 최종 보고서에 확정하지 않는다. `M2M_CHEMBL7312_0011`은 지정 입체화학을 보존한 여섯 번의 ETKDG 시도에서 준비 실패했다. 입력22개 분모와 실패 행을 유지하고, 점수 공란을 0점으로 바꾸거나 입체표기를 고쳐 다른 물질의 점수를 채우지 않는다. 화학적 불가능성을 확정하는 증거도 아니다. 이전 `experiment/results/mol2mol_gnina_preparation_check/`는 도킹성공0·pose0의 **12/06 CPU 사전점검**이며, 새 실제 도킹 결과와 구별한다. 비교는 같은 새 실행의 seed 점수로 하고 과거20개 도킹값을 새 계산값으로 복사하지 않는다. num_modes5는 상한이며105는 실제SDF에서 확인한 수다. 교수 공지·강의자료는 생성구조의 평가 기준을 요구하지만 생성물 전부의 도킹을 명시적 필수사항으로 단정하지 않는다.
 
-1. **최종 제출용 보고서 본문은 Solar Pro4가 이 SKILL.md를 읽고 생성해야 한다.** 다른 AI가 코드를 작성하고 통계·표·그림을 검산하거나 Skill을 고쳐도 되지만, 제출할 DOCX/PDF 보고서 전문을 대신 작성했다고 주장하지 않는다. 출력 경로 `report/final.docx` 또는 `report/final.pdf`; 본문 **11pt**, **20쪽 이내**, 가능하면 8~12쪽의 간결한 한국어 문장.
+1. **최종 제출용 보고서 본문은 Solar Pro4가 이 SKILL.md를 읽고 생성해야 한다.** 다른 AI가 코드를 작성하고 통계·표·그림을 검산하거나 Skill을 고쳐도 되지만, 제출할 DOCX/PDF 보고서 전문을 대신 작성했다고 주장하지 않는다. 출력 경로 `report/final.docx` (PDF 불필요); 본문 **11pt**, **20쪽 이내**, 가능하면 12~15쪽의 간결한 한국어 문장.
 2. 임의의 화합물·IC50·pIC50·logS·ADMET값·도킹 점수·RMSD·모델 성능·REINVENT 분자를 만들어내거나 결측값으로 채우지 않는다. **실제 측정값과 모델 예측값을 구분한다.**
 3. 스크리닝 대상은 `CHEMBL5145` *일반 BRAF parent target*의 모든 assay가 V600E mutant라고 가정해서는 안 된다. V600E strict 499 assay rows의 변이 근거를 별도로 확인했다. 표본 외삽·활성 선택성 미검증.
-4. 작성 전 `python scripts/restore_and_verify.py`, `python scripts/verify_all.py`, `python scripts/restore_gnina_final.py`, `python scripts/pre_solar_preflight.py`로 기존 원본을 확인하고, `python scripts/verify_mol2mol_gnina_results.py` → `python scripts/build_mol2mol_current_evidence.py` → `python scripts/analyze_mol2mol_gnina_results.py` → `python scripts/build_final_candidate_structure_evidence.py` → `python scripts/final_submission_preflight.py` 순서로 새 원본·현재상태·통합분석·최종 구조 설명 근거를 검사한다. 기존 **원본 114 + 추가 78** 검사 PASS 기록과 새 Mol2Mol 결과 검산을 구분한다. 결과 파일 검산을 **전모델 독립 재학습/전체 GNINA 재도킹 또는 새 Solar 보고서 재생 성공**으로 과장하지 않는다.
+4. 작성 전 `python scripts/audit_original_archive_fingerprint.py`, `python scripts/reconcile_original_archive.py`, `python scripts/restore_and_verify.py`, `python scripts/verify_all.py`, `python scripts/restore_gnina_final.py`, `python scripts/pre_solar_preflight.py`로 기존 원본을 확인하고, `python scripts/verify_mol2mol_gnina_results.py` → `python scripts/build_mol2mol_current_evidence.py` → `python scripts/analyze_mol2mol_gnina_results.py` → `python scripts/build_final_candidate_structure_evidence.py` → `python scripts/final_submission_preflight.py` 순서로 새 원본·현재상태·통합분석·최종 구조 설명 근거를 검사한다. 기존 **원본 114 + 추가 78** 검사 PASS 기록과 새 Mol2Mol 결과 검산을 구분한다. 결과 파일 검산을 **전모델 독립 재학습/전체 GNINA 재도킹 또는 새 Solar 보고서 재생 성공**으로 과장하지 않는다.
 5. 분석에 필요한 원본 증빙이 없거나 ID·설정·해시 검산이 불일치하면 모델명·단계·실제 오류·누락된 상대경로를 명시하고 **보고서 최종 생성을 중단**한다. 원본 로그로 확인된 준비 실패와 그에 따른 점수 공란은 실패·제외 사유와 원래 분모를 보고하며 임의로 채우지 않는다. 새 실행 결과가 도착하면 검산하고 Skill 문구를 갱신한 다음 새로운 Solar 세션에서 보고서를 다시 생성한다. 보고서 본문 수작업 조작으로 결과를 맞추지 않는다.
 
 ## 프로젝트 정체와 제출 요구
@@ -57,7 +70,7 @@ description: Reproduce and verify the actual BRAF V600E drug-screening evidence 
 ## 첫 번째로 읽을 현재 검증 원본
 
 - `docs/MOL2MOL_GNINA_RESULTS_2026-12-07.md`, `experiment/results/mol2mol_gnina_22/{validation/audit.json,analysis/summary.json,analysis/integrated_20_analogue_scorecard.csv}` (새 유사체 실제 도킹, 실패와 자기seed 비교)
-- `docs/RESUME_CHECKPOINT_2026-12-07.md`, `docs/RESUME_STATE_2026-12-07.json` (최신 현재 상태·재개 절차), `docs/PROJECT_HANDOFF_2026-12-05.md` (기존 단계의 이력)
+- `docs/RESUME_CHECKPOINT_2026-12-14.md`, `docs/RESUME_STATE_2026-12-14.json` (최신 현재 상태·재개 절차), `docs/PROJECT_HANDOFF_2026-12-05.md` (기존 단계의 이력)
 - `docs/FINAL_COMPUTATIONAL_SHORTLIST_2026-12-05.md` (화합물 20개 → 우선 검토 2개, 지표와 한계)
 - `docs/MODEL_DIVERSITY_RESOURCE_EVIDENCE_2026-12-05.md` (30점 항목 관련 서로 다른 아키텍처와 16 GB 자원 설계)
 - `experiment/results/pre_solar_validation/pre_solar_validation.json` (새 GitHub Actions checkout의 추가 78 검산)
@@ -196,7 +209,7 @@ description: Reproduce and verify the actual BRAF V600E drug-screening evidence 
 6. 두 후보 비교표에 ClinTox 및 필요한 구조 지표를 원본에서 확인하여 포함한다. 긴 SMILES는 별도 표기한다. 접촉은 기하학적 접촉이며 수소결합/효능 증거로 표현하지 않는다. 결론에 물성 균형 후보와 도킹 대안, Mol2Mol 도킹 두 지표 개선3행과 GNN/logS 동시 개선4행의 교집합0을 명시한다. 실패 및 rank-1 예외를 보존한다.
 7. 질병 선정은 MAPK 지속 활성 및 기존 치료 내성 등 확인된 문헌 근거를 보완한다. RF, GCN, ESOL, ADMET-AI, GNINA, REINVENT4, Ro5 원 논문의 정확한 서지와 DOI를 확인 후 인용한다. 미확인 서지 금지. 학술 문체를 사용하고 '숨기지 말아야 할 예외' 등 프롬프트 문구를 제거한다.
 8. 서식: 제목 중복 제거, 본문11pt, 최대20쪽, 별도 표지/목차 금지. 그림 아래 단일 캡션 및 출처, 모든 표 순차 번호, 표 헤더 반복과 행 분할 방지, 소제목과 다음 문단 연결, 그림과 캡션 함께 배치, 긴 경로는 짧은 출처 키와 부록 매핑으로 추적 가능하게 유지. 12~15쪽은 권장이지 강제 조건 아님.
-9. 재생성 후 실제 DOCX/PDF 전 페이지 렌더링 검사, 그림 내용-캡션 대조, 원본 수치/ID 검산, DOCX/PDF 일치, 본문 글자 크기/페이지 수 확인을 별도로 기록한다. 기존 15쪽 파일은 검토 기준이며 수정 완료본이 아니다. Solar 한도 복구 후 독립 새 세션 재현 전에는 재현 완료를 주장하지 않는다.
+9. 재생성 후 실제 DOCX 전 페이지 렌더링 검사, 그림 내용-캡션 대조, 원본 수치/ID 검산, PDF를 요청한 경우에만 DOCX/PDF 일치, 본문 글자 크기/페이지 수 확인을 별도로 기록한다. 기존 15쪽 파일은 검토 기준이며 수정 완료본이 아니다. Solar 한도 복구 후 독립 새 세션 재현 전에는 재현 완료를 주장하지 않는다.
 
 
 ## 2026-12-14 verified update (supersedes older output instructions)
