@@ -2,7 +2,7 @@
 
 ## 1. 현재 완료·미완료 범위부터 확인
 
-`docs/RESUME_CHECKPOINT_2026-12-07.md`, `docs/RESUME_STATE_2026-12-07.json`, `docs/MOL2MOL_GNINA_RESULTS_2026-12-07.md`를 먼저 읽는다. **최종 제출용 보고서 전문은 Solar Pro4가 프로젝트의 Skill을 읽고 작성해야 한다.** 이 안내는 실행 지침이며 제출 보고서 본문이 아니다. 본문11pt·최대20쪽을 지키고, 별도의 새 Solar 세션에서 재생 여부를 확인한다. 작성·재생 두 단계는 아직 완료되지 않았다.
+`docs/RESUME_CHECKPOINT_2026-12-14.md`, `docs/RESUME_STATE_2026-12-14.json`, `docs/MOL2MOL_GNINA_RESULTS_2026-12-07.md`를 먼저 읽는다. **최종 제출용 보고서 전문은 Solar Pro4가 프로젝트의 Skill을 읽고 작성해야 한다.** 이 안내는 실행 지침이며 제출 보고서 본문이 아니다. 본문11pt·최대20쪽을 지키고, 별도의 새 Solar 세션에서 재생 여부를 확인한다. 작성·재생 두 단계는 아직 완료되지 않았다.
 
 | 단계 | 저장된 결과와 보고 범위 |
 |---|---|
@@ -24,6 +24,8 @@
 
 ```bash
 python -m pip install rdkit==2026.9.3 pandas numpy scipy scikit-learn matplotlib
+python scripts/audit_original_archive_fingerprint.py
+python scripts/reconcile_original_archive.py
 python scripts/restore_and_verify.py
 python scripts/verify_all.py
 python scripts/restore_gnina_final.py
@@ -97,9 +99,9 @@ rank1은 최소 affinity pose가 아닐 수 있다. `M2M_CHEMBL7312_0008`은 ran
 
 ## 5. Solar Pro4에게 붙여넣을 지시문
 
-**[최신 복사 프롬프트](SOLAR_PRO4_REPORT_PROMPT.md)**의 `복사할 프롬프트 — 첫 보고서 작성용` 코드 블록 전체를 사용한다. 최신 저장소의 프로젝트 루트에서 Solar Pro4를 선택한 뒤 붙여넣는다. 지시문 원본은 이 파일 한 곳에서 관리한다.
+저장소의 screening-report Skill을 사용하여 실제 실험 결과에 근거한 딥러닝 기말 프로젝트 최종 보고서(DOCX)를 작성해줘. Skill의 필수 참조 문서와 검산·작성·검사 절차를 모두 수행해줘.
 
-프롬프트는 필수 네 항목의 설명 깊이, 후보의 실제 구조 근거, ChEMBL 표본 선정의 한계, 세 생성 실험과 새 Mol2Mol 도킹의 범위, 본문11pt·권장8~12쪽·최대20쪽, 실제 문서 생성과 커버리지 감사를 함께 요구한다. 이번 실행은 첫 작성이며 별도의 새 Solar 세션 재생은 아래 §6에 따라 나중에 확인한다.
+필수 상세 지침은 Skill 내부 references/report_authoring_contract.md에 있다. Medium/Max 시험은 별도 새 세션에서 동일한 짧은 프롬프트를 사용한다.
 
 ## 6. 결과 검사와 새 세션 재생
 
