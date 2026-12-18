@@ -1,0 +1,70 @@
+{
+  "status": "PASS_TOOLING_ONLY",
+  "correct_fixture": {
+    "status": "PASS_AUTOMATED_ASSETS_ONLY",
+    "checks": {
+      "원본 표 전체 및 순서 일치": true,
+      "최종 후보 ID-SMILES 정확 일치": true,
+      "모든 필수 그림 실제 삽입·순서·바이트 일치": true,
+      "검증 서지 전부 정확 일치": true,
+      "모든 필수 절": true,
+      "본문 기본 11pt": true,
+      "작성 본문 그대로 삽입": true,
+      "자리표시자 및 개인 절대경로 없음": true,
+      "자동 검사 대상 출처 해시 유지": true
+    },
+    "tables": 11,
+    "embedded_images": 16,
+    "docx_sha256": "0cbc8420c403f3d1a366d4183b4daa95c734f1fcbea670ec29097387a98a4274",
+    "manual_remaining": [
+      "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
+      "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
+      "새 Solar 세션 재현"
+    ]
+  },
+  "wrong_smiles_missing_figures": {
+    "status": "FAIL",
+    "checks": {
+      "원본 표 전체 및 순서 일치": false,
+      "최종 후보 ID-SMILES 정확 일치": false,
+      "모든 필수 그림 실제 삽입·순서·바이트 일치": false,
+      "검증 서지 전부 정확 일치": true,
+      "모든 필수 절": true,
+      "본문 기본 11pt": true,
+      "작성 본문 그대로 삽입": true,
+      "자리표시자 및 개인 절대경로 없음": true,
+      "자동 검사 대상 출처 해시 유지": true
+    },
+    "tables": 11,
+    "embedded_images": 0,
+    "docx_sha256": "d7fa790c016e62963a030de5ac15320b831609b4dff8f926faa722b0f630ece4",
+    "manual_remaining": [
+      "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
+      "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
+      "새 Solar 세션 재현"
+    ]
+  },
+  "wrong_bibliography": {
+    "status": "FAIL",
+    "checks": {
+      "원본 표 전체 및 순서 일치": true,
+      "최종 후보 ID-SMILES 정확 일치": true,
+      "모든 필수 그림 실제 삽입·순서·바이트 일치": true,
+      "검증 서지 전부 정확 일치": false,
+      "모든 필수 절": true,
+      "본문 기본 11pt": true,
+      "작성 본문 그대로 삽입": true,
+      "자리표시자 및 개인 절대경로 없음": true,
+      "자동 검사 대상 출처 해시 유지": true
+    },
+    "tables": 11,
+    "embedded_images": 16,
+    "docx_sha256": "ae148892bc384ab758a45961b201f3dfacfc6620b1d3370f2d6f68afa7d40c5d",
+    "manual_remaining": [
+      "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
+      "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
+      "새 Solar 세션 재현"
+    ]
+  },
+  "not_solar_report": true
+}
