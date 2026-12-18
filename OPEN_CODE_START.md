@@ -1,13 +1,12 @@
-# OpenCode 시작
+# OpenCode 시작 — 현재 보고서 작성
 
-1. 저장소 `https://github.com/elsana0822-max/DeeplearningFinal`를 clone한다.
-2. 루트에서 Python 3.11/3.12 가상환경을 만들고 README의 테스트와 ChEMBL 수집 명령을 실행한다.
-3. ChEMBL 수집이 실패하면 `experiment/data/download_status.json`을 확인하고 연결 문제를 해결한다. 빈 숫자를 예측값으로 채우지 않는다.
-4. OpenCode를 열고 `/skills` 메뉴에서 `screening-report` 인식 여부를 확인한다. `opencode.json`은 프로젝트 루트에 둔다.
-5. 모델은 최종 보고서 생성 단계에서 `/models`로 **Solar Pro4**를 선택한다.
-6. Solar에게 `skill/screening-report/SKILL.md`를 먼저 읽게 하고, 계산 결과가 실제로 있을 때만 `report/final.docx`를 생성하게 한다.
-7. 새 clone/새 세션에서 후보 ID와 단계별 개수를 검산한다. 보고서 문체 수정은 본문 수정보다 Skill 수정 → 재생성으로 처리한다.
+교수님과 사용자가 동일하게 최신 보고서를 재현하기 위한 시작점이다. 이미 완료된 연구 계산을 처음부터 다시 실행하지 않는다.
 
-## 첫 OpenCode 분석 프롬프트
+1. https://github.com/elsana0822-max/DeeplearningFinal의 main을 새 폴더에 clone한다. 기존 작업 폴더나 인수인계 ZIP으로 시작하지 않는다.
+2. 새 clone 루트의 [AGENTS.md](AGENTS.md)와 [현재 SKILL.md](skill/screening-report/SKILL.md)를 실제 파일로 읽는다. OpenCode의 작업 디렉터리가 그 루트인지 확인한다. 등록된 Skill이 있다 해도 외부/이전 정의는 재사용하지 않는다.
+3. [실행 안내](report/SOLAR_PRO4_EXECUTION_GUIDE.md)의 짧은 요청으로 현재 Skill을 적용한다. 공식 파이프라인 prepare → 새 본문 → build → verify만 사용한다.
+4. 이번 실행의 run_source.json, docx_audit.json과 실제 전달 DOCX 해시를 확인한다. 페이지 수는 실제 렌더링 기준으로 20쪽 이하인지 확인한다. 실패하면 완성본이라고 전달하지 않는다.
 
-> 프로젝트의 `src/fetch_chembl.py`, `src/audit_chembl.py`를 실행하여 실제 BRAF IC50 활성 레코드와 assay를 수집해 줘. V600E_CONFIRMED, V600E_DESCRIPTION_ONLY, WT, OTHER_VARIANT, VARIANT_UNRESOLVED를 나누고 실제 숫자/ID 및 제외 이유를 확인해 줘. 실험형태가 세포 증식인지 생화학적 효소 시험인지도 확인해. 데이터 검증이 끝나기 전에는 GNN을 학습시키거나 보고서를 작성하지 마.
+## 실험 재개 (보고서 작성과 별개)
+
+초기 실험 수집·전처리·모델 학습의 이력은 [연구 재개 기록](docs/RESUME_CHECKPOINT_2026-12-07.md) 및 [README의 연구 근거](README.md)에 보존된다. 단순 보고서 생성에는 ChEMBL API 재수집이나 학습·도킹 재실행이 필요하지 않다.

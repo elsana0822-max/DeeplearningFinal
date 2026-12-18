@@ -1,8 +1,10 @@
-# 인수인계 ZIP — 보고서 작성용 최신 근거
+# 인수인계 ZIP — 과거 연구 스냅샷 보존
 
-## 현재 사용: 필수 네 항목을 보완한 보고서 Skill 포함판
+**현재 보고서 작성에는 이 ZIP의 Skill/생성 코드/본문을 사용하지 않는다.** 날짜가 고정된 검산용 연구 이력이다. 새 보고서는 [최신 main의 시작 안내](../OPEN_CODE_START.md) 및 [현재 Skill](../skill/screening-report/SKILL.md)을 새 clone에서 적용한다.
 
-현재 최신 전체 인수인계는 [BRAF_V600E_2026-12-07_Report_Skill_Ready.zip](BRAF_V600E_2026-12-07_Report_Skill_Ready.zip)이다. 기존 계산 결과와 실제 도킹 자료에 **질병·타겟 선정 이유, 모델 선정 이유, 최종 후보의 실제 구조 설명, 구조 탐색 확장 방법**의 필수 작성 기준을 추가했다. 두 후보의 고리·작용기·입체화학을 원본 SMILES에서 검산한 자료와 생성 코드도 포함한다.
+## 2026-12-07 보존판: 필수 네 항목을 보완한 당시 Skill 포함판
+
+2026-12-07 당시 전체 인수인계는 [BRAF_V600E_2026-12-07_Report_Skill_Ready.zip](BRAF_V600E_2026-12-07_Report_Skill_Ready.zip)이다. 기존 계산 결과와 실제 도킹 자료에 **질병·타겟 선정 이유, 모델 선정 이유, 최종 후보의 실제 구조 설명, 구조 탐색 확장 방법**의 필수 작성 기준을 추가했다. 두 후보의 고리·작용기·입체화학을 원본 SMILES에서 검산한 자료와 생성 코드도 포함한다.
 
 패키지의 크기·SHA256·고정 소스 커밋·압축 및 압축 해제 검증은 [보고서 Skill 패키지 매니페스트](https://github.com/elsana0822-max/DeeplearningFinal/blob/main/handoff/REPORT_SKILL_PACKAGE_MANIFEST_2026-12-07.json)를 확인한다. 외부 ZIP 매니페스트는 자기 해시 참조를 피하기 위해 ZIP 안에 다시 넣지 않는다. 패키지 안의 `CHECKSUMS.csv`와 `verify_package.py`로 포함 파일을 확인한다. `Report_Skill_Ready`는 작성 근거가 준비됐다는 뜻이며 Solar 최종 보고서 작성·새 세션 재생은 아직 남아 있다.
 

@@ -2,11 +2,11 @@
 
 **현재 상태: 새 Mol2Mol 유사체 GNINA 실제 결과까지 수신·검산 완료. 유사체19/20개와 출발 구조 대조2/2개 도킹 성공, 준비 실패1개, 총105poses. Solar Pro4 최종 보고서 및 새 Solar 세션 재생은 아직 미완료.**
 
-중단 후 이어서 작업할 때는 [재개 확인·최신 작업 안내](docs/RESUME_CHECKPOINT_2026-12-07.md)를 먼저 읽는다. 과거의 미완료 문장과 최신 결과가 섞였던 이전 README는 [변경 전 기록](docs/archive/README_STATUS_HISTORY_BEFORE_RESUME_2026-12-05.md)에 보존했다.
+**보고서 작성 요청은 [OpenCode 시작](OPEN_CODE_START.md) → [현재 SKILL.md](skill/screening-report/SKILL.md) 순서로 진행한다.** [AGENTS.md](AGENTS.md)는 프로젝트 실행 관문이다. 실험 재개 이력은 [2026-12-07 재개 안내](docs/RESUME_CHECKPOINT_2026-12-07.md)에 보존했으며 현재 보고서 생성 절차가 아니다.
 
 **보고서 생성은 최신 main의 [현재 SKILL.md](skill/screening-report/SKILL.md)에서 시작한다.** 새 clone에서 공식 prepare → 새 본문 → build → verify를 실행하며, run_source.json 및 docx_audit.json의 출처를 확인한다. 과거 스킬 ZIP·조립 코드·보고서 본문은 현재 실행에 재사용하지 않는다.
 
-**보고서 Skill 보완:** [필수 네 항목 작성 기준](skill/screening-report/references/mandatory_sections.md)에 질병·타겟 선정 이유, 모델 선정 이유, 최종 후보 구조 설명, 구조 탐색 확장 방법을 명시했다. [실제 두 구조의 검산 근거](experiment/screening/independent_chembl/gnina_pilot/final_selection/structure_evidence/)와 연결하며, 최종 보고서 작성 후에는 실제 절·페이지·그림별 충족 여부를 확인한다. 최신 전달 파일은 [인수인계 안내](handoff/README.md)의 Report_Skill_Ready ZIP이다.
+**보고서 Skill 보완:** [필수 네 항목 작성 기준](skill/screening-report/references/mandatory_sections.md)에 질병·타겟 선정 이유, 모델 선정 이유, 최종 후보 구조 설명, 구조 탐색 확장 방법을 명시했다. [실제 두 구조의 검산 근거](experiment/screening/independent_chembl/gnina_pilot/final_selection/structure_evidence/)와 연결하며, 최종 보고서 작성 후에는 실제 절·페이지·그림별 충족 여부를 확인한다. [인수인계 ZIP](handoff/README.md)은 날짜가 고정된 과거 스냅샷이며 최신 Skill/조립 코드의 출처가 아니다. 현재 보고서는 반드시 main에서 새로 clone한다.
 
 **2026-12-07 실제 결과:** [도킹 결과·보고서용 해석](docs/MOL2MOL_GNINA_RESULTS_2026-12-07.md) · [원본 SDF·로그와 검산](experiment/results/mol2mol_gnina_22/) · [활성·용해도·ADMET·도킹 통합표](experiment/results/mol2mol_gnina_22/analysis/integrated_20_analogue_scorecard.csv). 성공한 유사체 19개 중 자기 seed보다 rank1 affinity가 더 음수이고 CNN pose가 더 높은 것은 3개이며, GNN·용해도·ADMET에는 다른 장단점이 있다. `M2M_CHEMBL7312_0011`은 준비 실패로 유지한다. 입력 22개에 미처리 항목은 없다. 실행을 재현할 때만 [Colab12](https://colab.research.google.com/github/elsana0822-max/DeeplearningFinal/blob/main/colab/12_mol2mol_20_analogues_gnina.ipynb)와 [실행·재개 안내](docs/MOL2MOL_GNINA_COLAB_GUIDE_2026-12-06.md)를 사용한다.
 
@@ -41,7 +41,7 @@ CHEMBL7312와 CHEMBL266979의 구조를 Mol2Mol에 직접 입력했다. 생성 �
 
 ## 파일 안내
 
-- [최신 재개·인수인계 안내](docs/RESUME_CHECKPOINT_2026-12-07.md), [기계 판독용 재개 상태](docs/RESUME_STATE_2026-12-07.json)
+- [과거 실험 재개·인수인계 기록](docs/RESUME_CHECKPOINT_2026-12-07.md), [기계 판독용 재개 상태](docs/RESUME_STATE_2026-12-07.json)
 - [공개용 인수인계 ZIP 및 포함 범위](handoff/README.md)
 - [새 Mol2Mol GNINA 노트북](colab/12_mol2mol_20_analogues_gnina.ipynb), [고정 입력·설정](experiment/plans/mol2mol_gnina_22/), [노트북 생성 코드](scripts/build_mol2mol_gnina_notebook.py) — 12/05 인수인계 ZIP 이후 추가된 자료다.
 - [기존 원본 실험 ZIP8개](experiment/original_run_zips/), [새 Mol2Mol 도킹 고유ZIP4개·수신6파일명 매핑](experiment/original_run_zips/mol2mol_gnina_22/), [전체 실험 자료](experiment/)

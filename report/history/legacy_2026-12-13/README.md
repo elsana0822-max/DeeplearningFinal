@@ -1,0 +1,3 @@
+# Historical output and code — NOT CURRENT REPORT
+
+These exact Git blobs were archived from main at commit `9e55f5f5c916991c68557c70d7e4845982642391`. Original report DOCX/PDF, audit and old root scripts remain here unchanged for historical reproducibility. **Do not execute the legacy builders or verifiers and do not deliver the archived DOCX/PDF as a new Solar output.** The original source paths are also preserved in Git history at that commit. The current run is exclusively [the current Skill](../../../skill/screening-report/SKILL.md) and [official pipeline](../../../scripts/solar_report_pipeline.py). Use report/work for new outputs.
