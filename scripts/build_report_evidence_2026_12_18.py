@@ -100,7 +100,9 @@ patterns["triazole"]="c1nc[nH]n1"
 def chemistry(id,s):
     mol=Chem.MolFromSmiles(s);check(id+" valid",mol is not None)
     centers=Chem.FindMolChiralCenters(mol,includeUnassigned=True,useLegacyImplementation=False)
-    d={"id":id,"smiles":s,"formula":rdMolDescriptors.CalcMolFormula(mol),"MW":Descriptors.MolWt(mol),"HBD":Lipinski.NumHDonors(mol),"HBA":Lipinski.NumHAcceptors(mol),"ring_sizes":sorted(map(len,mol.GetRingInfo().AtomRings())),"assigned_centers":sum(c!="?" for _,c in centers),"unassigned_centers":sum(c=="?" for _,c in centers),"tetrahedral_centers":centers,"assigned_alkene_E_Z_bonds":sum(b.GetStereo() in (Chem.BondStereo.STEREOE,Chem.BondStereo.STEREOZ) for b in mol.GetBonds()),"groups":{}}
+    Chem.AssignStereochemistry(mol,cleanIt=True,force=True)
+    print(id,"double bond stereo",[(b.GetIdx(),str(b.GetStereo())) for b in mol.GetBonds() if b.GetBondType()==Chem.BondType.DOUBLE],flush=True)
+    d={"id":id,"smiles":s,"formula":rdMolDescriptors.CalcMolFormula(mol),"MW":Descriptors.MolWt(mol),"HBD":Lipinski.NumHDonors(mol),"HBA":Lipinski.NumHAcceptors(mol),"ring_sizes":sorted(map(len,mol.GetRingInfo().AtomRings())),"assigned_centers":sum(c!="?" for _,c in centers),"unassigned_centers":sum(c=="?" for _,c in centers),"tetrahedral_centers":centers,"assigned_alkene_E_Z_bonds":sum(b.GetStereo() in (Chem.BondStereo.STEREOE,Chem.BondStereo.STEREOZ,Chem.BondStereo.STEREOCIS,Chem.BondStereo.STEREOTRANS) for b in mol.GetBonds()),"groups":{}}
     for key,smarts in patterns.items():
         query=Chem.MolFromSmarts(smarts);check("SMARTS "+key,query is not None)
         hits=mol.GetSubstructMatches(query)
