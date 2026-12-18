@@ -1,0 +1,259 @@
+{
+  "status": "PASS_DERIVED_EVIDENCE_NOT_NEW_EXPERIMENT",
+  "rdkit_version": "2026.09.3",
+  "checks": {
+    "unique archive entry: experiment/results/strict_v600e_rf/strict_v600e_scaffold_split_and_predictions.csv": true,
+    "original hash: experiment/results/strict_v600e_rf/strict_v600e_scaffold_split_and_predictions.csv": true,
+    "unique archive entry: experiment/results/gnn_strict_v600e/predictions.csv": true,
+    "original hash: experiment/results/gnn_strict_v600e/predictions.csv": true,
+    "unique archive entry: experiment/results/strict_v600e_rf/rf_baseline_metrics.json": true,
+    "original hash: experiment/results/strict_v600e_rf/rf_baseline_metrics.json": true,
+    "unique archive entry: experiment/results/gnn_strict_v600e/gnn_metrics.json": true,
+    "original hash: experiment/results/gnn_strict_v600e/gnn_metrics.json": true,
+    "unique archive entry: experiment/results/solubility_mlp/solubility_mlp_metrics.json": true,
+    "original hash: experiment/results/solubility_mlp/solubility_mlp_metrics.json": true,
+    "RF and GNN test rows 45 each": true,
+    "unique and identical test SMILES": true,
+    "identical measured target": true,
+    "RF metrics match archive": true,
+    "GCN metrics match archive": true,
+    "unique archive entry: experiment/results/gnn_strict_v600e/training_history.csv": true,
+    "original hash: experiment/results/gnn_strict_v600e/training_history.csv": true,
+    "gcn epoch column": true,
+    "gcn actual history metrics": true,
+    "unique archive entry: experiment/results/solubility_mlp/training_history.csv": true,
+    "original hash: experiment/results/solubility_mlp/training_history.csv": true,
+    "esol epoch column": true,
+    "esol actual history metrics": true,
+    "unique archive entry: experiment/results/solubility_mlp/esol_test_scatter.png": true,
+    "original hash: experiment/results/solubility_mlp/esol_test_scatter.png": true,
+    "CHEMBL7312 valid": true,
+    "SMARTS ester": true,
+    "SMARTS methyl_ester": true,
+    "SMARTS ketone": true,
+    "SMARTS alcohol": true,
+    "SMARTS secondary_alcohol": true,
+    "SMARTS tertiary_alcohol": true,
+    "SMARTS secondary_amine_nonamide": true,
+    "SMARTS carbon_carbon_double_bond": true,
+    "SMARTS tert_butyl": true,
+    "SMARTS carboxylic_acid": true,
+    "SMARTS triazole": true,
+    "SMARTS furan": true,
+    "CHEMBL7312 formula": true,
+    "CHEMBL7312 HBD": true,
+    "CHEMBL7312 HBA": true,
+    "CHEMBL7312 assigned_centers": true,
+    "CHEMBL7312 unassigned_centers": true,
+    "CHEMBL7312 assigned_alkene_E_Z_bonds": true,
+    "CHEMBL7312 MW": true,
+    "CHEMBL7312 ester": true,
+    "CHEMBL7312 methyl_ester": true,
+    "CHEMBL7312 ketone": true,
+    "CHEMBL7312 alcohol": true,
+    "CHEMBL7312 secondary_alcohol": true,
+    "CHEMBL7312 tertiary_alcohol": true,
+    "CHEMBL7312 secondary_amine_nonamide": true,
+    "CHEMBL7312 carbon_carbon_double_bond": true,
+    "CHEMBL7312 tert_butyl": true,
+    "CHEMBL266979 valid": true,
+    "CHEMBL266979 formula": true,
+    "CHEMBL266979 HBD": true,
+    "CHEMBL266979 HBA": true,
+    "CHEMBL266979 assigned_centers": true,
+    "CHEMBL266979 unassigned_centers": true,
+    "CHEMBL266979 assigned_alkene_E_Z_bonds": true,
+    "CHEMBL266979 MW": true,
+    "CHEMBL266979 ester": true,
+    "CHEMBL266979 methyl_ester": true,
+    "CHEMBL266979 ketone": true,
+    "CHEMBL266979 alcohol": true,
+    "CHEMBL266979 secondary_alcohol": true,
+    "CHEMBL266979 tertiary_alcohol": true,
+    "CHEMBL266979 secondary_amine_nonamide": true,
+    "CHEMBL266979 carbon_carbon_double_bond": true,
+    "CHEMBL266979 tert_butyl": true,
+    "7312 no ring ketone or methyl ester": true,
+    "266979 ring ketone": true,
+    "three jointly improved analogue rows": true,
+    "M2M_CHEMBL7312_0001 valid": true,
+    "M2M_CHEMBL7312_0001 affinity delta": true,
+    "M2M_CHEMBL7312_0001 CNN delta": true,
+    "M2M_CHEMBL7312_0001 GNN lower": true,
+    "M2M_CHEMBL266979_0002 valid": true,
+    "M2M_CHEMBL266979_0002 affinity delta": true,
+    "M2M_CHEMBL266979_0002 CNN delta": true,
+    "M2M_CHEMBL266979_0002 GNN lower": true,
+    "M2M_CHEMBL7312_0010 valid": true,
+    "M2M_CHEMBL7312_0010 affinity delta": true,
+    "M2M_CHEMBL7312_0010 CNN delta": true,
+    "M2M_CHEMBL7312_0010 GNN lower": true,
+    "0001 triazole replaces tert-butyl": true,
+    "0002 terminal carboxylic acid": true,
+    "0010 seven-member ring and furan": true,
+    "unique archive entry: experiment/results/gnina_redocking/5i4_bound_B_801.sdf": true,
+    "original hash: experiment/results/gnina_redocking/5i4_bound_B_801.sdf": true,
+    "native all SDF entries readable": true,
+    "unique archive entry: experiment/results/gnina_redocking/5i4_redocked.sdf": true,
+    "original hash: experiment/results/gnina_redocking/5i4_redocked.sdf": true,
+    "redocked all SDF entries readable": true,
+    "five redocked poses": true,
+    "native rank1 RMSD": true,
+    "unique archive entry: experiment/results/gnina_redocking/receptor_B.pdb": true,
+    "original hash: experiment/results/gnina_redocking/receptor_B.pdb": true,
+    "docking source hash reference/receptor_B.pdb": true,
+    "same receptor bytes": true,
+    "docking source hash docked_poses/CHEMBL7312.sdf": true,
+    "CHEMBL7312 all SDF entries readable": true,
+    "CHEMBL7312 five docked poses": true,
+    "CHEMBL7312 rank1 connectivity": true,
+    "docking source hash docked_poses/CHEMBL266979.sdf": true,
+    "CHEMBL266979 all SDF entries readable": true,
+    "CHEMBL266979 five docked poses": true,
+    "CHEMBL266979 rank1 connectivity": true,
+    "receptor has CA coordinates": true,
+    "receptor pocket atoms present": true
+  },
+  "check_count": 111,
+  "metrics_recomputed": {
+    "RF": {
+      "n": 45,
+      "mae": 0.8317961165245716,
+      "rmse": 0.9958905871277776,
+      "r2": 0.34466382667760787
+    },
+    "GCN": {
+      "n": 45,
+      "mae": 0.8405121472288724,
+      "rmse": 1.0676629346132076,
+      "r2": 0.24680189716680512
+    }
+  },
+  "redocking_rmsd_no_alignment_A": 0.40759637792465386,
+  "pocket_atom_count": 100,
+  "source_hashes": {
+    "experiment/results/strict_v600e_rf/strict_v600e_scaffold_split_and_predictions.csv": {
+      "sha256": "9146368cac13c59b603e0fd05045e412105b5b27ce98c504501199f179b40558",
+      "bytes": 82423
+    },
+    "experiment/results/gnn_strict_v600e/predictions.csv": {
+      "sha256": "de2183d17827432f3157f90263ddb8aec40f3612c2897d4e3552450c692cf8c9",
+      "bytes": 68345
+    },
+    "experiment/results/strict_v600e_rf/rf_baseline_metrics.json": {
+      "sha256": "75a24a6693cb62b00584e82c100036b06aa6aca71e373381938599eef2eceea9",
+      "bytes": 1557
+    },
+    "experiment/results/gnn_strict_v600e/gnn_metrics.json": {
+      "sha256": "5e0faafff0ee3564488f16eb8f97441403ff4a79554c5317dcf43ba63d1cac2c",
+      "bytes": 1342
+    },
+    "experiment/results/solubility_mlp/solubility_mlp_metrics.json": {
+      "sha256": "f565bc72e10bab95c81480950c8cfebcabb9aae5fb39243cce444ab8c12c8a7c",
+      "bytes": 1591
+    },
+    "experiment/results/gnn_strict_v600e/training_history.csv": {
+      "sha256": "c4c2baeee62cbb57d6636ac8d351768b593f6f497aaa1823c8c6e5752b806816",
+      "bytes": 2080
+    },
+    "experiment/results/solubility_mlp/training_history.csv": {
+      "sha256": "9200b3a462d7a15dabfd63cd57bf6e45d6f36a44a72fa559fae5fb37c62c6957",
+      "bytes": 1534
+    },
+    "experiment/results/solubility_mlp/esol_test_scatter.png": {
+      "sha256": "6f7174bcf5fcd3e1361d8be969150ad8e174f44122de5a0a1b56ebee9a137b68",
+      "bytes": 58005
+    },
+    "experiment/screening/independent_chembl/gnina_pilot/final_selection/balanced_followup_shortlist.csv": {
+      "sha256": "7cd6ea6e0c780f00b69959733ca79e44b20419bfb6ac373f41207fb69682e14b",
+      "bytes": 2121
+    },
+    "experiment/screening/independent_chembl/gnina_pilot/final_selection/structure_evidence/structure_descriptors.csv": {
+      "sha256": "05b7d57b2f64cacdb62f12e03cc0b39fb705badf9ac29ad14faba86aeefde293",
+      "bytes": 863
+    },
+    "experiment/results/mol2mol_gnina_22/analysis/integrated_20_analogue_scorecard.csv": {
+      "sha256": "6ab15a5fe8ce878d27600ef6a8be801a61ec66d311960920eb3da3b2e9ce9256",
+      "bytes": 54673
+    },
+    "experiment/results/gnina_candidates_20/final_original/RESTORATION_MANIFEST.json": {
+      "sha256": "c1f048d83ec96f0ea03d10757a2d6564681366f5845bf2c3be778031be97e8ed",
+      "bytes": 17096
+    },
+    "experiment/results/gnina_redocking/5i4_bound_B_801.sdf": {
+      "sha256": "24db68493cc346574db481ede39b4e131a2e4360e59123ca5620f2634657685e",
+      "bytes": 5957
+    },
+    "experiment/results/gnina_redocking/5i4_redocked.sdf": {
+      "sha256": "87284a896a470342013a29aa5c12e673960c4110867d4782d36ae805538aab81",
+      "bytes": 21560
+    },
+    "experiment/results/gnina_redocking/receptor_B.pdb": {
+      "sha256": "480cc18aa1883c042c778336a0732cf80b67e0abcd1f35b73f8a0c6d425ad5cd",
+      "bytes": 173753
+    },
+    "experiment/results/gnina_candidates_20/final_original/reference/receptor_B.pdb": {
+      "sha256": "480cc18aa1883c042c778336a0732cf80b67e0abcd1f35b73f8a0c6d425ad5cd",
+      "bytes": 173753
+    },
+    "experiment/results/gnina_candidates_20/final_original/docked_poses/CHEMBL7312.sdf": {
+      "sha256": "9d92652d384fb6540a631a23d9df7b70b5adc3e27ddf6b6f4e1f2cda1663482d",
+      "bytes": 9225
+    },
+    "experiment/results/gnina_candidates_20/final_original/docked_poses/CHEMBL266979.sdf": {
+      "sha256": "3c0250303296a1a5640c3cc9af744b6900e06548df05b84e5cf8873c1e6d68a2",
+      "bytes": 13545
+    }
+  },
+  "figures": {
+    "rf_gcn_measured_vs_predicted.png": {
+      "sha256": "9c74cc9a7afc9da570384bb77a3e23526051ce3d2968742a796703ac2ae22791",
+      "bytes": 130766
+    },
+    "gcn_training_history.png": {
+      "sha256": "306c679eee793c064cd1fb3e6d325ab775c941617e28bbf20f26a96946aec966",
+      "bytes": 58940
+    },
+    "esol_training_history.png": {
+      "sha256": "5eeb25620cf1489fb7bafca3f54d329290d0d381406466e39f83321204609c54",
+      "bytes": 55893
+    },
+    "esol_test_scatter_original.png": {
+      "sha256": "6f7174bcf5fcd3e1361d8be969150ad8e174f44122de5a0a1b56ebee9a137b68",
+      "bytes": 58005
+    },
+    "esol_test_mae_baseline.png": {
+      "sha256": "0d7b326ac7cc7303545d88c5d8359b196a339e73707cea1292dee41384846504",
+      "bytes": 44670
+    },
+    "M2M_CHEMBL7312_0001_seed_comparison.png": {
+      "sha256": "f33b2f8353b5e431bbbca728e1eae65cb564b51843a99d57212fb31b23662916",
+      "bytes": 30763
+    },
+    "M2M_CHEMBL266979_0002_seed_comparison.png": {
+      "sha256": "6135e35b18e3bec94c93223f1f1fe007565b532f128c4d0bbeca2a4909645e66",
+      "bytes": 35710
+    },
+    "M2M_CHEMBL7312_0010_seed_comparison.png": {
+      "sha256": "74d1a53bc6fa9bc0c955795dfcb0a01fb688ab82af2e02acd93f79c5ca547317",
+      "bytes": 28790
+    },
+    "reference_redocking_3d_pocket.png": {
+      "sha256": "94ccaa1c7cdc2a00b256d392f71b81a0bc485d5a6255017e78fe322ac4b7dcd2",
+      "bytes": 192514
+    },
+    "CHEMBL7312_3d_pocket.png": {
+      "sha256": "3bc0f856dfa2898bbb9e12a1e7a10b171bf3f9b72ba406d63681c8939cd27163",
+      "bytes": 186823
+    },
+    "CHEMBL266979_3d_pocket.png": {
+      "sha256": "f4ad5c14db4c3a47ba7bbb140ff7120a420da6580b1525b9fcbdee6372f96f8a",
+      "bytes": 189827
+    }
+  },
+  "limitations": [
+    "3D plots show actual stored heavy-atom coordinates and C-alpha trace, not molecular surface, new docking or binding validation.",
+    "RF/GCN metrics recomputed from original archived predictions, not independent retraining.",
+    "All structure descriptions are connectivity observations, not SAR or experimental activity."
+  ]
+}

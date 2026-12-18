@@ -1,0 +1,609 @@
+{
+  "CHEMBL7312": {
+    "id": "CHEMBL7312",
+    "smiles": "CC(C)(C)NCC(O)COC(=O)C1CCCC1",
+    "formula": "C13H25NO3",
+    "MW": 243.34699999999992,
+    "HBD": 2,
+    "HBA": 4,
+    "ring_sizes": [
+      5
+    ],
+    "assigned_centers": 0,
+    "unassigned_centers": 1,
+    "tetrahedral_centers": [
+      [
+        6,
+        "?"
+      ]
+    ],
+    "assigned_alkene_E_Z_bonds": 0,
+    "groups": {
+      "ester": {
+        "count": 1,
+        "matches": [
+          [
+            10,
+            11,
+            9,
+            8
+          ]
+        ]
+      },
+      "methyl_ester": {
+        "count": 0,
+        "matches": []
+      },
+      "ketone": {
+        "count": 0,
+        "matches": []
+      },
+      "alcohol": {
+        "count": 1,
+        "matches": [
+          [
+            7,
+            6
+          ]
+        ]
+      },
+      "secondary_alcohol": {
+        "count": 1,
+        "matches": [
+          [
+            6,
+            7,
+            5,
+            8
+          ]
+        ]
+      },
+      "tertiary_alcohol": {
+        "count": 0,
+        "matches": []
+      },
+      "secondary_amine_nonamide": {
+        "count": 1,
+        "matches": [
+          [
+            4,
+            1,
+            5
+          ]
+        ]
+      },
+      "carbon_carbon_double_bond": {
+        "count": 0,
+        "matches": []
+      },
+      "tert_butyl": {
+        "count": 1,
+        "matches": [
+          [
+            1,
+            0,
+            2,
+            3
+          ]
+        ]
+      },
+      "carboxylic_acid": {
+        "count": 0,
+        "matches": []
+      },
+      "triazole": {
+        "count": 0,
+        "matches": []
+      },
+      "furan": {
+        "count": 0,
+        "matches": []
+      }
+    },
+    "ketone_carbon_in_ring": []
+  },
+  "CHEMBL266979": {
+    "id": "CHEMBL266979",
+    "smiles": "CCCCC(C)(O)C/C=C/[C@H]1[C@H](O)CC(=O)[C@@H]1CC/C=C\\CCC(=O)OC",
+    "formula": "C22H36O5",
+    "MW": 380.5250000000002,
+    "HBD": 2,
+    "HBA": 5,
+    "ring_sizes": [
+      5
+    ],
+    "assigned_centers": 3,
+    "unassigned_centers": 1,
+    "tetrahedral_centers": [
+      [
+        4,
+        "?"
+      ],
+      [
+        10,
+        "R"
+      ],
+      [
+        11,
+        "R"
+      ],
+      [
+        16,
+        "R"
+      ]
+    ],
+    "assigned_alkene_E_Z_bonds": 2,
+    "groups": {
+      "ester": {
+        "count": 1,
+        "matches": [
+          [
+            23,
+            24,
+            25,
+            26
+          ]
+        ]
+      },
+      "methyl_ester": {
+        "count": 1,
+        "matches": [
+          [
+            23,
+            24,
+            25,
+            26
+          ]
+        ]
+      },
+      "ketone": {
+        "count": 1,
+        "matches": [
+          [
+            14,
+            15,
+            13,
+            16
+          ]
+        ]
+      },
+      "alcohol": {
+        "count": 2,
+        "matches": [
+          [
+            6,
+            4
+          ],
+          [
+            12,
+            11
+          ]
+        ]
+      },
+      "secondary_alcohol": {
+        "count": 1,
+        "matches": [
+          [
+            11,
+            12,
+            10,
+            13
+          ]
+        ]
+      },
+      "tertiary_alcohol": {
+        "count": 1,
+        "matches": [
+          [
+            4,
+            6,
+            3,
+            5,
+            7
+          ]
+        ]
+      },
+      "secondary_amine_nonamide": {
+        "count": 0,
+        "matches": []
+      },
+      "carbon_carbon_double_bond": {
+        "count": 2,
+        "matches": [
+          [
+            8,
+            9
+          ],
+          [
+            19,
+            20
+          ]
+        ]
+      },
+      "tert_butyl": {
+        "count": 0,
+        "matches": []
+      },
+      "carboxylic_acid": {
+        "count": 0,
+        "matches": []
+      },
+      "triazole": {
+        "count": 0,
+        "matches": []
+      },
+      "furan": {
+        "count": 0,
+        "matches": []
+      }
+    },
+    "ketone_carbon_in_ring": [
+      true
+    ]
+  },
+  "M2M_CHEMBL7312_0001": {
+    "id": "M2M_CHEMBL7312_0001",
+    "smiles": "CC(COCc1nc[nH]n1)NCC(O)COC(=O)C1CCCC1",
+    "formula": "C15H26N4O4",
+    "MW": 326.39700000000016,
+    "HBD": 3,
+    "HBA": 7,
+    "ring_sizes": [
+      5,
+      5
+    ],
+    "assigned_centers": 0,
+    "unassigned_centers": 2,
+    "tetrahedral_centers": [
+      [
+        1,
+        "?"
+      ],
+      [
+        12,
+        "?"
+      ]
+    ],
+    "assigned_alkene_E_Z_bonds": 0,
+    "groups": {
+      "ester": {
+        "count": 1,
+        "matches": [
+          [
+            16,
+            17,
+            15,
+            14
+          ]
+        ]
+      },
+      "methyl_ester": {
+        "count": 0,
+        "matches": []
+      },
+      "ketone": {
+        "count": 0,
+        "matches": []
+      },
+      "alcohol": {
+        "count": 1,
+        "matches": [
+          [
+            13,
+            12
+          ]
+        ]
+      },
+      "secondary_alcohol": {
+        "count": 1,
+        "matches": [
+          [
+            12,
+            13,
+            11,
+            14
+          ]
+        ]
+      },
+      "tertiary_alcohol": {
+        "count": 0,
+        "matches": []
+      },
+      "secondary_amine_nonamide": {
+        "count": 1,
+        "matches": [
+          [
+            10,
+            1,
+            11
+          ]
+        ]
+      },
+      "carbon_carbon_double_bond": {
+        "count": 0,
+        "matches": []
+      },
+      "tert_butyl": {
+        "count": 0,
+        "matches": []
+      },
+      "carboxylic_acid": {
+        "count": 0,
+        "matches": []
+      },
+      "triazole": {
+        "count": 1,
+        "matches": [
+          [
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        ]
+      },
+      "furan": {
+        "count": 0,
+        "matches": []
+      }
+    },
+    "ketone_carbon_in_ring": []
+  },
+  "M2M_CHEMBL266979_0002": {
+    "id": "M2M_CHEMBL266979_0002",
+    "smiles": "CCCCC(C)(O)C/C=C/[C@H]1[C@H](O)CC(=O)[C@@H]1C/C=C\\CCCC(=O)O",
+    "formula": "C21H34O5",
+    "MW": 366.49800000000016,
+    "HBD": 3,
+    "HBA": 4,
+    "ring_sizes": [
+      5
+    ],
+    "assigned_centers": 3,
+    "unassigned_centers": 1,
+    "tetrahedral_centers": [
+      [
+        4,
+        "?"
+      ],
+      [
+        10,
+        "R"
+      ],
+      [
+        11,
+        "R"
+      ],
+      [
+        16,
+        "R"
+      ]
+    ],
+    "assigned_alkene_E_Z_bonds": 2,
+    "groups": {
+      "ester": {
+        "count": 0,
+        "matches": []
+      },
+      "methyl_ester": {
+        "count": 0,
+        "matches": []
+      },
+      "ketone": {
+        "count": 1,
+        "matches": [
+          [
+            14,
+            15,
+            13,
+            16
+          ]
+        ]
+      },
+      "alcohol": {
+        "count": 2,
+        "matches": [
+          [
+            6,
+            4
+          ],
+          [
+            12,
+            11
+          ]
+        ]
+      },
+      "secondary_alcohol": {
+        "count": 1,
+        "matches": [
+          [
+            11,
+            12,
+            10,
+            13
+          ]
+        ]
+      },
+      "tertiary_alcohol": {
+        "count": 1,
+        "matches": [
+          [
+            4,
+            6,
+            3,
+            5,
+            7
+          ]
+        ]
+      },
+      "secondary_amine_nonamide": {
+        "count": 0,
+        "matches": []
+      },
+      "carbon_carbon_double_bond": {
+        "count": 2,
+        "matches": [
+          [
+            8,
+            9
+          ],
+          [
+            18,
+            19
+          ]
+        ]
+      },
+      "tert_butyl": {
+        "count": 0,
+        "matches": []
+      },
+      "carboxylic_acid": {
+        "count": 1,
+        "matches": [
+          [
+            23,
+            24,
+            25
+          ]
+        ]
+      },
+      "triazole": {
+        "count": 0,
+        "matches": []
+      },
+      "furan": {
+        "count": 0,
+        "matches": []
+      }
+    },
+    "ketone_carbon_in_ring": [
+      true
+    ]
+  },
+  "M2M_CHEMBL7312_0010": {
+    "id": "M2M_CHEMBL7312_0010",
+    "smiles": "CC(C)(C)NCC(O)COC(=O)C1CC=CC(c2ccco2)=CC1",
+    "formula": "C19H27NO4",
+    "MW": 333.42800000000005,
+    "HBD": 2,
+    "HBA": 5,
+    "ring_sizes": [
+      5,
+      7
+    ],
+    "assigned_centers": 0,
+    "unassigned_centers": 2,
+    "tetrahedral_centers": [
+      [
+        6,
+        "?"
+      ],
+      [
+        12,
+        "?"
+      ]
+    ],
+    "assigned_alkene_E_Z_bonds": 0,
+    "groups": {
+      "ester": {
+        "count": 1,
+        "matches": [
+          [
+            10,
+            11,
+            9,
+            8
+          ]
+        ]
+      },
+      "methyl_ester": {
+        "count": 0,
+        "matches": []
+      },
+      "ketone": {
+        "count": 0,
+        "matches": []
+      },
+      "alcohol": {
+        "count": 1,
+        "matches": [
+          [
+            7,
+            6
+          ]
+        ]
+      },
+      "secondary_alcohol": {
+        "count": 1,
+        "matches": [
+          [
+            6,
+            7,
+            5,
+            8
+          ]
+        ]
+      },
+      "tertiary_alcohol": {
+        "count": 0,
+        "matches": []
+      },
+      "secondary_amine_nonamide": {
+        "count": 1,
+        "matches": [
+          [
+            4,
+            1,
+            5
+          ]
+        ]
+      },
+      "carbon_carbon_double_bond": {
+        "count": 2,
+        "matches": [
+          [
+            14,
+            15
+          ],
+          [
+            16,
+            22
+          ]
+        ]
+      },
+      "tert_butyl": {
+        "count": 1,
+        "matches": [
+          [
+            1,
+            0,
+            2,
+            3
+          ]
+        ]
+      },
+      "carboxylic_acid": {
+        "count": 0,
+        "matches": []
+      },
+      "triazole": {
+        "count": 0,
+        "matches": []
+      },
+      "furan": {
+        "count": 1,
+        "matches": [
+          [
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        ]
+      }
+    },
+    "ketone_carbon_in_ring": []
+  }
+}
