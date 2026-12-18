@@ -239,10 +239,10 @@ def dump(p,obj):
 def prepare(work):
     b=make_bundle();work.mkdir(parents=True,exist_ok=True)
     dump(work/"evidence.json",b)
-    text=["# 보고서 작성용 원본 근거 색인","표·그림·서지는 자동 삽입한다. 다음 항목의 설명을 직접 작성한다."]
+    text=["# 보고서 작성용 원본 근거 색인","표·그림·서지는 자동 삽입한다. 다음 항목의 설명을 직접 작성한다. 각 절에서 지정한 참고문헌 번호를 해당 주장 뒤에 각각 [번호] 형식으로 연결한다."]
     for slot in b["slots"]:
         k=slot["key"];text+=["\n## "+slot["heading"],slot["requirements"]]
-        text+=["필수 원본·해석 근거:",*["- "+p for p in slot["sources"]]]
+        text+=["필수 번호 인용: "+", ".join(f"[{i}]" for i in sorted(REQUIRED_CITATIONS.get(k,set()))),"필수 원본·해석 근거:",*["- "+p for p in slot["sources"]]]
         for p in slot["sources"]:
             if p.endswith("/REPORT_INTERPRETATION.md"):
                 text+=["\n해석 근거(아래 자료의 사실을 검토하여 자신의 문장으로 작성):",read(p)]
@@ -257,12 +257,28 @@ def prepare(work):
 def setfont(style,size):
     style.font.name="Malgun Gothic";style.font.size=Pt(size)
     style.element.get_or_add_rPr().rFonts.set(qn("w:eastAsia"),"Malgun Gothic")
+# 본문 인용·명백한 오타·장황한 해시를 검사한다. 의미 검토는 Solar가 별도 수행한다.
+REQUIRED_CITATIONS={"target":{1,2,11,13},"models":{3,4,5,6,7,8},"data":{9,10,14,15},"docking":{7},"leads":{16},"generation":{8},"analogues":{16}}
+def prose_checks(prose, nrefs):
+    cited={}
+    for k,v in prose.items():
+        cited[k]={int(x) for x in re.findall(r"\[(\d+)\]","\n".join(v))}
+    txt="\n".join(v for vs in prose.values() for v in vs)
+    return {
+        "절별 필수 문헌 번호 인용":all(ids<=cited.get(k,set()) for k,ids in REQUIRED_CITATIONS.items()),
+        "본문 인용 번호 유효":all(1<=i<=nrefs for ids in cited.values() for i in ids),
+        "전체 해시 및 커밋 문자열 없음":not re.search(r"(?<![0-9a-fA-F])(?:[0-9a-fA-F]{64}|[0-9a-fA-F]{40})(?![0-9a-fA-F])",txt),
+        "기존 명백한 오타 없음":not re.search(r"CCHEMBL\d+|수용해also|separately\s*집계|GL\s+U\b|radial\s*=\s*2",txt),
+        "예측 목적 부정 표현 없음":not re.search(r"실측\s*활성(?:과|에)\s*무관",txt),
+    }
 def make_doc(b,prose,out,fixture=False):
     require(set(prose)=={k for k,h,q in SLOTS},"본문 JSON 절 키가 일치하지 않음")
     for k,v in prose.items():
         require(isinstance(v,list) and v and all(isinstance(x,str) and x.strip() for x in v),"본문 비어 있음 "+k)
         require(fixture or sum(len(x) for x in v)>=100,"설명이 지나치게 짧음 "+k)
         require(fixture or not any("SMILES:" in x or "[그림 누락" in x or "TODO" in x or re.search(r"[A-Za-z]:\\\\",x) for x in v),"금지된 직접 구조 입력/경로/자리표시자 "+k)
+    if not fixture:
+        require(all(prose_checks(prose,len(b["references"])).values()),"본문 사전 검사 실패: "+str(prose_checks(prose,len(b["references"]))))
     d=Document(); sec=d.sections[0];sec.page_width=Mm(210);sec.page_height=Mm(297);sec.top_margin=Mm(18);sec.bottom_margin=Mm(18);sec.left_margin=Mm(20);sec.right_margin=Mm(20)
     for s,z in [("Normal",11),("Heading 1",12),("Heading 2",11),("Caption",9)]:setfont(d.styles[s],z)
     d.styles["Normal"].paragraph_format.space_after=Pt(5)
@@ -339,13 +355,15 @@ def verify(b,out,prose=None):
         if pp.text=="참고문헌":break
         if pp.style.name=="Normal" and pp.text.strip():body.append(pp)
     checks["작성 본문 그대로 삽입"] = prose is not None and [pp.text for pp in body]==expected_body
+    # 실제 DOCX 본문과 입력이 같을 때만 인용·문체 검사도 통과할 수 있다.
+    checks.update(prose_checks(prose or {},len(b["references"])))
     checks["실제 본문 글자 크기 11pt"]=bool(body) and all((rr.font.size or pp.style.font.size)==Pt(11) for pp in body for rr in pp.runs if rr.text)
     text="\n".join(pars+[" ".join(r) for t in actual for r in t])
     checks["자리표시자 및 개인 절대경로 없음"]=not re.search(r"\[그림 누락|TODO|[A-Za-z]:\\(?:Users|Windows)\\",text)
     checks["자동 검사 대상 출처 해시 유지"]=all(sha(path(p))==v for p,v in b["sources"].items())
     return {"status":"PASS_AUTOMATED_ASSETS_ONLY" if all(checks.values()) else "FAIL","checks":checks,"tables":len(actual),"embedded_images":len(hashes),"docx_sha256":sha(out),"manual_remaining":["본문의 과학적 의미·지시문 노출·인용 문맥 검토","실제 렌더링 20쪽 이하 및 모든 페이지 가독성","새 Solar 세션 재현"]}
 def selftest(work):
-    b=prepare(work); f={k:["검사 전용 모의 본문. 실제 제출 문장이나 실험 해석이 아니다."] for k,h,q in SLOTS}
+    b=prepare(work); f={k:["검사 전용 모의 본문. 실제 제출 문장이나 실험 해석이 아니다. "+ " ".join(f"[{i}]" for i in sorted(REQUIRED_CITATIONS.get(k,set())))] for k,h,q in SLOTS}
     p=work/"fixture_not_submission.docx";make_doc(b,f,p,fixture=True)
     good=verify(b,p,f);require(good["status"]=="PASS_AUTOMATED_ASSETS_ONLY","정상 조립 모의시험 실패 "+str(good))
     d=Document(p);d.tables[next(i for i,t in enumerate(b["tables"]) if t["title"]=="최종 후보 ID 및 원본 SMILES")].cell(1,1).text="CC(COCc1nc[nH]n1)NCC(O)COC(=O)C1CCCC1"
@@ -365,7 +383,12 @@ def selftest(work):
     d=Document(p);d.tables[1].cell(1,2).text="999.0000"
     num=work/"fixture_bad_value.docx";d.save(num);nf=verify(b,num,f)
     require(nf["status"]=="FAIL" and not nf["checks"]["원본 표 전체 및 순서 일치"],"수치 변경 회귀시험 실패")
-    dump(work/"selftest.json",{"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
+    missing_cites={k:["검사 전용 모의 본문."] for k,h,q in SLOTS}
+    require(not prose_checks(missing_cites,len(b["references"]))["절별 필수 문헌 번호 인용"],"인용 누락 회귀시험 실패")
+    bad_prose={k:list(v) for k,v in f.items()};bad_prose["leads"].append("실측 활성과 무관하다. CCHEMBL7312 "+ "a"*64)
+    lint=prose_checks(bad_prose,len(b["references"]))
+    require(not lint["예측 목적 부정 표현 없음"] and not lint["기존 명백한 오타 없음"] and not lint["전체 해시 및 커밋 문자열 없음"],"본문 오류 회귀시험 실패")
+    dump(work/"selftest.json",{"missing_citation_checks":prose_checks(missing_cites,len(b["references"])),"bad_prose_checks":lint,"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
     print("PASS_TOOLING_ONLY",len(b["tables"]),"tables",len(b["figures"]),"figures",len(b["references"]),"references")
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=["prepare","build","verify","selftest"]);p.add_argument("--work",type=Path,default=ROOT/"report/work");p.add_argument("--docx",type=Path,default=ROOT/"report/final.docx");args=p.parse_args()
