@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Solar Pro4 본문 작성과 원본 기반 표/그림 조립을 분리한다. 실험 원본을 변경하지 않는다."""
-import argparse, csv, json, hashlib, re, shutil, sys, tempfile, tomllib, platform, codecs
+import argparse, csv, json, hashlib, re, shutil, sys, tempfile, tomllib, platform, codecs, subprocess
 from importlib.metadata import version
 from pathlib import Path
 from collections import Counter
@@ -63,11 +63,11 @@ SOURCES=[
 # 절별 필수 해석 근거. 과거 리뷰/상태 기록을 본문처럼 복사하지 않는다.
 SLOT_SOURCES={
  "target":[SOURCES[0],NEW+"VERIFIED_REFERENCES.md"],
- "models":[SOURCES[2],RES+"solubility_mlp/REPORT_INTERPRETATION.md",NEW+"audit.json","experiment/source_codex37/REPORT_INTERPRETATION.md"],
- "data":[SOURCES[3],BASE+"library_manifest.json","experiment/source_codex37/audit_summary.json","experiment/source_codex37/filter_counts.csv","experiment/source_codex37/REPORT_INTERPRETATION.md"],
+ "models":[SOURCES[2],RES+"REPORT_INTERPRETATION.md",RES+"solubility_mlp/REPORT_INTERPRETATION.md",NEW+"audit.json","experiment/source_codex37/REPORT_INTERPRETATION.md"],
+ "data":[SOURCES[3],"docs/START_HERE_2026-12-02.md","docs/CODEX_STAGE1_REVIEW.md","experiment/screening/README.md",BASE+"library_manifest.json","experiment/source_codex37/audit_summary.json","experiment/source_codex37/filter_counts.csv","experiment/source_codex37/REPORT_INTERPRETATION.md"],
  "docking":[RES+"gnina_candidates_20/validated_retry_2026-12-05.json",SEL+"shortlist_manifest.json",SEL+"cutoff_sensitivity.csv"],
  "leads":[SEL+"structure_evidence/REPORT_INTERPRETATION.md",NEW+"independent_structure_audit.json",SEL+"balanced_followup_shortlist.csv"],
- "generation":[SOURCES[4],R4+"cpu/generation_qc_manifest.json",R4+"tl_cpu/generation_qc_manifest.json",R4+"lead_mol2mol/mol2mol_generation_manifest.json",R4+"tl_cpu/actual_tl_config.toml",R4+"tl_cpu/REPORT_INTERPRETATION.md"],
+ "generation":[SOURCES[4],R4+"lead_mol2mol/REPORT_INTERPRETATION.md",R4+"lead_mol2mol/mol2mol_runtime.log",R4+"cpu/sampling.log",R4+"cpu/generation_qc_manifest.json",R4+"tl_cpu/generation_qc_manifest.json",R4+"lead_mol2mol/mol2mol_generation_manifest.json",R4+"tl_cpu/actual_tl_config.toml",R4+"tl_cpu/REPORT_INTERPRETATION.md"],
  "analogues":[SOURCES[5],MOL+"REPORT_INTERPRETATION.md",MOL+"summary.json",NEW+"three_analogue_comparisons.csv",MOL+"integrated_20_analogue_scorecard.csv",RES+"mol2mol_gnina_22/final_original/candidate_results.csv",RES+"mol2mol_gnina_22/final_original/preparation/M2M_CHEMBL7312_0011.attempt001.json"],
  "conclusion":[NEW+"README.md",SOURCES[1],SOURCES[2],RES+"fresh_model_training_replay/REPORT_INTERPRETATION.md",RES+"fresh_model_training_replay/fresh_training_replay_manifest.json",NEW+"audit.json",SEL+"structure_evidence/REPORT_INTERPRETATION.md"]}
 def require(x,msg):
@@ -243,6 +243,7 @@ def make_bundle():
         with Image.open(path(p)) as im: im.verify()
         figures.append({"slot":slot,"path":p,"caption":caption,"sha256":sha(path(p))})
     for pp in SLOT_SOURCES.values():files.update(pp)
+    files.update(["scripts/solar_report_pipeline.py","requirements-report.txt"])
     # 독립 감사에 기록된 실제 해시가 있는 현재 입력 파일은 다시 대조한다.
     for pp,meta in audit["source_hashes"].items():
         if pp in files and path(pp).is_file() and isinstance(meta,dict) and "sha256" in meta:
@@ -283,6 +284,35 @@ def prepare(work):
     (work/"evidence.md").write_text("\n".join(text)+"\n",encoding="utf-8")
     dump(work/"solar_text.template.json",{k:[] for k,h,q in SLOTS})
     return b
+# 실제 보고서 CLI는 최신 main의 동일한 clean checkout에 출처를 고정한다.
+# selftest는 오프라인/CI에서도 동작하는 별도 조립 시험이며 실제 보고서 출처를 주장하지 않는다.
+def git_run(*args):
+    try:
+        return subprocess.run(["git","-C",str(ROOT),*args],check=True,capture_output=True,text=True,encoding="utf-8",errors="replace",timeout=60).stdout.strip()
+    except (OSError,subprocess.SubprocessError) as exc:
+        raise ValueError("GIT_SOURCE_CHECK_FAILED: git HEAD/origin/main 확인 실패. 실제 Git 오류 및 새 clone을 확인: "+str(exc)) from exc
+
+def source_state(b):
+    paths=sorted(b["sources"])
+    git_run("ls-files","--error-unmatch","--",*paths)
+    git_run("diff","--quiet","HEAD","--",*paths)
+    return {"head_sha":git_run("rev-parse","HEAD"),"pipeline_sha256":sha(Path(__file__)),
+            "skill_sha256":sha(ROOT/"skill/screening-report/SKILL.md"),
+            "source_hash_count":len(paths),"evidence_sha256":hashlib.sha256(json.dumps(b,sort_keys=True,ensure_ascii=False).encode("utf-8")).hexdigest()}
+
+def check_latest_main(state, remote):
+    require(re.fullmatch(r"[0-9a-f]{40}",remote) is not None and state["head_sha"]==remote,
+            "STALE_CHECKOUT: 현재 HEAD가 최신 origin/main과 다름. 기존 폴더를 보존하고 최신 main을 새 clone한 뒤 prepare를 실행한다.")
+
+def validate_run_source(work,b):
+    p=work/"run_source.json"
+    require(p.is_file(),"RUN_SOURCE_MISSING: 최신 main에서 prepare를 먼저 실행한다.")
+    record=json.loads(p.read_text(encoding="utf-8"))
+    state=source_state(b)
+    check_latest_main(state,record.get("verified_main_sha",""))
+    require(all(record.get(k)==v for k,v in state.items()),"SOURCE_CHANGED: HEAD/조립 코드/Skill/근거가 prepare 이후 변경됨. 새 실행으로 준비한다.")
+    return record
+
 def setfont(style,size):
     style.font.name="Malgun Gothic";style.font.size=Pt(size)
     style.element.get_or_add_rPr().rFonts.set(qn("w:eastAsia"),"Malgun Gothic")
@@ -298,7 +328,17 @@ def prose_checks(prose, nrefs, analogue_ids=None):
     normalized=[re.sub(r"\s+","",v) for v in paragraphs]
     headings={h for k,h,q in SLOTS}|{"4. 최종 후보 선정 및 구조","5. 분자 구조 탐색 범위 확장","참고문헌"}
     mentioned_ids=set(re.findall(r"M2M_CHEMBL\d+_\d{4}(?!\d)",txt))
+    # 이번에 반복된 명백한 오류는 좁게 차단; 완전한 화학/학술 의미 검사는 아님.
+    lead_text=" ".join(prose.get("leads",[])).translate(str.maketrans("₂₃","23"))
+    lead_compact=re.sub(r"[\s–—−-]","",lead_text.upper())
+    generation=" ".join(prose.get("generation",[]))
+    conclusion=" ".join(prose.get("conclusion",[]))
+    rnn=re.search(r"RNN|LSTM|순환\s*신경망",generation,re.I)
+    transformer=re.search(r"Transformer|트랜스포머",generation,re.I)
     return {
+        "266979 측쇄의 잘못된 CH2 추가 없음":"CH2CH2CH=CHCH2CH2CH2C(=O)OCH3" not in lead_compact,
+        "Mol2Mol 아키텍처와 RNN 구분":bool(rnn and transformer) and not re.search(r"(?:세|3개)\s*(?:실험|모델|생성)[^.。]{0,60}(?:모두|전부)[^.。]{0,30}(?:같은|동일한)?\s*RNN",generation,re.I),
+        "결론 실제 재학습 및 111개 검산 기재":bool(re.search(r"재\s*학습|retrain",conclusion,re.I) and re.search(r"MAE|평균\s*절대오차",conclusion,re.I) and re.search(r"111",conclusion) and re.search(r"통과|PASS",conclusion,re.I)) and not re.search(r"독립\s*검산[^.。]{0,35}일부\s*통과",conclusion),
         "본문에 중복 제목·수동 캡션 없음":not any(v in headings or re.match(r"^(?:#{1,6}\s+|(?:\d+(?:\.\d+)+[.)]?|\d+[.)])\s+[^\d]|(?:표|그림)\s*\d+\s*[.:])",v) for v in paragraphs),
         "완전히 동일한 본문 문단 반복 없음":len(normalized)==len(set(normalized)),
         "본문의 전체 유사체 ID가 실제 생성 집합에 존재":analogue_ids is None or mentioned_ids<=set(analogue_ids),
@@ -408,6 +448,8 @@ def verify(b,out,prose=None):
     return {"status":"PASS_AUTOMATED_ASSETS_ONLY" if all(checks.values()) else "FAIL","checks":checks,"tables":len(actual),"embedded_images":len(hashes),"docx_sha256":sha(out),"manual_remaining":["본문의 과학적 의미·지시문 노출·인용 문맥 검토","실제 렌더링 20쪽 이하 및 모든 페이지 가독성","새 Solar 세션 재현"]}
 def selftest(work):
     b=prepare(work); f={k:["검사 전용 모의 본문("+k+"). 실제 제출 문장이나 실험 해석이 아니다. "+ " ".join(f"[{i}]" for i in sorted(REQUIRED_CITATIONS.get(k,set())))] for k,h,q in SLOTS}
+    f["generation"].append("검사 전용: RNN과 Transformer 구분.")
+    f["conclusion"].append("검사 전용: 재학습 MAE 및 111개 검산 통과.")
     p=work/"fixture_not_submission.docx";make_doc(b,f,p,fixture=True)
     good=verify(b,p,f);require(good["status"]=="PASS_AUTOMATED_ASSETS_ONLY","정상 조립 모의시험 실패 "+str(good))
     d=Document(p);d.tables[next(i for i,t in enumerate(b["tables"]) if t["title"]=="최종 후보 ID 및 원본 SMILES")].cell(1,1).text="CC(COCc1nc[nH]n1)NCC(O)COC(=O)C1CCCC1"
@@ -437,6 +479,9 @@ def selftest(work):
         "완전히 동일한 본문 문단 반복 없음":("data",f["models"][0]),
         "본문의 전체 유사체 ID가 실제 생성 집합에 존재":("analogues","M2M_CHEMBL7312_0004"),
         "0010의 비융합 furan 구조 오기 없음":("analogues","M2M_CHEMBL7312_0010은 benzofuran이다."),
+        "266979 측쇄의 잘못된 CH2 추가 없음":("leads","CHEMBL266979의 측쇄는 –CH₂–CH₂–CH=CH–CH₂–CH₂–CH₂–C(=O)–O–CH₃이다."),
+        "Mol2Mol 아키텍처와 RNN 구분":("generation","세 실험은 모두 같은 RNN 기반 생성 프레임워크를 사용한다."),
+        "결론 실제 재학습 및 111개 검산 기재":("conclusion","최신 독립 검산도 일부 통과하였다."),
     }
     content_results={}
     for check,(slot,bad_text) in regressions.items():
@@ -444,6 +489,14 @@ def selftest(work):
         bad_prose[slot].append(bad_text)
         content_results[check]=not prose_checks(bad_prose,len(b["references"]),b["analogue_ids"])[check]
         require(content_results[check],"본문 품질 회귀시험 실패: "+check)
+    missing_replay={k:list(v) for k,v in f.items()};missing_replay["conclusion"]=f["conclusion"][:1]
+    require(not prose_checks(missing_replay,len(b["references"]))["결론 실제 재학습 및 111개 검산 기재"],"재현성 누락 회귀시험 실패")
+    # 원격 접속 없이 SHA 일치/불일치 관문 동작을 검사한다.
+    head="a"*40
+    check_latest_main({"head_sha":head},head)
+    try:check_latest_main({"head_sha":head},"b"*40)
+    except ValueError as exc:require("STALE_CHECKOUT" in str(exc),"잘못된 SHA 오류")
+    else:raise ValueError("오래된 checkout 검출 실패")
     encoding_results={}
     encoding_fixture=work/"encoding_fixture_not_report.json"
     for encoding in ["utf-8","utf-8-sig","utf-16"]:
@@ -459,18 +512,34 @@ def selftest(work):
     else:
         raise ValueError("기존 본문 재사용 방지 시험 실패")
     require(json.loads(stale.read_text(encoding="utf-8"))==f,"기존 본문 보존 실패")
-    dump(work/"selftest.json",{"prose_encoding_roundtrip":encoding_results,"content_error_regressions_rejected":content_results,"stale_body_prepare_rejected_and_preserved":True,"missing_citation_checks":prose_checks(missing_cites,len(b["references"])),"bad_prose_checks":lint,"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
+    dump(work/"selftest.json",{"prose_encoding_roundtrip":encoding_results,"content_error_regressions_rejected":content_results,"stale_main_sha_rejected":True,"missing_replay_rejected":True,"stale_body_prepare_rejected_and_preserved":True,"missing_citation_checks":prose_checks(missing_cites,len(b["references"])),"bad_prose_checks":lint,"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
     print("PASS_TOOLING_ONLY",len(b["tables"]),"tables",len(b["figures"]),"figures",len(b["references"]),"references")
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=["prepare","build","verify","selftest"]);p.add_argument("--work",type=Path,default=ROOT/"report/work");p.add_argument("--docx",type=Path,default=ROOT/"report/work/final.docx");args=p.parse_args()
     if args.mode=="selftest":selftest(args.work);return
     if args.mode=="prepare":
-        b=prepare(args.work);print(b["status"],len(b["figures"]),"figures");return
+        # 최신 remote main을 먼저 확인한다. 새 audit-only 커밋이 생겨도 이 실행의 검증된 SHA는 고정한다.
+        remote_line=git_run("ls-remote","origin","refs/heads/main")
+        remote=remote_line.split()[0] if remote_line else ""
+        check_latest_main({"head_sha":git_run("rev-parse","HEAD")},remote)
+        b=make_bundle();state=source_state(b)
+        check_latest_main(state,remote)
+        b=prepare(args.work)
+        require(source_state(b)==state,"SOURCE_CHANGED: prepare 도중 근거 변경")
+        dump(args.work/"run_source.json",{**state,"verified_main_sha":remote,"status":"CURRENT_MAIN_AT_PREPARE_NOT_FINAL_REPORT"})
+        print(b["status"],len(b["figures"]),"figures");return
     b=make_bundle();stored=json.loads((args.work/"evidence.json").read_text(encoding="utf-8"));require(b==stored,"근거 갱신됨: prepare 재실행 및 본문 검토 필요")
+    record=validate_run_source(args.work,b)
     prose=load_prose(args.work/"solar_text.json")
     if args.mode=="build":
+        checks=prose_checks(prose,len(b["references"]),b["analogue_ids"])
+        # UTF-8 파일은 실제 명칭을 보존하고, 콘솔에서는 코드로 실패 항목을 확인할 수 있다.
+        codes={name:f"PROSE_{i:02d}" for i,name in enumerate(checks,1)}
+        dump(args.work/"prose_audit.json",{"checks":[{"code":codes[name],"name":name,"pass":ok} for name,ok in checks.items()]})
+        failed_codes=[codes[name] for name,ok in checks.items() if not ok]
+        require(not failed_codes,"PROSE_CHECK_FAILED: "+", ".join(failed_codes)+"; read report/work/prose_audit.json (UTF-8), correct solar_text.json and retry build.")
         require(not args.docx.exists(),"기존 DOCX 보존: 새 --docx 경로 사용 또는 기존 파일을 백업")
         make_doc(b,prose,args.docx)
-    result=verify(b,args.docx,prose);result["solar_text_sha256"]=sha(args.work/"solar_text.json");result["pipeline_sha256"]=sha(Path(__file__));result["skill_sha256"]=sha(ROOT/"skill/screening-report/SKILL.md");dump(args.work/"docx_audit.json",result);print(json.dumps(result,ensure_ascii=False,indent=2))
+    result=verify(b,args.docx,prose);result["run_source"]=record;result["solar_text_sha256"]=sha(args.work/"solar_text.json");result["pipeline_sha256"]=sha(Path(__file__));result["skill_sha256"]=sha(ROOT/"skill/screening-report/SKILL.md");dump(args.work/"docx_audit.json",result);print(json.dumps(result,ensure_ascii=True,indent=2))
     if result["status"]=="FAIL":sys.exit(1)
 if __name__=="__main__":main()

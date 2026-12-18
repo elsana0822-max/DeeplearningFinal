@@ -32,7 +32,7 @@ python scripts/solar_report_pipeline.py prepare
 ```
 
 - **Python 환경:** Python 3.11 이상에서 `requirements-report.txt`의 두 보고서용 패키지만 설치한다. 이미 설치돼 있으면 같은 Python으로 import와 버전을 확인한다. 시스템 Python 설치가 제한되면 기존 Python으로 별도 .venv를 만들고 그 Python을 모든 명령에 일관되게 사용한다(Windows: `.venv/Scripts/python.exe`, Linux/macOS: `.venv/bin/python`). 보고서 작성에 RDKit·CUDA·GNINA·Node.js 설치나 모델 재학습은 필요 없다.
-- **본문 작성 허용 조건:** 두 SHA가 일치하고, 실제 로컬 clone의 `scripts/solar_report_pipeline.py`를 실행하여 종료 코드 0 및 `SOURCE_PACKET_READY_NOT_FINAL_REPORT 16 figures`를 확인하고, `report/work/evidence.json`, `report/work/evidence.md`, `report/work/solar_text.template.json`이 이번 실행에서 생성됐을 때만 다음 단계로 간다. 실제 명령·종료 코드·SHA를 실행 기록에 남긴다. prepare가 저장하는 `report/work/runtime.json`으로 Python 및 패키지 버전을 확인한다. 이미 이번 세션에서 최신 깨끗한 clone을 확보했다면 중복 clone 없이 해당 루트에서 같은 확인을 수행한다.
+- **본문 작성 허용 조건:** 두 SHA가 일치하고 prepare의 `report/work/run_source.json`에 최신 main SHA·코드 SHA·근거 확인 기록이 생성되며, 실제 로컬 clone의 `scripts/solar_report_pipeline.py`를 실행하여 종료 코드 0 및 `SOURCE_PACKET_READY_NOT_FINAL_REPORT 16 figures`를 확인하고, `report/work/evidence.json`, `report/work/evidence.md`, `report/work/solar_text.template.json`이 이번 실행에서 생성됐을 때만 다음 단계로 간다. 실제 명령·종료 코드·SHA를 실행 기록에 남긴다. prepare가 저장하는 `report/work/runtime.json`으로 Python 및 패키지 버전을 확인한다. 이미 이번 세션에서 최신 깨끗한 clone을 확보했다면 중복 clone 없이 해당 루트에서 같은 확인을 수행한다.
 - **그림은 자동 처리:** 공식 코드의 `FIGURES` 목록과 `prepare`로 생성된 evidence가 유일한 필수 삽입 목록이다. 16개 그림은 저장소에 이미 존재하는 실제 PNG이며, `build`가 clone에 있는 원본 파일을 직접 삽입한다. GitHub API, webfetch, raw URL로 그림을 일일이 찾거나 다운로드하지 않는다. 그림 경로 추측, 폴더 탐색으로 다른 그림 대체, 빈 그림·1바이트 placeholder 생성, 새로운 Node.js/docx 또는 Python DOCX 생성 코드 작성은 금지한다. 아래 연구 설명에 등장하는 보충 그림은 해석 근거이며 필수 자동 삽입 목록을 바꾸라는 뜻이 아니다.
 - **파일 무결성:** 저장소의 .gitattributes와 clone 옵션은 Windows의 LF/CRLF 자동 변환을 방지하여 원본 바이트 및 SHA256을 보존한다. 체크섬 불일치 시 파일을 삭제하거나 해시를 수정하기 전에 실제 경로·기대/실제 SHA256·줄바꿈 변환 여부를 확인한다. 기존 폴더를 보존하고 위 옵션으로 새 clone에서 prepare를 재시도한다. 정상 prepare에 전체 ZIP 복원은 필수 아님(원본 독립 검산 요청 또는 실제 복원이 필요한 경우만 별도 수행).
 - **실패 시:** clone/prepare가 실패하면 실제 오류와 작업 디렉터리·SHA·Python 환경을 확인하고 원인을 해결하여 같은 공식 명령을 다시 실행한다. 동일 원인의 재시도가 실패하거나 터미널/Git/Python을 사용할 수 없다면 해당 단계에서 중단하고 원인을 보고한다. 개별 다운로드나 별도 조립 방식으로 전환하거나 실패 상태의 DOCX를 완성본으로 제공하지 않는다. 이 기준은 reasoning 설정에 관계없이 적용한다.
@@ -52,7 +52,7 @@ python scripts/solar_report_pipeline.py build --docx report/work/final.docx
 python scripts/solar_report_pipeline.py verify --docx report/work/final.docx
 ```
 
-6. **완료 검사:** `report/work/docx_audit.json`의 자동 검사를 전부 통과해야 한다. 필수 상세 작성·검사 기준과 final_review.md의 14개 항목과 절별 대조 절차를 실제 본문에 적용하고, 방법–결과–결론의 사실 일치, 연구 내용 누락, 번호 인용 및 문체를 확인한다. 실제 문서를 렌더링하여 그림·표 배치, 실제 페이지 수, 본문 11pt를 확인한다. 오류가 있으면 해당 본문/근거/스킬/조립 코드를 바로잡고 재생성·재검사한다. 렌더링 불가 시 실제 페이지 수를 추정하지 않으며 해당 검사는 미완료로 표시한다. 실제 표 13개·그림 16개·서지 16건의 삽입 및 절별 필수 번호 인용 검사와 DOCX 해시 일치를 확인한다. docx_audit.json 미생성, 검사 실패, 필수 그림 누락 시 완성본 전달 금지. 자동 검사 통과는 과학적 내용과 렌더링 통과를 뜻하지 않는다.
+6. **완료 검사:** `report/work/docx_audit.json`의 자동 검사를 전부 통과해야 한다. 필수 상세 작성·검사 기준과 final_review.md의 14개 항목과 절별 대조 절차를 실제 본문에 적용하고, 방법–결과–결론의 사실 일치, 연구 내용 누락, 번호 인용 및 문체를 확인한다. 실제 문서를 렌더링하여 그림·표 배치, 실제 페이지 수, 본문 11pt를 확인한다. 오류가 있으면 해당 본문/근거/스킬/조립 코드를 바로잡고 재생성·재검사한다. 본문 사전 검사 실패 시 UTF-8 prose_audit.json의 실패 코드와 검사명을 확인한다. 렌더링 불가 시 실제 페이지 수를 추정하지 않으며 해당 검사는 미완료로 표시한다. 실제 표 13개·그림 16개·서지 16건의 삽입 및 절별 필수 번호 인용 검사와 DOCX 해시 일치를 확인한다. docx_audit.json의 실행 출처가 run_source.json과 일치해야 하며, 미생성·검사 실패·필수 그림 누락 시 완성본 전달 금지. 자동 검사 통과는 과학적 내용과 렌더링 통과를 뜻하지 않는다.
 7. **산출물:** 실제 `report/work/final.docx`와 `report/work/REPORT_COVERAGE_AUDIT.md`를 생성한다. 감사 기록에는 필수 네 항목별 실제 절·페이지·그림/표·근거·판정과 자동 검사, 실제 페이지·서식, 모델과 확인 가능한 reasoning 설정, 미검증 항목을 남긴다. 현재 세션의 검산과 과거 기록, 별도 새 세션 재생을 구분한다. 파일과 확인 결과만 간결하게 안내한다. GitHub 반영은 요청 및 권한이 있을 때만 한다.
 
 ### 절별 본문 작성 계약
@@ -64,7 +64,7 @@ python scripts/solar_report_pipeline.py verify --docx report/work/final.docx
 | data | 개발 데이터와 독립 표본의 구분, 수집·제외·골격·도킹 전 선정 |
 | docking | 재도킹 검증, 실패·재시도, 탐색 기준·민감도·선정 비교 |
 | leads | 두 최종 후보 각각의 구조(3–5문장)와 실제 물성·ADMET·도킹 비교 |
-| generation | prior·전이학습·Mol2Mol의 입력·실제 생성·선별·평가 범위 |
+| generation | prior/TL의 RNN·Mol2Mol의 Transformer 구분, 입력·생성·선별·평가 범위 |
 | analogues | 새 도킹·실패·rank1 예외, 자기 출발 구조 비교와 세 유사체의 구조 변화·지표 상충 |
 | conclusion | 두 후보의 역할과 구조 확장 성과, 과학적 한계 및 검증 범위 |
 
