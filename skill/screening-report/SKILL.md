@@ -7,13 +7,25 @@ description: Reproduce and verify the actual BRAF V600E drug-screening evidence 
 
 > **현재 유효 상태는 이 문서의 아래 내용 하나로 확정한다.** 초기 GNINA 실패·13/20 성공 및 12/2 인수인계 기록은 역사를 설명하는 자료이고 최종 상태를 덮어쓰지 않는다. 변경된 데이터가 있으면 반드시 재검산한 후 이 Skill을 갱신한다.
 
+## 최우선 품질 게이트 — 2026-12-18 (이전 작성 지침보다 우선)
+
+작성 전에 다음 최신 검토 및 실험 해석 파일을 모두 실제로 읽고 연결된 원본 CSV/JSON/그림을 대조한다. 이 파일들은 제출 본문이 아니라 작성 근거다.
+- `report/REPORT_REVISION_REVIEW_2026-12-18.md` (14개 수정 항목 전수 확인)
+- `experiment/screening/independent_chembl/gnina_pilot/final_selection/structure_evidence/REPORT_INTERPRETATION.md`
+- `experiment/results/mol2mol_gnina_22/analysis/REPORT_INTERPRETATION.md`
+- `experiment/results/solubility_mlp/REPORT_INTERPRETATION.md`
+
+수치의 권위는 원본 실험 CSV/JSON 및 검산 결과에 있다. 해석 파일과 불일치하면 원본을 확인하고 중단/갱신한다. 화학 구조 설명은 원본 SMILES, atom/bond JSON, 실제 2D 그림과 세 방향 대조한다. 그림 캡션의 delta 정의와 부호는 분석 CSV와 대조한다. 독립 스크리닝 흐름도는 `report/figures/independent_screening_flow.png` 및 JSON을 사용한다. 모든 그림 경로를 실제 확인하고 누락 표시나 로컬 절대경로가 본문에 남으면 완료 금지. 모델별 실제 평가와 최종 후보의 선정 지표를 빠짐없이 압축 제시한다. 유사체 구조 변화와 지표 상충을 원본과 연결한다.
+
+작성 지시문을 보고서 본문에 복사하지 않는다. 문헌은 실제 원전의 저자·제목·연도·DOI를 확인하고 확인 불가 서지는 만들지 않는다. 실제 좌표 기반 도킹 그림과 모델 평가 그림을 우선 활용하며, 미생성 그림을 존재한다고 쓰지 않는다. DOCX 렌더링 후 표 행 분리, 머리글, 캡션, 그림 크기, 본문 11pt 및 20쪽 제한을 검사한다. 최신 검토 14항목 각각의 근거·실제 페이지·판정을 coverage audit에 남긴다. 미완료 항목을 숨기거나 최종 PASS로 처리하지 않는다. 기존 보고서와 실험 원본은 보존한다.
+
 ## 최우선 실행 계약 — 2026-12-16 (간단한 요청에도 자동 적용)
 
 이 Skill은 독립 실행 가능한 보고서 작성 지침이다. 사용자 프롬프트에 세부 조건이 없어도 아래 전체 절차를 수행한다. 계획·목차·기존 보고서 복사로 종료하지 않는다. 최신 지침이 과거 이력 및 예시보다 우선한다.
 
 1. **읽기:** 프로젝트 루트에서 이 SKILL.md 전체와 [필수 작성 계약](references/report_authoring_contract.md), [필수 항목](references/mandatory_sections.md), [표적 근거](references/target_profile.md), [최신 검토 명세](../../report/REPORT_REVISION_REVIEW_2026-12-13.md), [최신 상태](../../docs/RESUME_STATE_2026-12-14.json), [실행 안내](../../report/SOLAR_PRO4_EXECUTION_GUIDE.md)를 실제로 읽는다. 계약은 선택적 참고자료가 아니라 필수 규칙이다. 파일 경로는 저장소 루트 기준으로 해석한다.
 2. **검산:** 아래 원본 복원·검산 순서를 실행한다. 원본 충돌 시 reconcile 스크립트의 의미 동일성 검증 및 백업 규칙을 따른다. 불일치 시 중단한다. 저장 PASS와 이번 실행 PASS를 구분한다. 전체 재학습/GPU 재도킹은 요구하지 않는다.
-3. **근거 매핑:** 네 필수 항목별 실제 CSV/JSON/SDF/그림 및 문헌을 확인하고 수치·단위·분모·ID를 대조한다. 기존 15쪽 초안의 오류 목록을 수정 완료 체크리스트로 사용한다. 그림은 실제 이미지 내용까지 확인한다.
+3. **근거 매핑:** 네 필수 항목별 실제 CSV/JSON/SDF/그림 및 문헌을 확인하고 수치·단위·분모·ID를 대조한다. 기존 초안과 최신 14쪽 초안의 오류 목록을 수정 완료 체크리스트로 사용한다. 그림은 실제 이미지 내용까지 확인한다.
 4. **작성:** Solar Pro4가 새 한국어 본문을 작성한다. 기존 root 생성 스크립트는 이력이며 실행하여 본문을 대신하지 않는다. 모델 비교표에는 RF/GNN/MLP/ADMET/GNINA/REINVENT4의 입력·출력·선정 이유·보완 관계·자원·검증·한계를 포함한다. 후보 각각 3~5문장 구조 설명과 실제 2D/SMILES/지표 비교를 포함한다. 본문 11pt, 참고문헌 포함 최대20쪽, 12~15쪽 권장(강제 아님). DOCX만 필수. PDF 생성은 별도 요청 시에만 한다.
 5. **검사 및 수정:** 실제 DOCX 생성 후 페이지 렌더링과 모든 필수 항목, 수치, 그림-캡션, ID, 글자 크기, 표 잘림을 확인한다. 렌더링 불가 시 실제 페이지 수를 추정으로 대체하지 않는다. 발견한 내용·문체 문제는 Skill에도 반영하고 재생성한다. 기존 제출본과 원본 실험은 보존한다.
 6. **종료 조건:** report/final.docx와 REPORT_COVERAGE_AUDIT.md를 실제 생성하고 검사 결과를 기록한다. 감사에는 필수 항목/절/실제 페이지/그림·표/근거 경로/판정, 모델과 reasoning 설정(확인 가능한 경우), 미검증 사항을 기록한다. 별도 새 세션 시험 전에는 재현 PASS 금지. 최종 응답은 파일, 검사 결과, 남은 문제만 간결히 전달한다. GitHub push는 사용자 요청 및 권한이 있을 때만 한다.
