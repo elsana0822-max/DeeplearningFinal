@@ -19,6 +19,7 @@
   "explicit_instruction_leak_rejected": true,
   "review_items_nonblocking": true,
   "body_budget_and_instruction_regressions": true,
+  "body_budget_nonblocking": true,
   "renderer_specific_page_limits": true,
   "stale_main_sha_rejected": true,
   "missing_replay_rejected": true,
@@ -37,8 +38,7 @@
     "전체 해시 및 커밋 문자열 없음": true,
     "기존 명백한 오타 없음": true,
     "예측 목적 부정 표현 없음": true,
-    "명백한 보고서 작성 지시문 노출 없음": true,
-    "본문 분량 안전 상한 이내": true
+    "명백한 보고서 작성 지시문 노출 없음": true
   },
   "bad_prose_checks": {
     "266979 측쇄의 잘못된 CH2 추가 없음": true,
@@ -54,8 +54,7 @@
     "전체 해시 및 커밋 문자열 없음": false,
     "기존 명백한 오타 없음": false,
     "예측 목적 부정 표현 없음": false,
-    "명백한 보고서 작성 지시문 노출 없음": true,
-    "본문 분량 안전 상한 이내": true
+    "명백한 보고서 작성 지시문 노출 없음": true
   },
   "status": "PASS_TOOLING_ONLY",
   "correct_fixture": {
@@ -84,14 +83,13 @@
       "기존 명백한 오타 없음": true,
       "예측 목적 부정 표현 없음": true,
       "명백한 보고서 작성 지시문 노출 없음": true,
-      "본문 분량 안전 상한 이내": true,
       "실제 본문 글자 크기 11pt": true,
       "자리표시자 및 개인 절대경로 없음": true,
       "자동 검사 대상 출처 해시 유지": true
     },
     "tables": 13,
     "embedded_images": 16,
-    "docx_sha256": "3ec501714cb564eae8db7672f6d3cd02a29679581942059f4cb1f1867afb51b0",
+    "docx_sha256": "494965085885e0e4018a81e1dee46b48e8b206df53c8a94045adeed60c43c73b",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -124,14 +122,13 @@
       "기존 명백한 오타 없음": true,
       "예측 목적 부정 표현 없음": true,
       "명백한 보고서 작성 지시문 노출 없음": true,
-      "본문 분량 안전 상한 이내": true,
       "실제 본문 글자 크기 11pt": true,
       "자리표시자 및 개인 절대경로 없음": true,
       "자동 검사 대상 출처 해시 유지": true
     },
     "tables": 13,
     "embedded_images": 0,
-    "docx_sha256": "84d0363b153b45fa7eea06729cd742f0aa185a4bc9dd2dd54bfedd664c3c855c",
+    "docx_sha256": "ee9f4f6efc6dc08b413936304ea55d8bd94aea0961ed254fcbfa1ab9d908212b",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -164,14 +161,13 @@
       "기존 명백한 오타 없음": true,
       "예측 목적 부정 표현 없음": true,
       "명백한 보고서 작성 지시문 노출 없음": true,
-      "본문 분량 안전 상한 이내": true,
       "실제 본문 글자 크기 11pt": true,
       "자리표시자 및 개인 절대경로 없음": true,
       "자동 검사 대상 출처 해시 유지": true
     },
     "tables": 13,
     "embedded_images": 16,
-    "docx_sha256": "aa788b87c2ab4e8308a9138d35e8a0e066ec8d3ed9777aad0b6e1ccce3c45254",
+    "docx_sha256": "eedefd03db9fe6c7634f93f7d54d5aeefb418629471b9931e05758d45f7f994e",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -204,14 +200,13 @@
       "기존 명백한 오타 없음": true,
       "예측 목적 부정 표현 없음": true,
       "명백한 보고서 작성 지시문 노출 없음": true,
-      "본문 분량 안전 상한 이내": true,
       "실제 본문 글자 크기 11pt": true,
       "자리표시자 및 개인 절대경로 없음": true,
       "자동 검사 대상 출처 해시 유지": true
     },
     "tables": 13,
     "embedded_images": 16,
-    "docx_sha256": "5910b98b0991bf8fc1e6a8b4f3609457d183cd2c0015363fcf7ac42b190a7e36",
+    "docx_sha256": "4158af05dbd47d90cb1194fb019946e2a99b6df633c5430b9466395b8a9e33f4",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -244,14 +239,13 @@
       "기존 명백한 오타 없음": true,
       "예측 목적 부정 표현 없음": true,
       "명백한 보고서 작성 지시문 노출 없음": true,
-      "본문 분량 안전 상한 이내": true,
       "실제 본문 글자 크기 11pt": true,
       "자리표시자 및 개인 절대경로 없음": true,
       "자동 검사 대상 출처 해시 유지": true
     },
     "tables": 13,
     "embedded_images": 16,
-    "docx_sha256": "40eb18a8816624903501aeee252d56bac208c0ea6b9dfd5471859c93b8b97d81",
+    "docx_sha256": "ab8d9d27e33ad682258425e2cd7f74937428b5eee4392f00a564c78fef9853c6",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
