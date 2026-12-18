@@ -17,16 +17,16 @@ description: Solar Pro4가 이 스킬을 실행하여 실제 BRAF V600E 실험 �
 
 ### 필수 실행 순서
 
-1. **환경 준비:** Solar Pro4로 실행하고 현재 작업 폴더에서 저장소 루트를 확인한다. 필요하면 `https://github.com/elsana0822-max/DeeplearningFinal`의 최신 main을 새 폴더에 내려받는다. `experiment/`, `skill/`, `report/`, `scripts/`를 사용한다. OpenCode의 등록 스킬 경로는 `./skill`이다. Python 3.11 이상을 사용한다.
-2. **근거 확인:** 아래 명령으로 저장된 실험 근거 및 원본과 파생 자료의 일치 여부를 검사하고 보고서 입력 자료를 준비한다. 새 checkout에서 원본까지 독립 재현하는 경우에는 [원본 검산 절차](references/source_audit.md)의 전체 복원·검산을 수행하고 결과를 남긴다. 원본 복원과 전 모델 재학습·GPU 재도킹은 다르다. 원본 불일치나 필수 파일 누락은 원인을 확인하고 해결한 뒤 진행한다.
+1. **환경 준비:** Solar Pro4로 실행하고 현재 작업 폴더에서 저장소 루트를 확인한다. 매 실행마다 `https://github.com/elsana0822-max/DeeplearningFinal`의 최신 main을 새 폴더에 실제로 clone한다(이미 이번 실행에서 확보한 깨끗한 최신 checkout이면 사용 가능). `git rev-parse HEAD`와 원격 main의 SHA를 대조하고 감사에 기록한다. 웹 열람만으로 대체하지 않는다. `experiment/`, `skill/`, `report/`, `scripts/`를 사용한다. OpenCode의 등록 스킬 경로는 `./skill`이다. Python 3.11 이상을 사용한다.
+2. **근거 확인:** 아래 명령으로 저장된 실험 근거 및 원본과 파생 자료의 일치 여부를 검사하고 보고서 입력 자료를 준비한다. 새 checkout에서 원본까지 독립 재현하는 경우에는 [원본 검산 절차](references/source_audit.md)의 전체 복원·검산을 수행하고 결과를 남긴다. 원본 복원과 전 모델 재학습·GPU 재도킹은 다르다. 원본 불일치나 필수 파일 누락은 원인을 확인하고 해결한 뒤 진행한다. prepare → 새 본문 작성 → build → verify는 생략할 수 없다. 오류 시 원인을 해결하고 같은 공식 절차를 재시도한다. Node docx 등 별도 생성 코드를 작성하여 우회하거나 그림을 생략하지 않는다.
 
 ```bash
 python -m pip install python-docx pillow
 python scripts/solar_report_pipeline.py prepare
 ```
 
-3. **필수 열람:** 이 SKILL.md 전문, [필수 네 항목별 작성 기준](references/mandatory_sections.md), [표적 선정 근거](references/target_profile.md), [필수 상세 작성·검사 기준](references/required_detail.md), 생성된 `report/work/evidence.md` 및 거기 지정된 절별 원본·해석 근거를 모두 읽고 적용한다. 아래 상세 지침에서 연결하는 추가 근거도 실제로 확인한다. 이전 보고서 오류 점검은 `report/REPORT_REVISION_REVIEW_2026-12-13.md`, `report/REPORT_REVISION_REVIEW_2026-12-18.md`, 이 문서의 최종 체크리스트를 사용한다. `evidence.json`은 자동 추출한 표·그림·서지이므로 수동 수정하지 않는다.
-4. **본문 작성:** `report/work/solar_text.template.json`의 8개 키와 구조를 사용하여 `report/work/solar_text.json`을 새로 작성한다. 각 값은 한국어 본문 문단의 배열이다. 아래 세부 기준에 따라 충분한 설명과 해석을 작성한다. 표·그림의 핵심 결과와 구조 변화는 반드시 본문에서도 해석한다. 표·SMILES·그림·참고문헌은 원본에서 자동 삽입되므로 직접 다시 옮겨 적지 않는다. 본문에 정확한 ID, 필요한 수치, 그림·표 번호 및 인용 번호를 연결한다. 과거 초안이나 검사 전용 모의 문장을 재사용하지 않는다.
+3. **필수 열람:** 이 SKILL.md 전문, [필수 네 항목별 작성 기준](references/mandatory_sections.md), [표적 선정 근거](references/target_profile.md), [필수 상세 작성·검사 기준](references/required_detail.md), 생성된 `report/work/evidence.md` 및 거기 지정된 절별 원본·해석 근거를 모두 읽고 적용한다. 아래 상세 지침에서 연결하는 추가 근거도 실제로 확인한다. 이전 보고서 오류 점검은 `report/REPORT_REVISION_REVIEW_2026-12-13.md`, `report/REPORT_REVISION_REVIEW_2026-12-18.md`, 이 문서의 최종 체크리스트와 [18쪽 보고서 기반 최종 개선 기준](references/final_review.md)을 사용한다. `evidence.json`은 자동 추출한 표·그림·서지이므로 수동 수정하지 않는다.
+4. **본문 작성:** 이번 실행의 빈 `report/work/solar_text.template.json`의 8개 키와 구조를 사용하여 `report/work/solar_text.json`을 새로 작성한다. 각 값은 한국어 본문 문단의 배열이다. 아래 세부 기준에 따라 충분한 설명과 해석을 작성한다. 표·그림의 핵심 결과와 구조 변화는 반드시 본문에서도 해석한다. 표·SMILES·그림·참고문헌은 원본에서 자동 삽입되므로 직접 다시 옮겨 적지 않는다. 본문에 정확한 ID, 필요한 수치, 그림·표 번호 및 인용 번호를 연결한다. 과거 초안, 기존 solar_text.json, 검사 전용 모의 문장을 재사용하지 않는다. 새 checkout에 기존 작업 폴더가 남아 있으면 덮어쓰거나 삭제하지 말고 별도 위치에 보존한 뒤 빈 작업 폴더에서 prepare를 실행한다. 이번 세션에서 작성한 새 본문을 사용한다.
 5. **실제 DOCX 조립:** 기존 `report/final.docx`가 있으면 별도 경로에 백업하고 아래 명령을 실행한다. 작성 지시를 전달하거나 계획만 제시하는 것으로 종료하지 않는다.
 
 ```bash
@@ -34,7 +34,7 @@ python scripts/solar_report_pipeline.py build --docx report/final.docx
 python scripts/solar_report_pipeline.py verify --docx report/final.docx
 ```
 
-6. **완료 검사:** `report/work/docx_audit.json`의 자동 검사를 전부 통과해야 한다. 필수 상세 작성·검사 기준의 공통 본문 검토를 수행하고, 방법–결과–결론의 사실 일치, 연구 내용 누락, 번호 인용 및 문체를 확인한다. 실제 문서를 렌더링하여 그림·표 배치, 실제 페이지 수, 본문 11pt를 확인한다. 오류가 있으면 해당 본문/근거/스킬/조립 코드를 바로잡고 재생성·재검사한다. 렌더링 불가 시 실제 페이지 수를 추정하지 않으며 해당 검사는 미완료로 표시한다. 누락된 그림·잘못된 수치를 포함한 파일을 완료본이라 하지 않는다.
+6. **완료 검사:** `report/work/docx_audit.json`의 자동 검사를 전부 통과해야 한다. 필수 상세 작성·검사 기준과 final_review.md의 14개 항목을 실제 본문에 대조하고, 방법–결과–결론의 사실 일치, 연구 내용 누락, 번호 인용 및 문체를 확인한다. 실제 문서를 렌더링하여 그림·표 배치, 실제 페이지 수, 본문 11pt를 확인한다. 오류가 있으면 해당 본문/근거/스킬/조립 코드를 바로잡고 재생성·재검사한다. 렌더링 불가 시 실제 페이지 수를 추정하지 않으며 해당 검사는 미완료로 표시한다. 실제 표 13개·그림 16개·서지 16건의 삽입 및 절별 필수 번호 인용 검사와 DOCX 해시 일치를 확인한다. docx_audit.json 미생성, 검사 실패, 필수 그림 누락 시 완성본 전달 금지. 자동 검사 통과는 과학적 내용과 렌더링 통과를 뜻하지 않는다.
 7. **산출물:** 실제 `report/final.docx`와 `report/REPORT_COVERAGE_AUDIT.md`를 생성한다. 감사 기록에는 필수 네 항목별 실제 절·페이지·그림/표·근거·판정과 자동 검사, 실제 페이지·서식, 모델과 확인 가능한 reasoning 설정, 미검증 항목을 남긴다. 현재 세션의 검산과 과거 기록, 별도 새 세션 재생을 구분한다. 파일과 확인 결과만 간결하게 안내한다. GitHub 반영은 요청 및 권한이 있을 때만 한다.
 
 ### 절별 본문 작성 계약
