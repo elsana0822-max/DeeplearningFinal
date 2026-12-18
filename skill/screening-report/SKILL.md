@@ -35,7 +35,7 @@ description: 실제 BRAF V600E 약물 스크리닝 근거를 재현하고 검증
 1. **읽기:** 프로젝트 루트에서 이 SKILL.md 전체와 [필수 작성 계약](references/report_authoring_contract.md), [필수 항목](references/mandatory_sections.md), [표적 근거](references/target_profile.md), [최신 검토 명세](../../report/REPORT_REVISION_REVIEW_2026-12-18.md), [최신 상태](../../docs/RESUME_STATE_2026-12-14.json), [실행 안내](../../report/SOLAR_PRO4_EXECUTION_GUIDE.md)를 실제로 읽는다. 계약은 선택적 참고자료가 아니라 필수 규칙이다. 파일 경로는 저장소 루트 기준으로 해석한다.
 2. **검산:** 아래 원본 복원·검산 순서를 실행한다. 원본 충돌 시 reconcile 스크립트의 의미 동일성 검증 및 백업 규칙을 따른다. 불일치 시 중단한다. 저장 PASS와 이번 실행 PASS를 구분한다. 전체 재학습/GPU 재도킹은 요구하지 않는다.
 3. **근거 매핑:** 네 필수 항목별 실제 CSV/JSON/SDF/그림 및 문헌을 확인하고 수치·단위·분모·ID를 대조한다. 기존 초안과 최신 14쪽 초안의 오류 목록을 수정 완료 체크리스트로 사용한다. 그림은 실제 이미지 내용까지 확인한다.
-4. **작성:** Solar Pro4가 새 한국어 본문을 작성한다. 기존 root 생성 스크립트는 이력이며 실행하여 본문을 대신하지 않는다. 모델 비교표에는 RF/GNN/MLP/ADMET/GNINA/REINVENT4의 입력·출력·선정 이유·보완 관계·자원·검증·한계를 포함한다. 후보 각각 3~5문장 구조 설명과 실제 2D/SMILES/지표 비교를 포함한다. 본문 11pt, 참고문헌 포함 최대20쪽, 12~15쪽 권장(강제 아님). DOCX만 필수. PDF 생성은 별도 요청 시에만 한다.
+4. **작성:** Solar Pro4가 새 한국어 본문을 작성한다. 기존 root 생성 스크립트는 이력이며 실행하여 본문을 대신하지 않는다. 모델 비교표에는 RF/GNN/MLP/ADMET/GNINA/REINVENT4의 입력·출력·선정 이유·보완 관계·자원·검증·한계를 포함한다. 후보 각각 3–5문장 구조 설명과 실제 2D/SMILES/지표 비교를 포함한다. 본문 11pt, 참고문헌 포함 최대20쪽, 12–15쪽 권장(강제 아님). DOCX만 필수. PDF 생성은 별도 요청 시에만 한다.
 5. **검사 및 수정:** 실제 DOCX 생성 후 페이지 렌더링과 모든 필수 항목, 수치, 그림-캡션, ID, 글자 크기, 표 잘림을 확인한다. 렌더링 불가 시 실제 페이지 수를 추정으로 대체하지 않는다. 발견한 내용·문체 문제는 Skill에도 반영하고 재생성한다. 기존 제출본과 원본 실험은 보존한다.
 6. **종료 조건:** report/final.docx와 REPORT_COVERAGE_AUDIT.md를 실제 생성하고 검사 결과를 기록한다. 감사에는 필수 항목/절/실제 페이지/그림·표/근거 경로/판정, 모델과 reasoning 설정(확인 가능한 경우), 미검증 사항을 기록한다. 별도 새 세션 시험 전에는 재현 PASS 금지. 최종 응답은 파일, 검사 결과, 남은 문제만 간결히 전달한다. GitHub push는 사용자 요청 및 권한이 있을 때만 한다.
 
@@ -76,7 +76,7 @@ description: 실제 BRAF V600E 약물 스크리닝 근거를 재현하고 검증
 
 **2026-12-07 Mol2Mol 실제 도킹 결과:** 사용자 Colab의 최종 ZIP은 **총22입력 모두 시도, 실제 도킹성공21개(유사체19/20, 대조2/2), 준비실패1개, 도킹실패0개, 미시도0개, 실제105poses**를 기록한다. 새 결과의 원본은 `experiment/results/mol2mol_gnina_22/final_original/`, 검산은 `validation/audit.json`을 확인하고 검산 실패 시 그 값을 최종 보고서에 확정하지 않는다. `M2M_CHEMBL7312_0011`은 지정 입체화학을 보존한 여섯 번의 ETKDG 시도에서 준비 실패했다. 입력22개 분모와 실패 행을 유지하고, 점수 공란을 0점으로 바꾸거나 입체표기를 고쳐 다른 물질의 점수를 채우지 않는다. 화학적 불가능성을 확정하는 증거도 아니다. 이전 `experiment/results/mol2mol_gnina_preparation_check/`는 도킹성공0·pose0의 **12/06 CPU 사전점검**이며, 새 실제 도킹 결과와 구별한다. 비교는 같은 새 실행의 seed 점수로 하고 과거20개 도킹값을 새 계산값으로 복사하지 않는다. num_modes5는 상한이며105는 실제SDF에서 확인한 수다. 교수 공지·강의자료는 생성구조의 평가 기준을 요구하지만 생성물 전부의 도킹을 명시적 필수사항으로 단정하지 않는다.
 
-1. **최종 제출용 보고서 본문은 Solar Pro4가 이 SKILL.md를 읽고 생성해야 한다.** 다른 AI가 코드를 작성하고 통계·표·그림을 검산하거나 Skill을 고쳐도 되지만, 제출할 DOCX/PDF 보고서 전문을 대신 작성했다고 주장하지 않는다. 출력 경로 `report/final.docx` (PDF 불필요); 본문 **11pt**, **20쪽 이내**, 가능하면 12~15쪽의 간결한 한국어 문장.
+1. **최종 제출용 보고서 본문은 Solar Pro4가 이 SKILL.md를 읽고 생성해야 한다.** 다른 AI가 코드를 작성하고 통계·표·그림을 검산하거나 Skill을 고쳐도 되지만, 제출할 DOCX/PDF 보고서 전문을 대신 작성했다고 주장하지 않는다. 출력 경로 `report/final.docx` (PDF 불필요); 본문 **11pt**, **20쪽 이내**, 가능하면 12–15쪽의 간결한 한국어 문장.
 2. 임의의 화합물·IC50·pIC50·logS·ADMET값·도킹 점수·RMSD·모델 성능·REINVENT 분자를 만들어내거나 결측값으로 채우지 않는다. **실제 측정값과 모델 예측값을 구분한다.**
 3. 스크리닝 대상은 `CHEMBL5145` *일반 BRAF parent target*의 모든 assay가 V600E mutant라고 가정해서는 안 된다. V600E strict 499 assay rows의 변이 근거를 별도로 확인했다. 표본 외삽·활성 선택성 미검증.
 4. 작성 전 `python scripts/audit_original_archive_fingerprint.py`, `python scripts/reconcile_original_archive.py`, `python scripts/restore_and_verify.py`, `python scripts/verify_all.py`, `python scripts/restore_gnina_final.py`, `python scripts/pre_solar_preflight.py`로 기존 원본을 확인하고, `python scripts/verify_mol2mol_gnina_results.py` → `python scripts/build_mol2mol_current_evidence.py` → `python scripts/analyze_mol2mol_gnina_results.py` → `python scripts/build_final_candidate_structure_evidence.py` → `python scripts/final_submission_preflight.py` 순서로 새 원본·현재상태·통합분석·최종 구조 설명 근거를 검사한다. 기존 **원본 114 + 추가 78** 검사 PASS 기록과 새 Mol2Mol 결과 검산을 구분한다. 결과 파일 검산을 **전모델 독립 재학습/전체 GNINA 재도킹 또는 새 Solar 보고서 재생 성공**으로 과장하지 않는다.
@@ -147,7 +147,7 @@ description: 실제 BRAF V600E 약물 스크리닝 근거를 재현하고 검증
 - `src/select_multimodel_shortlist.py`는 **미검증 경험적 통과 flag 7개**를 사용했다. Empirical affinity ≤**-6.5** kcal/mol, CNN pose ≥**0.70**, MLP logS ≥**-5.0**, AMES·hERG·DILI·ClinTox 점수 각 **<0.50**, 구조 PAINS=0·BRENK≤1, QED ≥**0.35**, Ro5 위반≤1. 임계값과 모델 확률은 임상 판정선이 아니다.
 - 기본 기준 **2개**: **CHEMBL7312**(물성·QED·ADMET 예측 균형 우위), **CHEMBL266979**(GNINA affinity/CNN pose/5I4 기하학적 접촉 양상 우위). 엄격 기준 1개(266979) / 완화 기준 3개(7312, 266979, 6502) 민감도. **최종 임상 약물 후보로 확정한 게 아니라 추가 검토 우선순위**.
 - 두 물질 모두 미지정 입체중심 **1개**; 개발용 BRAF 화합물과 Morgan 최고 유사도 약 0.15로 **GNN 외삽 매우 큼**. 독성 분류와 docking 점수는 실제 약효·안전성 증명 아님.
-- 두 후보별로 2D 구조에서 확인한 고리·작용기·연결 순서·입체 표기를 3~5문장으로 설명한다. `final_selection/structure_evidence/`의 원본 SMILES 기반 계산과 패턴 매칭 근거를 사용하고, 에스터와 아마이드, 케톤과 알코올을 혼동하지 않는다. 도킹 접촉을 실제 수소결합·필수 약효단으로 단정하거나 두 구조만으로 인과적 SAR을 주장하지 않는다. 7개 선정 flag는 저장된 결과에 적용한 탐색적 분류 규칙이며 도킹 전 사전등록된 기준이라고 쓰지 않는다.
+- 두 후보별로 2D 구조에서 확인한 고리·작용기·연결 순서·입체 표기를 3–5문장으로 설명한다. `final_selection/structure_evidence/`의 원본 SMILES 기반 계산과 패턴 매칭 근거를 사용하고, 에스터와 아마이드, 케톤과 알코올을 혼동하지 않는다. 도킹 접촉을 실제 수소결합·필수 약효단으로 단정하거나 두 구조만으로 인과적 SAR을 주장하지 않는다. 7개 선정 flag는 저장된 결과에 적용한 탐색적 분류 규칙이며 도킹 전 사전등록된 기준이라고 쓰지 않는다.
 - 실제 7P3V 단백질 포켓 heavy-atom 4 Å 접촉 잔기: CHEMBL7312 **11개**(5I4 native 접촉과 공통 9개), CHEMBL266979 **15개**(공통 14개). 접촉 수는 실측 결합력·H-bond 확정이 아니다.
 - 필수 표/그림: `experiment/screening/independent_chembl/gnina_pilot/final_selection/{20_compounds_evidence_flags.csv,balanced_followup_shortlist.csv,cutoff_sensitivity.csv,shortlist_manifest.json,priority_2D_structures.png,gnina_two_score_comparison.png,20_compound_evidence_matrix.png,gnina_top1_contact_geometry.csv}`. `src/analyze_gnina_contact_geometry.py`로 기하학적 접촉 재생 가능.
 
@@ -176,7 +176,7 @@ description: 실제 BRAF V600E 약물 스크리닝 근거를 재현하고 검증
 1. **별도 표지·목차 페이지 금지 & 중앙 정렬 컴팩트 헤더 (허용 항목 외 작성 금지):**
    - **별도의 표지 페이지(제목 뒤 페이지 나누기 `page_break`)와 별도의 목차(Table of Contents) 페이지를 절대 만들지 않는다.** 첫 페이지 상단 헤더 바로 아래에서 페이지 전환 없이 즉시 `1. 질병 및 타겟 단백질 선정` 본문을 시작한다.
    - 별도 표지 페이지 없이 첫 페이지 상단이 깔끔한 표지 느낌을 주도록 **상단 헤더 블록은 모두 중앙 정렬(`CENTER`)**로 배치한다.
-   - 상단 헤더 블록에 넣을 항목은 **오직 다음 4가지 정보로만 제한**하며, 한 줄씩 불필요하게 길게 늘여 쓰지 말고 3~4줄 이내로 압축한다:
+   - 상단 헤더 블록에 넣을 항목은 **오직 다음 4가지 정보로만 제한**하며, 한 줄씩 불필요하게 길게 늘여 쓰지 말고 3–4줄 이내로 압축한다:
      - **제목** (중앙 정렬)
      - **부제** (예: `딥러닝 기말프로젝트 최종 보고서`, 중앙 정렬)
      - **대상 질환** (예: `대상 질환: BRAF V600E 변이 양성 흑색종`, 중앙 정렬)
@@ -196,10 +196,10 @@ description: 실제 BRAF V600E 약물 스크리닝 근거를 재현하고 검증
    - `experiment/` 안의 원본 PNG는 절대 수정·덮어쓰기하지 않는다.
    - **세로형 2×4 격자 2종은 캡션에만 "분할 배치"라고 쓰고 원본 통째로 넣는 실수를 금지한다.** 보고서 생성 전 반드시 아래 고정 스크립트를 실행해 `report/figures_split/`에 분할·가로형 이미지를 생성한 뒤, 원본(`940×1220`, `1000×1400`) 대신 생성된 파일만 삽입한다:
      - 실행 명령: `python skill/screening-report/scripts/split_grid_figures.py`
-     - `reinvent4_eight_diverse_generated_2D.png` 대체 파일: 가로 4×2형 `report/figures_split/reinvent4_eight_diverse_generated_2D_wide_4x2.png`(폭 `5.8~6.2인치`, 높이 약 `1.95인치`) 또는 2분할 `..._part1_top4.png` + `..._part2_bot4.png`(각 폭 `5.0~5.4인치`, 높이 약 `3.3인치`)
-     - `mol2mol_2_seeds_6_analogue_2D.png` 대체 파일: 가로 4×2형 `report/figures_split/mol2mol_2_seeds_6_analogue_2D_wide_4x2.png`(폭 `5.8~6.2인치`, 높이 약 `2.1인치`) 또는 seed별 2분할 `..._part1_CHEMBL7312.png` + `..._part2_CHEMBL266979.png`(각 폭 `5.0~5.4인치`, 높이 약 `3.5인치`)
+     - `reinvent4_eight_diverse_generated_2D.png` 대체 파일: 가로 4×2형 `report/figures_split/reinvent4_eight_diverse_generated_2D_wide_4x2.png`(폭 `5.8–6.2인치`, 높이 약 `1.95인치`) 또는 2분할 `..._part1_top4.png` + `..._part2_bot4.png`(각 폭 `5.0–5.4인치`, 높이 약 `3.3인치`)
+     - `mol2mol_2_seeds_6_analogue_2D.png` 대체 파일: 가로 4×2형 `report/figures_split/mol2mol_2_seeds_6_analogue_2D_wide_4x2.png`(폭 `5.8–6.2인치`, 높이 약 `2.1인치`) 또는 seed별 2분할 `..._part1_CHEMBL7312.png` + `..._part2_CHEMBL266979.png`(각 폭 `5.0–5.4인치`, 높이 약 `3.5인치`)
      - 분할·가로형 이미지의 캡션 끝에도 **원본 파일 경로(`experiment/...png`)**를 출처로 명시한다.
-   - **단일 그림 높이 제한 & 소형화 금지:** 일반 그래프·그림은 폭 `4.5~5.8인치` 범위에서 **렌더링 높이가 `3.8인치`를 넘지 않도록** 조절한다(예: 정사각형에 가까운 그림은 폭 `4.5~4.6인치`로 조절해 높이를 `3.8인치` 이하로 맞춤; 원본 종횡비 유지가 우선이며 두 제한을 동시에 만족할 수 없으면 가독성을 확인하여 높이 제한을 완화하거나 분할 배치한다).
+   - **단일 그림 높이 제한 & 소형화 금지:** 일반 그래프·그림은 폭 `4.5–5.8인치` 범위에서 **렌더링 높이가 `3.8인치`를 넘지 않도록** 조절한다(예: 정사각형에 가까운 그림은 폭 `4.5–4.6인치`로 조절해 높이를 `3.8인치` 이하로 맞춤; 원본 종횡비 유지가 우선이며 두 제한을 동시에 만족할 수 없으면 가독성을 확인하여 높이 제한을 완화하거나 분할 배치한다).
    - **페이지 하단 큰 여백 발생 시 본문 우선 배치:** 현재 페이지 남은 공간보다 그림이 커서 다음 페이지로 넘어갈 때, **그 자리에 빈 여백을 남긴 채 그림을 기다리지 말고 다음 설명 문단을 먼저 배치해 현재 페이지를 채운 뒤 다음 페이지 상단에 그림을 넣는다.** (DOCX/PDF 생성 후 렌더링·검토 시 큰 공백이 생긴 페이지가 있으면 문단·그림 배치를 조정해 여백을 제거한다.)
 
 ## 6. 세 폴더와 최종 보고서용 권장 구성
@@ -229,7 +229,7 @@ description: 실제 BRAF V600E 약물 스크리닝 근거를 재현하고 검증
 5. 시각화: 개발 필터와 독립 스크리닝 흐름, RF/GNN 평가 및 MLP 실제 평가, 기준 재도킹, 두 후보 2D 및 가능한 실제 3D 포즈, seed별 Mol2Mol 구조 비교, 도킹 변화 및 상충 그림을 우선한다. 실제 저장 데이터/구조로만 생성하며 측정-예측 쌍이나 포즈가 없으면 누락 이유를 기록한다. 그림 파생물은 report/figures_split/ 또는 report/figures/에 저장하고 원본을 변경하지 않는다. 기존 분할 스크립트 출력의 실제 배치와 ID를 확인한다. prior 그림만으로 seed 기반 확장을 대신하지 않는다.
 6. 두 후보 비교표에 ClinTox 및 필요한 구조 지표를 원본에서 확인하여 포함한다. 긴 SMILES는 별도 표기한다. 접촉은 기하학적 접촉이며 수소결합/효능 증거로 표현하지 않는다. 결론에 물성 균형 후보와 도킹 대안, Mol2Mol 도킹 두 지표 개선3행과 GNN/logS 동시 개선4행의 교집합0을 명시한다. 실패 및 rank-1 예외를 보존한다.
 7. 질병 선정은 MAPK 지속 활성 및 기존 치료 내성 등 확인된 문헌 근거를 보완한다. RF, GCN, ESOL, ADMET-AI, GNINA, REINVENT4, Ro5 원 논문의 정확한 서지와 DOI를 확인 후 인용한다. 미확인 서지 금지. 학술 문체를 사용하고 '숨기지 말아야 할 예외' 등 프롬프트 문구를 제거한다.
-8. 서식: 제목 중복 제거, 본문11pt, 최대20쪽, 별도 표지/목차 금지. 그림 아래 단일 캡션 및 출처, 모든 표 순차 번호, 표 헤더 반복과 행 분할 방지, 소제목과 다음 문단 연결, 그림과 캡션 함께 배치, 긴 경로는 짧은 출처 키와 부록 매핑으로 추적 가능하게 유지. 12~15쪽은 권장이지 강제 조건 아님.
+8. 서식: 제목 중복 제거, 본문11pt, 최대20쪽, 별도 표지/목차 금지. 그림 아래 단일 캡션 및 출처, 모든 표 순차 번호, 표 헤더 반복과 행 분할 방지, 소제목과 다음 문단 연결, 그림과 캡션 함께 배치, 긴 경로는 짧은 출처 키와 부록 매핑으로 추적 가능하게 유지. 12–15쪽은 권장이지 강제 조건 아님.
 9. 재생성 후 실제 DOCX 전 페이지 렌더링 검사, 그림 내용-캡션 대조, 원본 수치/ID 검산, PDF를 요청한 경우에만 DOCX/PDF 일치, 본문 글자 크기/페이지 수 확인을 별도로 기록한다. 기존 15쪽 파일은 검토 기준이며 수정 완료본이 아니다. Solar 한도 복구 후 독립 새 세션 재현 전에는 재현 완료를 주장하지 않는다.
 
 
