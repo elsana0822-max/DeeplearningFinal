@@ -114,6 +114,13 @@ def make_bundle():
     def met(d,upper=False):
         ks=["MAE","RMSE","R2"] if upper else ["mae","rmse","r2"]
         return [d["n"]]+[number(d[k]) for k in ks]
+    table("models","모델별 역할 및 평가 범위",["모델","입력","출력/평가 역할"],[
+        ["RF","Morgan fingerprint","pIC50 회귀; 비교 기준"],
+        ["GCN GNN","원자·결합 그래프","pIC50 예측; 활성 순위화"],
+        ["ESOL MLP","RDKit 기술자 6개","logS 예측; 용해도 평가"],
+        ["ADMET-AI","SMILES","ADME 및 독성 분류·물성 지표"],
+        ["GNINA","수용체 PDB, 리간드 SDF","경험적 affinity, CNN pose score"],
+        ["REINVENT4","사전학습 prior / train-only TL / seed SMILES","분자 생성; 후속 예측·도킹 범위는 생성 실험표 참조"]])
     table("models","실제 독립 테스트 성능",["모델(출력)","n","MAE","RMSE","R²"],[
         ["RF(pIC50)"]+met(rf["metrics"]["RF_test"],True),
         ["GCN(pIC50)"]+met(g["metrics"]["test"]),
@@ -174,6 +181,13 @@ def make_bundle():
         ["Prior",pr["requested_samples"],prior["raw_samples"],prior["filtered_candidates"],prior["scaffolds"],"GNN/MLP/ADMET 완료; GNINA 미실시"],
         ["BRAF TL",requested,tl["raw_samples"],tl["filtered_candidates"],tl["scaffolds"],"GNN/MLP 완료; ADMET/GNINA 미실시"],
         ["Mol2Mol",mol["requested_per_seed"]*len(IDS),mol["raw_model_rows"],mol["filtered_analogues"],mol["distinct_scaffolds"],"GNN/MLP/ADMET 완료; 유사체 19+대조 2 도킹 성공"]])
+    tlinfo=tl["transfer_learning_details"]
+    table("generation","전이학습 및 Mol2Mol 생성 설정",["항목","실제 기록"],[
+        ["BRAF TL train / validation / 제외 test",f"{tlinfo['train_molecule_count']} / {tlinfo['validation_molecule_count']} / {tlinfo['holdout_test_count_excluded']}"],
+        ["TL train pIC50 하한 / epochs / batch",f"{tlinfo['pIC50_train_min']} / {tlinfo['epoch_count']} / {tlinfo['batch_size']}"],
+        ["Mol2Mol 출발 구조별 요청 / 필터 후",f"{mol['requested_per_seed']} / "+", ".join(f"{k}: {v}" for k,v in mol["by_seed"].items())],
+        ["Mol2Mol 필터", "유효 단일 구조, Ro5 위반 ≤1, 비어 있지 않은 골격, 자기 seed Morgan 유사도 0.35 이상 1 미만, 골격당 ≤2, 기존 프로젝트 구조 중복 제외"],
+        ["Mol2Mol 입체표기 / 연결성",f"{c['analogue_isomeric_smiles']} / {c['analogue_connectivities']}"]])
     table("analogues","후속 도킹과 같은 실행의 자기 seed 비교",["항목","실제 결과"],[
         ["전체 입력 / 유사체 / 대조",f"{c['input_records']} / {c['analogue_records']} / {c['seed_controls']}"],
         ["유사체 성공 / 대조 성공 / 준비 실패",f"{c['analogue_docking_success']} / {c['seed_docking_success']} / {c['preparation_failed']}"],
@@ -293,9 +307,20 @@ def verify(b,out,prose=None):
     checks["모든 필수 그림 실제 삽입·순서·바이트 일치"]=hashes==[f["sha256"] for f in b["figures"]]
     pars=[p.text for p in d.paragraphs]
     checks["검증 서지 전부 정확 일치"]=all(f"[{i}] {v}" in pars for i,v in enumerate(b["references"],1))
+    expected_caps=["그림 "+str(i)+". "+f["caption"]+". 출처: "+Path(f["path"]).name for i,f in enumerate(b["figures"],1)]
+    checks["그림 캡션 정확 일치"]=[x for x in pars if re.match(r"^그림 \d+\.",x)]==expected_caps
+    expected_tables=["표 "+str(i)+". "+t["title"] for i,t in enumerate(b["tables"],1)]
+    checks["표 제목 정확 일치"]=[x for x in pars if re.match(r"^표 \d+\.",x)]==expected_tables
     checks["모든 필수 절"]=all(h in pars for k,h,q in SLOTS)
     checks["본문 기본 11pt"]=d.styles["Normal"].font.size==Pt(11)
-    checks["작성 본문 그대로 삽입"]=prose is not None and all(v in pars for vs in prose.values() for v in vs)
+    expected_body=[v for k,h,q in SLOTS for v in prose[k]] if prose is not None else []
+    # 제목 4개 뒤의 일반 문단 중 참고문헌 앞까지가 Solar 작성 본문이다.
+    body=[]
+    for pp in d.paragraphs[4:]:
+        if pp.text=="참고문헌":break
+        if pp.style.name=="Normal" and pp.text.strip():body.append(pp)
+    checks["작성 본문 그대로 삽입"] = prose is not None and [pp.text for pp in body]==expected_body
+    checks["실제 본문 글자 크기 11pt"]=bool(body) and all((rr.font.size or pp.style.font.size)==Pt(11) for pp in body for rr in pp.runs if rr.text)
     text="\n".join(pars+[" ".join(r) for t in actual for r in t])
     checks["자리표시자 및 개인 절대경로 없음"]=not re.search(r"\[그림 누락|TODO|[A-Za-z]:\\(?:Users|Windows)\\",text)
     checks["자동 검사 대상 출처 해시 유지"]=all(sha(path(p))==v for p,v in b["sources"].items())
@@ -313,7 +338,15 @@ def selftest(work):
         if "Delaney, J. S." in pp.text:pp.text="잘못된 ESOL 서지";break
     bib=work/"fixture_bad_bib.docx";d.save(bib);bf=verify(b,bib,f)
     require(bf["status"]=="FAIL" and not bf["checks"]["검증 서지 전부 정확 일치"],"서지 오류 회귀시험 실패")
-    dump(work/"selftest.json",{"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"not_solar_report":True})
+    d=Document(p)
+    for pp in d.paragraphs:
+        if pp.text.startswith("그림 ") and "affinity 음수" in pp.text:pp.text=pp.text.replace("affinity 음수","affinity 양수");break
+    cap=work/"fixture_bad_caption.docx";d.save(cap);cf=verify(b,cap,f)
+    require(cf["status"]=="FAIL" and not cf["checks"]["그림 캡션 정확 일치"],"캡션 부호 회귀시험 실패")
+    d=Document(p);d.tables[1].cell(1,2).text="999.0000"
+    num=work/"fixture_bad_value.docx";d.save(num);nf=verify(b,num,f)
+    require(nf["status"]=="FAIL" and not nf["checks"]["원본 표 전체 및 순서 일치"],"수치 변경 회귀시험 실패")
+    dump(work/"selftest.json",{"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
     print("PASS_TOOLING_ONLY",len(b["tables"]),"tables",len(b["figures"]),"figures",len(b["references"]),"references")
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=["prepare","build","verify","selftest"]);p.add_argument("--work",type=Path,default=ROOT/"report/work");p.add_argument("--docx",type=Path,default=ROOT/"report/final.docx");args=p.parse_args()
