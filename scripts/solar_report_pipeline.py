@@ -66,8 +66,8 @@ SLOT_SOURCES={
  "models":[SOURCES[2],RES+"REPORT_INTERPRETATION.md",RES+"solubility_mlp/REPORT_INTERPRETATION.md",NEW+"audit.json","experiment/source_codex37/REPORT_INTERPRETATION.md"],
  "data":[SOURCES[3],"docs/START_HERE_2026-12-02.md","docs/CODEX_STAGE1_REVIEW.md","experiment/screening/README.md",BASE+"library_manifest.json","experiment/source_codex37/audit_summary.json","experiment/source_codex37/filter_counts.csv","experiment/source_codex37/REPORT_INTERPRETATION.md"],
  "docking":[RES+"gnina_candidates_20/validated_retry_2026-12-05.json",SEL+"shortlist_manifest.json",SEL+"cutoff_sensitivity.csv"],
- "leads":[SEL+"structure_evidence/REPORT_INTERPRETATION.md",NEW+"independent_structure_audit.json",SEL+"balanced_followup_shortlist.csv"],
- "generation":[SOURCES[4],R4+"lead_mol2mol/REPORT_INTERPRETATION.md",R4+"lead_mol2mol/mol2mol_runtime.log",R4+"cpu/sampling.log",R4+"cpu/generation_qc_manifest.json",R4+"tl_cpu/generation_qc_manifest.json",R4+"lead_mol2mol/mol2mol_generation_manifest.json",R4+"tl_cpu/actual_tl_config.toml",R4+"tl_cpu/REPORT_INTERPRETATION.md"],
+ "leads":[SEL+"structure_evidence/REPORT_INTERPRETATION.md",SEL+"structure_evidence/structure_details.json",NEW+"independent_structure_audit.json",SEL+"balanced_followup_shortlist.csv"],
+ "generation":[SOURCES[4],R4+"lead_mol2mol/REPORT_INTERPRETATION.md",R4+"lead_mol2mol/current_evidence/audit.json",R4+"cpu/prior_provenance.json",R4+"lead_mol2mol/mol2mol_runtime.log",R4+"cpu/sampling.log",R4+"cpu/generation_qc_manifest.json",R4+"tl_cpu/generation_qc_manifest.json",R4+"lead_mol2mol/mol2mol_generation_manifest.json",R4+"tl_cpu/actual_tl_config.toml",R4+"tl_cpu/REPORT_INTERPRETATION.md"],
  "analogues":[SOURCES[5],MOL+"REPORT_INTERPRETATION.md",MOL+"summary.json",NEW+"three_analogue_comparisons.csv",MOL+"integrated_20_analogue_scorecard.csv",RES+"mol2mol_gnina_22/final_original/candidate_results.csv",RES+"mol2mol_gnina_22/final_original/preparation/M2M_CHEMBL7312_0011.attempt001.json"],
  "conclusion":[NEW+"README.md",SOURCES[1],SOURCES[2],RES+"fresh_model_training_replay/REPORT_INTERPRETATION.md",RES+"fresh_model_training_replay/fresh_training_replay_manifest.json",NEW+"audit.json",SEL+"structure_evidence/REPORT_INTERPRETATION.md"]}
 def require(x,msg):
@@ -128,6 +128,29 @@ def make_bundle():
     require({x["generated_id"] for x in analogue_rows if x["both_predictions_higher_than_own_seed"].lower()=="true"}==set(s["prior_GNN_and_logS_both_higher"]["ids"]),"GNN/logS 동시 개선 ID 원본 불일치")
     fail=J(RES+"mol2mol_gnina_22/final_original/preparation/M2M_CHEMBL7312_0011.attempt001.json")
     require(fail["compound_id"] in s["failed_ids_retained"] and len(fail["attempts"])==6 and all(x["embed_return_code"]==-1 for x in fail["attempts"]),"준비 실패 기록 불일치")
+    current_counts=J(R4+"lead_mol2mol/current_evidence/audit.json")["counts"]
+    pred_up=sum(float(x["delta_predicted_GNN_pIC50"])>0 for x in analogue_rows)
+    logs_up=sum(float(x["delta_predicted_logS"])>0 for x in analogue_rows)
+    require(pred_up==current_counts["higher_predicted_GNN_records"] and logs_up==current_counts["higher_predicted_logS_records"],"유사체 개별 예측 상승 행 검산 불일치")
+    # 실제 원자·결합 기록에서 구간별 CH2 수를 확인한다. 새 화학 계산이 아니다.
+    detail=J(SEL+"structure_evidence/structure_details.json")
+    ester_lead=next(x for x in detail["structures"] if x["molecule_chembl_id"]==IDS[1])
+    atoms={x["index"]:x for x in ester_lead["atoms"]}
+    bonds={frozenset(x["atom_indices"]):x["type"] for x in ester_lead["bonds"]}
+    chain=[16,17,18,19,20,21,22,23,25,26]
+    require(all(bonds.get(frozenset((a1,a2)))==("DOUBLE" if (a1,a2)==(19,20) else "SINGLE") for a1,a2 in zip(chain,chain[1:])),"266979 에스터 측쇄 원자 경로 불일치")
+    before=sum(atoms[i]["element"]=="C" and atoms[i]["hydrogen_count"]==2 for i in chain[1:3])
+    after=sum(atoms[i]["element"]=="C" and atoms[i]["hydrogen_count"]==2 for i in chain[5:7])
+    require(before==2 and after==2 and any(x["atom_indices"]==[19,20] and x["CIP_E_Z"]=="Z" for x in ester_lead["alkene_stereochemistry"]) and any(x["atom_indices"]==[8,9] and x["CIP_E_Z"]=="E" for x in ester_lead["alkene_stereochemistry"]),"266979 구간별 CH2/E-Z 불일치")
+    # 숫자 단서는 누락 후보를 찾는 보조 장치일 뿐 의미·문장 형식의 합격 조건이 아니다.
+    focused_review=[
+        {"slot":"models","source":RES+"REPORT_INTERPRETATION.md","facts":f"RF·GCN BRAF train {rf['split_counts']['train']} / 별도 ESOL MLP train {m['metrics']['train']['n']}; RF가 GCN보다 양호한 평가와 실제 GCN 순위화 역할을 구분.","anchors":[str(rf["split_counts"]["train"]),str(m["metrics"]["train"]["n"])]},
+        {"slot":"data","source":"experiment/source_codex37/REPORT_INTERPRETATION.md","facts":f"동일 assay·구조·변이 중앙값 {a['v600e_within_assay_groups']}그룹 → 구조별 assay 중앙값 범위로 3구조 제외 → 남은 assay 중앙값의 중앙값. 필터의 목적과 unknown origin 343행의 잔여 이질성.","anchors":[str(a["v600e_within_assay_groups"]),"343"]},
+        {"slot":"leads","source":SEL+"structure_evidence/REPORT_INTERPRETATION.md","facts":f"266979 말단 메틸 에스터 측쇄: 고리–Z 이중결합 사이 CH2 {before}개, Z 이중결합–에스터 카보닐 사이 CH2 {after}개, 고리–카보닐 전체 CH2 {before+after}개. 다른 측쇄 E 이중결합과 삼차 알코올. 정확한 구간·연결·입체화학 대조; 숫자 전체의 반복은 불필요.","anchors":[]},
+        {"slot":"generation","source":R4+"lead_mol2mol/REPORT_INTERPRETATION.md","facts":f"REINVENT4 {pr['upstream_release_tag']}, 공식 Zenodo prior 출처; 전체 생성 입체표기 {current_counts['all_generation_unique_isomeric_smiles']} / 연결성 {current_counts['all_generation_unique_connectivity']}. 세 집합의 실제 후속 평가 범위를 구분.","anchors":[pr["upstream_release_tag"],str(current_counts["all_generation_unique_connectivity"])]},
+        {"slot":"analogues","source":MOL+"REPORT_INTERPRETATION.md","facts":f"전체 생성 {c['analogue_records']}행의 GNN pIC50 상승 {pred_up} / MLP logS 상승 {logs_up} / 동시 상승 {current_counts['both_higher_prediction_records']}; 성공 19행의 도킹 비교와 구분. GNN/logS 두 변화량 범위·MAE 의미·교집합·세 사례의 구조와 지표 상충.","anchors":[str(pred_up),str(logs_up)]},
+        {"slot":"conclusion","source":RES+"fresh_model_training_replay/REPORT_INTERPRETATION.md","facts":"두 모델 개발 자료의 차이, 두 선별 후보의 역할, 실제 재학습 MAE 비교 및 최신 검산, 구조 탐색 결과와 공통 한계만 통합.","anchors":[]},
+    ]
     tc=tomllib.loads(read(R4+"tl_cpu/actual_tl_config.toml"))["parameters"]
     require(bool(tc.get("validation_smiles_file")),"TL 실제 validation 입력 기록 누락")
     tables=[]
@@ -248,7 +271,7 @@ def make_bundle():
     for pp,meta in audit["source_hashes"].items():
         if pp in files and path(pp).is_file() and isinstance(meta,dict) and "sha256" in meta:
             require(sha(path(pp))==meta["sha256"],"독립 감사 이후 입력 변경: "+pp)
-    return {"status":"SOURCE_PACKET_READY_NOT_FINAL_REPORT","slots":[{"key":k,"heading":h,"requirements":q,"sources":SLOT_SOURCES[k]} for k,h,q in SLOTS],"sources":{p:sha(path(p)) for p in sorted(files)},"tables":tables,"figures":figures,"references":refs,"candidate_smiles":{id:seeds[id]["canonical_smiles"] for id in IDS},"analogue_ids":sorted(analogue_ids)}
+    return {"status":"SOURCE_PACKET_READY_NOT_FINAL_REPORT","slots":[{"key":k,"heading":h,"requirements":q,"sources":SLOT_SOURCES[k]} for k,h,q in SLOTS],"sources":{p:sha(path(p)) for p in sorted(files)},"tables":tables,"figures":figures,"references":refs,"candidate_smiles":{id:seeds[id]["canonical_smiles"] for id in IDS},"analogue_ids":sorted(analogue_ids),"focused_review":focused_review}
 def dump(p,obj):
     p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 def load_prose(p):
@@ -273,6 +296,8 @@ def prepare(work):
     for slot in b["slots"]:
         k=slot["key"];text+=["\n## "+slot["heading"],slot["requirements"]]
         text+=["필수 번호 인용: "+", ".join(f"[{i}]" for i in sorted(REQUIRED_CITATIONS.get(k,set()))),"필수 원본·해석 근거:",*["- "+p for p in slot["sources"]]]
+        for item in b["focused_review"]:
+            if item["slot"]==k:text+=["\n핵심 사실 대조(본문 작성 후 의미 검토): "+item["facts"],"근거: "+item["source"]]
         for p in slot["sources"]:
             if p.endswith("/REPORT_INTERPRETATION.md"):
                 text+=["\n해석 근거(아래 자료의 사실을 검토하여 자신의 문장으로 작성):",read(p)]
@@ -319,17 +344,40 @@ def setfont(style,size):
 # 본문 인용·명백한 오타·장황한 해시를 검사한다. 의미 검토는 Solar가 별도 수행한다.
 REQUIRED_CITATIONS={"target":{1,2,11,12,13},"models":{3,4,5,6,7,8},"data":{9,10,14,15},"docking":{7},"leads":{16},"generation":{8},"analogues":{16}}
 def wrong_0010_furan(text):
-    if "0010" not in text:
-        return False
-    # 명시적으로 부정하는 문구는 구조 오류가 아니다. 다른 긍정적 오기까지 면제하지 않는다.
+    # 명칭 등장 자체, 한국어/영어 혼용, 정상적인 부정 표현은 차단하지 않는다.
     term=r"(?:benzofuran|벤조\s*[퓨푸]란)"
-    safe=(
-        rf"(?:융합\s*)?{term}(?:이나\s*벤젠\s*고리(?:이|가|은|는)?|(?:\s*구조|\s*고리)?(?:이|가|은|는)?)\s*(?:아니다|아니며|아니고|아니라|아닌|아님)",
-        rf"\bnot\s+(?:a\s+)?{term}\b",
-    )
-    for pattern in safe:
-        text=re.sub(pattern,"",text,flags=re.I)
-    return bool(re.search(term,text,re.I))
+    for sentence in re.split(r"(?<=[.!?。])\s+",text):
+        if "0010" not in sentence:
+            continue
+        if re.search(rf"{term}\s*(?:(?:구조|고리)\s*)?(?:이다|입니다|를\s*(?:포함한다|형성한다)|으로\s*구성된다)",sentence,re.I):
+            return True
+        if re.search(r"\b(?:is|has|contains)\s+(?:a\s+)?(?:fused\s+)?benzofuran\b",sentence,re.I):
+            return True
+    return False
+
+def wrong_266979_sidechain(text):
+    # 실제로 관찰된 전체 구간의 메틸렌 수 오기만 차단한다.
+    if "266979" not in text:
+        return False
+    carbonyl=r"(?:(?:메틸|methyl)\s*)?(?:에스터|에스테르|ester)\s*(?:카보닐|카르보닐|carbonyl)"
+    two=r"(?:두|2)\s*(?:개(?:의)?\s*)?(?:메틸렌(?:기)?|methylene(?:\s+groups?)?|CH[₂2])"
+    pattern=rf"고리\s*(?:와|과|에서)\s*{carbonyl}\s*(?:사이(?:에|에는)?|까지)\s*(?:정확히\s*|총\s*|오직\s*|단\s*)?{two}\s*(?:이|가)?\s*(?:개재한다|존재한다|있다)(?=[.。;]|$)"
+    return bool(re.search(pattern,text,re.I))
+
+def explicit_instruction_leak(text):
+    # 연구의 부정적 결과나 과학적 한계 서술이 아닌 명시적 작성 행위만 검사한다.
+    return bool(re.search(r"보고서에\s*자동\s*삽입|보고서에\s*명시한다|학습했다고\s*서술하지\s*않|(?:예외|결과)를\s*숨기지\s*않|(?:값|수치)을\s*만들어\s*넣지\s*않|(?:구조|실험|후보)를\s*혼동하지\s*않|작성\s*지시문|프롬프트\s*지침",text,re.I))
+
+def review_items(prose,b):
+    # 수치 단서가 없더라도 올바른 동의어·서술은 자동 FAIL로 처리하지 않는다.
+    review=[]
+    for item in b["focused_review"]:
+        txt=" ".join(prose.get(item["slot"],[]))
+        txt=re.sub(r"\[\d+\]","",txt)
+        txt=re.sub(r"(?<=\d),(?=\d{3}(?!\d))","",txt)
+        missing=[n for n in item["anchors"] if not re.search(r"(?<![\d.])"+re.escape(n)+r"(?![\d.])",txt,re.I)]
+        review.append({**item,"missing_numeric_or_version_hints":missing,"status":"REVIEW_MEANING_NOT_AUTOMATIC_FAILURE"})
+    return review
 
 def prose_checks(prose, nrefs, analogue_ids=None):
     cited={}
@@ -349,7 +397,7 @@ def prose_checks(prose, nrefs, analogue_ids=None):
     rnn=re.search(r"RNN|LSTM|순환\s*신경망",generation,re.I)
     transformer=re.search(r"Transformer|트랜스포머",generation,re.I)
     return {
-        "266979 측쇄의 잘못된 CH2 추가 없음":"CH2CH2CH=CHCH2CH2CH2C(=O)OCH3" not in lead_compact,
+        "266979 측쇄의 잘못된 CH2 추가 없음":"CH2CH2CH=CHCH2CH2CH2C(=O)OCH3" not in lead_compact and not any(wrong_266979_sidechain(v) for v in prose.get("leads",[])),
         "Mol2Mol 아키텍처와 RNN 구분":bool(rnn and transformer) and not re.search(r"(?:세|3개)\s*(?:실험|모델|생성)[^.。]{0,60}(?:모두|전부)[^.。]{0,30}(?:같은|동일한)?\s*RNN",generation,re.I),
         "결론 실제 재학습 및 111개 검산 기재":bool(re.search(r"재\s*학습|retrain",conclusion,re.I) and re.search(r"MAE|평균\s*절대오차",conclusion,re.I) and re.search(r"111",conclusion) and re.search(r"통과|PASS",conclusion,re.I)) and not re.search(r"독립\s*검산[^.。]{0,35}일부\s*통과",conclusion),
         "본문에 중복 제목·수동 캡션 없음":not any(v in headings or re.match(r"^(?:#{1,6}\s+|(?:\d+(?:\.\d+)+[.)]?|\d+[.)])\s+[^\d]|(?:표|그림)\s*\d+\s*[.:])",v) for v in paragraphs),
@@ -361,7 +409,8 @@ def prose_checks(prose, nrefs, analogue_ids=None):
         "본문 인용 번호 유효":all(1<=i<=nrefs for ids in cited.values() for i in ids),
         "전체 해시 및 커밋 문자열 없음":not re.search(r"(?<![0-9a-fA-F])(?:[0-9a-fA-F]{64}|[0-9a-fA-F]{40})(?![0-9a-fA-F])",txt),
         "기존 명백한 오타 없음":not re.search(r"CCHEMBL\d+|수용해also|separately\s*집계|GL\s+U\b|radial\s*=\s*2",txt),
-        "예측 목적 부정 표현 없음":not re.search(r"실측\s*활성(?:과|에)\s*무관",txt),
+        "예측 목적 부정 표현 없음":not re.search(r"실측\s*활성(?:과|에)\s*무관(?:하다|하며|합니다)(?=[.。;,]|$)",txt),
+        "명백한 보고서 작성 지시문 노출 없음":not explicit_instruction_leak(txt),
     }
 def make_doc(b,prose,out,fixture=False):
     require(set(prose)=={k for k,h,q in SLOTS},"본문 JSON 절 키가 일치하지 않음")
@@ -511,6 +560,17 @@ def selftest(work):
     good_checks=prose_checks(good_prose,len(b["references"]),b["analogue_ids"])
     require(all(good_checks.values()),"정상 구조 및 인용 허용 회귀시험 실패: "+str(good_checks))
     require(wrong_0010_furan("0010은 벤조퓨란이다. 벤조퓨란이 아니다."),"긍정 오기와 부정 표현 혼재 검출 실패")
+    good_prose["analogues"].extend(["0010은 융합 benzofuran이나 benzene 고리가 아니다.","0010은 benzofuran 구조가 아닌 비융합 furan 치환 구조이다."])
+    good_prose["leads"].extend(["CHEMBL266979의 고리와 에스터 카보닐 사이에는 네 개의 메틸렌기가 존재한다.","CHEMBL266979의 Z 이중결합과 ester carbonyl 사이에 정확히 두 개의 methylene이 개재한다."])
+    good_prose["conclusion"].append("예측값은 실측 활성과 무관한 것이 아니라 실험 자료로 학습한 회귀 결과이다.")
+    require(all(prose_checks(good_prose,len(b["references"]),b["analogue_ids"]).values()),"정상 표현 과잉 차단")
+    bad_side={k:list(v) for k,v in f.items()}
+    bad_side["leads"].append("CHEMBL266979의 methyl ester 측쇄는 Z 이중결합을 포함하고 고리와 ester carbonyl 사이에 정확히 두 개의 methylene이 개재한다.")
+    require(not prose_checks(bad_side,len(b["references"]))["266979 측쇄의 잘못된 CH2 추가 없음"],"측쇄 구간 혼동 회귀시험 실패")
+    bad_meta={k:list(v) for k,v in f.items()}
+    bad_meta["leads"].append("두 화합물의 2D 구조는 원본 SMILES와 함께 보고서에 자동 삽입된다.")
+    require(not prose_checks(bad_meta,len(b["references"]))["명백한 보고서 작성 지시문 노출 없음"],"작성 지시문 회귀시험 실패")
+    require(any(x["missing_numeric_or_version_hints"] for x in review_items(f,b)),"누락 검토 단서 회귀시험 실패")
     missing_replay={k:list(v) for k,v in f.items()};missing_replay["conclusion"]=f["conclusion"][:1]
     require(not prose_checks(missing_replay,len(b["references"]))["결론 실제 재학습 및 111개 검산 기재"],"재현성 누락 회귀시험 실패")
     # 원격 접속 없이 SHA 일치/불일치 관문 동작을 검사한다.
@@ -534,7 +594,7 @@ def selftest(work):
     else:
         raise ValueError("기존 본문 재사용 방지 시험 실패")
     require(json.loads(stale.read_text(encoding="utf-8"))==f,"기존 본문 보존 실패")
-    dump(work/"selftest.json",{"prose_encoding_roundtrip":encoding_results,"content_error_regressions_rejected":content_results,"correct_structure_prose_accepted":True,"stale_main_sha_rejected":True,"missing_replay_rejected":True,"stale_body_prepare_rejected_and_preserved":True,"missing_citation_checks":prose_checks(missing_cites,len(b["references"])),"bad_prose_checks":lint,"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
+    dump(work/"selftest.json",{"prose_encoding_roundtrip":encoding_results,"content_error_regressions_rejected":content_results,"correct_structure_prose_accepted":True,"wrong_sidechain_interval_rejected":True,"explicit_instruction_leak_rejected":True,"review_items_nonblocking":True,"stale_main_sha_rejected":True,"missing_replay_rejected":True,"stale_body_prepare_rejected_and_preserved":True,"missing_citation_checks":prose_checks(missing_cites,len(b["references"])),"bad_prose_checks":lint,"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
     print("PASS_TOOLING_ONLY",len(b["tables"]),"tables",len(b["figures"]),"figures",len(b["references"]),"references")
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=["prepare","build","verify","selftest"]);p.add_argument("--work",type=Path,default=ROOT/"report/work");p.add_argument("--docx",type=Path,default=ROOT/"report/work/final.docx");args=p.parse_args()
@@ -557,7 +617,7 @@ def main():
         checks=prose_checks(prose,len(b["references"]),b["analogue_ids"])
         # UTF-8 파일은 실제 명칭을 보존하고, 콘솔에서는 코드로 실패 항목을 확인할 수 있다.
         codes={name:f"PROSE_{i:02d}" for i,name in enumerate(checks,1)}
-        dump(args.work/"prose_audit.json",{"checks":[{"code":codes[name],"name":name,"pass":ok} for name,ok in checks.items()]})
+        dump(args.work/"prose_audit.json",{"checks":[{"code":codes[name],"name":name,"pass":ok} for name,ok in checks.items()],"review_items":review_items(prose,b)})
         failed_codes=[codes[name] for name,ok in checks.items() if not ok]
         require(not failed_codes,"PROSE_CHECK_FAILED: "+", ".join(failed_codes)+"; read report/work/prose_audit.json (UTF-8), correct solar_text.json and retry build.")
         require(not args.docx.exists(),"기존 DOCX 보존: 새 --docx 경로 사용 또는 기존 파일을 백업")

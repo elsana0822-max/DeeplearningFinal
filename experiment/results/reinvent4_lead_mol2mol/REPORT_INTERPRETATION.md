@@ -5,3 +5,9 @@
 - PubChem prior 비조건부 생성과 BRAF train-only 전이학습 생성은 같은 **RNN(LSTM)** 계열이다. TL은 가중치 조정이지 새로운 아키텍처가 아니다.
 - 두 선별 화합물을 입력으로 한 **Mol2Mol은 Transformer 기반 조건부 encoder–decoder** 모델이며, RNN과 다른 아키텍처이다. 동일한 REINVENT4 프레임워크 안에서 두 생성 모델 계열·세 생성 실험을 수행했다. Mol2Mol은 사전학습 가중치로 샘플링했으며 이번 프로젝트에서 별도 Transformer 학습·강화학습을 수행하지 않았다.
 - 입력 조건·생성/필터 집계·후속 평가 범위는 mol2mol_generation_manifest.json, actual_mol2mol_sampling.toml 및 최신 후속 분석을 읽는다. 매니페스트 생성 당시의 미실행 상태는 최신 도킹/예측 결과로 갱신하여 해석한다.
+
+## 생성 실험의 필수 결과·출처
+
+- 공식 REINVENT4 v4.8, Zenodo record 20701824의 공식 PubChem RNN prior와 Mol2Mol prior 사용(원본: ../reinvent4_cpu/prior_provenance.json, mol2mol_generation_manifest.json). 본문은 버전·공식 가중치 출처만 짧게 인용한다. 해시는 감사용이다.
+- prior 96→91→74(72골격), BRAF TL 80→77→58(56골격), Mol2Mol 96→80→20(14골격). 마지막 실험의 80 출력 중 유사도 범위 제외12, 동일 골격 정원 초과48. 입체표기 기준 Mol2Mol20 / 연결성18; 전체 세 생성 집합 합계 입체표기 기준152 / 연결성 기준150. 근거: current_evidence/audit.json의 counts 및 원본 생성 manifest. 프로젝트 내부 중복 제거이며 전 세계 신규성 검증이 아니다.
+- 후속 평가 범위와 자기 seed 비교는 별도 분석 근거(../mol2mol_gnina_22/analysis/REPORT_INTERPRETATION.md)를 사용한다.

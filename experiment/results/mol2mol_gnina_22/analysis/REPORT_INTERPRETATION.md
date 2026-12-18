@@ -13,3 +13,17 @@ These are connectivity observations from stored SMILES and numerical comparisons
 - M2M_CHEMBL7312_0011: 원래 입체표기 보존 상태에서 여섯 차례 ETKDGv3 임베딩 실패. `../final_original/preparation/` 기록과 docs/MOL2MOL_GNINA_RESULTS_2026-12-07.md 참조. candidate_results.csv의 일반 오류 문구는 MMFF/UFF도 가능성으로 포함하지만 실제 실패 로그를 우선한다. 도킹 미실행·점수 공란, 화학적 불가능성 입증 아님.
 - `../final_original/candidate_results.csv`의 실제 unassigned_stereocenter_count: 성공 유사체 19개 중 0개인 행 8개, 1개 5행, 2개 5행, 4개 1행. seed 대조 각 1개, 실패 행은 공란. 모든 유사체에 미지정 중심이 있다는 일반화는 틀리다. 미지정 중심이 없는 행도 모든 가능한 입체·양성자화·호변이성질체를 검증했다는 뜻은 아니다.
 - 세 유사체의 명칭·고리 수·융합 여부·작용기·변경 위치는 실제 구조 비교 그림과 연결성 SMILES를 대조해 서술한다. 각 유사체마다 구조 변화와 지표 상충을 한 문단에 묶고, 수치의 전체 재나열보다 의미를 설명한다.
+
+## 후속 평가 핵심 비교 — 서로 다른 분모와 지표
+
+| 비교 기준 | 전체/성공 분모 | 자기 출발 구조보다 유리한 방향의 행 |
+|---|---:|---:|
+| GNN 예측 pIC50 상승 | 생성20 | 9 |
+| MLP 예측 logS 상승 | 생성20 | 6 |
+| 위 두 예측값 동시 상승 | 생성20 | 4 (연결성3) |
+| rank1 affinity가 더 음수 | 도킹 성공19 | 8 |
+| rank1 CNN pose 상승 | 도킹 성공19 | 3 |
+| 위 두 도킹 지표 동시 유리 | 도킹 성공19 | 3 |
+| 두 동시 개선 집합의 교집합 | ID 대조 | 0 |
+
+근거: integrated_20_analogue_scorecard.csv의 delta_predicted_GNN_pIC50, delta_predicted_logS 및 summary.json. 네 동시 상승 행 ΔpIC50 0.031905–0.095561, ΔlogS 0.232213–0.957675. MAE 0.8405는 test45 전체의 평균 절대오차이지 개별 차이의 통계적 유의성 기준/신뢰구간이 아니다. 0010의 퓨란은 독립된 5원자 방향족 고리로 7원자 비방향족 탄소 고리와 단일결합으로 연결된다. 부정형 명칭을 반복할 필요가 없다. 0010의 hERG뿐 아니라 AMES·DILI·ClinTox도 자기 seed보다 양성 예측점수가 높다.

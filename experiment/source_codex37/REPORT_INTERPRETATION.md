@@ -6,3 +6,8 @@
 - 결과: 499 활성 행, 472 고유 구조, 74 assay, 57 문헌. 같은 assay·구조·변이 내 반복 측정 pIC50의 중앙값 집계 490그룹(원본 v600e_assay_level_preliminary.csv의 pIC50_median; agonist/antagonist 분류나 약리학적 중재가 아님); RF 전처리(src/strict_v600e_rf_baseline.py)에서 assay별 중앙값 간 범위가 1 log 초과인 3개 구조 제외 후 남은 구조별 assay 중앙값들의 중앙값 사용 → 최종 469 고유 구조 / 188 Murcko scaffold. RF·GCN 공통 scaffold 분할 train 403 / validation 21 / held-out test 45. 469 전체를 가중치 학습에 사용한 것이 아니다. 최초 472의 비어 있지 않은 골격 189와 최종 188을 혼합하지 않는다.
 - 데이터 계보의 비교: 초기 완화 V600E 필터 3,528행/2,755개 화합물은 예비 자료이며 strict 학습 자료가 아니다(docs/START_HERE_2026-12-02.md). 과거 BRAF 측정 화합물의 후향적 RDKit 시범군은 3,365개 구조/2,616 scaffold로 신규 미측정 1,200개와 별개이다(experiment/screening/README.md). Strict 499행 중 343행의 assay 설명에 unknown origin 표기가 남아 있어 동일 변이 표적 근거가 assay 조건의 완전한 동질성을 보장하지 않는다(docs/CODEX_STAGE1_REVIEW.md). 본문에서 각 집합의 목적·단위·한계를 간단히 구별한다.
 - 모델 성능 비교: 같은 45개 held-out 구조에서 RF가 GCN보다 MAE·RMSE·R² 모두 양호했다. 적은 개발 표본·assay 이질성은 가능한 한계이지 두 모델 성능 차이의 입증된 원인이 아니다. 독립 ChEMBL 1,200개는 활성 실측이 없는 별도 스크리닝 대상이며 held-out test45와 다르다. GCN은 BRAF pIC50 예측을 학습했고 이를 탐색적 우선순위화에 활용했다. 낮은 유사도에서의 정확성은 별도 검증 대상이다.
+
+## 핵심 데이터 품질 근거 (본문 설명에 반드시 포함)
+
+- 서로 다른 endpoint·농도 표기·표적·변이와 중복 측정을 섞지 않기 위해 엄격한 기준을 적용했다. 표적과 측정 조건의 완전한 동질성을 보장하지는 않는다(499행 중 assay 설명에 unknown origin 표기 343행).
+- 두 단계의 중앙값 집계: 499행 → 동일 assay·구조·변이 내 pIC50 중앙값 490그룹 / 472구조 → 구조별 assay 중앙값의 범위가 1 log를 초과하는 3구조 제외 → 남은 각 구조에서 assay 중앙값들의 중앙값을 대표 pIC50로 사용 → 469구조/188골격. 단순히 모든 측정행을 한번에 합산한 중앙값이 아니다. 최종 469는 개발 풀이고 RF·GCN의 학습 분할은 403개, validation21, test45이다.

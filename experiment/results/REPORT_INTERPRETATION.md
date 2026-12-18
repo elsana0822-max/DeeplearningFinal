@@ -5,3 +5,5 @@
 - Windows 16GB RAM 환경은 계산 자원 선택 배경이다. RDKit·RF·MLP·그림·검산 등의 CPU 가능 작업, GCN 학습 및 ADMET 추론의 Colab/호스팅 CPU, GNINA의 Colab 호스팅 GPU Linux 실행, REINVENT4 샘플링/전이학습의 호스팅 CPU를 구분한다. GNINA는 로컬 대형 Docker/CUDA 설치 대신 호스팅 GPU에서 포켓 재도킹 후 후보를 단계별로 처리했다. 모든 모델을 사용자 노트북에서 학습했다는 뜻이 아니다.
 - RF는 fingerprint 기반 비교 기준, GCN은 원자·결합 그래프 기반 활성 회귀, MLP는 별도 ESOL 기술자 기반 용해도 회귀이다. RF와 GCN은 동일 BRAF test45에서 비교하며 RF가 더 양호했다. ADMET-AI는 사전학습 추론, GNINA는 경험적 도킹과 CNN 평가, REINVENT4는 RNN 및 Transformer 기반 분자 생성으로 역할을 보완한다.
 - 16GB가 3,000개 표본의 물리적 상한이라는 증거는 없다. 실제 데이터 수집은 원격 CPU였고, 최초 계산 범위를 한정한 편의 표본이다. 자원 선택과 데이터 표본 선택을 별개의 연구 판단으로 설명한다.
+
+- RF는 동일 scaffold test45에서 GCN보다 양호했다. 실제 기록상 GCN은 그래프 구조에서 BRAF pIC50를 예측하도록 학습되어 독립 후보의 탐색적 활성 순위화에 사용되었다. GCN 선정의 목적과 RF 비교 결과를 분리하고 RF보다 성능이 우수해서 선정했다는 사후 설명을 붙이지 않는다. RDKit·RF·MLP 작업은 일반 노트북 CPU 또는 호스팅 CPU로 수행 가능한 작업이며 전부 노트북에서 수행했다고 단정하지 않는다.
