@@ -144,10 +144,12 @@ def make_bundle():
     require(before==2 and after==2 and any(x["atom_indices"]==[19,20] and x["CIP_E_Z"]=="Z" for x in ester_lead["alkene_stereochemistry"]) and any(x["atom_indices"]==[8,9] and x["CIP_E_Z"]=="E" for x in ester_lead["alkene_stereochemistry"]),"266979 구간별 CH2/E-Z 불일치")
     # 숫자 단서는 누락 후보를 찾는 보조 장치일 뿐 의미·문장 형식의 합격 조건이 아니다.
     focused_review=[
+        {"slot":"target","source":SOURCES[0],"facts":"BRAF V600E 양성 흑색종과 MAPK 신호의 관계; 전체 BRAF 변이, V600 변이, V600E 변이는 집계 범위가 다르다. 발생률 백분율은 이 연구의 선정 근거에 필요하지 않으므로 생략한다.","anchors":[]},
         {"slot":"models","source":RES+"REPORT_INTERPRETATION.md","facts":f"RF·GCN BRAF train {rf['split_counts']['train']} / 별도 ESOL MLP train {m['metrics']['train']['n']}; RF가 GCN보다 양호한 평가와 실제 GCN 순위화 역할을 구분.","anchors":[str(rf["split_counts"]["train"]),str(m["metrics"]["train"]["n"])]},
-        {"slot":"data","source":"experiment/source_codex37/REPORT_INTERPRETATION.md","facts":f"동일 assay·구조·변이 중앙값 {a['v600e_within_assay_groups']}그룹 → 구조별 assay 중앙값 범위로 3구조 제외 → 남은 assay 중앙값의 중앙값. 필터의 목적과 unknown origin 343행의 잔여 이질성.","anchors":[str(a["v600e_within_assay_groups"]),"343"]},
+        {"slot":"models","source":RES+"solubility_mlp/REPORT_INTERPRETATION.md","facts":f"RF·GCN·MLP·ADMET-AI는 예측, GNINA는 구조 기반 평가, REINVENT4는 분자 생성. ESOL 학습 세트 평균을 상수 예측값으로 사용한 기준 모델의 test MAE {number(m['metrics']['test']['train_mean_baseline_mae'])}; MLP test MAE {number(m['metrics']['test']['mae'])}. 테스트 평균 기준이 아니다.","anchors":[]},
+        {"slot":"data","source":"experiment/source_codex37/REPORT_INTERPRETATION.md","facts":f"Strict {a['v600e_rows']}행은 {a['v600e_assays']}개 assay·{a['v600e_documents']}개 문헌에서 수집. 동일 assay·구조·변이 중앙값 {a['v600e_within_assay_groups']}그룹 → 구조별 assay 중앙값 범위로 3구조 제외 → 남은 assay 중앙값의 중앙값. 필터의 목적과 unknown origin 343행의 잔여 이질성.","anchors":[str(a["v600e_assays"]),str(a["v600e_documents"]),str(a["v600e_within_assay_groups"]),"343"]},
         {"slot":"leads","source":SEL+"structure_evidence/REPORT_INTERPRETATION.md","facts":f"266979 말단 메틸 에스터 측쇄: 고리–Z 이중결합 사이 CH2 {before}개, Z 이중결합–에스터 카보닐 사이 CH2 {after}개, 고리–카보닐 전체 CH2 {before+after}개. 다른 측쇄 E 이중결합과 삼차 알코올. 정확한 구간·연결·입체화학 대조; 숫자 전체의 반복은 불필요.","anchors":[]},
-        {"slot":"generation","source":R4+"lead_mol2mol/REPORT_INTERPRETATION.md","facts":f"REINVENT4 {pr['upstream_release_tag']}, 공식 Zenodo prior 출처; 전체 생성 입체표기 {current_counts['all_generation_unique_isomeric_smiles']} / 연결성 {current_counts['all_generation_unique_connectivity']}. 세 집합의 실제 후속 평가 범위를 구분.","anchors":[pr["upstream_release_tag"],str(current_counts["all_generation_unique_connectivity"])]},
+        {"slot":"generation","source":R4+"lead_mol2mol/REPORT_INTERPRETATION.md","facts":f"REINVENT4 {pr['upstream_release_tag']}, 공식 PubChem RNN prior 및 별도 공식 Mol2Mol prior(Zenodo {mol['prior']['zenodo_record_id']}); Mol2Mol 유사도 범위 제외 {mol['exclusion_counts']['outside_lead_similarity_window']}행, 골격 정원 초과 {mol['exclusion_counts']['scaffold_quota']}행; 전체 생성 입체표기 {current_counts['all_generation_unique_isomeric_smiles']} / 연결성 {current_counts['all_generation_unique_connectivity']}. 세 집합의 실제 후속 평가 범위를 구분.","anchors":[pr["upstream_release_tag"],str(mol["prior"]["zenodo_record_id"]),str(mol["exclusion_counts"]["outside_lead_similarity_window"]),str(mol["exclusion_counts"]["scaffold_quota"]),str(current_counts["all_generation_unique_connectivity"])]},
         {"slot":"analogues","source":MOL+"REPORT_INTERPRETATION.md","facts":f"전체 생성 {c['analogue_records']}행의 GNN pIC50 상승 {pred_up} / MLP logS 상승 {logs_up} / 동시 상승 {current_counts['both_higher_prediction_records']}; 성공 19행의 도킹 비교와 구분. GNN/logS 두 변화량 범위·MAE 의미·교집합·세 사례의 구조와 지표 상충.","anchors":[str(pred_up),str(logs_up)]},
         {"slot":"conclusion","source":RES+"fresh_model_training_replay/REPORT_INTERPRETATION.md","facts":"두 모델 개발 자료의 차이, 두 선별 후보의 역할, 실제 재학습 MAE 비교 및 최신 검산, 구조 탐색 결과와 공통 한계만 통합.","anchors":[]},
     ]
@@ -177,12 +179,12 @@ def make_bundle():
         ["ESOL train/val/test"," / ".join(str(m["metrics"][k]["n"]) for k in ["train","validation","test"])],
         ["ESOL 입력",", ".join(m["feature_names"])],
         ["ESOL 구조 / best epoch",m["mlp_architecture"]+" / "+str(m["best_epoch"])],
-        ["ESOL test 평균 기준 MAE",number(m["metrics"]["test"]["train_mean_baseline_mae"])],
+        ["ESOL 학습 평균 예측 기준 test MAE",number(m["metrics"]["test"]["train_mean_baseline_mae"])],
         ["ADMET-AI","104개 출력 열(52개 DrugBank percentile 포함); 독립 모델 104개가 아님"]])
     lc=lib["counts"]
     table("data","개발 데이터 및 독립 라이브러리 계보",["범위","단계","개수"],[
         ["개발","BRAF parent 활성 행",a["raw_activities"]],["개발","IC50 행",a["IC50_rows"]],
-        ["개발","strict V600E 행",a["v600e_rows"]],["개발","고유 구조",a["v600e_unique_rdkit_structures"]],
+        ["개발","strict V600E 행 / assay / 문헌",f"{a['v600e_rows']} / {a['v600e_assays']} / {a['v600e_documents']}"],["개발","고유 구조",a["v600e_unique_rdkit_structures"]],
         ["개발","assay별 pIC50 중앙값 집계",a["v600e_preliminary_assay_level_groups"]],
         ["개발","최종 개발 구조 / 골격",f"{rf['processed_unique_structures']} / {rf['scaffold_count']}"],
         ["개발","train / validation / test"," / ".join(str(rf["split_counts"][k]) for k in ["train","validation","test"])],
@@ -377,6 +379,14 @@ def review_items(prose,b):
         txt=re.sub(r"(?<=\d),(?=\d{3}(?!\d))","",txt)
         missing=[n for n in item["anchors"] if not re.search(r"(?<![\d.])"+re.escape(n)+r"(?![\d.])",txt,re.I)]
         review.append({**item,"missing_numeric_or_version_hints":missing,"status":"REVIEW_MEANING_NOT_AUTOMATIC_FAILURE"})
+    # 작성 지시문처럼 보이는 문장만 위치와 함께 검토 후보로 제공한다.
+    # 과학적 부정·한계 서술과 인용 문맥도 포함될 수 있으므로 무조건 삭제/FAIL하지 않는다.
+    cue=re.compile(r"(?:본문|보고서|결론|문단|캡션)[^.。!?]{0,45}(?:서술|작성|언급|인용|명시|유지|추가|삽입|제거|구분)|(?:단정|서술|기재|인용|언급)하지\s*않|(?:출처|문헌|기록)[^.。!?]{0,20}(?:인용한다|인용하며)",re.I)
+    for slot,paragraphs in prose.items():
+        for i,paragraph in enumerate(paragraphs,1):
+            candidates=[sentence.strip() for sentence in re.split(r"(?<=[.!?。])\s+|\n+",paragraph) if cue.search(sentence)]
+            if candidates:
+                review.append({"slot":slot,"paragraph":i,"source":"skill/screening-report/references/final_review.md","facts":"연구 사실·해석인가, 작성 지침 또는 자기검증 안내인가? 후자만 삭제하거나 실제 연구 사실로 대체한다.","anchors":[],"missing_numeric_or_version_hints":[],"sentence_candidates":candidates,"status":"REVIEW_MEANING_NOT_AUTOMATIC_FAILURE"})
     return review
 
 def prose_checks(prose, nrefs, analogue_ids=None):
@@ -567,6 +577,17 @@ def selftest(work):
     bad_side={k:list(v) for k,v in f.items()}
     bad_side["leads"].append("CHEMBL266979의 methyl ester 측쇄는 Z 이중결합을 포함하고 고리와 ester carbonyl 사이에 정확히 두 개의 methylene이 개재한다.")
     require(not prose_checks(bad_side,len(b["references"]))["266979 측쇄의 잘못된 CH2 추가 없음"],"측쇄 구간 혼동 회귀시험 실패")
+    # 최근 보고서에서 재발한 기준 모델·누락·문체의 근거 전달 확인.
+    require(any(row[0]=="ESOL 학습 평균 예측 기준 test MAE" and row[1]=="1.6374" for t in b["tables"] for row in t["rows"]),"ESOL 기준 모델 표 회귀시험 실패")
+    require(any(row==["개발","strict V600E 행 / assay / 문헌","499 / 74 / 57"] for t in b["tables"] for row in t["rows"]),"strict 출처 집계 표 회귀시험 실패")
+    require(any(x["slot"]=="target" and "V600E" in x["facts"] for x in b["focused_review"]),"타겟 발생 범위 검토 근거 누락")
+    require(any(x["slot"]=="generation" and {"20701824","12","48"}<=set(x["anchors"]) for x in b["focused_review"]),"Mol2Mol 출처·제외 근거 누락")
+    meta_review={k:list(v) for k,v in f.items()}
+    meta_review["models"].append("모든 모델을 사용자 노트북에서 학습했다고 단정하지 않는다.")
+    meta_review["target"].append("BRAF 변이 전체와 V600E 변이 유형의 빈도를 구분하지 않으며, 단백질 식별 출처와 구조 감사 기록을 인용한다.")
+    meta_review["generation"].append("공식 체크포인트 출처를 본문에 간단히 언급한다.")
+    require({x["slot"] for x in review_items(meta_review,b) if x.get("sentence_candidates")} >= {"models","target","generation"},"작성 지시문 검토 단서 회귀시험 실패")
+    require(all(prose_checks(meta_review,len(b["references"]),b["analogue_ids"]).values()),"문장 검토 단서의 과잉 차단")
     bad_meta={k:list(v) for k,v in f.items()}
     bad_meta["leads"].append("두 화합물의 2D 구조는 원본 SMILES와 함께 보고서에 자동 삽입된다.")
     require(not prose_checks(bad_meta,len(b["references"]))["명백한 보고서 작성 지시문 노출 없음"],"작성 지시문 회귀시험 실패")

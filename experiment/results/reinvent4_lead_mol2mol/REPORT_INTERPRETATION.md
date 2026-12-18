@@ -8,6 +8,6 @@
 
 ## 생성 실험의 필수 결과·출처
 
-- 공식 REINVENT4 v4.8, Zenodo record 20701824의 공식 PubChem RNN prior와 Mol2Mol prior 사용(원본: ../reinvent4_cpu/prior_provenance.json, mol2mol_generation_manifest.json). 본문은 버전·공식 가중치 출처만 짧게 인용한다. 해시는 감사용이다.
-- prior 96→91→74(72골격), BRAF TL 80→77→58(56골격), Mol2Mol 96→80→20(14골격). 마지막 실험의 80 출력 중 유사도 범위 제외12, 동일 골격 정원 초과48. 입체표기 기준 Mol2Mol20 / 연결성18; 전체 세 생성 집합 합계 입체표기 기준152 / 연결성 기준150. 근거: current_evidence/audit.json의 counts 및 원본 생성 manifest. 프로젝트 내부 중복 제거이며 전 세계 신규성 검증이 아니다.
+- REINVENT4 v4.8에서 Zenodo record 20701824(https://zenodo.org/records/20701824)의 공식 PubChem RNN prior와 별도의 공식 사전학습 Mol2Mol prior(`pubchem_ecfp4_with_count_with_rank_reinvent4_dict_voc.prior`)를 사용했다. 원본: ../reinvent4_cpu/prior_provenance.json 및 mol2mol_generation_manifest.json의 prior. Mol2Mol은 두 출발 구조를 조건으로 이 가중치를 사용한 샘플링이다.
+- prior 96→91→74(72골격), BRAF TL 80→77→58(56골격), Mol2Mol 96→80→20(14골격). Mol2Mol의 실제 출력 80행 중 자기 출발 구조와의 Morgan ECFP4 Tanimoto 유사도 범위(0.35 이상 1 미만) 밖 12행, 골격당 최대 2개 정원 초과 48행이 제외되어 20개가 남았다(원본 manifest의 exclusion_counts). 입체표기 기준 Mol2Mol20 / 연결성18; 전체 세 생성 집합 합계 입체표기 기준152 / 연결성 기준150. 근거: current_evidence/audit.json의 counts 및 원본 생성 manifest. 프로젝트 내부 중복 제거이며 전 세계 신규성 검증이 아니다.
 - 후속 평가 범위와 자기 seed 비교는 별도 분석 근거(../mol2mol_gnina_22/analysis/REPORT_INTERPRETATION.md)를 사용한다.
