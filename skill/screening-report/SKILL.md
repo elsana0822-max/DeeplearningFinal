@@ -15,7 +15,7 @@ python -m pip install python-docx pillow
 python scripts/solar_report_pipeline.py prepare
 ```
 
-3. 생성된 `report/work/evidence.md`와 그 안의 필수 근거 파일을 읽는다. `evidence.json`은 원본에서 추출한 표·그림·서지 데이터이므로 임의 수정하지 않는다.
+3. [필수 상세 작성·검사 기준](references/required_detail.md), [필수 네 항목별 근거](references/mandatory_sections.md), 생성된 `report/work/evidence.md`와 그 안의 절별 필수 근거 파일을 **모두 읽고 적용한다.** `evidence.json`은 원본에서 추출한 표·그림·서지 데이터이므로 임의 수정하지 않는다.
 4. Solar Pro4가 직접 연구 본문을 작성하여 `report/work/solar_text.json`에 저장한다. `solar_text.template.json`의 8개 키를 그대로 사용하고, 각 값은 한국어 문단 문자열의 배열로 작성한다. 표·SMILES·그림·참고문헌은 직접 옮겨 적지 않는다. 조립 코드가 원본 근거로 자동 삽입한다. 과거 초안이나 검사 전용 모의 본문을 재사용하지 않는다.
 5. 기존 `report/final.docx`가 있으면 별도 이름으로 백업한 후 실행한다.
 
@@ -61,5 +61,5 @@ Medium과 Max 재현 시험은 새 세션·별도 폴더에서 같은 짧은 프
 ## 5. 추가 근거 및 이력
 
 - [필수 항목별 근거](references/mandatory_sections.md), [질병·타겟 근거](references/target_profile.md)
-- [기존 상세 지침 보존본](../../report/history/SKILL_2026-12-18_before_compaction.md): 세부 근거 확인용 이력이며 현재 실행 순서보다 우선하지 않는다.
-- 전체 원본 복원·검산이 필요할 때는 [원본 검산 절차](references/source_audit.md)를 따른다. 저장된 감사 결과와 현재 실행 결과를 구분한다. 전체 재학습이나 GPU 재도킹은 요구하지 않는다.
+- [기존 상세 지침 보존본](../../report/history/SKILL_2026-12-18_before_compaction.md): 수정 전 전문 보존용이다. 필수 세부 규칙은 `references/required_detail.md`와 절별 근거로 이관했다. 과거의 중복·상충 실행 지시를 다시 적용하지 않는다.
+- 최종 제출 전 독립 재현 시험 또는 전체 원본 복원·검산이 필요할 때는 [원본 검산 절차](references/source_audit.md)를 따른다. 저장된 감사 결과와 현재 실행 결과를 구분한다. 전체 재학습이나 GPU 재도킹은 요구하지 않는다.
