@@ -1,6 +1,6 @@
 # BRAF strict 데이터 계보 및 해석 근거
 
-원본: filter_counts.csv, audit_summary.json, ../results/strict_v600e_rf/rf_baseline_metrics.json. 이 파일은 보고용 해석 색인이지 신규 실험이 아니다.
+원본: filter_counts.csv, audit_summary.json, ../results/strict_v600e_rf/rf_baseline_metrics.json. 모델 입력은 화합물의 분자 구조 또는 fingerprint와 변이 주석을 검토한 실측 활성 기록이며 유전체 서열·유전자 발현 자료를 학습한 연구가 아니다. 이 파일은 보고용 해석 색인이지 신규 실험이 아니다.
 
 - BRAF parent 25,898 활성 행에서 IC50 11,017행을 선택했다. 인간 표적의 binding assay(B), direct single target confidence 9, single-protein format, 정확한 등호(=), 인정 단위·양의 유한 농도·standard flag 1, validity comment 없음, ChEMBL potential duplicate 제외, ID/SMILES 존재 및 RDKit 단일 조각 유효성, 변이 정보 일치와 structured V600E 근거를 적용했다. 서로 다른 측정 endpoint·변이·불확정 농도·비특이 표적·중복을 혼합하지 않기 위한 기준이며, assay 간 조건 차이를 완전히 제거하지는 않는다. 세부 단계별 수는 filter_counts.csv 참조.
 - 결과: 499 활성 행, 472 고유 구조, 74 assay, 57 문헌. 같은 assay·구조·변이 내 반복 측정 pIC50의 중앙값 집계 490그룹(원본 v600e_assay_level_preliminary.csv의 pIC50_median; agonist/antagonist 분류나 약리학적 중재가 아님); RF 전처리(src/strict_v600e_rf_baseline.py)에서 assay별 중앙값 간 범위가 1 log 초과인 3개 구조 제외 후 남은 구조별 assay 중앙값들의 중앙값 사용 → 최종 469 고유 구조 / 188 Murcko scaffold. RF·GCN 공통 scaffold 분할 train 403 / validation 21 / held-out test 45. 469 전체를 가중치 학습에 사용한 것이 아니다. 최초 472의 비어 있지 않은 골격 189와 최종 188을 혼합하지 않는다.

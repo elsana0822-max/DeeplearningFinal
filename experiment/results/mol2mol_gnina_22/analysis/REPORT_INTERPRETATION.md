@@ -1,10 +1,10 @@
 # Same-run seed comparisons
 Source: integrated_20_analogue_scorecard.csv. Delta = analogue minus own seed; negative affinity delta and positive CNN pose delta are favorable numerical directions. Never reverse sign in captions.
-- M2M_CHEMBL7312_0001: retains cyclopentanecarboxylate and amino alcohol chain; replaces tert-butyl N-substituent with a methyl-bearing side chain containing an ether-linked triazole. Affinity delta -0.44050, CNN pose +0.02606, pIC50 -0.88996, logS +0.22354; hERG decreases but AMES/DILI/ClinTox increase.
+- M2M_CHEMBL7312_0001: retains cyclopentanecarboxylate and amino alcohol chain (아미노 알코올, not an amino acid); replaces tert-butyl N-substituent with a methyl-bearing side chain containing an ether-linked triazole. Affinity delta -0.44050, CNN pose +0.02606, pIC50 -0.88996, logS +0.22354; hERG decreases but AMES/DILI/ClinTox increase.
 - M2M_CHEMBL266979_0002: retains cyclopentanone and hydroxyl groups; terminal methyl ester becomes carboxylic acid and side-chain double bond shifts one position toward ring. Affinity delta -0.09568, CNN pose +0.05967, pIC50 -0.04211, logS -0.10121; four toxicity scores decrease, BRENK increases to 2.
-- M2M_CHEMBL7312_0010: retains tert-butyl amino alcohol ester chain; replaces cyclopentane with nonaromatic seven-membered carbocycle bearing two C=C bonds and a separate furan substituent (c2ccco2), linked by a single bond; not a fused benzofuran or benzene ring. Affinity delta -1.53378, CNN pose +0.03832, pIC50 -1.00332, logS -1.50541; hERG rises to 0.71717.
+- M2M_CHEMBL7312_0010: retains tert-butyl amino alcohol ester chain (아미노 알코올 에스터); replaces cyclopentane with nonaromatic seven-membered carbocycle bearing two C=C bonds and a separate furan substituent (c2ccco2), linked by a single bond; not a fused benzofuran or benzene ring. Affinity delta -1.53378, CNN pose +0.03832, pIC50 -1.00332, logS -1.50541; hERG rises to 0.71717.
 세 사례 중 affinity 개선 최대는 0010(-1.53378), CNN pose 상승 최대는 0002(+0.05967)로 서로 다르다.
-These are connectivity observations from stored SMILES and numerical comparisons, not causal SAR. Verify drawings and CSV before writing. Three docking improvements and four joint GNN/logS improvements have zero overlap. M2M_CHEMBL7312_0011은 구조 준비 실패, 0008은 rank1 affinity +6.64231 kcal/mol로 pose 2의 최소 affinity -7.57984와 구별된다.
+These are connectivity observations from stored SMILES and numerical comparisons, not causal SAR. Verify drawings and CSV before writing. Three docking improvements and four joint GNN/logS improvements have zero overlap. M2M_CHEMBL7312_0011은 구조 준비 실패, 0008은 rank1 affinity +6.64231 kcal/mol로 pose 2의 최소 affinity -7.57984와 구별된다. pose 2의 affinity가 더 음수라는 의미이며 전체 포즈 평가에서 더 우수하다는 판단과는 별개이다.
 
 
 ## 보고용 범위·ID·실패 원인 대조
@@ -27,3 +27,6 @@ These are connectivity observations from stored SMILES and numerical comparisons
 | 두 동시 개선 집합의 교집합 | ID 대조 | 0 |
 
 근거: integrated_20_analogue_scorecard.csv의 delta_predicted_GNN_pIC50, delta_predicted_logS 및 summary.json. 네 동시 상승 행 ΔpIC50 0.031905–0.095561, ΔlogS 0.232213–0.957675. MAE 0.8405는 test45 전체의 평균 절대오차이지 개별 차이의 통계적 유의성 기준/신뢰구간이 아니다. 0010의 퓨란은 독립된 5원자 방향족 고리로 7원자 비방향족 탄소 고리와 단일결합으로 연결된다. 부정형 명칭을 반복할 필요가 없다. 0010의 hERG뿐 아니라 AMES·DILI·ClinTox도 자기 seed보다 양성 예측점수가 높다.
+
+## 구조 명칭의 검산 근거
+0001과 0010은 아미노 알코올(amine + alcohol) 측쇄를 유지한다. 아미노산 구조라는 명칭은 부정확하다. 0001의 새 N-치환 측쇄에는 메틸기와 에터로 연결된 트리아졸이 있다. 원본 SMILES/구조 비교 그림을 통해 에터 연결 및 유지 골격을 확인하고, 변경 구조와 실제 지표의 상충을 함께 해석한다.
