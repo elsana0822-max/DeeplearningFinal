@@ -301,6 +301,8 @@ def make_doc(b,prose,out,fixture=False):
                 cell.text=value
                 for pp in cell.paragraphs:
                     pp.paragraph_format.space_after=Pt(2);pp.paragraph_format.space_before=Pt(1);pp.paragraph_format.line_spacing=1.0
+                    # 작은 표는 전체를 함께 배치하고 긴 표는 헤더 반복으로 분할한다.
+                    if len(t["rows"])<=5:pp.paragraph_format.keep_with_next=i<len(t["rows"])-1
                     for rr in pp.runs:rr.font.size=Pt(9.5);rr.bold=i==0
     def put_fig(f):
         nonlocal fi
@@ -321,7 +323,11 @@ def make_doc(b,prose,out,fixture=False):
         for f in b["figures"]:
             if f["slot"]==k:put_fig(f)
     d.add_heading("참고문헌",level=1)
-    for i,ref in enumerate(b["references"],1):d.add_paragraph(f"[{i}] {ref}")
+    for i,ref in enumerate(b["references"],1):
+        pp=d.add_paragraph(f"[{i}] {ref}")
+        pp.paragraph_format.keep_together=True
+        pp.paragraph_format.space_after=Pt(3)
+        if i==len(b["references"])-1:pp.paragraph_format.keep_with_next=True
     out.parent.mkdir(parents=True,exist_ok=True);d.save(out)
 def verify(b,out,prose=None):
     d=Document(out); checks={}
