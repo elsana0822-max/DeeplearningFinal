@@ -4,7 +4,7 @@ Source: integrated_20_analogue_scorecard.csv. Delta = analogue minus own seed; n
 - M2M_CHEMBL266979_0002: retains cyclopentanone and hydroxyl groups; terminal methyl ester becomes carboxylic acid and side-chain double bond shifts one position toward ring. Affinity delta -0.09568, CNN pose +0.05967, pIC50 -0.04211, logS -0.10121; four toxicity scores decrease, BRENK increases to 2.
 - M2M_CHEMBL7312_0010: retains tert-butyl amino alcohol ester chain; replaces cyclopentane with nonaromatic seven-membered carbocycle bearing two C=C bonds and a separate furan substituent (c2ccco2), linked by a single bond; not a fused benzofuran or benzene ring. Affinity delta -1.53378, CNN pose +0.03832, pIC50 -1.00332, logS -1.50541; hERG rises to 0.71717.
 세 사례 중 affinity 개선 최대는 0010(-1.53378), CNN pose 상승 최대는 0002(+0.05967)로 서로 다르다.
-These are connectivity observations from stored SMILES and numerical comparisons, not causal SAR. Verify drawings and CSV before writing. Three docking improvements and four joint GNN/logS improvements have zero overlap. Preserve failed preparation and rank1 exception.
+These are connectivity observations from stored SMILES and numerical comparisons, not causal SAR. Verify drawings and CSV before writing. Three docking improvements and four joint GNN/logS improvements have zero overlap. M2M_CHEMBL7312_0011은 구조 준비 실패, 0008은 rank1 affinity +6.64231 kcal/mol로 pose 2의 최소 affinity -7.57984와 구별된다.
 
 
 ## 보고용 범위·ID·실패 원인 대조

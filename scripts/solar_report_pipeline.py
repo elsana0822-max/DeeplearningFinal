@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Solar Pro4 본문 작성과 원본 기반 표/그림 조립을 분리한다. 실험 원본을 변경하지 않는다."""
-import argparse, csv, json, hashlib, re, shutil, sys, tempfile, tomllib, platform, codecs, subprocess
+import argparse, csv, json, hashlib, re, shutil, sys, tempfile, tomllib, platform, codecs, subprocess, os
 from importlib.metadata import version
 from pathlib import Path
 from collections import Counter
@@ -148,10 +148,11 @@ def make_bundle():
         {"slot":"models","source":RES+"REPORT_INTERPRETATION.md","facts":f"RF·GCN BRAF train {rf['split_counts']['train']} / 별도 ESOL MLP train {m['metrics']['train']['n']}; RF가 GCN보다 양호한 평가와 실제 GCN 순위화 역할을 구분.","anchors":[str(rf["split_counts"]["train"]),str(m["metrics"]["train"]["n"])]},
         {"slot":"models","source":RES+"solubility_mlp/REPORT_INTERPRETATION.md","facts":f"RF·GCN·MLP·ADMET-AI는 예측, GNINA는 구조 기반 평가, REINVENT4는 분자 생성. ESOL 학습 세트 평균을 상수 예측값으로 사용한 기준 모델의 test MAE {number(m['metrics']['test']['train_mean_baseline_mae'])}; MLP test MAE {number(m['metrics']['test']['mae'])}. 테스트 평균 기준이 아니다.","anchors":[]},
         {"slot":"data","source":"experiment/source_codex37/REPORT_INTERPRETATION.md","facts":f"Strict {a['v600e_rows']}행은 {a['v600e_assays']}개 assay·{a['v600e_documents']}개 문헌에서 수집. 동일 assay·구조·변이 중앙값 {a['v600e_within_assay_groups']}그룹 → 구조별 assay 중앙값 범위로 3구조 제외 → 남은 assay 중앙값의 중앙값. 필터의 목적과 unknown origin 343행의 잔여 이질성.","anchors":[str(a["v600e_assays"]),str(a["v600e_documents"]),str(a["v600e_within_assay_groups"]),"343"]},
+        {"slot":"docking","source":RES+"gnina_candidates_20/validated_retry_2026-12-05.json","facts":f"도킹 성공 이력 {dock['candidate_docking']['original']['success']} → {dock['candidate_docking']['retry_pilot']['total_success']} → {dock['candidate_docking']['final']['success']}; 임계값 엄격/기본/완화 비교에서 CHEMBL266979는 모두 유지되고 CHEMBL7312는 엄격 조건 탈락. 두 후보의 임계값 민감도가 같다고 일반화할 수 없다.","anchors":[]},
         {"slot":"leads","source":SEL+"structure_evidence/REPORT_INTERPRETATION.md","facts":f"266979 말단 메틸 에스터 측쇄: 고리–Z 이중결합 사이 CH2 {before}개, Z 이중결합–에스터 카보닐 사이 CH2 {after}개, 고리–카보닐 전체 CH2 {before+after}개. 다른 측쇄 E 이중결합과 삼차 알코올. 정확한 구간·연결·입체화학 대조; 숫자 전체의 반복은 불필요.","anchors":[]},
         {"slot":"generation","source":R4+"lead_mol2mol/REPORT_INTERPRETATION.md","facts":f"REINVENT4 {pr['upstream_release_tag']}, 공식 PubChem RNN prior 및 별도 공식 Mol2Mol prior(Zenodo {mol['prior']['zenodo_record_id']}); Mol2Mol 유사도 범위 제외 {mol['exclusion_counts']['outside_lead_similarity_window']}행, 골격 정원 초과 {mol['exclusion_counts']['scaffold_quota']}행; 전체 생성 입체표기 {current_counts['all_generation_unique_isomeric_smiles']} / 연결성 {current_counts['all_generation_unique_connectivity']}. 세 집합의 실제 후속 평가 범위를 구분.","anchors":[pr["upstream_release_tag"],str(mol["prior"]["zenodo_record_id"]),str(mol["exclusion_counts"]["outside_lead_similarity_window"]),str(mol["exclusion_counts"]["scaffold_quota"]),str(current_counts["all_generation_unique_connectivity"])]},
         {"slot":"analogues","source":MOL+"REPORT_INTERPRETATION.md","facts":f"전체 생성 {c['analogue_records']}행의 GNN pIC50 상승 {pred_up} / MLP logS 상승 {logs_up} / 동시 상승 {current_counts['both_higher_prediction_records']}; 성공 19행의 도킹 비교와 구분. GNN/logS 두 변화량 범위·MAE 의미·교집합·세 사례의 구조와 지표 상충.","anchors":[str(pred_up),str(logs_up)]},
-        {"slot":"conclusion","source":RES+"fresh_model_training_replay/REPORT_INTERPRETATION.md","facts":"두 모델 개발 자료의 차이, 두 선별 후보의 역할, 실제 재학습 MAE 비교 및 최신 검산, 구조 탐색 결과와 공통 한계만 통합.","anchors":[]},
+        {"slot":"conclusion","source":RES+"fresh_model_training_replay/REPORT_INTERPRETATION.md","facts":"RF/GCN의 BRAF 활성 실측 학습 자료와 ESOL 용해도 실측 학습 자료를 구별; 독립 후보와 생성 유사체의 평가값은 예측/계산값이다. 두 선별 후보의 역할, 실제 재학습 MAE와 최신 검산, 구조 탐색 판단 및 공통 한계만 통합.","anchors":[]},
     ]
     tc=tomllib.loads(read(R4+"tl_cpu/actual_tl_config.toml"))["parameters"]
     require(bool(tc.get("validation_smiles_file")),"TL 실제 validation 입력 기록 누락")
@@ -294,9 +295,9 @@ def prepare(work):
     b=make_bundle();work.mkdir(parents=True,exist_ok=True)
     dump(work/"evidence.json",b)
     dump(work/"runtime.json",{"python":platform.python_version(),"system":platform.system(),"python_docx":version("python-docx"),"pillow":version("Pillow"),"status":"PREPARE_ONLY_NOT_REPORT"})
-    text=["# 보고서 작성용 원본 근거 색인","절 제목·표·그림·서지는 자동 삽입한다. 본문 JSON에는 번호 없는 문단만 작성한다. 각 절의 표·그림은 핵심 결과를 해석하되 모든 값을 재나열하지 않는다. 각 절에서 지정한 참고문헌 번호를 해당 주장 뒤에 각각 [번호] 형식으로 연결한다."]
+    text=["# 보고서 작성용 원본 근거 색인",f"본문 목표 약 {BODY_TARGET}자, 최대 {BODY_LIMIT}자(자동 삽입 표·그림·서지 제외). 근거 문서 전체를 본문으로 전사하지 말고 각 사실을 담당 절에서 한 번 설명한다.","절 제목·표·그림·서지는 자동 삽입한다. 본문 JSON에는 번호 없는 문단만 작성한다. 각 절의 표·그림은 핵심 결과를 해석하되 모든 값을 재나열하지 않는다. 각 절에서 지정한 참고문헌 번호를 해당 주장 뒤에 각각 [번호] 형식으로 연결한다."]
     for slot in b["slots"]:
-        k=slot["key"];text+=["\n## "+slot["heading"],slot["requirements"]]
+        k=slot["key"];text+=["\n## "+slot["heading"],slot["requirements"],f"본문 권장 분량: 약 {SECTION_TARGETS[k]}자(절별 강제 상한 아님)."]
         text+=["필수 번호 인용: "+", ".join(f"[{i}]" for i in sorted(REQUIRED_CITATIONS.get(k,set()))),"필수 원본·해석 근거:",*["- "+p for p in slot["sources"]]]
         for item in b["focused_review"]:
             if item["slot"]==k:text+=["\n핵심 사실 대조(본문 작성 후 의미 검토): "+item["facts"],"근거: "+item["source"]]
@@ -366,9 +367,30 @@ def wrong_266979_sidechain(text):
     pattern=rf"고리\s*(?:와|과|에서)\s*{carbonyl}\s*(?:사이(?:에|에는)?|까지)\s*(?:정확히\s*|총\s*|오직\s*|단\s*)?{two}\s*(?:이|가)?\s*(?:개재한다|존재한다|있다)(?=[.。;]|$)"
     return bool(re.search(pattern,text,re.I))
 
+# 실제 본문 글자 수(공백 포함, 제목/자동 표·그림·서지 제외). 표가 이미 제공하는 수치를 반복하지 않는다.
+BODY_TARGET=15500
+BODY_LIMIT=16500
+SECTION_TARGETS={"target":1000,"models":2400,"data":2000,"docking":1450,"leads":1900,"generation":2150,"analogues":3000,"conclusion":1600}
+def prose_budget(prose):
+    counts={k:sum(len(p) for p in vs) for k,vs in prose.items()}
+    return {"total_chars":sum(counts.values()),"target_chars":BODY_TARGET,"max_chars":BODY_LIMIT,"sections":{k:{"chars":v,"target":SECTION_TARGETS[k]} for k,v in counts.items()}}
+
+def repeated_sentence_candidates(prose):
+    # 긴 동일 문장만 위치를 보여준다. 유사한 과학적 진술은 의미 검토로 남긴다.
+    seen={}; repeated=[]
+    for k,vs in prose.items():
+        for i,p in enumerate(vs,1):
+            for sentence in re.split(r"(?<=[.!?。])\s+|\n+",p):
+                key=re.sub(r"\s+|\[\d+\]","",sentence)
+                if len(key)<40:continue
+                loc={"slot":k,"paragraph":i}
+                if key in seen:repeated.append({"first":seen[key],"repeat":loc,"sentence":sentence})
+                else:seen[key]=loc
+    return repeated
+
 def explicit_instruction_leak(text):
     # 연구의 부정적 결과나 과학적 한계 서술이 아닌 명시적 작성 행위만 검사한다.
-    return bool(re.search(r"보고서에\s*자동\s*삽입|보고서에\s*명시한다|학습했다고\s*서술하지\s*않|(?:예외|결과)를\s*숨기지\s*않|(?:값|수치)을\s*만들어\s*넣지\s*않|(?:구조|실험|후보)를\s*혼동하지\s*않|작성\s*지시문|프롬프트\s*지침",text,re.I))
+    return bool(re.search(r"보고서에\s*자동\s*삽입|보고서에\s*명시한다|학습했다고\s*(?:서술|단정)하지\s*않|(?:예외|결과)를\s*숨기지\s*않|(?:숨기지\s*않아야\s*할|숨기지\s*말아야\s*할)\s*예외|(?:값|수치)을\s*만들어\s*넣지\s*않|(?:구조|실험|후보|구간|집합|분모|평가\s*범위)(?:을|를)\s*혼동하지\s*않|(?:서술|설명|기재|언급|표현)하(?:지\s*않(?:는다|습니다)|면\s*잘못(?:이다|입니다))|(?:아키텍처|모델\s*수|실험\s*수)[^.!?。\n]{0,30}부풀리지\s*않|매니페스트[^.!?。\n]{0,100}때에만\s*보고|(?:본문|결론)(?:에|에서|에도|에서도)[^.!?。\n]{0,45}(?:언급|서술|명시|유지)한다|구조\s*감사\s*기록을\s*인용한다|작성\s*지시문|프롬프트\s*지침",text,re.I))
 
 def review_items(prose,b):
     # 수치 단서가 없더라도 올바른 동의어·서술은 자동 FAIL로 처리하지 않는다.
@@ -418,9 +440,10 @@ def prose_checks(prose, nrefs, analogue_ids=None):
         "절별 필수 문헌 번호 인용":all(ids<=cited.get(k,set()) for k,ids in REQUIRED_CITATIONS.items()),
         "본문 인용 번호 유효":all(1<=i<=nrefs for ids in cited.values() for i in ids),
         "전체 해시 및 커밋 문자열 없음":not re.search(r"(?<![0-9a-fA-F])(?:[0-9a-fA-F]{64}|[0-9a-fA-F]{40})(?![0-9a-fA-F])",txt),
-        "기존 명백한 오타 없음":not re.search(r"CCHEMBL\d+|수용해also|separately\s*집계|GL\s+U\b|radial\s*=\s*2",txt),
+        "기존 명백한 오타 없음":not re.search(r"CCHEMBL\d+|수용해also|separately\s*집계|GL\s+U\b|radial\s*=\s*2|대한\s*bfs\s*결과|활동[·ㆍ]\s*logS",txt),
         "예측 목적 부정 표현 없음":not re.search(r"실측\s*활성(?:과|에)\s*무관(?:하다|하며|합니다)(?=[.。;,]|$)",txt),
         "명백한 보고서 작성 지시문 노출 없음":not explicit_instruction_leak(txt),
+        "본문 분량 안전 상한 이내":prose_budget(prose)["total_chars"]<=BODY_LIMIT,
     }
 def make_doc(b,prose,out,fixture=False):
     require(set(prose)=={k for k,h,q in SLOTS},"본문 JSON 절 키가 일치하지 않음")
@@ -587,13 +610,21 @@ def selftest(work):
     meta_review["target"].append("BRAF 변이 전체와 V600E 변이 유형의 빈도를 구분하지 않으며, 단백질 식별 출처와 구조 감사 기록을 인용한다.")
     meta_review["generation"].append("공식 체크포인트 출처를 본문에 간단히 언급한다.")
     require({x["slot"] for x in review_items(meta_review,b) if x.get("sentence_candidates")} >= {"models","target","generation"},"작성 지시문 검토 단서 회귀시험 실패")
-    require(all(prose_checks(meta_review,len(b["references"]),b["analogue_ids"]).values()),"문장 검토 단서의 과잉 차단")
+    require(not prose_checks(meta_review,len(b["references"]),b["analogue_ids"])["명백한 보고서 작성 지시문 노출 없음"],"반복된 작성 지시문 검출 실패")
+    for v in ["숨기지 않아야 할 예외로 0008을 설명한다.","14개도 미사용이었다고 설명하면 잘못이다.","전체 구간과 이중결합 이후 구간을 혼동하지 않는 것이 중요하다.","다른 아키텍처로 부풀리지 않는다.","생성 매니페스트가 성공으로 저장되었을 때에만 보고한다."]:
+        require(explicit_instruction_leak(v),"명시적 지시문 검출 실패: "+v)
+    for v in ["실측 활성 개선으로 단정하지 않는다.","도킹은 측정 결합 에너지가 아니다.","유사체의 준비 실패는 화학적 불가능성을 입증하지 않는다.","연구 범위에 포함되지 않은 실험은 수행하지 않았다."]:
+        require(not explicit_instruction_leak(v),"정상 과학적 한계 과잉 차단: "+v)
+    too_long={k:list(vs) for k,vs in f.items()};too_long["models"].append("가"*BODY_LIMIT)
+    require(not prose_checks(too_long,len(b["references"]))["본문 분량 안전 상한 이내"],"본문 분량 상한 검출 실패")
+    require(prose_budget(f)["total_chars"]<BODY_LIMIT,"정상 본문 분량 검사 실패")
     bad_meta={k:list(v) for k,v in f.items()}
     bad_meta["leads"].append("두 화합물의 2D 구조는 원본 SMILES와 함께 보고서에 자동 삽입된다.")
     require(not prose_checks(bad_meta,len(b["references"]))["명백한 보고서 작성 지시문 노출 없음"],"작성 지시문 회귀시험 실패")
     require(any(x["missing_numeric_or_version_hints"] for x in review_items(f,b)),"누락 검토 단서 회귀시험 실패")
     missing_replay={k:list(v) for k,v in f.items()};missing_replay["conclusion"]=f["conclusion"][:1]
     require(not prose_checks(missing_replay,len(b["references"]))["결론 실제 재학습 및 111개 검산 기재"],"재현성 누락 회귀시험 실패")
+    require(page_status("Microsoft Word",20)=="PASS_WORD_PAGE_COUNT_ONLY" and page_status("Microsoft Word",21)=="REVISION_REQUIRED" and page_status("LibreOffice",17)=="PASS_COMPATIBILITY_MARGIN_ONLY" and page_status("LibreOffice",18)=="REVISION_REQUIRED" and page_status(None,None)=="UNVERIFIED","렌더러별 페이지 판정 회귀시험 실패")
     # 원격 접속 없이 SHA 일치/불일치 관문 동작을 검사한다.
     head="a"*40
     check_latest_main({"head_sha":head},head)
@@ -615,10 +646,63 @@ def selftest(work):
     else:
         raise ValueError("기존 본문 재사용 방지 시험 실패")
     require(json.loads(stale.read_text(encoding="utf-8"))==f,"기존 본문 보존 실패")
-    dump(work/"selftest.json",{"prose_encoding_roundtrip":encoding_results,"content_error_regressions_rejected":content_results,"correct_structure_prose_accepted":True,"wrong_sidechain_interval_rejected":True,"explicit_instruction_leak_rejected":True,"review_items_nonblocking":True,"stale_main_sha_rejected":True,"missing_replay_rejected":True,"stale_body_prepare_rejected_and_preserved":True,"missing_citation_checks":prose_checks(missing_cites,len(b["references"])),"bad_prose_checks":lint,"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
+    dump(work/"selftest.json",{"prose_encoding_roundtrip":encoding_results,"content_error_regressions_rejected":content_results,"correct_structure_prose_accepted":True,"wrong_sidechain_interval_rejected":True,"explicit_instruction_leak_rejected":True,"review_items_nonblocking":True,"body_budget_and_instruction_regressions":True,"renderer_specific_page_limits":True,"stale_main_sha_rejected":True,"missing_replay_rejected":True,"stale_body_prepare_rejected_and_preserved":True,"missing_citation_checks":prose_checks(missing_cites,len(b["references"])),"bad_prose_checks":lint,"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
     print("PASS_TOOLING_ONLY",len(b["tables"]),"tables",len(b["figures"]),"figures",len(b["references"]),"references")
+def page_status(renderer,pages):
+    if not isinstance(pages,int) or pages<1:return "UNVERIFIED"
+    if renderer=="Microsoft Word":return "PASS_WORD_PAGE_COUNT_ONLY" if pages<=20 else "REVISION_REQUIRED"
+    return "PASS_COMPATIBILITY_MARGIN_ONLY" if pages<=17 else "REVISION_REQUIRED"
+
+def pagecheck(work,out):
+    # 독립 페이지 수 확인: 조립/이미지/표 검증에는 영향 없음. PDF는 임시 파일만 생성한다.
+    audit=json.loads((work/"docx_audit.json").read_text(encoding="utf-8"))
+    digest=sha(out)
+    require(audit["status"]=="PASS_AUTOMATED_ASSETS_ONLY" and audit["docx_sha256"]==digest,"PAGECHECK: verify를 통과한 동일 DOCX만 검사할 수 있음")
+    out=out.resolve(); renderer=None;pages=None;detail=[]
+    if platform.system()=="Windows":
+        shell=shutil.which("powershell.exe") or shutil.which("powershell")
+        if shell:
+            # Word가 있으면 실제 Word에서 읽기 전용으로 다시 페이지 계산한다.
+            command="$ErrorActionPreference='Stop'; $w=$null; $d=$null; try { $w=New-Object -ComObject Word.Application; $w.Visible=$false; $w.DisplayAlerts=0; $w.AutomationSecurity=3; $d=$w.Documents.Open($env:SOLAR_PAGECHECK_DOCX,$false,$true); $d.Repaginate(); Write-Output ('PAGECOUNT='+$d.ComputeStatistics(2)); Write-Output ('WORD_VERSION='+$w.Version) } finally { if($d){$d.Close(0)}; if($w){$w.Quit(0)} }"
+            try:
+                result=subprocess.run([shell,"-NoProfile","-NonInteractive","-Command",command],env={**os.environ,"SOLAR_PAGECHECK_DOCX":str(out)},capture_output=True,text=True,errors="replace",timeout=90,check=True)
+                match=re.search(r"PAGECOUNT=(\d+)",result.stdout)
+                if match:renderer="Microsoft Word";pages=int(match.group(1));detail.append(result.stdout.strip())
+            except (OSError,subprocess.SubprocessError) as exc:detail.append("Word page count unavailable: "+str(exc))
+    if pages is None:
+        lo=shutil.which("soffice") or shutil.which("libreoffice")
+        if not lo and platform.system()=="Windows":
+            for base in [os.environ.get("ProgramFiles"),os.environ.get("ProgramFiles(x86)")]:
+                if base:
+                    candidate=Path(base)/"LibreOffice/program/soffice.exe"
+                    if candidate.is_file():lo=str(candidate);break
+        if lo:
+            try:
+                with tempfile.TemporaryDirectory(prefix="solar-pagecheck-") as tmp:
+                    folder=Path(tmp);profile=folder/"profile"
+                    subprocess.run([lo,"--headless","-env:UserInstallation="+profile.as_uri(),"--convert-to","pdf","--outdir",str(folder),str(out)],check=True,capture_output=True,timeout=90)
+                    pdf=folder/(out.stem+".pdf")
+                    require(pdf.is_file(),"PDF render missing")
+                    info=shutil.which("pdfinfo")
+                    if info:
+                        result=subprocess.run([info,str(pdf)],check=True,capture_output=True,text=True,errors="replace",timeout=30,env={**os.environ,"LC_ALL":"C"})
+                        match=re.search(r"(?m)^Pages:\s+(\d+)",result.stdout)
+                        if match:pages=int(match.group(1))
+                    else:
+                        try:
+                            from pypdf import PdfReader
+                            pages=len(PdfReader(str(pdf)).pages)
+                        except ImportError:detail.append("pdfinfo/pypdf unavailable; cannot measure rendered PDF")
+                    if pages is not None:renderer="LibreOffice"
+            except (OSError,ValueError,subprocess.SubprocessError) as exc:detail.append("Compatibility page count unavailable: "+str(exc))
+    if not renderer:detail.append("No measured page count obtained. No page-count pass may be claimed.")
+    result={"status":page_status(renderer,pages),"renderer":renderer,"pages":pages,"limit":20 if renderer=="Microsoft Word" else 17 if renderer else None,"docx_sha256":digest,"details":detail,"manual_visual_review_required":True,"word_page_count_verified":renderer=="Microsoft Word" and pages is not None}
+    require(sha(out)==digest,"PAGECHECK: DOCX bytes changed")
+    dump(work/"page_audit.json",result)
+    return result
+
 def main():
-    p=argparse.ArgumentParser();p.add_argument("mode",choices=["prepare","build","verify","selftest"]);p.add_argument("--work",type=Path,default=ROOT/"report/work");p.add_argument("--docx",type=Path,default=ROOT/"report/work/final.docx");args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("mode",choices=["prepare","build","verify","selftest","pagecheck"]);p.add_argument("--work",type=Path,default=ROOT/"report/work");p.add_argument("--docx",type=Path,default=ROOT/"report/work/final.docx");args=p.parse_args()
     if args.mode=="selftest":selftest(args.work);return
     if args.mode=="prepare":
         # 최신 remote main을 먼저 확인한다. 새 audit-only 커밋이 생겨도 이 실행의 검증된 SHA는 고정한다.
@@ -634,11 +718,15 @@ def main():
     b=make_bundle();stored=json.loads((args.work/"evidence.json").read_text(encoding="utf-8"));require(b==stored,"근거 갱신됨: prepare 재실행 및 본문 검토 필요")
     record=validate_run_source(args.work,b)
     prose=load_prose(args.work/"solar_text.json")
+    if args.mode=="pagecheck":
+        result=pagecheck(args.work,args.docx);print(json.dumps(result,ensure_ascii=True,indent=2))
+        if result["status"] in {"REVISION_REQUIRED","UNVERIFIED"}:sys.exit(1)
+        return
     if args.mode=="build":
         checks=prose_checks(prose,len(b["references"]),b["analogue_ids"])
         # UTF-8 파일은 실제 명칭을 보존하고, 콘솔에서는 코드로 실패 항목을 확인할 수 있다.
         codes={name:f"PROSE_{i:02d}" for i,name in enumerate(checks,1)}
-        dump(args.work/"prose_audit.json",{"checks":[{"code":codes[name],"name":name,"pass":ok} for name,ok in checks.items()],"review_items":review_items(prose,b)})
+        dump(args.work/"prose_audit.json",{"checks":[{"code":codes[name],"name":name,"pass":ok} for name,ok in checks.items()],"budget":prose_budget(prose),"repeated_sentences":repeated_sentence_candidates(prose),"explicit_instruction_locations":[{"slot":k,"paragraph":i,"text":v} for k,vs in prose.items() for i,v in enumerate(vs,1) if explicit_instruction_leak(v)],"review_items":review_items(prose,b)})
         failed_codes=[codes[name] for name,ok in checks.items() if not ok]
         require(not failed_codes,"PROSE_CHECK_FAILED: "+", ".join(failed_codes)+"; read report/work/prose_audit.json (UTF-8), correct solar_text.json and retry build.")
         require(not args.docx.exists(),"기존 DOCX 보존: 새 --docx 경로 사용 또는 기존 파일을 백업")

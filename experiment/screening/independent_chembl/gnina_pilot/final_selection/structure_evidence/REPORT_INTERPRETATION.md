@@ -14,9 +14,9 @@ Derived from structure_details.json and balanced_followup_shortlist.csv; not new
 | Z 이중결합에서 에스터 카보닐 직전 | 21, 22 | 2 |
 | 고리 탄소에서 에스터 카보닐까지 전체 | 17, 18, 21, 22 | **4** |
 
-이중결합의 두 CH와 말단 O–CH3는 CH2가 아니다. 다른 측쇄에는 E형 이중결합과 삼차 알코올이 존재한다. **전체 구간과 이중결합 이후 구간을 혼동하지 않는다.** 구조 서술은 이 위치별 사실을 토대로 작성한다. 자동 삽입하는 원본 SMILES/2D 구조를 본문에 반복 전사할 필요는 없다. 전체 탄소 수를 다시 계산하거나 불필요하게 세분화하지 말고, 두 이중결합의 E/Z와 위치·작용기의 연결 관계를 정확히 표현한다.
+이중결합의 두 CH와 말단 O–CH3는 CH2가 아니다. 다른 측쇄에는 E형 이중결합과 삼차 알코올이 존재한다. 전체 구간의 메틸렌 4개와 Z 이중결합 이후 메틸렌 2개는 서로 다른 구간의 실제 집계다.
 
 - Read structure_descriptors.csv for formula, HBD/HBA and stereochemistry; read shortlist CSV for MW, logP, Ro5, GNN pIC50, MLP logS, AMES, hERG, DILI, ClinTox, QED, PAINS, BRENK, rank1 affinity, CNN pose and CNNaffinity. Include all in compact comparison (CNNaffinity optional). Compare both 2D drawings with prose. No causal SAR or measured toxicity claims.
-- Sensitivity: use cutoff_sensitivity.csv in parent folder. Report strict/basic/relaxed counts and candidate-specific passes.
+- Sensitivity: use cutoff_sensitivity.csv in parent folder. Strict/basic/relaxed 조건에서 각각 1/2/3개 통과한다. CHEMBL266979는 세 조건 모두 통과하고 CHEMBL7312는 기본·완화에서만 통과한다. 따라서 후보별 임계값 민감도가 다르다.
 
 - 후보의 역할과 방향: CHEMBL7312의 QED 0.7179는 CHEMBL266979의 0.3981보다 **높고**, AMES·hERG·DILI·ClinTox 예측 점수는 각각 더 낮다. CHEMBL7312는 물성·ADMET·구조 경고의 상대적 균형을 고려한 우선 검토 후보, CHEMBL266979는 affinity/CNN pose 및 기하학적 포켓 접촉이 상대적으로 유리한 구조 기반 대안이다. QED가 높다는 사실은 실측 안전성이나 약효를 증명하지 않는다. 정확한 수치와 방향은 balanced_followup_shortlist.csv를 비교한다. 결론에서도 두 역할을 구별한다.
