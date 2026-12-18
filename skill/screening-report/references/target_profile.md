@@ -4,14 +4,14 @@
 
 ## 질병과 표적을 연결할 근거
 
-대상은 **BRAF V600E 변이 양성 흑색종**이다. NCI의 흑색종 자료는 BRAF–MEK–MAPK 신호를 표적으로 한 치료 연구와 BRAF V600 변이 양성 환자군을 구분하며, 야생형 BRAF 흑색종에 같은 해석을 적용하지 않는다. 보고서에서는 이 질병–표적의 연관성을 선정 배경으로 간략히 설명한다. 기존 치료에서 표적의 중요성이 알려져 있다는 사실을 이번 계산 후보의 치료 효과 입증으로 바꾸지 않는다. [NCI Melanoma Treatment (PDQ)](https://www.cancer.gov/types/skin/hp/melanoma-treatment-pdq), BRAF inhibitors·MEK inhibitors 절, 확인2026-12-07.
+대상은 **BRAF V600E 변이 양성 흑색종**이다. NCI의 흑색종 자료는 BRAF–MEK–MAPK 신호를 표적으로 한 치료 연구와 BRAF V600 변이 양성 환자군을 구분하며, 야생형 BRAF 흑색종에 같은 해석을 적용하지 않는다. 보고서에서는 이 질병–표적의 연관성을 선정 배경으로 간략히 설명한다. 전체 BRAF 변이 빈도와 그중 V600E 유형의 빈도를 구분하며, V600E에 대한 정확한 모집단·출처가 확인되지 않으면 백분율 대신 대표적인 BRAF 활성화 변이라는 사실만 설명한다. 기존 치료에서 표적의 중요성이 알려져 있다는 사실을 이번 계산 후보의 치료 효과 입증으로 바꾸지 않는다. [NCI Melanoma Treatment (PDQ)](https://www.cancer.gov/types/skin/hp/melanoma-treatment-pdq), BRAF inhibitors·MEK inhibitors 절, 확인2026-12-07.
 
 **프로젝트 설계에 따른 선정 이유:** 변이 근거가 있는 ChEMBL 활성 자료를 검토해469개 구조의 개발 세트를 만들 수 있었고, 리간드가 결합한 실험 구조로 도킹과 기준 재도킹을 구성할 수 있었다. 따라서 분자 기반 활성 예측과 수용체 기반 구조 평가를 같은 후보에 연결할 수 있는 과제 대상으로 선택했다. 이는 본 프로젝트의 방법 선택에 대한 설명이며 모든 가능한 표적보다 최적이라는 비교 결과는 아니다.
 
 | 항목 | 프로젝트에서 사용하는 대상 |
 |---|---|
 | 질병 범위 | BRAF V600E 변이 양성 흑색종 |
-| 단백질 | 인간 serine/threonine-protein kinase BRAF, UniProt P15056 |
+| 단백질 | 인간 serine/threonine-protein kinase BRAF, UniProt P15056(본문 단백질 식별 근거 [12]) |
 | 활성 자료의 parent ID | CHEMBL5145. ID 자체가 V600E 특이적이라는 뜻은 아님 |
 | 구조 | PDB7P3V, X선2.37Å, BRAF V600E와5I4의 복합체 |
 | 사용 사슬·리간드 | auth chain B,5I4, auth seq ID801 |

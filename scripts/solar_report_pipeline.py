@@ -69,7 +69,7 @@ SLOT_SOURCES={
  "leads":[SEL+"structure_evidence/REPORT_INTERPRETATION.md",NEW+"independent_structure_audit.json",SEL+"balanced_followup_shortlist.csv"],
  "generation":[SOURCES[4],R4+"cpu/generation_qc_manifest.json",R4+"tl_cpu/generation_qc_manifest.json",R4+"lead_mol2mol/mol2mol_generation_manifest.json",R4+"tl_cpu/actual_tl_config.toml",R4+"tl_cpu/REPORT_INTERPRETATION.md"],
  "analogues":[SOURCES[5],MOL+"REPORT_INTERPRETATION.md",MOL+"summary.json",NEW+"three_analogue_comparisons.csv",MOL+"integrated_20_analogue_scorecard.csv",RES+"mol2mol_gnina_22/final_original/candidate_results.csv",RES+"mol2mol_gnina_22/final_original/preparation/M2M_CHEMBL7312_0011.attempt001.json"],
- "conclusion":[NEW+"README.md",SOURCES[1],SOURCES[2]]}
+ "conclusion":[NEW+"README.md",SOURCES[1],SOURCES[2],RES+"fresh_model_training_replay/REPORT_INTERPRETATION.md",RES+"fresh_model_training_replay/fresh_training_replay_manifest.json",NEW+"audit.json",SEL+"structure_evidence/REPORT_INTERPRETATION.md"]}
 def require(x,msg):
     if not x: raise ValueError(msg)
 def path(p): return ROOT/p
@@ -160,7 +160,7 @@ def make_bundle():
     table("data","개발 데이터 및 독립 라이브러리 계보",["범위","단계","개수"],[
         ["개발","BRAF parent 활성 행",a["raw_activities"]],["개발","IC50 행",a["IC50_rows"]],
         ["개발","strict V600E 행",a["v600e_rows"]],["개발","고유 구조",a["v600e_unique_rdkit_structures"]],
-        ["개발","assay-level 중재",a["v600e_preliminary_assay_level_groups"]],
+        ["개발","assay별 pIC50 중앙값 집계",a["v600e_preliminary_assay_level_groups"]],
         ["개발","최종 개발 구조 / 골격",f"{rf['processed_unique_structures']} / {rf['scaffold_count']}"],
         ["개발","train / validation / test"," / ".join(str(rf["split_counts"][k]) for k in ["train","validation","test"])],
         ["독립","당시 ChEMBL API 전체",lib["source_metadata"]["total_molecules_reported"]],
@@ -287,7 +287,7 @@ def setfont(style,size):
     style.font.name="Malgun Gothic";style.font.size=Pt(size)
     style.element.get_or_add_rPr().rFonts.set(qn("w:eastAsia"),"Malgun Gothic")
 # 본문 인용·명백한 오타·장황한 해시를 검사한다. 의미 검토는 Solar가 별도 수행한다.
-REQUIRED_CITATIONS={"target":{1,2,11,13},"models":{3,4,5,6,7,8},"data":{9,10,14,15},"docking":{7},"leads":{16},"generation":{8},"analogues":{16}}
+REQUIRED_CITATIONS={"target":{1,2,11,12,13},"models":{3,4,5,6,7,8},"data":{9,10,14,15},"docking":{7},"leads":{16},"generation":{8},"analogues":{16}}
 def prose_checks(prose, nrefs, analogue_ids=None):
     cited={}
     for k,v in prose.items():

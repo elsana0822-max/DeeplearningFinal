@@ -8,7 +8,7 @@ These are connectivity observations from stored SMILES and numerical comparisons
 
 ## 보고용 범위·ID·실패 원인 대조
 - 20개 생성 유사체(연결성18) + seed 대조2 = 22개 입력; 성공19 유사체(연결성17) + 2 대조 = 21개 성공, 총105 poses. 생성 수와 도킹 성공 수는 별개다.
-- GNN pIC50 및 MLP logS 동시 상승 4행: `summary.json`의 prior_GNN_and_logS_both_higher.ids를 그대로 사용한다. M2M_CHEMBL266979_0004, M2M_CHEMBL7312_0006, M2M_CHEMBL7312_0015, M2M_CHEMBL7312_0016 (연결성3). 도킹 두 방향 동시 개선3행과 교집합0. 0004는 CHEMBL266979 seed이다.
+- GNN pIC50 및 MLP logS 동시 상승 4행: `summary.json`의 prior_GNN_and_logS_both_higher.ids를 그대로 사용한다. M2M_CHEMBL266979_0004, M2M_CHEMBL7312_0006, M2M_CHEMBL7312_0015, M2M_CHEMBL7312_0016 (연결성3). 도킹 두 방향 동시 개선3행과 교집합0. 0004는 CHEMBL266979를 seed로 생성한 유사체이다. integrated_20_analogue_scorecard.csv에서 이 4행의 ΔGNN pIC50는 0.031905–0.095561, ΔlogS는 0.232213–0.957675이다. 0015/0016은 동일 연결성·동일 예측값이다. GNN test MAE 0.8405는 held-out test에서 관찰된 평균 절대오차의 참고 규모여서 소폭의 예측값 상승을 실제 활성 향상으로 단정할 수 없으며, MAE를 개별 분자 신뢰구간이나 유의성 기준으로 사용하지 않는다.
 - M2M_CHEMBL7312_0011: 원래 입체표기 보존 상태에서 여섯 차례 ETKDGv3 임베딩 실패. `../final_original/preparation/` 기록과 docs/MOL2MOL_GNINA_RESULTS_2026-12-07.md 참조. candidate_results.csv의 일반 오류 문구는 MMFF/UFF도 가능성으로 포함하지만 실제 실패 로그를 우선한다. 도킹 미실행·점수 공란, 화학적 불가능성 입증 아님.
 - `../final_original/candidate_results.csv`의 실제 unassigned_stereocenter_count: 성공 유사체 19개 중 0개인 행 8개, 1개 5행, 2개 5행, 4개 1행. seed 대조 각 1개, 실패 행은 공란. 모든 유사체에 미지정 중심이 있다는 일반화는 틀리다. 미지정 중심이 없는 행도 모든 가능한 입체·양성자화·호변이성질체를 검증했다는 뜻은 아니다.
 - 세 유사체의 명칭·고리 수·융합 여부·작용기·변경 위치는 실제 구조 비교 그림과 연결성 SMILES를 대조해 서술한다. 각 유사체마다 구조 변화와 지표 상충을 한 문단에 묶고, 수치의 전체 재나열보다 의미를 설명한다.

@@ -136,7 +136,7 @@ python scripts/solar_report_pipeline.py verify --docx report/work/final.docx
 
 ## 1. 자료 수집·필터링 — 혼동하면 안 되는 숫자
 
-- Codex ChEMBL37 **BRAF parent activity 25,898 rows** → IC50 **11,017 rows** → 구조화된 V600E 근거 strict **499 rows / 472 unique structures** (74 assays, 57 documents) → assay-level 중재 490 rows, cross-assay pIC50 1 log 초과 이질 구조 3개 제외 → **469 unique training-development molecules / 188 Murcko scaffolds**. Scaffolds 분리한 train **403**, validation **21**, held-out test **45**.
+- Codex ChEMBL37 **BRAF parent activity 25,898 rows** → IC50 **11,017 rows** → 구조화된 V600E 근거 strict **499 rows / 472 unique structures** (74 assays, 57 documents) → assay 내 반복 pIC50 중앙값 집계 490그룹, assay별 중앙값 범위 1 log 초과 구조 3개 제외 후 구조별 중앙값 집계 → **469 unique training-development molecules / 188 Murcko scaffolds**. Scaffolds 분리한 train **403**, validation **21**, held-out test **45**.
 - 초기에 완화된 필터로 얻은 **3,528 records / 2,755 unique structures**와 strict 자료를 절대로 섞지 않는다. Strict assay description 중 343/499의 'unknown origin' 등의 assay heterogeneous uncertainty를 보고한다.
 - 후향적 BRAF 측정 구조 시범군 3,365개는 **BRAF에 대해 기존에 실험된 화합물**이라 신규 발굴 hit가 아니다.
 - 신규 스크리닝 입력은 ChEMBL 일반 분자 API의 **고정 첫 6×500 = 3,000개 범위**에서 수집한 샘플이다. 기존 BRAF 실험 ID와 canonical 구조를 제외하고 RDKit 허용 원소를 갖춘 단일 유효 구조, **Lipinski Ro5 위반 ≤1**, Murcko scaffold 있으며 scaffold당 최대 2개로 **1,200개/912개 scaffold**를 선정했다. **전체 약 292만 ChEMBL 화합물을 완전 탐색한 것이 아니고 편향된 제한 표본**임을 쓴다.
