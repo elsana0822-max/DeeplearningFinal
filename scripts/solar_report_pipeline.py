@@ -57,6 +57,16 @@ SOURCES=[
  NEW+"README.md",NEW+"independent_structure_audit.json",NEW+"audit.json",
  NEW+"VERIFIED_REFERENCES.md",NEW+"three_analogue_comparisons.csv",
  "report/REPORT_REVISION_REVIEW_2026-12-13.md","report/REPORT_REVISION_REVIEW_2026-12-18.md"]
+# 절별 필수 해석 근거. 과거 리뷰/상태 기록을 본문처럼 복사하지 않는다.
+SLOT_SOURCES={
+ "target":[SOURCES[0],NEW+"VERIFIED_REFERENCES.md"],
+ "models":[SOURCES[2],RES+"solubility_mlp/REPORT_INTERPRETATION.md",NEW+"audit.json"],
+ "data":[SOURCES[3],BASE+"library_manifest.json","experiment/source_codex37/audit_summary.json"],
+ "docking":[RES+"gnina_candidates_20/validated_retry_2026-12-05.json",SEL+"shortlist_manifest.json",SEL+"cutoff_sensitivity.csv"],
+ "leads":[SEL+"structure_evidence/REPORT_INTERPRETATION.md",NEW+"independent_structure_audit.json",SEL+"balanced_followup_shortlist.csv"],
+ "generation":[SOURCES[4],R4+"cpu/generation_qc_manifest.json",R4+"tl_cpu/generation_qc_manifest.json",R4+"lead_mol2mol/mol2mol_generation_manifest.json"],
+ "analogues":[SOURCES[5],MOL+"REPORT_INTERPRETATION.md",MOL+"summary.json",NEW+"three_analogue_comparisons.csv"],
+ "conclusion":[NEW+"README.md",SOURCES[1]]}
 def require(x,msg):
     if not x: raise ValueError(msg)
 def path(p): return ROOT/p
@@ -218,7 +228,12 @@ def make_bundle():
         files.add(p)
         with Image.open(path(p)) as im: im.verify()
         figures.append({"slot":slot,"path":p,"caption":caption,"sha256":sha(path(p))})
-    return {"status":"SOURCE_PACKET_READY_NOT_FINAL_REPORT","slots":[{"key":k,"heading":h,"requirements":q} for k,h,q in SLOTS],"sources":{p:sha(path(p)) for p in sorted(files)},"tables":tables,"figures":figures,"references":refs,"candidate_smiles":{id:seeds[id]["canonical_smiles"] for id in IDS}}
+    for pp in SLOT_SOURCES.values():files.update(pp)
+    # 독립 감사에 기록된 실제 해시가 있는 현재 입력 파일은 다시 대조한다.
+    for pp,meta in audit["source_hashes"].items():
+        if pp in files and path(pp).is_file() and isinstance(meta,dict) and "sha256" in meta:
+            require(sha(path(pp))==meta["sha256"],"독립 감사 이후 입력 변경: "+pp)
+    return {"status":"SOURCE_PACKET_READY_NOT_FINAL_REPORT","slots":[{"key":k,"heading":h,"requirements":q,"sources":SLOT_SOURCES[k]} for k,h,q in SLOTS],"sources":{p:sha(path(p)) for p in sorted(files)},"tables":tables,"figures":figures,"references":refs,"candidate_smiles":{id:seeds[id]["canonical_smiles"] for id in IDS}}
 def dump(p,obj):
     p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 def prepare(work):
@@ -227,11 +242,15 @@ def prepare(work):
     text=["# 보고서 작성용 원본 근거 색인","표·그림·서지는 자동 삽입한다. 다음 항목의 설명을 직접 작성한다."]
     for slot in b["slots"]:
         k=slot["key"];text+=["\n## "+slot["heading"],slot["requirements"]]
+        text+=["필수 원본·해석 근거:",*["- "+p for p in slot["sources"]]]
+        for p in slot["sources"]:
+            if p.endswith("/REPORT_INTERPRETATION.md"):
+                text+=["\n해석 근거(아래 자료의 사실을 검토하여 자신의 문장으로 작성):",read(p)]
         for t in b["tables"]:
             if t["slot"]==k:text += ["\n"+t["title"],*[" | ".join(row) for row in t["rows"]]]
         for f in b["figures"]:
             if f["slot"]==k:text += ["그림: "+f["caption"]+" — "+f["path"]]
-    text+=["\n## 읽을 근거 파일",*["- "+p for p in SOURCES],"\n## 인용 서지",*[f"[{i}] {x}" for i,x in enumerate(b["references"],1)]]
+    text+=["\n## 공통 검토 근거(필수 네 항목 및 이전 오류 점검)",*["- "+p for p in [SOURCES[1],"report/REPORT_REVISION_REVIEW_2026-12-13.md","report/REPORT_REVISION_REVIEW_2026-12-18.md"]],"\n## 인용 서지",*[f"[{i}] {x}" for i,x in enumerate(b["references"],1)]]
     (work/"evidence.md").write_text("\n".join(text)+"\n",encoding="utf-8")
     if not (work/"solar_text.json").exists():dump(work/"solar_text.template.json",{k:[] for k,h,q in SLOTS})
     return b
