@@ -295,7 +295,7 @@ def prepare(work):
     b=make_bundle();work.mkdir(parents=True,exist_ok=True)
     dump(work/"evidence.json",b)
     dump(work/"runtime.json",{"python":platform.python_version(),"system":platform.system(),"python_docx":version("python-docx"),"pillow":version("Pillow"),"status":"PREPARE_ONLY_NOT_REPORT"})
-    text=["# 보고서 작성용 원본 근거 색인",f"본문 목표 약 {BODY_TARGET}자, 최대 {BODY_LIMIT}자(자동 삽입 표·그림·서지 제외). 근거 문서 전체를 본문으로 전사하지 말고 각 사실을 담당 절에서 한 번 설명한다.","절 제목·표·그림·서지는 자동 삽입한다. 본문 JSON에는 번호 없는 문단만 작성한다. 각 절의 표·그림은 핵심 결과를 해석하되 모든 값을 재나열하지 않는다. 각 절에서 지정한 참고문헌 번호를 해당 주장 뒤에 각각 [번호] 형식으로 연결한다."]
+    text=["# 보고서 작성용 원본 근거 색인",f"본문 목표 약 {BODY_TARGET}자, {BODY_REVIEW_THRESHOLD}자 초과 시 중복·필수 내용 유지 검토(자동 실패 아님; 자동 삽입 표·그림·서지 제외). 글자 수 자체로 내용 삭제 금지. Word 20쪽 이하를 최종 기준으로 삼는다. 근거 문서 전체를 본문으로 전사하지 말고 각 사실을 담당 절에서 한 번 설명한다.","절 제목·표·그림·서지는 자동 삽입한다. 본문 JSON에는 번호 없는 문단만 작성한다. 각 절의 표·그림은 핵심 결과를 해석하되 모든 값을 재나열하지 않는다. 각 절에서 지정한 참고문헌 번호를 해당 주장 뒤에 각각 [번호] 형식으로 연결한다."]
     for slot in b["slots"]:
         k=slot["key"];text+=["\n## "+slot["heading"],slot["requirements"],f"본문 권장 분량: 약 {SECTION_TARGETS[k]}자(절별 강제 상한 아님)."]
         text+=["필수 번호 인용: "+", ".join(f"[{i}]" for i in sorted(REQUIRED_CITATIONS.get(k,set()))),"필수 원본·해석 근거:",*["- "+p for p in slot["sources"]]]
@@ -369,11 +369,12 @@ def wrong_266979_sidechain(text):
 
 # 실제 본문 글자 수(공백 포함, 제목/자동 표·그림·서지 제외). 표가 이미 제공하는 수치를 반복하지 않는다.
 BODY_TARGET=15500
-BODY_LIMIT=16500
+BODY_REVIEW_THRESHOLD=16500
 SECTION_TARGETS={"target":1000,"models":2400,"data":2000,"docking":1450,"leads":1900,"generation":2150,"analogues":3000,"conclusion":1600}
 def prose_budget(prose):
     counts={k:sum(len(p) for p in vs) for k,vs in prose.items()}
-    return {"total_chars":sum(counts.values()),"target_chars":BODY_TARGET,"max_chars":BODY_LIMIT,"sections":{k:{"chars":v,"target":SECTION_TARGETS[k]} for k,v in counts.items()}}
+    total=sum(counts.values())
+    return {"total_chars":total,"target_chars":BODY_TARGET,"review_threshold_chars":BODY_REVIEW_THRESHOLD,"status":"REVIEW_REPETITION_AND_COVERAGE_NOT_AUTOMATIC_FAILURE" if total>BODY_REVIEW_THRESHOLD else "WITHIN_GUIDANCE","sections":{k:{"chars":v,"target":SECTION_TARGETS[k]} for k,v in counts.items()}}
 
 def repeated_sentence_candidates(prose):
     # 긴 동일 문장만 위치를 보여준다. 유사한 과학적 진술은 의미 검토로 남긴다.
@@ -443,7 +444,6 @@ def prose_checks(prose, nrefs, analogue_ids=None):
         "기존 명백한 오타 없음":not re.search(r"CCHEMBL\d+|수용해also|separately\s*집계|GL\s+U\b|radial\s*=\s*2|대한\s*bfs\s*결과|활동[·ㆍ]\s*logS",txt),
         "예측 목적 부정 표현 없음":not re.search(r"실측\s*활성(?:과|에)\s*무관(?:하다|하며|합니다)(?=[.。;,]|$)",txt),
         "명백한 보고서 작성 지시문 노출 없음":not explicit_instruction_leak(txt),
-        "본문 분량 안전 상한 이내":prose_budget(prose)["total_chars"]<=BODY_LIMIT,
     }
 def make_doc(b,prose,out,fixture=False):
     require(set(prose)=={k for k,h,q in SLOTS},"본문 JSON 절 키가 일치하지 않음")
@@ -615,9 +615,10 @@ def selftest(work):
         require(explicit_instruction_leak(v),"명시적 지시문 검출 실패: "+v)
     for v in ["실측 활성 개선으로 단정하지 않는다.","도킹은 측정 결합 에너지가 아니다.","유사체의 준비 실패는 화학적 불가능성을 입증하지 않는다.","연구 범위에 포함되지 않은 실험은 수행하지 않았다."]:
         require(not explicit_instruction_leak(v),"정상 과학적 한계 과잉 차단: "+v)
-    too_long={k:list(vs) for k,vs in f.items()};too_long["models"].append("가"*BODY_LIMIT)
-    require(not prose_checks(too_long,len(b["references"]))["본문 분량 안전 상한 이내"],"본문 분량 상한 검출 실패")
-    require(prose_budget(f)["total_chars"]<BODY_LIMIT,"정상 본문 분량 검사 실패")
+    too_long={k:list(vs) for k,vs in f.items()};too_long["models"].append("가"*(BODY_REVIEW_THRESHOLD+1))
+    require(prose_budget(too_long)["status"]=="REVIEW_REPETITION_AND_COVERAGE_NOT_AUTOMATIC_FAILURE","본문 분량 초과 검토 표시 실패")
+    require(all(prose_checks(too_long,len(b["references"]),b["analogue_ids"]).values()),"글자 수 자체로 정상 본문을 차단함")
+    require(prose_budget(f)["status"]=="WITHIN_GUIDANCE","정상 본문 분량 검토 실패")
     bad_meta={k:list(v) for k,v in f.items()}
     bad_meta["leads"].append("두 화합물의 2D 구조는 원본 SMILES와 함께 보고서에 자동 삽입된다.")
     require(not prose_checks(bad_meta,len(b["references"]))["명백한 보고서 작성 지시문 노출 없음"],"작성 지시문 회귀시험 실패")
@@ -646,7 +647,7 @@ def selftest(work):
     else:
         raise ValueError("기존 본문 재사용 방지 시험 실패")
     require(json.loads(stale.read_text(encoding="utf-8"))==f,"기존 본문 보존 실패")
-    dump(work/"selftest.json",{"prose_encoding_roundtrip":encoding_results,"content_error_regressions_rejected":content_results,"correct_structure_prose_accepted":True,"wrong_sidechain_interval_rejected":True,"explicit_instruction_leak_rejected":True,"review_items_nonblocking":True,"body_budget_and_instruction_regressions":True,"renderer_specific_page_limits":True,"stale_main_sha_rejected":True,"missing_replay_rejected":True,"stale_body_prepare_rejected_and_preserved":True,"missing_citation_checks":prose_checks(missing_cites,len(b["references"])),"bad_prose_checks":lint,"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
+    dump(work/"selftest.json",{"prose_encoding_roundtrip":encoding_results,"content_error_regressions_rejected":content_results,"correct_structure_prose_accepted":True,"wrong_sidechain_interval_rejected":True,"explicit_instruction_leak_rejected":True,"review_items_nonblocking":True,"body_budget_and_instruction_regressions":True,"body_budget_nonblocking":True,"renderer_specific_page_limits":True,"stale_main_sha_rejected":True,"missing_replay_rejected":True,"stale_body_prepare_rejected_and_preserved":True,"missing_citation_checks":prose_checks(missing_cites,len(b["references"])),"bad_prose_checks":lint,"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
     print("PASS_TOOLING_ONLY",len(b["tables"]),"tables",len(b["figures"]),"figures",len(b["references"]),"references")
 def page_status(renderer,pages):
     if not isinstance(pages,int) or pages<1:return "UNVERIFIED"
