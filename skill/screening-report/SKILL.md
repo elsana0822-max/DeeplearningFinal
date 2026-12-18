@@ -26,7 +26,7 @@ python scripts/solar_report_pipeline.py prepare
 ```
 
 3. **필수 열람:** 이 SKILL.md 전문, [필수 네 항목별 작성 기준](references/mandatory_sections.md), [표적 선정 근거](references/target_profile.md), [필수 상세 작성·검사 기준](references/required_detail.md), 생성된 `report/work/evidence.md` 및 거기 지정된 절별 원본·해석 근거를 모두 읽고 적용한다. 아래 상세 지침에서 연결하는 추가 근거도 실제로 확인한다. 이전 보고서 오류 점검은 `report/REPORT_REVISION_REVIEW_2026-12-13.md`, `report/REPORT_REVISION_REVIEW_2026-12-18.md`, 이 문서의 최종 체크리스트와 [18쪽 보고서 기반 최종 개선 기준](references/final_review.md)을 사용한다. `evidence.json`은 자동 추출한 표·그림·서지이므로 수동 수정하지 않는다.
-4. **본문 작성:** 이번 실행의 빈 `report/work/solar_text.template.json`의 8개 키와 구조를 사용하여 `report/work/solar_text.json`을 새로 작성한다. 각 값은 한국어 본문 문단의 배열이다. 아래 세부 기준에 따라 충분한 설명과 해석을 작성한다. 표·그림의 핵심 결과와 구조 변화는 반드시 본문에서도 해석한다. 표·SMILES·그림·참고문헌은 원본에서 자동 삽입되므로 직접 다시 옮겨 적지 않는다. 본문에 정확한 ID, 필요한 수치, 그림·표 번호 및 인용 번호를 연결한다. 과거 초안, 기존 solar_text.json, 검사 전용 모의 문장을 재사용하지 않는다. 새 checkout에 기존 작업 폴더가 남아 있으면 덮어쓰거나 삭제하지 말고 별도 위치에 보존한 뒤 빈 작업 폴더에서 prepare를 실행한다. 이번 세션에서 작성한 새 본문을 사용한다.
+4. **본문 작성:** 이번 실행의 빈 `report/work/solar_text.template.json`의 8개 키와 구조를 사용하여 `report/work/solar_text.json`을 새로 작성한다. 각 값은 한국어 본문 문단의 배열이다(제목·번호·표/그림 캡션은 조립 코드가 삽입하므로 작성하지 않는다). 아래 세부 기준에 따라 충분한 설명과 해석을 작성한다. 표·그림의 핵심 결과와 구조 변화는 반드시 본문에서도 해석한다. 표·SMILES·그림·참고문헌은 원본에서 자동 삽입되므로 직접 다시 옮겨 적지 않는다. 본문에 정확한 ID, 필요한 수치, 그림·표 번호 및 인용 번호를 연결한다. 과거 초안, 기존 solar_text.json, 검사 전용 모의 문장을 재사용하지 않는다. 새 checkout에 기존 작업 폴더가 남아 있으면 덮어쓰거나 삭제하지 말고 별도 위치에 보존한 뒤 빈 작업 폴더에서 prepare를 실행한다. 이번 세션에서 작성한 새 본문을 사용한다.
 5. **실제 DOCX 조립:** 기존 `report/final.docx`가 있으면 별도 경로에 백업하고 아래 명령을 실행한다. 작성 지시를 전달하거나 계획만 제시하는 것으로 종료하지 않는다.
 
 ```bash
@@ -34,7 +34,7 @@ python scripts/solar_report_pipeline.py build --docx report/final.docx
 python scripts/solar_report_pipeline.py verify --docx report/final.docx
 ```
 
-6. **완료 검사:** `report/work/docx_audit.json`의 자동 검사를 전부 통과해야 한다. 필수 상세 작성·검사 기준과 final_review.md의 14개 항목을 실제 본문에 대조하고, 방법–결과–결론의 사실 일치, 연구 내용 누락, 번호 인용 및 문체를 확인한다. 실제 문서를 렌더링하여 그림·표 배치, 실제 페이지 수, 본문 11pt를 확인한다. 오류가 있으면 해당 본문/근거/스킬/조립 코드를 바로잡고 재생성·재검사한다. 렌더링 불가 시 실제 페이지 수를 추정하지 않으며 해당 검사는 미완료로 표시한다. 실제 표 13개·그림 16개·서지 16건의 삽입 및 절별 필수 번호 인용 검사와 DOCX 해시 일치를 확인한다. docx_audit.json 미생성, 검사 실패, 필수 그림 누락 시 완성본 전달 금지. 자동 검사 통과는 과학적 내용과 렌더링 통과를 뜻하지 않는다.
+6. **완료 검사:** `report/work/docx_audit.json`의 자동 검사를 전부 통과해야 한다. 필수 상세 작성·검사 기준과 final_review.md의 14개 항목과 절별 대조 절차를 실제 본문에 적용하고, 방법–결과–결론의 사실 일치, 연구 내용 누락, 번호 인용 및 문체를 확인한다. 실제 문서를 렌더링하여 그림·표 배치, 실제 페이지 수, 본문 11pt를 확인한다. 오류가 있으면 해당 본문/근거/스킬/조립 코드를 바로잡고 재생성·재검사한다. 렌더링 불가 시 실제 페이지 수를 추정하지 않으며 해당 검사는 미완료로 표시한다. 실제 표 13개·그림 16개·서지 16건의 삽입 및 절별 필수 번호 인용 검사와 DOCX 해시 일치를 확인한다. docx_audit.json 미생성, 검사 실패, 필수 그림 누락 시 완성본 전달 금지. 자동 검사 통과는 과학적 내용과 렌더링 통과를 뜻하지 않는다.
 7. **산출물:** 실제 `report/final.docx`와 `report/REPORT_COVERAGE_AUDIT.md`를 생성한다. 감사 기록에는 필수 네 항목별 실제 절·페이지·그림/표·근거·판정과 자동 검사, 실제 페이지·서식, 모델과 확인 가능한 reasoning 설정, 미검증 항목을 남긴다. 현재 세션의 검산과 과거 기록, 별도 새 세션 재생을 구분한다. 파일과 확인 결과만 간결하게 안내한다. GitHub 반영은 요청 및 권한이 있을 때만 한다.
 
 ### 절별 본문 작성 계약
@@ -50,7 +50,7 @@ python scripts/solar_report_pipeline.py verify --docx report/final.docx
 | analogues | 새 도킹·실패·rank1 예외, 자기 출발 구조 비교와 세 유사체의 구조 변화·지표 상충 |
 | conclusion | 두 후보의 역할과 구조 확장 성과, 과학적 한계 및 검증 범위 |
 
-각 절의 설명은 아래 상세 연구 지침을 충족해야 한다. 본문은 연구 보고서 문체로 작성하고 작성 명령문, 개인 PC 경로, 긴 해시, 자기검증 안내를 복사하지 않는다. 공통 한계는 결론에 통합하고 모델의 학습 목적을 부정하지 않는다. 참고문헌 번호를 해당 주장과 연결한다.
+각 절의 설명은 아래 상세 연구 지침을 충족해야 한다. **절별 evidence.md에 자동 제공되는 해석 근거와 원본을 먼저 확인한 후 작성하고, final_review.md의 절별 대조 절차로 수정한다.** 표가 제공하는 세부 수치는 반복 전사하지 말고 비교의 의미를 설명한다. 본문은 연구 보고서 문체로 작성하고 작성 명령문, 개인 PC 경로, 긴 해시, 자기검증 안내를 복사하지 않는다. 공통 한계는 결론에 통합하고 모델의 학습 목적을 부정하지 않는다. 참고문헌 번호를 해당 주장과 연결한다.
 
 ## 최신 독립 검산 및 그림 활용
 
@@ -174,7 +174,7 @@ python scripts/solar_report_pipeline.py verify --docx report/final.docx
 
 **생성물 74개 모델 평가도 실제 완료:** `experiment/results/reinvent4_cpu/{generated_GNN_MLP_predictions.csv,generated_prediction_manifest.json,generated_GNN_MLP_ADMET_predictions.csv,generated_ADMET_manifest.json}`. 기존 BRAF GCN와 ESOL MLP 재사용으로 74개 활동·logS 예측, ADMET-AI v2.0.1 **74개×104 특성/결측0**. 104열 중 약 절반은 DrugBank percentiles이므로 104개 모델로 세지 않는다. **이 74개에 실제 GNINA docking은 아직 없다.** 예측은 실측 IC50/logS/독성이 아니다. 실제 Matplotlib/RDKit 구조 그림 `experiment/results/reinvent4_cpu/figures/`의 provenance CSV 참조.
 
-**BRAF V600E train-only REINVENT4 전이학습도 실제 성공:** 공식 prior에서 **strict469 dataset의 train 분할 안 pIC50≥7**인 **293개 SMILES로 2 epochs (batch32, seed42)** 학습, 별도 validation14, heldout test45 **학습·validation에 사용하지 않음**. 결과 RNN 가중치 `experiment/results/reinvent4_tl_cpu/BRAF_train_adapted_agent.model`, 해시 `76377b3a89c3e5170af99cde7ca2468488fd1eff9826050f67264964f2cf3dad`; `prior_and_tl_provenance.json`, `actual_tl_config.toml`, `sampled_from_BRAF_TL_agent.csv`, `generation_qc_manifest.json`, `generated_qc_candidates.csv`. 실제 **80 요청→77 원본 생성→58개 구조·56 scaffold** 필터 통과; success `REAL_REINVENT4_BRAF_TL_SAMPLING_AND_RDKit_QC`. **강화학습(RL), 표적 결합 효능 확인, 임상 검증이나 새 생성물 도킹을 수행했다는 뜻이 아님**. 전이학습은 소량의 활성 관련 분자 구조 분포에 편향을 줬을 뿐이며, 생성한 58개가 활성을 갖는다는 확인은 없다.
+**BRAF V600E train-only REINVENT4 전이학습도 실제 성공:** 공식 prior에서 **strict469 dataset의 train 분할 안 pIC50≥7**인 **293개 SMILES로 2 epochs (batch32, seed42)** 학습, 별도 validation14는 검증용으로 제공, heldout test45는 **학습·validation 모두 제외**. 결과 RNN 가중치 `experiment/results/reinvent4_tl_cpu/BRAF_train_adapted_agent.model`, 해시 `76377b3a89c3e5170af99cde7ca2468488fd1eff9826050f67264964f2cf3dad`; `prior_and_tl_provenance.json`, `actual_tl_config.toml`, `sampled_from_BRAF_TL_agent.csv`, `generation_qc_manifest.json`, `generated_qc_candidates.csv`. 실제 **80 요청→77 원본 생성→58개 구조·56 scaffold** 필터 통과; success `REAL_REINVENT4_BRAF_TL_SAMPLING_AND_RDKit_QC`. **강화학습(RL), 표적 결합 효능 확인, 임상 검증이나 새 생성물 도킹을 수행했다는 뜻이 아님**. 전이학습은 소량의 활성 관련 분자 구조 분포에 편향을 줬을 뿐이며, 생성한 58개가 활성을 갖는다는 확인은 없다.
 
 `src/score_reinvent4_tl_generated.py`의 결과 `experiment/results/reinvent4_tl_cpu/generated_prediction_manifest.json`가 `REAL_REINVENT4_BRAF_TL_GENERATED_GNN_MLP_EXPLORATORY_INFERENCE`으로 실제 저장됐을 때에만 TL 생성 58개에 대한 후속 GNN·MLP 점수를 보고한다. 파일이 없거나 실패라면 **TL 생성 성공까지만** 보고한다. 우선 선정된 ChEMBL 두 구조 CHEMBL7312/CHEMBL266979와 REINVENT에서 생성된 구조를 같은 집합으로 혼합하지 마라.
 
@@ -234,7 +234,7 @@ python scripts/solar_report_pipeline.py verify --docx report/final.docx
 
 1. 데이터 계보 분리: strict BRAF 활성 기록 필터 그림 `experiment/figures/chembl_strict_filter_funnel.png`는 개발 데이터 설명에만 사용한다. 기록 499와 고유 개발 구조 469를 구분한다. 독립 라이브러리 3000→2541→1200(912 scaffold)→20→2는 검증된 실제 집계 기반 그림을 자동 삽입한다. 원본 CSV/manifest에서 수치를 확인하고 그림 제목·축·단위·캡션과 실제 픽셀을 대조한다. 전체 활성 기록 수는 원본에서 재확인(기존 Skill 25,898과 보고서 그림 판독 차이 가능).
 2. 표본 선정 방법은 후보 선정 절 앞에 배치한다. API 첫 6페이지, 편의표본, 3000 선택 이유, 제외 건수 47/134/6/243/29, scaffold당 2개 및 1200 상한을 명시한다. 원본 3000행 미보존과 대표성 한계는 한계 절에 남긴다.
-3. 개발 469 구조의 train403/validation21/test45와 독립 1200을 구분한다. RF/GNN 동일 test45 성능 및 GNN이 RF보다 우수하지 않았음을 명시한다. GNN을 스크리닝에 사용한 실제 설계 근거를 기록에서 확인하고, 근거가 없으면 사후 정당화하지 않는다. assay 이질성 등은 가능한 원인으로 표현한다. ESOL 전체 QC와 test36을 구분한다. RF·GCN은 BRAF469, MLP는 별도 ESOL 학습 자료를 사용한다는 사실을 결론에서도 유지한다.
+3. 개발 469 구조의 train403/validation21/test45와 독립 1200을 구분한다. RF/GNN 동일 test45 성능 및 GNN이 RF보다 우수하지 않았음을 명시한다. GNN을 스크리닝에 사용한 실제 설계 근거를 기록에서 확인하고, 근거가 없으면 사후 정당화하지 않는다. assay 이질성 등은 가능한 원인으로 표현한다. ESOL 전체 QC와 test36을 구분한다. RF·GCN은 BRAF469 개발 세트의 train 분할, MLP는 별도 ESOL 개발 세트의 train 분할을 사용한다는 사실을 결론에서도 유지한다.
 4. 모델 비교표의 REINVENT4 도킹 범위는 prior/TL 미실시, Mol2Mol 유사체19+대조2 성공, 준비 실패1로 정정한다. '생성형 GNINA 미실시' 같은 포괄 문구 금지.
 5. 시각화: 개발 필터와 독립 스크리닝 흐름, RF/GNN 평가 및 MLP 실제 평가, 기준 재도킹, 두 후보 2D 및 가능한 실제 3D 포즈, seed별 Mol2Mol 구조 비교, 도킹 변화 및 상충 그림을 우선한다. 실제 저장 데이터/구조로만 생성하며 측정-예측 쌍이나 포즈가 없으면 누락 이유를 기록한다. 그림 파생물은 검산된 실험 근거 폴더 또는 report/figures_split/·report/figures/에 저장하고 원본을 변경하지 않는다. 기존 분할 스크립트 출력의 실제 배치와 ID를 확인한다. prior 그림만으로 seed 기반 확장을 대신하지 않는다.
 6. 두 후보 비교표에 ClinTox 및 필요한 구조 지표를 원본에서 확인하여 포함한다. 긴 SMILES는 별도 표기한다. 접촉은 기하학적 접촉이며 수소결합/효능 증거로 표현하지 않는다. 결론에 물성 균형 후보와 도킹 대안, Mol2Mol 도킹 두 지표 개선3행과 GNN/logS 동시 개선4행의 교집합0을 명시한다. 실패 및 rank-1 예외를 보존한다.

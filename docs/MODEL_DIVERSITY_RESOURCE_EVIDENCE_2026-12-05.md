@@ -8,7 +8,7 @@
 
 이 절은 아래의 **전이학습 조건부 안내를 최신 성공 사실로 갱신**한다. [실제로 완료한 전이학습 실행](https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/47522862489).
 
-- 모델: REINVENT4 공식 **같은 RNN 아키텍처**를 PubChem prior에서 BRAF V600E strict assay **train 분할(469 중 403개)만** 이용해 조정. 구체적으로 **pIC50≥7인 train 293개**, validation14개, held-out test45개는 **미사용**. **2 epochs, batch size32, seed42**. `experiment/results/reinvent4_tl_cpu/prior_and_tl_provenance.json`, `actual_tl_config.toml`, `BRAF_train_adapted_agent.model`(SHA256 `76377b3a89c3e5170af99cde7ca2468488fd1eff9826050f67264964f2cf3dad`).
+- 모델: REINVENT4 공식 **같은 RNN 아키텍처**를 PubChem prior에서 BRAF V600E strict assay **train 분할(469 중 403개)만** 이용해 조정. 구체적으로 **pIC50≥7인 train 293개로 가중치를 학습**, 별도 validation14개는 검증용으로 제공(actual_tl_config.toml의 validation_smiles_file), held-out test45개는 학습·검증 모두 제외. **2 epochs, batch size32, seed42**. `experiment/results/reinvent4_tl_cpu/prior_and_tl_provenance.json`, `actual_tl_config.toml`, `BRAF_train_adapted_agent.model`(SHA256 `76377b3a89c3e5170af99cde7ca2468488fd1eff9826050f67264964f2cf3dad`).
 - 학습 모델에서 **80개 요청 → 77개 SMILES 출력 → 실제 58개 고유한 적격 생성 구조 / 56 scaffold**. `generated_qc_candidates.csv`, `generation_qc_manifest.json`(상태 `REAL_REINVENT4_BRAF_TL_SAMPLING_AND_RDKit_QC`). 나머지 제외는 Ro5 위반18, acyclic1. 임의로 만든 생성물 없음.
 - **전이학습 생성 58개에도 기존 BRAF GNN과 ESOL MLP를 실제 실행**. `experiment/results/reinvent4_tl_cpu/generated_GNN_MLP_predictions.csv`, `generated_prediction_manifest.json`(상태 `REAL_REINVENT4_BRAF_TL_GENERATED_GNN_MLP_EXPLORATORY_INFERENCE`). 예측 pIC50 범위 **7.278–9.023**, logS **−6.831–−2.336**. 실제 BRAF 억제 능력 증명 아님.
 - 이는 **기본 RNN + 같은 RNN의 transfer-learning** 두 실험이지 *서로 다른 딥러닝 생성 아키텍처 두 개*가 아니다. 다만 단순 생성과 BRAF train-only 유도 생성으로 **화학공간 확장 방법을 비교**한 점을 가산점 맥락에서 명확하게 설명한다.
@@ -37,7 +37,7 @@
 |---|---|---|---|---|
 | BRAF V600E IC50 기준 | scikit-learn RandomForest, Morgan 2048 bits/radius 2, 300 trees | **고전 머신러닝, 딥러닝 아님** | strict 469, scaffold-held-out test 45 MAE 0.831796, RMSE 0.995891, R² 0.344664 | `experiment/results/strict_v600e_rf/` 및 `colab/05_...` |
 | BRAF V600E 활성 | PyTorch Geometric 2-layer GCNConv 64 channels, graph mean pooling | **그래프 신경망(GNN/GCN)** | 같은 테스트 45 MAE 0.840512, RMSE 1.067663, R² 0.246802. RF보다 나쁨 | `experiment/results/gnn_strict_v600e/`, `colab/06_...`; 469가 적고 assay heterogeneity 존재 |
-| 용해도 | PyTorch 6→32→16→1 MLP, six RDKit descriptors | **완전연결 신경망(MLP)** | measured ESOL post-QC 1116; test MAE 0.872921 logS, R² 0.760617; BRAF 및 신규 1,200 logS는 *예측값* | `experiment/results/solubility_mlp/`, `colab/07_...`; ESOL→BRAF domain shift |
+| 용해도 | PyTorch 6→32→16→1 MLP, six RDKit descriptors | **완전연결 신경망(MLP)** | measured ESOL post-QC 1116 (train1020/validation60/test36); test MAE 0.872921 logS, R² 0.760617; BRAF 및 신규 1,200 logS는 *예측값* | `experiment/results/solubility_mlp/`, `colab/07_...`; ESOL→BRAF domain shift |
 | 다중 물성 | ADMET-AI v2.0.1 pretrained property predictors | **외부 사전학습 ADMET 예측 시스템** | BRAF 469와 신규 1200에 실제 실행, 속성 104개 출력/결측 0 | **104개 독립 모델 아님**: 52 성질/분류·회귀 출력 + 52 DrugBank percentile. endpoint별 의미 다름 |
 | 결합 평가 | GNINA v1.3.3, empirical docking search + CNN pose rescoring | **물리/경험적 점수 결합 + CNN 포즈 평가** | PDB7P3V chain B/5I4 과거 redocking top1 RMSD 0.407596 Å; 기존20후보100poses 및 새 Mol2Mol19유사체+2대조105poses | `experiment/results/gnina_redocking/`, `experiment/results/gnina_candidates_20/`; 점수는 실제 IC50·결합 ΔG가 아님 |
 
