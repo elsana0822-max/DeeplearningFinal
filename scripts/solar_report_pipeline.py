@@ -318,6 +318,19 @@ def setfont(style,size):
     style.element.get_or_add_rPr().rFonts.set(qn("w:eastAsia"),"Malgun Gothic")
 # 본문 인용·명백한 오타·장황한 해시를 검사한다. 의미 검토는 Solar가 별도 수행한다.
 REQUIRED_CITATIONS={"target":{1,2,11,12,13},"models":{3,4,5,6,7,8},"data":{9,10,14,15},"docking":{7},"leads":{16},"generation":{8},"analogues":{16}}
+def wrong_0010_furan(text):
+    if "0010" not in text:
+        return False
+    # 명시적으로 부정하는 문구는 구조 오류가 아니다. 다른 긍정적 오기까지 면제하지 않는다.
+    term=r"(?:benzofuran|벤조\s*[퓨푸]란)"
+    safe=(
+        rf"(?:융합\s*)?{term}(?:이나\s*벤젠\s*고리(?:이|가|은|는)?|(?:\s*구조|\s*고리)?(?:이|가|은|는)?)\s*(?:아니다|아니며|아니고|아니라|아닌|아님)",
+        rf"\bnot\s+(?:a\s+)?{term}\b",
+    )
+    for pattern in safe:
+        text=re.sub(pattern,"",text,flags=re.I)
+    return bool(re.search(term,text,re.I))
+
 def prose_checks(prose, nrefs, analogue_ids=None):
     cited={}
     for k,v in prose.items():
@@ -342,7 +355,8 @@ def prose_checks(prose, nrefs, analogue_ids=None):
         "본문에 중복 제목·수동 캡션 없음":not any(v in headings or re.match(r"^(?:#{1,6}\s+|(?:\d+(?:\.\d+)+[.)]?|\d+[.)])\s+[^\d]|(?:표|그림)\s*\d+\s*[.:])",v) for v in paragraphs),
         "완전히 동일한 본문 문단 반복 없음":len(normalized)==len(set(normalized)),
         "본문의 전체 유사체 ID가 실제 생성 집합에 존재":analogue_ids is None or mentioned_ids<=set(analogue_ids),
-        "0010의 비융합 furan 구조 오기 없음":not any("0010" in v and re.search(r"benzofuran|벤조\s*퓨란|벤조\s*푸란",v,re.I) for v in prose.get("analogues",[])),
+        "0010의 비융합 furan 구조 오기 없음":not any(wrong_0010_furan(v) for v in prose.get("analogues",[])),
+        "본문에 괄호를 제거한 잘못된 SMILES 입체표기 없음":not re.search(r"(?<!\[)C@{1,2}H(?=\d|[()A-Za-z/\\]|$)",txt),
         "절별 필수 문헌 번호 인용":all(ids<=cited.get(k,set()) for k,ids in REQUIRED_CITATIONS.items()),
         "본문 인용 번호 유효":all(1<=i<=nrefs for ids in cited.values() for i in ids),
         "전체 해시 및 커밋 문자열 없음":not re.search(r"(?<![0-9a-fA-F])(?:[0-9a-fA-F]{64}|[0-9a-fA-F]{40})(?![0-9a-fA-F])",txt),
@@ -479,6 +493,7 @@ def selftest(work):
         "완전히 동일한 본문 문단 반복 없음":("data",f["models"][0]),
         "본문의 전체 유사체 ID가 실제 생성 집합에 존재":("analogues","M2M_CHEMBL7312_0004"),
         "0010의 비융합 furan 구조 오기 없음":("analogues","M2M_CHEMBL7312_0010은 benzofuran이다."),
+        "본문에 괄호를 제거한 잘못된 SMILES 입체표기 없음":("leads","CHEMBL266979: C/C=C/C@H1C@H(O)CC(=O)C@@H1."),
         "266979 측쇄의 잘못된 CH2 추가 없음":("leads","CHEMBL266979의 측쇄는 –CH₂–CH₂–CH=CH–CH₂–CH₂–CH₂–C(=O)–O–CH₃이다."),
         "Mol2Mol 아키텍처와 RNN 구분":("generation","세 실험은 모두 같은 RNN 기반 생성 프레임워크를 사용한다."),
         "결론 실제 재학습 및 111개 검산 기재":("conclusion","최신 독립 검산도 일부 통과하였다."),
@@ -489,6 +504,13 @@ def selftest(work):
         bad_prose[slot].append(bad_text)
         content_results[check]=not prose_checks(bad_prose,len(b["references"]),b["analogue_ids"])[check]
         require(content_results[check],"본문 품질 회귀시험 실패: "+check)
+    # 올바른 부정 표현 및 정상 입체표기는 차단하지 않는다.
+    good_prose={k:list(v) for k,v in f.items()}
+    good_prose["analogues"].append("M2M_CHEMBL7312_0010은 융합 벤조퓨란이나 벤젠 고리가 아니다.")
+    good_prose["leads"].append("입체표기 예: [C@H]1[C@H](O)CC(=O)[C@@H]1.")
+    good_checks=prose_checks(good_prose,len(b["references"]),b["analogue_ids"])
+    require(all(good_checks.values()),"정상 구조 및 인용 허용 회귀시험 실패: "+str(good_checks))
+    require(wrong_0010_furan("0010은 벤조퓨란이다. 벤조퓨란이 아니다."),"긍정 오기와 부정 표현 혼재 검출 실패")
     missing_replay={k:list(v) for k,v in f.items()};missing_replay["conclusion"]=f["conclusion"][:1]
     require(not prose_checks(missing_replay,len(b["references"]))["결론 실제 재학습 및 111개 검산 기재"],"재현성 누락 회귀시험 실패")
     # 원격 접속 없이 SHA 일치/불일치 관문 동작을 검사한다.
@@ -512,7 +534,7 @@ def selftest(work):
     else:
         raise ValueError("기존 본문 재사용 방지 시험 실패")
     require(json.loads(stale.read_text(encoding="utf-8"))==f,"기존 본문 보존 실패")
-    dump(work/"selftest.json",{"prose_encoding_roundtrip":encoding_results,"content_error_regressions_rejected":content_results,"stale_main_sha_rejected":True,"missing_replay_rejected":True,"stale_body_prepare_rejected_and_preserved":True,"missing_citation_checks":prose_checks(missing_cites,len(b["references"])),"bad_prose_checks":lint,"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
+    dump(work/"selftest.json",{"prose_encoding_roundtrip":encoding_results,"content_error_regressions_rejected":content_results,"correct_structure_prose_accepted":True,"stale_main_sha_rejected":True,"missing_replay_rejected":True,"stale_body_prepare_rejected_and_preserved":True,"missing_citation_checks":prose_checks(missing_cites,len(b["references"])),"bad_prose_checks":lint,"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
     print("PASS_TOOLING_ONLY",len(b["tables"]),"tables",len(b["figures"]),"figures",len(b["references"]),"references")
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=["prepare","build","verify","selftest"]);p.add_argument("--work",type=Path,default=ROOT/"report/work");p.add_argument("--docx",type=Path,default=ROOT/"report/work/final.docx");args=p.parse_args()

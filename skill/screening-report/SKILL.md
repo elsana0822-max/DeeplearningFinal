@@ -19,11 +19,15 @@ description: Solar Pro4가 이 스킬을 실행하여 실제 BRAF V600E 실험 �
 
 이것은 보고서 작성에 대한 참고용 설명이 아니라 **현재 세션에서 터미널로 실행해야 하는 절차**다. GitHub 링크로 처음 읽은 SKILL.md만 예외적으로 웹에서 확인할 수 있다. 모델은 보고서 목차 작성, 원본 조사, 이미지 처리, 자체 문서 코드 작성보다 먼저 아래 1~2단계를 실행한다.
 
-- **첫 실행:** 터미널/셸 도구로 새 작업 폴더에 저장소 전체를 clone하고 그 루트에서 작업한다. 아래 명령의 `DeeplearningFinal-clean`은 아직 없는 새 폴더 이름으로 바꿀 수 있다. 각각 실제 성공 여부를 확인한 뒤 다음 명령으로 진행한다. 새 clone 루트의 AGENTS.md와 이 SKILL.md를 실제 파일로 다시 읽는다(외부 설치/캐시본 대체 금지). 다음 도구 호출도 반드시 같은 저장소 루트를 작업 디렉터리로 지정한다.
+- **첫 실행:** 터미널/셸 도구로 새 작업 폴더에 저장소 전체를 clone하고 그 루트에서 작업한다. 고정 폴더명을 재사용하지 않는다. 저장소 바깥의 작업 디렉터리에서 아래 첫 명령을 실행하면 Python이 충돌 없는 새 빈 폴더를 생성하고 clone 성공 시에만 `CHECKOUT_DIR=...`을 출력한다. 그 실제 경로로 이동한 뒤 나머지 명령을 순서대로 실행한다. clone 실패 시 기존 폴더로 전환하지 않는다. 새 clone 루트의 AGENTS.md와 이 SKILL.md를 실제 파일로 다시 읽는다(외부 설치/캐시본 대체 금지). 다음 도구 호출도 반드시 같은 저장소 루트를 작업 디렉터리로 지정한다.
 
 ```bash
-git clone --config core.autocrlf=false --branch main https://github.com/elsana0822-max/DeeplearningFinal.git DeeplearningFinal-clean
-cd DeeplearningFinal-clean
+python -c "import pathlib,tempfile,subprocess; p=pathlib.Path(tempfile.mkdtemp(prefix='DeeplearningFinal-',dir=pathlib.Path.cwd())); subprocess.run(['git','clone','--config','core.autocrlf=false','--branch','main','https://github.com/elsana0822-max/DeeplearningFinal.git',str(p)],check=True); print('CHECKOUT_DIR='+str(p))"
+```
+
+위 명령의 종료 코드가 0이고 실제 출력 경로가 확인된 경우에만 `cd`로 해당 경로에 이동한다. 다음 명령을 같은 루트에서 실행한다.
+
+```bash
 git rev-parse HEAD
 git ls-remote origin refs/heads/main
 python --version
@@ -32,7 +36,7 @@ python scripts/solar_report_pipeline.py prepare
 ```
 
 - **Python 환경:** Python 3.11 이상에서 `requirements-report.txt`의 두 보고서용 패키지만 설치한다. 이미 설치돼 있으면 같은 Python으로 import와 버전을 확인한다. 시스템 Python 설치가 제한되면 기존 Python으로 별도 .venv를 만들고 그 Python을 모든 명령에 일관되게 사용한다(Windows: `.venv/Scripts/python.exe`, Linux/macOS: `.venv/bin/python`). 보고서 작성에 RDKit·CUDA·GNINA·Node.js 설치나 모델 재학습은 필요 없다.
-- **본문 작성 허용 조건:** 두 SHA가 일치하고 prepare의 `report/work/run_source.json`에 최신 main SHA·코드 SHA·근거 확인 기록이 생성되며, 실제 로컬 clone의 `scripts/solar_report_pipeline.py`를 실행하여 종료 코드 0 및 `SOURCE_PACKET_READY_NOT_FINAL_REPORT 16 figures`를 확인하고, `report/work/evidence.json`, `report/work/evidence.md`, `report/work/solar_text.template.json`이 이번 실행에서 생성됐을 때만 다음 단계로 간다. 실제 명령·종료 코드·SHA를 실행 기록에 남긴다. prepare가 저장하는 `report/work/runtime.json`으로 Python 및 패키지 버전을 확인한다. 이미 이번 세션에서 최신 깨끗한 clone을 확보했다면 중복 clone 없이 해당 루트에서 같은 확인을 수행한다.
+- **본문 작성 허용 조건:** 두 SHA가 일치하는 것을 직접 확인하고(기존 폴더의 HEAD만 확인하는 것은 불충분), prepare의 `report/work/run_source.json`에 최신 main SHA·코드 SHA·근거 확인 기록이 생성되며, 실제 로컬 clone의 `scripts/solar_report_pipeline.py`를 실행하여 종료 코드 0 및 `SOURCE_PACKET_READY_NOT_FINAL_REPORT 16 figures`를 확인하고, `report/work/evidence.json`, `report/work/evidence.md`, `report/work/solar_text.template.json`이 이번 실행에서 생성됐을 때만 다음 단계로 간다. 실제 명령·종료 코드·SHA를 실행 기록에 남긴다. prepare가 저장하는 `report/work/runtime.json`으로 Python 및 패키지 버전을 확인한다. 이미 이번 세션에서 최신 깨끗한 clone을 확보했다면 중복 clone 없이 해당 루트에서 같은 확인을 수행한다.
 - **그림은 자동 처리:** 공식 코드의 `FIGURES` 목록과 `prepare`로 생성된 evidence가 유일한 필수 삽입 목록이다. 16개 그림은 저장소에 이미 존재하는 실제 PNG이며, `build`가 clone에 있는 원본 파일을 직접 삽입한다. GitHub API, webfetch, raw URL로 그림을 일일이 찾거나 다운로드하지 않는다. 그림 경로 추측, 폴더 탐색으로 다른 그림 대체, 빈 그림·1바이트 placeholder 생성, 새로운 Node.js/docx 또는 Python DOCX 생성 코드 작성은 금지한다. 아래 연구 설명에 등장하는 보충 그림은 해석 근거이며 필수 자동 삽입 목록을 바꾸라는 뜻이 아니다.
 - **파일 무결성:** 저장소의 .gitattributes와 clone 옵션은 Windows의 LF/CRLF 자동 변환을 방지하여 원본 바이트 및 SHA256을 보존한다. 체크섬 불일치 시 파일을 삭제하거나 해시를 수정하기 전에 실제 경로·기대/실제 SHA256·줄바꿈 변환 여부를 확인한다. 기존 폴더를 보존하고 위 옵션으로 새 clone에서 prepare를 재시도한다. 정상 prepare에 전체 ZIP 복원은 필수 아님(원본 독립 검산 요청 또는 실제 복원이 필요한 경우만 별도 수행).
 - **실패 시:** clone/prepare가 실패하면 실제 오류와 작업 디렉터리·SHA·Python 환경을 확인하고 원인을 해결하여 같은 공식 명령을 다시 실행한다. 동일 원인의 재시도가 실패하거나 터미널/Git/Python을 사용할 수 없다면 해당 단계에서 중단하고 원인을 보고한다. 개별 다운로드나 별도 조립 방식으로 전환하거나 실패 상태의 DOCX를 완성본으로 제공하지 않는다. 이 기준은 reasoning 설정에 관계없이 적용한다.
@@ -44,7 +48,7 @@ python scripts/solar_report_pipeline.py prepare
 
 
 3. **필수 열람:** 이 SKILL.md 전문, [필수 네 항목별 작성 기준](references/mandatory_sections.md), [표적 선정 근거](references/target_profile.md), [필수 상세 작성·검사 기준](references/required_detail.md), 생성된 `report/work/evidence.md` 및 거기 지정된 절별 원본·해석 근거를 모두 읽고 적용한다. 아래 상세 지침에서 연결하는 추가 근거도 실제로 확인한다. 이전 보고서 오류 점검은 `report/REPORT_REVISION_REVIEW_2026-12-13.md`, `report/REPORT_REVISION_REVIEW_2026-12-18.md`, 이 문서의 최종 체크리스트와 [18쪽 보고서 기반 최종 개선 기준](references/final_review.md)을 사용한다. `evidence.json`은 자동 추출한 표·그림·서지이므로 수동 수정하지 않는다.
-4. **본문 작성:** 이번 실행의 빈 `report/work/solar_text.template.json`의 8개 키와 구조를 사용하여 `report/work/solar_text.json`을 새로 작성한다. UTF-8 JSON으로 저장한다(Windows의 UTF-8/UTF-16 BOM도 읽을 수 있다). 각 값은 한국어 본문 문단의 배열이다(제목·번호·표/그림 캡션은 조립 코드가 삽입하므로 작성하지 않는다). 아래 세부 기준에 따라 충분한 설명과 해석을 작성한다. 표·그림의 핵심 결과와 구조 변화는 반드시 본문에서도 해석한다. 표·SMILES·그림·참고문헌은 원본에서 자동 삽입되므로 직접 다시 옮겨 적지 않는다. 본문에 정확한 ID, 필요한 수치, 그림·표 번호 및 인용 번호를 연결한다. 과거 초안, 기존 solar_text.json, 검사 전용 모의 문장을 재사용하지 않는다. 새 checkout에 기존 작업 폴더가 남아 있으면 덮어쓰거나 삭제하지 말고 별도 위치에 보존한 뒤 빈 작업 폴더에서 prepare를 실행한다. 이번 세션에서 작성한 새 본문을 사용한다.
+4. **본문 작성:** 이번 실행의 빈 `report/work/solar_text.template.json`의 8개 키와 구조를 사용하여 `report/work/solar_text.json`을 새로 작성한다. UTF-8 JSON으로 저장한다(Windows의 UTF-8/UTF-16 BOM도 읽을 수 있다). 각 값은 한국어 본문 문단의 배열이다(제목·번호·표/그림 캡션은 조립 코드가 삽입하므로 작성하지 않는다). 아래 세부 기준에 따라 충분한 설명과 해석을 작성한다. 표·그림의 핵심 결과와 구조 변화는 반드시 본문에서도 해석한다. 표·SMILES·그림·참고문헌은 원본에서 자동 삽입되므로 직접 다시 옮겨 적지 않는다. 검사 통과를 위해 SMILES의 입체표기(`[C@H]`, `[C@@H]`, `/`, `\`)나 원본 과학적 사실을 변경하지 않는다. 인용 검사는 숫자 대괄호만 대상으로 하며, 전체 해시 문자열은 본문 대신 감사 기록에 둔다. 본문에 정확한 ID, 필요한 수치, 그림·표 번호 및 인용 번호를 연결한다. 과거 초안, 기존 solar_text.json, 검사 전용 모의 문장을 재사용하지 않는다. 새 checkout에 기존 작업 폴더가 남아 있으면 덮어쓰거나 삭제하지 말고 별도 위치에 보존한 뒤 빈 작업 폴더에서 prepare를 실행한다. 이번 세션에서 작성한 새 본문을 사용한다.
 5. **실제 DOCX 조립:** 새 작업 폴더의 `report/work/final.docx`로 생성한다. 저장소에 이미 있는 `report/final.docx`나 과거 감사 파일을 이번 결과로 사용하지 않고 그대로 보존한다. 새 출력 파일이 이미 있다면 기존 작업 폴더를 보존한 뒤 새 작업 폴더에서 다시 실행한다. 작성 지시를 전달하거나 계획만 제시하는 것으로 종료하지 않는다.
 
 ```bash
@@ -52,7 +56,7 @@ python scripts/solar_report_pipeline.py build --docx report/work/final.docx
 python scripts/solar_report_pipeline.py verify --docx report/work/final.docx
 ```
 
-6. **완료 검사:** `report/work/docx_audit.json`의 자동 검사를 전부 통과해야 한다. 필수 상세 작성·검사 기준과 final_review.md의 14개 항목과 절별 대조 절차를 실제 본문에 적용하고, 방법–결과–결론의 사실 일치, 연구 내용 누락, 번호 인용 및 문체를 확인한다. 실제 문서를 렌더링하여 그림·표 배치, 실제 페이지 수, 본문 11pt를 확인한다. 오류가 있으면 해당 본문/근거/스킬/조립 코드를 바로잡고 재생성·재검사한다. 본문 사전 검사 실패 시 UTF-8 prose_audit.json의 실패 코드와 검사명을 확인한다. 렌더링 불가 시 실제 페이지 수를 추정하지 않으며 해당 검사는 미완료로 표시한다. 실제 표 13개·그림 16개·서지 16건의 삽입 및 절별 필수 번호 인용 검사와 실제 전달할 DOCX의 SHA-256이 docx_audit.json과 일치하는지 확인한다. 사본을 전달한다면 그 사본의 해시를 대조한다. docx_audit.json의 실행 출처가 run_source.json과 일치해야 하며, 미생성·검사 실패·필수 그림 누락 시 완성본 전달 금지. 자동 검사 통과는 과학적 내용과 렌더링 통과를 뜻하지 않는다.
+6. **완료 검사:** `report/work/docx_audit.json`의 자동 검사를 전부 통과해야 한다. 필수 상세 작성·검사 기준과 final_review.md의 14개 항목과 절별 대조 절차를 실제 본문에 적용하고, 방법–결과–결론의 사실 일치, 연구 내용 누락, 번호 인용 및 문체를 확인한다. 실제 문서를 렌더링하여 그림·표 배치, 실제 페이지 수, 본문 11pt를 확인한다. 오류가 있으면 해당 본문/근거/스킬/조립 코드를 바로잡고 재생성·재검사한다. 본문 사전 검사 실패 시 UTF-8 prose_audit.json의 실패 코드와 검사명을 확인한다. 원인에 해당하는 문단만 근거와 대조하여 수정하고, 정확한 화학 표기를 검사 통과용으로 변형하지 않는다. 렌더링 불가 시 실제 페이지 수를 추정하지 않으며 해당 검사는 미완료로 표시한다. 실제 표 13개·그림 16개·서지 16건의 삽입 및 절별 필수 번호 인용 검사와 실제 전달할 DOCX의 SHA-256이 docx_audit.json과 일치하는지 확인한다. 사본을 전달한다면 그 사본의 해시를 대조한다. docx_audit.json의 실행 출처가 run_source.json과 일치해야 하며, 미생성·검사 실패·필수 그림 누락 시 완성본 전달 금지. 자동 검사 통과는 과학적 내용과 렌더링 통과를 뜻하지 않는다.
 7. **산출물:** 실제 `report/work/final.docx`와 `report/work/REPORT_COVERAGE_AUDIT.md`를 생성한다. 감사 기록에는 필수 네 항목별 실제 절·페이지·그림/표·근거·판정과 자동 검사, 실제 페이지·서식, 모델과 확인 가능한 reasoning 설정, 미검증 항목을 남긴다. 현재 세션의 검산과 과거 기록, 별도 새 세션 재생을 구분한다. 파일과 확인 결과만 간결하게 안내한다. GitHub 반영은 요청 및 권한이 있을 때만 한다.
 
 ### 절별 본문 작성 계약
