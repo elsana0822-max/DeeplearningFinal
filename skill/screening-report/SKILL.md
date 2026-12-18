@@ -15,15 +15,30 @@ description: Solar Pro4가 이 스킬을 실행하여 실제 BRAF V600E 실험 �
 - DOCX만 제출한다. 한국어 본문 11pt, 참고문헌 포함 최대 20쪽, 12–15쪽 권장(강제 아님). 20쪽을 채우기 위해 내용을 늘리거나 필수 설명을 삭제하지 않는다.
 - `report/history/` 및 루트의 `generate_report*.py`는 과거 기록이다. 현재의 유일한 공식 조립 경로는 `scripts/solar_report_pipeline.py`이다. 아래 상세 연구·해석·서식 지침은 모두 현재 실행에 적용한다.
 
-### 필수 실행 순서
+### 최우선 실행 관문 — 실제 도구 실행부터 시작 (생략·우회 금지)
 
-1. **환경 준비:** Solar Pro4로 실행하고 현재 작업 폴더에서 저장소 루트를 확인한다. 매 실행마다 `https://github.com/elsana0822-max/DeeplearningFinal`의 최신 main을 새 폴더에 실제로 clone한다(이미 이번 실행에서 확보한 깨끗한 최신 checkout이면 사용 가능). `git rev-parse HEAD`와 원격 main의 SHA를 대조하고 감사에 기록한다. 웹 열람만으로 대체하지 않는다. `experiment/`, `skill/`, `report/`, `scripts/`를 사용한다. OpenCode의 등록 스킬 경로는 `./skill`이다. Python 3.11 이상을 사용한다.
-2. **근거 확인:** 아래 명령으로 저장된 실험 근거 및 원본과 파생 자료의 일치 여부를 검사하고 보고서 입력 자료를 준비한다. 새 checkout에서 원본까지 독립 재현하는 경우에는 [원본 검산 절차](references/source_audit.md)의 전체 복원·검산을 수행하고 결과를 남긴다. 원본 복원과 전 모델 재학습·GPU 재도킹은 다르다. 원본 불일치나 필수 파일 누락은 원인을 확인하고 해결한 뒤 진행한다. prepare → 새 본문 작성 → build → verify는 생략할 수 없다. 오류 시 원인을 해결하고 같은 공식 절차를 재시도한다. Node docx 등 별도 생성 코드를 작성하여 우회하거나 그림을 생략하지 않는다.
+이것은 보고서 작성에 대한 참고용 설명이 아니라 **현재 세션에서 터미널로 실행해야 하는 절차**다. GitHub 링크로 처음 읽은 SKILL.md만 예외적으로 웹에서 확인할 수 있다. 모델은 보고서 목차 작성, 원본 조사, 이미지 처리, 자체 문서 코드 작성보다 먼저 아래 1~2단계를 실행한다.
+
+- **첫 실행:** 터미널/셸 도구로 새 작업 폴더에 저장소 전체를 clone하고 그 루트에서 작업한다. 아래 명령의 `DeeplearningFinal-clean`은 아직 없는 새 폴더 이름으로 바꿀 수 있다. 각각 실제 성공 여부를 확인한 뒤 다음 명령으로 진행한다. 다음 도구 호출도 반드시 같은 저장소 루트를 작업 디렉터리로 지정한다.
 
 ```bash
+git clone --branch main https://github.com/elsana0822-max/DeeplearningFinal.git DeeplearningFinal-clean
+cd DeeplearningFinal-clean
+git rev-parse HEAD
+git ls-remote origin refs/heads/main
 python -m pip install python-docx pillow
 python scripts/solar_report_pipeline.py prepare
 ```
+
+- **본문 작성 허용 조건:** 두 SHA가 일치하고, 실제 로컬 clone의 `scripts/solar_report_pipeline.py`를 실행하여 종료 코드 0 및 `SOURCE_PACKET_READY_NOT_FINAL_REPORT 16 figures`를 확인하고, `report/work/evidence.json`, `report/work/evidence.md`, `report/work/solar_text.template.json`이 이번 실행에서 생성됐을 때만 다음 단계로 간다. 실제 명령·종료 코드·SHA를 실행 기록에 남긴다. 이미 이번 세션에서 최신 깨끗한 clone을 확보했다면 중복 clone 없이 해당 루트에서 같은 확인을 수행한다.
+- **그림은 자동 처리:** 공식 코드의 `FIGURES` 목록과 `prepare`로 생성된 evidence가 유일한 필수 삽입 목록이다. 16개 그림은 저장소에 이미 존재하는 실제 PNG이며, `build`가 clone에 있는 원본 파일을 직접 삽입한다. GitHub API, webfetch, raw URL로 그림을 일일이 찾거나 다운로드하지 않는다. 그림 경로 추측, 폴더 탐색으로 다른 그림 대체, 빈 그림·1바이트 placeholder 생성, 새로운 Node.js/docx 또는 Python DOCX 생성 코드 작성은 금지한다. 아래 연구 설명에 등장하는 보충 그림은 해석 근거이며 필수 자동 삽입 목록을 바꾸라는 뜻이 아니다.
+- **실패 시:** clone/prepare가 실패하면 실제 오류와 작업 디렉터리·SHA·Python 환경을 확인하고 원인을 해결하여 같은 공식 명령을 다시 실행한다. 동일 원인의 재시도가 실패하거나 터미널/Git/Python을 사용할 수 없다면 해당 단계에서 중단하고 원인을 보고한다. 개별 다운로드나 별도 조립 방식으로 전환하거나 실패 상태의 DOCX를 완성본으로 제공하지 않는다. 이 기준은 reasoning 설정에 관계없이 적용한다.
+
+### 필수 실행 순서
+
+1. **환경 준비:** 위 실행 관문의 실제 clone 및 SHA 확인을 완료한다. Solar Pro4, Python 3.11 이상을 사용하며 OpenCode의 등록 스킬 경로는 `./skill`이다.
+2. **근거 확인:** 위 실행 관문의 prepare 명령으로 저장된 실험 근거 및 원본과 파생 자료의 일치 여부를 검사하고 보고서 입력 자료를 준비한다. 새 checkout에서 원본까지 독립 재현하는 경우에는 [원본 검산 절차](references/source_audit.md)의 전체 복원·검산을 수행하고 결과를 남긴다. 원본 복원과 전 모델 재학습·GPU 재도킹은 다르다. 원본 불일치나 필수 파일 누락은 원인을 확인하고 해결한 뒤 진행한다. prepare → 새 본문 작성 → build → verify는 생략할 수 없다. 오류 시 원인을 해결하고 같은 공식 절차를 재시도한다. Node docx 등 별도 생성 코드를 작성하여 우회하거나 그림을 생략하지 않는다.
+
 
 3. **필수 열람:** 이 SKILL.md 전문, [필수 네 항목별 작성 기준](references/mandatory_sections.md), [표적 선정 근거](references/target_profile.md), [필수 상세 작성·검사 기준](references/required_detail.md), 생성된 `report/work/evidence.md` 및 거기 지정된 절별 원본·해석 근거를 모두 읽고 적용한다. 아래 상세 지침에서 연결하는 추가 근거도 실제로 확인한다. 이전 보고서 오류 점검은 `report/REPORT_REVISION_REVIEW_2026-12-13.md`, `report/REPORT_REVISION_REVIEW_2026-12-18.md`, 이 문서의 최종 체크리스트와 [18쪽 보고서 기반 최종 개선 기준](references/final_review.md)을 사용한다. `evidence.json`은 자동 추출한 표·그림·서지이므로 수동 수정하지 않는다.
 4. **본문 작성:** 이번 실행의 빈 `report/work/solar_text.template.json`의 8개 키와 구조를 사용하여 `report/work/solar_text.json`을 새로 작성한다. 각 값은 한국어 본문 문단의 배열이다(제목·번호·표/그림 캡션은 조립 코드가 삽입하므로 작성하지 않는다). 아래 세부 기준에 따라 충분한 설명과 해석을 작성한다. 표·그림의 핵심 결과와 구조 변화는 반드시 본문에서도 해석한다. 표·SMILES·그림·참고문헌은 원본에서 자동 삽입되므로 직접 다시 옮겨 적지 않는다. 본문에 정확한 ID, 필요한 수치, 그림·표 번호 및 인용 번호를 연결한다. 과거 초안, 기존 solar_text.json, 검사 전용 모의 문장을 재사용하지 않는다. 새 checkout에 기존 작업 폴더가 남아 있으면 덮어쓰거나 삭제하지 말고 별도 위치에 보존한 뒤 빈 작업 폴더에서 prepare를 실행한다. 이번 세션에서 작성한 새 본문을 사용한다.
@@ -54,8 +69,8 @@ python scripts/solar_report_pipeline.py verify --docx report/final.docx
 
 ## 최신 독립 검산 및 그림 활용
 
-`experiment/report_evidence_2026-12-18/`의 [README](../../experiment/report_evidence_2026-12-18/README.md), `audit.json`, `independent_structure_audit.json`, `three_analogue_comparisons.csv`, `VERIFIED_REFERENCES.md`를 먼저 읽는다. 실제 검산 실행은 https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/50258566981 이며 111개 검사 PASS, 실제 좌표 및 원본 예측 행 기반 그림 11개 확보(10개 신규 생성, 1개 원본 복사)다. 재생 코드는 `scripts/build_report_evidence_2026_12_18.py`이다. 재훈련/재도킹/임상 검증이 아니다.
-- 모델 평가: `figures/rf_gcn_measured_vs_predicted.png`, `figures/gcn_training_history.png`, `figures/esol_test_mae_baseline.png`, `figures/esol_test_scatter_original.png`, `figures/esol_training_history.png` 중 본문 목적에 맞는 그림을 선택한다. 동일 test45의 실제 예측 쌍과 지표를 읽는다.
+아래 `figures/` 상대 경로는 모두 **`experiment/report_evidence_2026-12-18/figures/`**를 뜻한다. `experiment/figures/` 또는 Mol2Mol 분석 폴더의 `figures/`와 혼동하지 않는다. `experiment/report_evidence_2026-12-18/`의 [README](../../experiment/report_evidence_2026-12-18/README.md), `audit.json`, `independent_structure_audit.json`, `three_analogue_comparisons.csv`, `VERIFIED_REFERENCES.md`를 먼저 읽는다. 실제 검산 실행은 https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/50258566981 이며 111개 검사 PASS, 실제 좌표 및 원본 예측 행 기반 그림 11개 확보(10개 신규 생성, 1개 원본 복사)다. 재생 코드는 `scripts/build_report_evidence_2026_12_18.py`이다. 재훈련/재도킹/임상 검증이 아니다.
+- 모델 평가: `figures/rf_gcn_measured_vs_predicted.png`, `figures/gcn_training_history.png`, `figures/esol_test_mae_baseline.png`, `figures/esol_test_scatter_original.png`, `figures/esol_training_history.png` 를 해석 근거로 확인한다(필수 삽입 그림의 선택·경로는 공식 코드에 맡긴다). 동일 test45의 실제 예측 쌍과 지표를 읽는다.
 - 구조 및 도킹: `figures/reference_redocking_3d_pocket.png`, `figures/CHEMBL7312_3d_pocket.png`, `figures/CHEMBL266979_3d_pocket.png`를 활용한다. 공결정 5I4와 실제 rank1 좌표, 수용체 Cα trace/포켓 원자를 원래 좌표계에서 시각화한 것이며 단백질 표면·실측 결합 검증은 아니다.
 - 구조 확장: 각 `figures/M2M_*_seed_comparison.png`의 세 쌍 및 CSV와 RDKit 독립 구조 검산을 사용해 변화와 지표 상충을 설명한다.
 - 참고문헌: `VERIFIED_REFERENCES.md`에서 확인한 실제 제목·저자·DOI를 사용한다. 예전 잘못된 Schneider 제목이나 Bentley/MURKSO 인용을 복사하지 않는다.
