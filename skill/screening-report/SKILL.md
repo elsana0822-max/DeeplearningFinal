@@ -12,7 +12,7 @@ description: Solar Pro4가 이 스킬을 실행하여 실제 BRAF V600E 실험 �
 - 최종 연구 본문 작성·해석·결론은 보고서 출력을 위해 지정된 ai 모델이 직접 수행한다. 원본 수치·SMILES·표·그림·서지의 삽입과 독립 검사는 코드가 담당한다. 재생성은 이 스킬에 대한 짧은 실행 요청만으로도 같은 절차를 수행한다.
 - 필수 네 항목, 실제 수행한 실험, 선정 이유와 방법, 결과 및 한계를 빠짐없이 설명한다. 정확성과 충실도가 간결성보다 우선한다. 수치와 구조는 연결된 실제 근거가 권위이며 이 문서의 요약값은 원본과 대조한다.
 - 최신 결과는 기존 ChEMBL 도킹 20개 성공 및 새 Mol2Mol 유사체 19개·대조 2개 성공이다. 초기 실패와 준비 단계의 과거 상태는 이력으로만 해석한다.
-- DOCX만 제출한다. 한국어 본문 11pt, 참고문헌 포함 최대 20쪽, Word 기준 12–18쪽 권장, 최대 20쪽. 호환 렌더러만 사용 가능하면 17쪽 이하를 안전 목표로 삼는다. `evidence.md`의 절별 글자 수 예산과 final_review.md의 중복 제거 기준을 적용한다. 20쪽을 채우기 위해 내용을 늘리거나 필수 설명을 삭제하지 않는다.
+- DOCX를 한 번 조립하고 같은 렌더링의 PDF를 함께 제공한다(고정 페이지 확인용, PDF 제출 허용 여부는 과제 조건 우선). 기본 PDF는 참고문헌 포함 실제 20쪽 이하, 본문 11pt. DOCX 제출 지정 시 Word 실제 20쪽 이하, 호환 렌더러만 사용 가능하면 17쪽 이하 안전 목표를 적용한다. `evidence.md`의 절별 글자 수 예산과 final_review.md의 중복 제거 기준을 적용한다. 20쪽을 채우기 위해 내용을 늘리거나 필수 설명을 삭제하지 않는다.
 - `report/history/` 및 루트의 `generate_report*.py`는 과거 기록이다. 현재의 유일한 공식 조립 경로는 `scripts/solar_report_pipeline.py`이다. 아래 상세 연구·해석·서식 지침은 모두 현재 실행에 적용한다.
 
 ### 최우선 실행 관문 — 실제 도구 실행부터 시작 (생략·우회 금지)
@@ -54,11 +54,11 @@ python scripts/solar_report_pipeline.py prepare
 ```bash
 python scripts/solar_report_pipeline.py build --docx report/work/final.docx
 python scripts/solar_report_pipeline.py verify --docx report/work/final.docx
-python scripts/solar_report_pipeline.py pagecheck --docx report/work/final.docx
+python scripts/solar_report_pipeline.py pagecheck --docx report/work/final.docx --pdf report/work/final.pdf
 ```
 
-6. **완료 검사:** `report/work/docx_audit.json`의 자동 검사를 전부 통과해야 한다. 필수 상세 작성·검사 기준과 final_review.md의 14개 항목과 절별 대조 절차를 실제 본문에 적용하고, 방법–결과–결론의 사실 일치, 연구 내용 누락, 번호 인용 및 문체를 확인한다. pagecheck의 실제 Word 재페이지 계산(20쪽 이하)을 우선하고, Word가 없으면 LibreOffice 렌더링(17쪽 이하 안전 여유)을 검사한다. `page_audit.json`에서 렌더러·측정 페이지·동일 DOCX SHA를 확인한다. REVISION_REQUIRED이면 중복·문장 압축 후 기존 DOCX를 보존하고 새 출력으로 build→verify→pagecheck를 반복한다. UNVERIFIED는 통과가 아니며 사용자 Word 확인 전 페이지 조건 충족을 주장하지 않는다. 실제 렌더링에서 배치·가독성도 별도로 검토한다. 오류가 있으면 해당 본문/근거/스킬/조립 코드를 바로잡고 재생성·재검사한다. 본문 사전 검사 실패 시 UTF-8 prose_audit.json의 실패 코드와 검사명을 확인한다. 원인에 해당하는 문단만 근거와 대조하여 수정하고, 정확한 화학 표기를 검사 통과용으로 변형하지 않는다. `prose_audit.json`의 `review_items`는 누락·의미 검토용이며 자동 실패가 아니다. `budget`의 글자 수 검토 신호는 자동 실패가 아니다. `repeated_sentences`, `explicit_instruction_locations`와 함께 중복 및 작성 지시문을 제거한다. 압축 전후 required_detail과 절별 evidence의 필수 사실·근거·해석을 대조하고 coverage audit에 남긴다. 실제 페이지 제한이 충족되고 필요한 설명이 유지된다면 권장 글자 수 초과 자체로 수정하지 않는다. 실제 의미를 대조하여 누락만 보완하고, 올바른 표현을 검사 문자열에 맞춰 변경하지 않는다. 검토 결과는 기존 coverage audit에 기록한다. 렌더링 불가 시 실제 페이지 수를 추정하지 않으며 해당 검사는 미완료로 표시한다. 실제 표 13개·그림 16개·서지 16건의 삽입 및 절별 필수 번호 인용 검사와 실제 전달할 DOCX의 SHA-256이 docx_audit.json과 일치하는지 확인한다. 사본을 전달한다면 그 사본의 해시를 대조한다. docx_audit.json의 실행 출처가 run_source.json과 일치해야 하며, 미생성·검사 실패·필수 그림 누락·페이지 초과 시 완성본 전달 금지. 호환 렌더러 PASS는 Word 페이지 수의 보증이 아니다. 자동 검사 통과는 과학적 내용과 렌더링 통과를 뜻하지 않는다.
-7. **산출물:** 실제 `report/work/final.docx`와 `report/work/REPORT_COVERAGE_AUDIT.md`를 생성한다. 감사 기록에는 필수 네 항목별 실제 절·페이지·그림/표·근거·판정과 자동 검사, 실제 페이지·서식, 모델과 확인 가능한 reasoning 설정, 미검증 항목을 남긴다. 현재 세션의 검산과 과거 기록, 별도 새 세션 재생을 구분한다. 파일과 확인 결과만 간결하게 안내한다. GitHub 반영은 요청 및 권한이 있을 때만 한다.
+6. **완료 검사:** `report/work/docx_audit.json`의 자동 검사를 전부 통과해야 한다. 필수 상세 작성·검사 기준과 final_review.md의 14개 항목과 절별 대조 절차를 실제 본문에 적용하고, 방법–결과–결론의 사실 일치, 연구 내용 누락, 번호 인용 및 문체를 확인한다. pagecheck는 검증된 동일 DOCX를 Word 또는 LibreOffice로 렌더링한다. PDF로 요청한 경우 `page_audit.json`의 pdf.status=PASS_PDF_PAGE_COUNT_ONLY, 실제 PDF 페이지≤20 및 PDF SHA를 확인한다. DOCX 판정은 별도로 실제 Word 20쪽 이하(호환 렌더러 17쪽 이하 안전 목표), Word 미사용 시 미확인이다. PDF와 DOCX 판정이 다르면 그대로 알리고 DOCX가 20쪽을 보장한다고 주장하지 않는다. 제출할 형식의 REVISION_REQUIRED이면 중복·문장 압축 후 기존 파일을 보존하고 새 출력으로 build→verify→pagecheck를 반복한다. UNVERIFIED는 통과가 아니다. PDF 변환 실패 시 검증된 DOCX는 보존하고 PDF 미생성 사유를 안내하며 다른 조립 코드를 작성하지 않는다. DOCX만 명시 요청 시 --pdf 옵션 없이 기존 검사를 사용한다. 실제 렌더링에서 배치·가독성도 별도로 검토한다. 오류가 있으면 해당 본문/근거/스킬/조립 코드를 바로잡고 재생성·재검사한다. 본문 사전 검사 실패 시 UTF-8 prose_audit.json의 실패 코드와 검사명을 확인한다. 원인에 해당하는 문단만 근거와 대조하여 수정하고, 정확한 화학 표기를 검사 통과용으로 변형하지 않는다. `prose_audit.json`의 `review_items`는 누락·의미 검토용이며 자동 실패가 아니다. `budget`의 글자 수 검토 신호는 자동 실패가 아니다. `repeated_sentences`, `explicit_instruction_locations`와 함께 중복 및 작성 지시문을 제거한다. 압축 전후 required_detail과 절별 evidence의 필수 사실·근거·해석을 대조하고 coverage audit에 남긴다. 실제 페이지 제한이 충족되고 필요한 설명이 유지된다면 권장 글자 수 초과 자체로 수정하지 않는다. 실제 의미를 대조하여 누락만 보완하고, 올바른 표현을 검사 문자열에 맞춰 변경하지 않는다. 검토 결과는 기존 coverage audit에 기록한다. 렌더링 불가 시 실제 페이지 수를 추정하지 않으며 해당 검사는 미완료로 표시한다. 실제 표 13개·그림 16개·서지 16건의 삽입 및 절별 필수 번호 인용 검사와 실제 전달할 DOCX의 SHA-256이 docx_audit.json과 일치하는지 확인한다. 사본을 전달한다면 그 사본의 해시를 대조한다. docx_audit.json의 실행 출처가 run_source.json과 일치해야 하며, 미생성·검사 실패·필수 그림 누락·제출 형식의 페이지 초과 시 해당 형식 완성본 전달 금지. 호환 렌더러 PASS는 Word 페이지 수의 보증이 아니다. 자동 검사 통과는 과학적 내용과 렌더링 통과를 뜻하지 않는다.
+7. **산출물:** 실제 `report/work/final.docx`와 `report/work/REPORT_COVERAGE_AUDIT.md`, 정상 렌더링 후 `report/work/final.pdf`를 제공한다. PDF는 검증된 동일 렌더링을 저장한 파일이며 별도 보고서 작성이 아니다. 사본 전달 시 PDF의 SHA도 page_audit와 대조한다. 감사 기록에는 필수 네 항목별 실제 절·페이지·그림/표·근거·판정과 자동 검사, 실제 페이지·서식, 모델과 확인 가능한 reasoning 설정, 미검증 항목을 남긴다. 현재 세션의 검산과 과거 기록, 별도 새 세션 재생을 구분한다. 파일과 확인 결과만 간결하게 안내한다. GitHub 반영은 요청 및 권한이 있을 때만 한다.
 
 ### 절별 본문 작성 계약
 
@@ -262,8 +262,8 @@ python scripts/solar_report_pipeline.py pagecheck --docx report/work/final.docx
 5. 시각화: 개발 필터와 독립 스크리닝 흐름, RF/GNN 평가 및 MLP 실제 평가, 기준 재도킹, 두 후보 2D 및 가능한 실제 3D 포즈, seed별 Mol2Mol 구조 비교, 도킹 변화 및 상충 그림을 우선한다. 실제 저장 데이터/구조로만 생성하며 측정-예측 쌍이나 포즈가 없으면 누락 이유를 기록한다. 그림 파생물은 검산된 실험 근거 폴더 또는 report/figures_split/·report/figures/에 저장하고 원본을 변경하지 않는다. 기존 분할 스크립트 출력의 실제 배치와 ID를 확인한다. prior 그림만으로 seed 기반 확장을 대신하지 않는다.
 6. 두 후보 비교표에 ClinTox 및 필요한 구조 지표를 원본에서 확인하여 포함한다. 긴 SMILES는 별도 표기한다. 접촉은 기하학적 접촉이며 수소결합/효능 증거로 표현하지 않는다. 결론에 물성 균형 후보와 도킹 대안, Mol2Mol 도킹 두 지표 개선3행과 GNN/logS 동시 개선4행의 교집합0을 명시한다. 실패 및 rank-1 예외를 보존한다.
 7. 질병 선정은 MAPK 지속 활성 및 기존 치료 내성 등 확인된 문헌 근거를 보완한다. RF, GCN, ESOL, ADMET-AI, GNINA, REINVENT4, Ro5 원 논문의 정확한 서지와 DOI를 확인 후 인용한다. 미확인 서지 금지. 학술 문체를 사용하고 '숨기지 말아야 할 예외' 등 프롬프트 문구를 제거한다.
-8. 서식: 제목 중복 제거, 본문11pt, 최대20쪽, 별도 표지/목차 금지. 그림 아래 단일 캡션 및 출처, 모든 표 순차 번호, 표 헤더 반복과 행 분할 방지, 소제목과 다음 문단 연결, 그림과 캡션 함께 배치, 긴 경로는 짧은 출처 키와 부록 매핑으로 추적 가능하게 유지. Word 20쪽은 상한이며 호환 렌더러 17쪽 이하를 안전 목표로 한다.
-9. 재생성 후 실제 DOCX 전 페이지 렌더링 검사, 그림 내용-캡션 대조, 원본 수치/ID 검산, PDF를 요청한 경우에만 DOCX/PDF 일치, 본문 글자 크기/페이지 수 확인을 별도로 기록한다. 기존 15쪽 파일은 검토 기준이며 수정 완료본이 아니다. 독립 새 세션 재현 전에는 재현 완료를 주장하지 않는다.
+8. 서식: 제목 중복 제거, 본문11pt, 최대20쪽, 별도 표지/목차 금지. 그림 아래 단일 캡션 및 출처, 모든 표 순차 번호, 표 헤더 반복과 행 분할 방지, 소제목과 다음 문단 연결, 그림과 캡션 함께 배치, 긴 경로는 짧은 출처 키와 부록 매핑으로 추적 가능하게 유지. PDF 실제 20쪽은 상한이며 DOCX 제출 시 Word 20쪽, 호환 렌더러 17쪽 이하 안전 목표를 적용한다.
+9. 재생성 후 실제 DOCX 전 페이지 렌더링 검사, 그림 내용-캡션 대조, 원본 수치/ID 검산, PDF 제공 시 DOCX/PDF 동일 렌더링 및 각각의 해시 일치, 본문 글자 크기/페이지 수 확인을 별도로 기록한다. 기존 15쪽 파일은 검토 기준이며 수정 완료본이 아니다. 독립 새 세션 재현 전에는 재현 완료를 주장하지 않는다.
 
 10. 최종 후보 ID/SMILES/분자식·분자량은 원본과 자동 검사 결과를 확인한다. 생성 유사체의 SMILES를 기존 후보에 붙이지 않는다. 참고문헌은 검증된 원전 서지를 자동 삽입하고 본문에서 번호 인용을 연결한다.
 11. 9쪽 초안처럼 그림 0개, 선정·민감도 누락, ADMET·LogP·QED·경고 지표 누락, 생성 요청/출력 혼동이 있으면 작성 미완료다. 수치·표·그림을 임의로 변경하지 않으며 자동 검사 실패를 숨기지 않는다.

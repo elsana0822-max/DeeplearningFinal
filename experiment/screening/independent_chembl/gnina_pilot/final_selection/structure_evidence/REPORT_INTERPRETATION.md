@@ -20,3 +20,7 @@ Derived from structure_details.json and balanced_followup_shortlist.csv; not new
 - Sensitivity: use cutoff_sensitivity.csv in parent folder. Strict/basic/relaxed 조건에서 각각 1/2/3개 통과한다. CHEMBL266979는 세 조건 모두 통과하고 CHEMBL7312는 기본·완화에서만 통과한다. 따라서 후보별 임계값 민감도가 다르다.
 
 - 후보의 역할과 방향: CHEMBL7312의 QED 0.7179는 CHEMBL266979의 0.3981보다 **높고**, AMES·hERG·DILI·ClinTox 예측 점수는 각각 더 낮다. CHEMBL7312는 물성·ADMET·구조 경고의 상대적 균형을 고려한 우선 검토 후보, CHEMBL266979는 affinity/CNN pose 및 기하학적 포켓 접촉이 상대적으로 유리한 구조 기반 대안이다. QED가 높다는 사실은 실측 안전성이나 약효를 증명하지 않는다. 정확한 수치와 방향은 balanced_followup_shortlist.csv를 비교한다. 결론에서도 두 역할을 구별한다.
+
+## 구조와 접촉 설명의 정확한 단위
+- CHEMBL7312의 에스터 산소에서 아민까지는 O–CH2–CH(OH)–CH2–NH 순서이다. CH(OH)는 메틴기(수소 1개)이고 양옆 CH2는 메틸렌이다. 아민은 질소에 연결된 작용기이지 메틸렌 자체가 아니다. CHEMBL266979의 원자 23은 에스터 카보닐 탄소, 24는 이중결합 산소(C23=O24)이다. 본문에 번호를 나열할 필요는 없다.
+- `../gnina_top1_contact_geometry.csv`의 4 Å 접촉 잔기는 각 후보 rank-1 포즈와 수용체 단백질 사이의 heavy-atom 거리 기준이다. 후보와 5I4 사이의 거리가 아니다. 후보–단백질 접촉 집합과 5I4–단백질 접촉 집합의 교집합은 각각 9, 14개(후보의 전체 접촉 11, 15개)이다.

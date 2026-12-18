@@ -109,7 +109,11 @@ def make_bundle():
     require(sum(counts.values())==short["source_n"],"도킹 선정 분모 불일치")
     sensitivity=C(SEL+"cutoff_sensitivity.csv")
     prior=J(R4+"cpu/generation_qc_manifest.json")
+    prior_removed=prior["removed_breakdown"]
+    require(sum(prior_removed.values())==prior["raw_samples"]-prior["filtered_candidates"],"prior QC 제외 집계 불일치")
     tl=J(R4+"tl_cpu/generation_qc_manifest.json")
+    tl_removed=tl["removed_breakdown"]
+    require(sum(tl_removed.values())==tl["raw_samples"]-tl["filtered_candidates"],"TL QC 제외 집계 불일치")
     mol=J(R4+"lead_mol2mol/mol2mol_generation_manifest.json")
     pr=J(R4+"cpu/prior_provenance.json")
     tlconfig=R4+"tl_cpu/actual_tl_sampling_config.toml";files.add(tlconfig)
@@ -148,8 +152,10 @@ def make_bundle():
         {"slot":"models","source":RES+"REPORT_INTERPRETATION.md","facts":f"RF·GCN BRAF train {rf['split_counts']['train']} / 별도 ESOL MLP train {m['metrics']['train']['n']}; RF가 GCN보다 양호한 평가와 실제 GCN 순위화 역할을 구분.","anchors":[str(rf["split_counts"]["train"]),str(m["metrics"]["train"]["n"])]},
         {"slot":"models","source":RES+"solubility_mlp/REPORT_INTERPRETATION.md","facts":f"RF·GCN·MLP·ADMET-AI는 예측, GNINA는 구조 기반 평가, REINVENT4는 분자 생성. ESOL 학습 세트 평균을 상수 예측값으로 사용한 기준 모델의 test MAE {number(m['metrics']['test']['train_mean_baseline_mae'])}; MLP test MAE {number(m['metrics']['test']['mae'])}. 테스트 평균 기준이 아니다.","anchors":[]},
         {"slot":"data","source":"experiment/source_codex37/REPORT_INTERPRETATION.md","facts":f"Strict {a['v600e_rows']}행은 {a['v600e_assays']}개 assay·{a['v600e_documents']}개 문헌에서 수집. 동일 assay·구조·변이 중앙값 {a['v600e_within_assay_groups']}그룹 → 구조별 assay 중앙값 범위로 3구조 제외 → 남은 assay 중앙값의 중앙값. 필터의 목적과 unknown origin 343행의 잔여 이질성.","anchors":[str(a["v600e_assays"]),str(a["v600e_documents"]),str(a["v600e_within_assay_groups"]),"343"]},
-        {"slot":"docking","source":RES+"gnina_candidates_20/validated_retry_2026-12-05.json","facts":f"도킹 성공 이력 {dock['candidate_docking']['original']['success']} → {dock['candidate_docking']['retry_pilot']['total_success']} → {dock['candidate_docking']['final']['success']}; 임계값 엄격/기본/완화 비교에서 CHEMBL266979는 모두 유지되고 CHEMBL7312는 엄격 조건 탈락. 두 후보의 임계값 민감도가 같다고 일반화할 수 없다.","anchors":[]},
-        {"slot":"leads","source":SEL+"structure_evidence/REPORT_INTERPRETATION.md","facts":f"266979 말단 메틸 에스터 측쇄: 고리–Z 이중결합 사이 CH2 {before}개, Z 이중결합–에스터 카보닐 사이 CH2 {after}개, 고리–카보닐 전체 CH2 {before+after}개. 다른 측쇄 E 이중결합과 삼차 알코올. 정확한 구간·연결·입체화학 대조; 숫자 전체의 반복은 불필요.","anchors":[]},
+        {"slot":"data","source":"experiment/source_codex37/REPORT_INTERPRETATION.md","facts":"초기 완화 필터 3,528행/2,755구조는 예비 자료; 기존 BRAF 측정 화합물 시범 3,365구조/2,616골격은 신규 독립 후보 1,200개와 다르다. 각각의 목적을 한 문장으로 구별.","anchors":["3528","2755","3365"]},
+        {"slot":"docking","source":RES+"gnina_candidates_20/validated_retry_2026-12-05.json","facts":f"도킹 성공 이력 {dock['candidate_docking']['original']['success']} → {dock['candidate_docking']['retry_pilot']['total_success']} → {dock['candidate_docking']['final']['success']}; 임계값 엄격/기본/완화 비교에서 CHEMBL266979는 모두 유지되고 CHEMBL7312는 엄격 조건 탈락. 두 후보의 임계값 민감도가 같다고 일반화할 수 없다. 전체 100 poses와 화합물당 rank-1 하나(20 poses)는 별개.","anchors":[]},
+        {"slot":"leads","source":SEL+"structure_evidence/REPORT_INTERPRETATION.md","facts":f"266979 말단 메틸 에스터 측쇄: 고리–Z 이중결합 사이 CH2 {before}개, Z 이중결합–에스터 카보닐 사이 CH2 {after}개, 고리–카보닐 전체 CH2 {before+after}개. 다른 측쇄 E 이중결합과 삼차 알코올. 정확한 구간·연결·입체화학 대조; 7312의 CH(OH)는 메틴기이며 CH2가 아님. 266979 카보닐 탄소 23번과 산소 24번은 C=O; 원자 번호 재전사는 불필요. 각 후보–단백질 접촉 잔기 집합을 5I4–단백질 접촉 집합과 비교.","anchors":[]},
+        {"slot":"generation","source":R4+"cpu/generation_qc_manifest.json","facts":f"RNN prior 실제 {prior['raw_samples']} 출력 → {prior['filtered_candidates']} 통과, 제외 {sum(prior_removed.values())}: Ro5 위반 1개 초과 {prior_removed['Ro5_gt1']}, 빈 골격 {prior_removed['empty_scaffold']}, 골격 정원 초과 {prior_removed['scaffold_quota_exceeded']}, 유효하지 않거나 부적합한 구조 {prior_removed['invalid_or_unsuitable_structure']}. 별도 TL QC는 {tl['raw_samples']}→{tl['filtered_candidates']}, Ro5 위반 1개 초과 {tl_removed['Ro5_gt1']}, 빈 골격 {tl_removed['empty_scaffold']}. 표에 자동 제공되므로 본문에서 숫자 재전사보다 필터 목적을 설명.","anchors":[]},
         {"slot":"generation","source":R4+"lead_mol2mol/REPORT_INTERPRETATION.md","facts":f"REINVENT4 {pr['upstream_release_tag']}, 공식 PubChem RNN prior 및 별도 공식 Mol2Mol prior(Zenodo {mol['prior']['zenodo_record_id']}); Mol2Mol 유사도 범위 제외 {mol['exclusion_counts']['outside_lead_similarity_window']}행, 골격 정원 초과 {mol['exclusion_counts']['scaffold_quota']}행; 전체 생성 입체표기 {current_counts['all_generation_unique_isomeric_smiles']} / 연결성 {current_counts['all_generation_unique_connectivity']}. 세 집합의 실제 후속 평가 범위를 구분.","anchors":[pr["upstream_release_tag"],str(mol["prior"]["zenodo_record_id"]),str(mol["exclusion_counts"]["outside_lead_similarity_window"]),str(mol["exclusion_counts"]["scaffold_quota"]),str(current_counts["all_generation_unique_connectivity"])]},
         {"slot":"analogues","source":MOL+"REPORT_INTERPRETATION.md","facts":f"전체 생성 {c['analogue_records']}행의 GNN pIC50 상승 {pred_up} / MLP logS 상승 {logs_up} / 동시 상승 {current_counts['both_higher_prediction_records']}; 성공 19행의 도킹 비교와 구분. GNN/logS 두 변화량 범위·MAE 의미·교집합·세 사례의 구조와 지표 상충.","anchors":[str(pred_up),str(logs_up)]},
         {"slot":"conclusion","source":RES+"fresh_model_training_replay/REPORT_INTERPRETATION.md","facts":"RF/GCN의 BRAF 활성 실측 학습 자료와 ESOL 용해도 실측 학습 자료를 구별; 독립 후보와 생성 유사체의 평가값은 예측/계산값이다. 두 선별 후보의 역할, 실제 재학습 MAE와 최신 검산, 구조 탐색 판단 및 공통 한계만 통합.","anchors":[]},
@@ -200,7 +206,7 @@ def make_bundle():
         ["기준 5I4 rank1 RMSD (Å)",number(dock["native_5I4_redocking_top_pose_rmsd_A"],6)],
         ["초기 성공 / 준비 실패",f"{ds['original']['success']} / {ds['original']['ligand_preparation_failed']}"],
         ["중간 재시도 성공 누계",ds["retry_pilot"]["total_success"]],
-        ["최종 성공 / 전체 / poses",f"{ds['final']['success']} / {ds['final']['attempted']} / {ds['final']['poses']}"],
+        ["최종 성공 / 전체 / 전체 poses / rank1 poses",f"{ds['final']['success']} / {ds['final']['attempted']} / {ds['final']['poses']} / {ds['final']['success']}"],
         ["준비 조건","초기 MMFF/UFF 300회 → 재시도 ETKDGv3, MMFF 2000회"],
         ["GNINA 설정",f"v1.3.3; seed {dock['gnina']['seed']}; exhaustiveness {dock['gnina']['exhaustiveness']}; num_modes {dock['gnina']['num_modes']}; rescore"]])
     q=short["rules_are_exploratory_not_clinically_calibrated"]
@@ -232,6 +238,8 @@ def make_bundle():
         ["Mol2Mol",mol["requested_per_seed"]*len(IDS),mol["raw_model_rows"],mol["filtered_analogues"],mol["distinct_scaffolds"],"GNN/MLP/ADMET 완료; 유사체 19+대조 2 도킹 성공"]])
     tlinfo=tl["transfer_learning_details"]
     table("generation","전이학습 및 Mol2Mol 생성 설정",["항목","실제 기록"],[
+        ["Prior QC 제외 (Ro5 / 빈 골격 / 골격 정원 / 부적합)", " / ".join(str(prior_removed[k]) for k in ["Ro5_gt1","empty_scaffold","scaffold_quota_exceeded","invalid_or_unsuitable_structure"])],
+        ["TL QC 제외 (Ro5 / 빈 골격)", f"{tl_removed['Ro5_gt1']} / {tl_removed['empty_scaffold']}"],
         ["BRAF TL 가중치 학습 / 검증용 / 학습·검증 제외 test",f"{tlinfo['train_molecule_count']} / {tlinfo['validation_molecule_count']} / {tlinfo['holdout_test_count_excluded']}"],
         ["TL train pIC50 하한 / epochs / batch",f"{tlinfo['pIC50_train_min']} / {tlinfo['epoch_count']} / {tlinfo['batch_size']}"],
         ["Mol2Mol 출발 구조별 요청 / 필터 후",f"{mol['requested_per_seed']} / "+", ".join(f"{k}: {v}" for k,v in mol["by_seed"].items())],
@@ -391,7 +399,7 @@ def repeated_sentence_candidates(prose):
 
 def explicit_instruction_leak(text):
     # 연구의 부정적 결과나 과학적 한계 서술이 아닌 명시적 작성 행위만 검사한다.
-    return bool(re.search(r"보고서에\s*자동\s*삽입|보고서에\s*명시한다|학습했다고\s*(?:서술|단정)하지\s*않|(?:예외|결과)를\s*숨기지\s*않|(?:숨기지\s*않아야\s*할|숨기지\s*말아야\s*할)\s*예외|(?:값|수치)을\s*만들어\s*넣지\s*않|(?:구조|실험|후보|구간|집합|분모|평가\s*범위)(?:을|를)\s*혼동하지\s*않|(?:서술|설명|기재|언급|표현)하(?:지\s*않(?:는다|습니다)|면\s*잘못(?:이다|입니다))|(?:아키텍처|모델\s*수|실험\s*수)[^.!?。\n]{0,30}부풀리지\s*않|매니페스트[^.!?。\n]{0,100}때에만\s*보고|(?:본문|결론)(?:에|에서|에도|에서도)[^.!?。\n]{0,45}(?:언급|서술|명시|유지)한다|구조\s*감사\s*기록을\s*인용한다|작성\s*지시문|프롬프트\s*지침",text,re.I))
+    return bool(re.search(r"(?:각\s*모델을\s*단순히\s*나열하지\s*않고[^.!?。\n]{0,120}설명한다|(?:그림|표|결과|실패\s*기록|재준비\s*조건)[^.!?。\n]{0,40}그대로\s*보존한다|(?:골격|scaffold)\s*(?:\d+개?)?\s*(?:를|을)?\s*섞지\s*않는다|(?:도킹|학습|실행)했다고\s*쓰지\s*않|이\s*두\s*값을\s*혼동하지\s*않는다)|보고서에\s*자동\s*삽입|보고서에\s*명시한다|학습했다고\s*(?:서술|단정)하지\s*않|(?:예외|결과)를\s*숨기지\s*않|(?:숨기지\s*않아야\s*할|숨기지\s*말아야\s*할)\s*예외|(?:값|수치)을\s*만들어\s*넣지\s*않|(?:구조|실험|후보|구간|집합|분모|평가\s*범위)(?:을|를)\s*혼동하지\s*않|(?:서술|설명|기재|언급|표현)하(?:지\s*않(?:는다|습니다)|면\s*잘못(?:이다|입니다))|(?:아키텍처|모델\s*수|실험\s*수)[^.!?。\n]{0,30}부풀리지\s*않|매니페스트[^.!?。\n]{0,100}때에만\s*보고|(?:본문|결론)(?:에|에서|에도|에서도)[^.!?。\n]{0,45}(?:언급|서술|명시|유지)한다|구조\s*감사\s*기록을\s*인용한다|작성\s*지시문|프롬프트\s*지침",text,re.I))
 
 def review_items(prose,b):
     # 수치 단서가 없더라도 올바른 동의어·서술은 자동 FAIL로 처리하지 않는다.
@@ -430,6 +438,11 @@ def prose_checks(prose, nrefs, analogue_ids=None):
     rnn=re.search(r"RNN|LSTM|순환\s*신경망",generation,re.I)
     transformer=re.search(r"Transformer|트랜스포머",generation,re.I)
     return {
+        "최근 명백한 구조·포즈·prior 수치 오기 없음":not (
+            re.search(r"100\s*(?:개(?:의)?\s*)?rank[- ]?1\s*포즈", " ".join(prose.get("docking",[])), re.I)
+            or re.search(r"이차\s*알코올기?가\s*있는\s*메틸렌|23\s*=\s*C24\s*=\s*O",lead_text,re.I)
+            or any(re.search(r"91\s*개|74\s*개",v) and not re.search(r"전이\s*학습|\bTL\b|77\s*개|58\s*개",v,re.I) and re.search(r"Ro5\s*위반\s*18\s*개(?:와|가|를|의|였|이다|\s|[.,;])",v,re.I) for v in prose.get("generation",[]))
+        ),
         "266979 측쇄의 잘못된 CH2 추가 없음":"CH2CH2CH=CHCH2CH2CH2C(=O)OCH3" not in lead_compact and not any(wrong_266979_sidechain(v) for v in prose.get("leads",[])),
         "Mol2Mol 아키텍처와 RNN 구분":bool(rnn and transformer) and not re.search(r"(?:세|3개)\s*(?:실험|모델|생성)[^.。]{0,60}(?:모두|전부)[^.。]{0,30}(?:같은|동일한)?\s*RNN",generation,re.I),
         "결론 실제 재학습 및 111개 검산 기재":bool(re.search(r"재\s*학습|retrain",conclusion,re.I) and re.search(r"MAE|평균\s*절대오차",conclusion,re.I) and re.search(r"111",conclusion) and re.search(r"통과|PASS",conclusion,re.I)) and not re.search(r"독립\s*검산[^.。]{0,35}일부\s*통과",conclusion),
@@ -586,6 +599,21 @@ def selftest(work):
         bad_prose[slot].append(bad_text)
         content_results[check]=not prose_checks(bad_prose,len(b["references"]),b["analogue_ids"])[check]
         require(content_results[check],"본문 품질 회귀시험 실패: "+check)
+    for slot,wrong in [
+        ("docking","총 100개의 rank-1 포즈를 확보했다."),
+        ("leads","이차 알코올기가 있는 메틸렌이 연결된다."),
+        ("leads","에스터 카보닐(23=C24=O)"),
+        ("generation","prior 91개 출력에서 74개가 남았다. 제외된 분자에는 Ro5 위반 18개와 비환형 1개가 포함된다."),
+    ]:
+        trial={k:list(v) for k,v in f.items()};trial[slot].append(wrong)
+        require(not prose_checks(trial,len(b["references"]))["최근 명백한 구조·포즈·prior 수치 오기 없음"],"최근 오기 회귀시험 실패: "+wrong)
+    for phrase in ["각 모델을 단순히 나열하지 않고, 왜 선택했는지 설명한다.","초기 실패 기록과 재준비 조건은 그대로 보존한다.","최종 188개 scaffold를 섞지 않는다.","prior 74개까지 전부 도킹했다고 쓰지 않으며 범위를 구분한다.","이 두 값을 혼동하지 않는다."]:
+        require(explicit_instruction_leak(phrase),"최근 작성 지시문 검출 실패: "+phrase)
+    good_recent={k:list(v) for k,v in f.items()}
+    good_recent["docking"].append("전체 100개 포즈 중 rank-1 포즈는 20개다.")
+    good_recent["leads"].append("이차 알코올의 CH(OH)는 메틴기이며 에스터 카보닐 탄소는 23번, 산소는 24번이다.")
+    good_recent["generation"].extend(["prior 91개에서 Ro5 위반 1개 초과 8개를 제외했다.","TL 77개에서 Ro5 위반 18개와 빈 골격 1개를 제외했다."])
+    require(all(prose_checks(good_recent,len(b["references"])).values()),"최근 정상 표현 과잉 차단")
     # 올바른 부정 표현 및 정상 입체표기는 차단하지 않는다.
     good_prose={k:list(v) for k,v in f.items()}
     good_prose["analogues"].append("M2M_CHEMBL7312_0010은 융합 벤조퓨란이나 벤젠 고리가 아니다.")
@@ -626,6 +654,20 @@ def selftest(work):
     missing_replay={k:list(v) for k,v in f.items()};missing_replay["conclusion"]=f["conclusion"][:1]
     require(not prose_checks(missing_replay,len(b["references"]))["결론 실제 재학습 및 111개 검산 기재"],"재현성 누락 회귀시험 실패")
     require(page_status("Microsoft Word",20)=="PASS_WORD_PAGE_COUNT_ONLY" and page_status("Microsoft Word",21)=="REVISION_REQUIRED" and page_status("LibreOffice",17)=="PASS_COMPATIBILITY_MARGIN_ONLY" and page_status("LibreOffice",18)=="REVISION_REQUIRED" and page_status(None,None)=="UNVERIFIED","렌더러별 페이지 판정 회귀시험 실패")
+    from pypdf import PdfWriter
+    for n in [20,21]:
+        raw=work/f"render_fixture_{n}.pdf";saved=work/f"retained_fixture_{n}.pdf"
+        writer=PdfWriter()
+        for _ in range(n):writer.add_blank_page(width=595,height=842)
+        writer.write(str(raw))
+        pr_check=publish_pdf(raw,saved,"fixture",sha(p))
+        require(pr_check["pages"]==n and (pr_check["status"]=="PASS_PDF_PAGE_COUNT_ONLY")== (n==20),"PDF 실제 페이지 제한 회귀시험 실패")
+        require(saved.exists()==(n==20),"초과 PDF를 최종 파일로 저장함")
+        if n==20:
+            require(sha(saved)==sha(raw)==pr_check["pdf_sha256"],"PDF 바이트 검증 실패")
+            try:publish_pdf(raw,saved,"fixture",sha(p))
+            except FileExistsError:pass
+            else:raise ValueError("기존 PDF 덮어쓰기 방지 실패")
     # 원격 접속 없이 SHA 일치/불일치 관문 동작을 검사한다.
     head="a"*40
     check_latest_main({"head_sha":head},head)
@@ -647,63 +689,85 @@ def selftest(work):
     else:
         raise ValueError("기존 본문 재사용 방지 시험 실패")
     require(json.loads(stale.read_text(encoding="utf-8"))==f,"기존 본문 보존 실패")
-    dump(work/"selftest.json",{"prose_encoding_roundtrip":encoding_results,"content_error_regressions_rejected":content_results,"correct_structure_prose_accepted":True,"wrong_sidechain_interval_rejected":True,"explicit_instruction_leak_rejected":True,"review_items_nonblocking":True,"body_budget_and_instruction_regressions":True,"body_budget_nonblocking":True,"renderer_specific_page_limits":True,"stale_main_sha_rejected":True,"missing_replay_rejected":True,"stale_body_prepare_rejected_and_preserved":True,"missing_citation_checks":prose_checks(missing_cites,len(b["references"])),"bad_prose_checks":lint,"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
+    dump(work/"selftest.json",{"prose_encoding_roundtrip":encoding_results,"content_error_regressions_rejected":content_results,"correct_structure_prose_accepted":True,"wrong_sidechain_interval_rejected":True,"explicit_instruction_leak_rejected":True,"review_items_nonblocking":True,"body_budget_and_instruction_regressions":True,"body_budget_nonblocking":True,"renderer_specific_page_limits":True,"pdf_page_limit_and_byte_preservation":True,"latest_report_error_regressions":True,"stale_main_sha_rejected":True,"missing_replay_rejected":True,"stale_body_prepare_rejected_and_preserved":True,"missing_citation_checks":prose_checks(missing_cites,len(b["references"])),"bad_prose_checks":lint,"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
     print("PASS_TOOLING_ONLY",len(b["tables"]),"tables",len(b["figures"]),"figures",len(b["references"]),"references")
 def page_status(renderer,pages):
     if not isinstance(pages,int) or pages<1:return "UNVERIFIED"
     if renderer=="Microsoft Word":return "PASS_WORD_PAGE_COUNT_ONLY" if pages<=20 else "REVISION_REQUIRED"
     return "PASS_COMPATIBILITY_MARGIN_ONLY" if pages<=17 else "REVISION_REQUIRED"
 
-def pagecheck(work,out):
-    # 독립 페이지 수 확인: 조립/이미지/표 검증에는 영향 없음. PDF는 임시 파일만 생성한다.
+def pdf_pages(pdf):
+    from pypdf import PdfReader
+    from pypdf.errors import PdfReadError
+    try:
+        reader=PdfReader(str(pdf))
+        require(not reader.is_encrypted,"PDF encrypted")
+        pages=len(reader.pages)
+    except PdfReadError as exc:raise ValueError("PDF read failed") from exc
+    require(pages>0,"PDF has no pages")
+    return pages
+
+def publish_pdf(rendered,destination,renderer,docx_digest):
+    # Same render file; no second writing/composing pass. Never overwrite earlier output.
+    pages=pdf_pages(rendered)
+    result={"status":"PASS_PDF_PAGE_COUNT_ONLY" if pages<=20 else "REVISION_REQUIRED","renderer":renderer,"pages":pages,"limit":20,"docx_sha256":docx_digest,"manual_visual_review_required":True}
+    if pages<=20:
+        destination.parent.mkdir(parents=True,exist_ok=True)
+        with destination.open("xb") as target:
+            with rendered.open("rb") as source:shutil.copyfileobj(source,target)
+        require(sha(destination)==sha(rendered),"PDF copy hash mismatch")
+        result.update({"pdf_sha256":sha(destination),"file_name":destination.name})
+    return result
+
+def pagecheck(work,out,pdf_out=None):
+    # 기존 DOCX 페이지 판정과 PDF 자체의 페이지 판정은 분리한다.
     audit=json.loads((work/"docx_audit.json").read_text(encoding="utf-8"))
     digest=sha(out)
     require(audit["status"]=="PASS_AUTOMATED_ASSETS_ONLY" and audit["docx_sha256"]==digest,"PAGECHECK: verify를 통과한 동일 DOCX만 검사할 수 있음")
     out=out.resolve(); renderer=None;pages=None;detail=[]
-    if platform.system()=="Windows":
-        shell=shutil.which("powershell.exe") or shutil.which("powershell")
-        if shell:
-            # Word가 있으면 실제 Word에서 읽기 전용으로 다시 페이지 계산한다.
-            command="$ErrorActionPreference='Stop'; $w=$null; $d=$null; try { $w=New-Object -ComObject Word.Application; $w.Visible=$false; $w.DisplayAlerts=0; $w.AutomationSecurity=3; $d=$w.Documents.Open($env:SOLAR_PAGECHECK_DOCX,$false,$true); $d.Repaginate(); Write-Output ('PAGECOUNT='+$d.ComputeStatistics(2)); Write-Output ('WORD_VERSION='+$w.Version) } finally { if($d){$d.Close(0)}; if($w){$w.Quit(0)} }"
-            try:
-                result=subprocess.run([shell,"-NoProfile","-NonInteractive","-Command",command],env={**os.environ,"SOLAR_PAGECHECK_DOCX":str(out)},capture_output=True,text=True,errors="replace",timeout=90,check=True)
-                match=re.search(r"PAGECOUNT=(\d+)",result.stdout)
-                if match:renderer="Microsoft Word";pages=int(match.group(1));detail.append(result.stdout.strip())
-            except (OSError,subprocess.SubprocessError) as exc:detail.append("Word page count unavailable: "+str(exc))
-    if pages is None:
-        lo=shutil.which("soffice") or shutil.which("libreoffice")
-        if not lo and platform.system()=="Windows":
-            for base in [os.environ.get("ProgramFiles"),os.environ.get("ProgramFiles(x86)")]:
-                if base:
-                    candidate=Path(base)/"LibreOffice/program/soffice.exe"
-                    if candidate.is_file():lo=str(candidate);break
-        if lo:
-            try:
-                with tempfile.TemporaryDirectory(prefix="solar-pagecheck-") as tmp:
-                    folder=Path(tmp);profile=folder/"profile"
+    if pdf_out is not None:
+        pdf_out=pdf_out.resolve()
+        require(pdf_out.suffix.lower()==".pdf" and not pdf_out.exists(),"PDF 출력 경로는 새 .pdf 파일이어야 함")
+    pdf_result={"status":"UNVERIFIED","docx_sha256":digest} if pdf_out else None
+    with tempfile.TemporaryDirectory(prefix="solar-pagecheck-") as tmp:
+        folder=Path(tmp);profile=folder/"profile";word_pdf=folder/"word-render.pdf"
+        if platform.system()=="Windows":
+            shell=shutil.which("powershell.exe") or shutil.which("powershell")
+            if shell:
+                command="$ErrorActionPreference='Stop'; $w=$null; $d=$null; try { $w=New-Object -ComObject Word.Application; $w.Visible=$false; $w.DisplayAlerts=0; $w.AutomationSecurity=3; $d=$w.Documents.Open($env:SOLAR_PAGECHECK_DOCX,$false,$true); $d.Repaginate(); Write-Output ('PAGECOUNT='+$d.ComputeStatistics(2)); Write-Output ('WORD_VERSION='+$w.Version); if($env:SOLAR_PAGECHECK_PDF){try{$d.ExportAsFixedFormat($env:SOLAR_PAGECHECK_PDF,17)}catch{Write-Output 'PDF_EXPORT_FAILED'}} } finally { if($d){$d.Close(0)}; if($w){$w.Quit(0)} }"
+                try:
+                    result=subprocess.run([shell,"-NoProfile","-NonInteractive","-Command",command],env={**os.environ,"SOLAR_PAGECHECK_DOCX":str(out),"SOLAR_PAGECHECK_PDF":str(word_pdf) if pdf_out else ""},capture_output=True,text=True,errors="replace",timeout=90,check=True)
+                    match=re.search(r"PAGECOUNT=(\d+)",result.stdout)
+                    if match:renderer="Microsoft Word";pages=int(match.group(1));detail.append(result.stdout.strip())
+                    if pdf_out and word_pdf.is_file() and "PDF_EXPORT_FAILED" not in result.stdout:
+                        pdf_result=publish_pdf(word_pdf,pdf_out,"Microsoft Word",digest)
+                except (OSError,ValueError,ImportError,subprocess.SubprocessError) as exc:detail.append("Word page count/PDF unavailable: "+str(exc))
+        if pages is None or (pdf_out and pdf_result["status"]=="UNVERIFIED"):
+            lo=shutil.which("soffice") or shutil.which("libreoffice")
+            if not lo and platform.system()=="Windows":
+                for base in [os.environ.get("ProgramFiles"),os.environ.get("ProgramFiles(x86)")]:
+                    if base:
+                        candidate=Path(base)/"LibreOffice/program/soffice.exe"
+                        if candidate.is_file():lo=str(candidate);break
+            if lo:
+                try:
                     subprocess.run([lo,"--headless","-env:UserInstallation="+profile.as_uri(),"--convert-to","pdf","--outdir",str(folder),str(out)],check=True,capture_output=True,timeout=90)
                     pdf=folder/(out.stem+".pdf")
                     require(pdf.is_file(),"PDF render missing")
-                    info=shutil.which("pdfinfo")
-                    if info:
-                        result=subprocess.run([info,str(pdf)],check=True,capture_output=True,text=True,errors="replace",timeout=30,env={**os.environ,"LC_ALL":"C"})
-                        match=re.search(r"(?m)^Pages:\s+(\d+)",result.stdout)
-                        if match:pages=int(match.group(1))
-                    else:
-                        try:
-                            from pypdf import PdfReader
-                            pages=len(PdfReader(str(pdf)).pages)
-                        except ImportError:detail.append("pdfinfo/pypdf unavailable; cannot measure rendered PDF")
-                    if pages is not None:renderer="LibreOffice"
-            except (OSError,ValueError,subprocess.SubprocessError) as exc:detail.append("Compatibility page count unavailable: "+str(exc))
-    if not renderer:detail.append("No measured page count obtained. No page-count pass may be claimed.")
+                    measured=pdf_pages(pdf)
+                    if pages is None:renderer="LibreOffice";pages=measured
+                    if pdf_out and pdf_result["status"]=="UNVERIFIED":pdf_result=publish_pdf(pdf,pdf_out,"LibreOffice",digest)
+                except (OSError,ValueError,ImportError,subprocess.SubprocessError) as exc:detail.append("Compatibility render unavailable: "+str(exc))
+    if not renderer:detail.append("No measured page count obtained. No DOCX page-count pass may be claimed.")
     result={"status":page_status(renderer,pages),"renderer":renderer,"pages":pages,"limit":20 if renderer=="Microsoft Word" else 17 if renderer else None,"docx_sha256":digest,"details":detail,"manual_visual_review_required":True,"word_page_count_verified":renderer=="Microsoft Word" and pages is not None}
+    if pdf_out:result["pdf"]=pdf_result
     require(sha(out)==digest,"PAGECHECK: DOCX bytes changed")
     dump(work/"page_audit.json",result)
     return result
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument("mode",choices=["prepare","build","verify","selftest","pagecheck"]);p.add_argument("--work",type=Path,default=ROOT/"report/work");p.add_argument("--docx",type=Path,default=ROOT/"report/work/final.docx");args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("mode",choices=["prepare","build","verify","selftest","pagecheck"]);p.add_argument("--work",type=Path,default=ROOT/"report/work");p.add_argument("--docx",type=Path,default=ROOT/"report/work/final.docx");p.add_argument("--pdf",type=Path,help="pagecheck only: save exact verified PDF render");args=p.parse_args()
+    require(args.pdf is None or args.mode=="pagecheck","--pdf is only valid with pagecheck")
     if args.mode=="selftest":selftest(args.work);return
     if args.mode=="prepare":
         # 최신 remote main을 먼저 확인한다. 새 audit-only 커밋이 생겨도 이 실행의 검증된 SHA는 고정한다.
@@ -720,8 +784,10 @@ def main():
     record=validate_run_source(args.work,b)
     prose=load_prose(args.work/"solar_text.json")
     if args.mode=="pagecheck":
-        result=pagecheck(args.work,args.docx);print(json.dumps(result,ensure_ascii=True,indent=2))
-        if result["status"] in {"REVISION_REQUIRED","UNVERIFIED"}:sys.exit(1)
+        result=pagecheck(args.work,args.docx,args.pdf);print(json.dumps(result,ensure_ascii=True,indent=2))
+        if args.pdf:
+            if result["pdf"]["status"]!="PASS_PDF_PAGE_COUNT_ONLY":sys.exit(1)
+        elif result["status"] in {"REVISION_REQUIRED","UNVERIFIED"}:sys.exit(1)
         return
     if args.mode=="build":
         checks=prose_checks(prose,len(b["references"]),b["analogue_ids"])
@@ -735,3 +801,4 @@ def main():
     result=verify(b,args.docx,prose);result["run_source"]=record;result["solar_text_sha256"]=sha(args.work/"solar_text.json");result["pipeline_sha256"]=sha(Path(__file__));result["skill_sha256"]=sha(ROOT/"skill/screening-report/SKILL.md");dump(args.work/"docx_audit.json",result);print(json.dumps(result,ensure_ascii=True,indent=2))
     if result["status"]=="FAIL":sys.exit(1)
 if __name__=="__main__":main()
+
