@@ -5,27 +5,35 @@ description: Solar Pro4가 이 스킬을 실행하여 실제 BRAF V600E 실험 �
 
 # BRAF V600E 딥러닝 기말프로젝트 — 독립 보고서 작성 스킬
 
-## 0. 최우선 실행 지침
+## 0. 실행 요청을 받으면 반드시 이 순서로 수행
 
-**이 스킬 하나를 실행하도록 요청하면 보고서 작성이 시작되고 완료되어야 한다.** 사용자가 상세 프롬프트를 추가하거나 참조 문서·실험 파일을 직접 지정할 필요가 없다. 보고서를 작성하도록 지시받은 ai 모델은 이 문서의 모든 필수 지침을 적용하고, 연결된 저장소의 참조 문서·실험 근거·실행 코드를 스스로 찾아 활용한다. 저장소를 확보하지 않았다면 스킬이 지시하는 첫 작업으로 최신 저장소를 확보한다. 다른 사용자 지시를 기다리지 않는다.
+**이 Skill은 참고 자료가 아니라 실행 절차다. GitHub 링크만 받은 경우에도 첫 작업은 터미널에서 최신 저장소를 확보하고 prepare를 실행하는 것이다. 웹에서 Skill을 읽는 것만으로는 실행한 것이 아니다.** 목차·본문·이미지 처리보다 먼저 아래 단계 1~2를 수행한다. 사용자에게 작성 방식 선택을 되묻지 않는다.
 
-- 최종 연구 본문 작성·해석·결론은 보고서 출력을 위해 지정된 ai 모델이 직접 수행한다. 원본 수치·SMILES·표·그림·서지의 삽입과 독립 검사는 코드가 담당한다. 재생성은 이 스킬에 대한 짧은 실행 요청만으로도 같은 절차를 수행한다.
-- 필수 네 항목, 실제 수행한 실험, 선정 이유와 방법, 결과 및 한계를 빠짐없이 설명한다. 정확성과 충실도가 간결성보다 우선한다. 수치와 구조는 연결된 실제 근거가 권위이며 이 문서의 요약값은 원본과 대조한다.
-- 최신 결과는 기존 ChEMBL 도킹 20개 성공 및 새 Mol2Mol 유사체 19개·대조 2개 성공이다. 초기 실패와 준비 단계의 과거 상태는 이력으로만 해석한다.
-- DOCX를 한 번 조립하고 같은 렌더링의 PDF를 함께 제공한다(고정 페이지 확인용, PDF 제출 허용 여부는 과제 조건 우선). 기본 PDF는 참고문헌 포함 실제 20쪽 이하, 본문 11pt. DOCX 제출 지정 시 Word 실제 20쪽 이하, 호환 렌더러만 사용 가능하면 17쪽 이하 안전 목표를 적용한다. `evidence.md`의 절별 글자 수 예산과 final_review.md의 중복 제거 기준을 적용한다. 20쪽을 채우기 위해 내용을 늘리거나 필수 설명을 삭제하지 않는다.
-- `report/history/` 및 루트의 `generate_report*.py`는 과거 기록이다. 현재의 유일한 공식 조립 경로는 `scripts/solar_report_pipeline.py`이다. 아래 상세 연구·해석·서식 지침은 모두 현재 실행에 적용한다.
+| 관문 | 다음 단계로 진행할 실제 조건 |
+|---|---|
+| 1. 최신 clone | 새 작업 폴더, 로컬 HEAD = 원격 main SHA |
+| 2. prepare | 종료 코드 0, 이번 실행의 run_source.json 및 evidence 생성 |
+| 3~4. 근거 대조·본문 작성 | 필수 근거 열람, 이번 세션의 새 solar_text.json |
+| 5. build → verify | 공식 코드로 생성, verify 종료 코드 0 및 docx_audit.json의 PASS_AUTOMATED_ASSETS_ONLY(표 13개·그림 16개·서지 16건) |
+| 6~7. pagecheck·전달 | 전달 파일 SHA-256 = docx_audit.json, 실행 출처 = run_source.json; 실제 페이지·가독성·과학적 내용 별도 검토 |
 
-### 최우선 실행 관문 — 실제 도구 실행부터 시작 (생략·우회 금지)
+**하나라도 생략하거나 실패했다면 해당 단계에서 원인을 해결한다.** 같은 원인의 재시도도 실패하거나 터미널/Git/Python을 사용할 수 없다면 중단 사유를 보고한다. 별도 Node.js/Python DOCX 생성 코드, 그림의 개별 다운로드·경로 추측·대체·placeholder, 구버전 코드/본문/감사 기록으로 우회하지 않는다. 검사를 통과시키려고 실험 원본·검증 코드를 바꾸지 않는다. verify 미실행·실패 DOCX 또는 필수 자산 누락 파일을 완성본으로 제공하지 않는다. 렌더링 UNVERIFIED는 페이지 통과가 아니다. 이 조건은 reasoning 설정에 관계없이 적용한다.
 
-이것은 보고서 작성에 대한 참고용 설명이 아니라 **현재 세션에서 터미널로 실행해야 하는 절차**다. GitHub 링크로 처음 읽은 SKILL.md만 예외적으로 웹에서 확인할 수 있다. 모델은 보고서 목차 작성, 원본 조사, 이미지 처리, 자체 문서 코드 작성보다 먼저 아래 1~2단계를 실행한다.
+- **역할:** Solar가 새 학술 본문·해석·결론을 직접 작성한다. 실험 원본 및 연결된 해석 근거가 사실의 권위이며, 원본 표·SMILES·그림·서지 삽입과 자동 검사는 오직 `scripts/solar_report_pipeline.py`가 담당한다. `report/history/`와 루트의 `generate_report*.py`는 과거 기록이다.
+- **품질:** 필수 네 항목과 실제 실험·선정 이유·방법·결과·한계를 보존한다. 정확성과 충실도가 간결성보다 우선한다. ChEMBL 도킹 20개 성공, Mol2Mol 유사체 19개·대조 2개 성공이 최신 결과다. 초기 실패 및 이전 준비 상태와 구분한다.
+- **분량·파일:** DOCX를 한 번 조립하고 동일 렌더링 PDF를 함께 제공한다(제출 허용 형식은 과제 조건 우선). 본문 11pt, PDF 실제 20쪽 이하(참고문헌 포함), DOCX 지정 시 Word 실제 20쪽 이하(호환 렌더러만 가능하면 17쪽 이하 안전 목표). 권장 글자 수는 검토 신호이며 필수 내용을 삭제하거나 20쪽을 채우려고 늘리지 않는다. PDF 미생성 시 검증된 DOCX는 보존하며 6~7단계의 미검증 표시·전달 조건을 따른다.
 
-- **첫 실행:** 터미널/셸 도구로 새 작업 폴더에 저장소 전체를 clone하고 그 루트에서 작업한다. 고정 폴더명을 재사용하지 않는다. 저장소 바깥의 작업 디렉터리에서 아래 첫 명령을 실행하면 Python이 충돌 없는 새 빈 폴더를 생성하고 clone 성공 시에만 `CHECKOUT_DIR=...`을 출력한다. 그 실제 경로로 이동한 뒤 나머지 명령을 순서대로 실행한다. clone 실패 시 기존 폴더로 전환하지 않는다. 새 clone 루트의 AGENTS.md와 이 SKILL.md를 실제 파일로 다시 읽는다(외부 설치/캐시본 대체 금지). 다음 도구 호출도 반드시 같은 저장소 루트를 작업 디렉터리로 지정한다.
+### 필수 실행 순서
+
+1. **최신 저장소 확보:** 터미널에서 아래 명령을 저장소 밖에서 실행한다. 충돌 없는 새 폴더를 생성하며 clone 실패 시 기존 폴더로 전환하지 않는다.
 
 ```bash
 python -c "import pathlib,tempfile,subprocess; p=pathlib.Path(tempfile.mkdtemp(prefix='DeeplearningFinal-',dir=pathlib.Path.cwd())); subprocess.run(['git','clone','--config','core.autocrlf=false','--branch','main','https://github.com/elsana0822-max/DeeplearningFinal.git',str(p)],check=True); print('CHECKOUT_DIR='+str(p))"
 ```
 
-위 명령의 종료 코드가 0이고 실제 출력 경로가 확인된 경우에만 `cd`로 해당 경로에 이동한다. 다음 명령을 같은 루트에서 실행한다.
+종료 코드 0 및 실제 `CHECKOUT_DIR` 확인 후 그 루트로 이동한다. 이번 세션에 이미 확보한 최신 깨끗한 clone은 중복 clone하지 않는다. 루트의 AGENTS.md와 이 SKILL.md를 로컬 파일로 다시 읽고 이후 모든 명령은 같은 루트에서 실행한다. 외부 설치·캐시·인수인계 ZIP으로 대체하지 않는다. OpenCode 등록 스킬 경로는 `./skill`이다.
+
+2. **근거 준비:** 아래 명령을 같은 루트에서 순서대로 실행한다. 두 SHA가 다르면 prepare 전 원인을 해결한다.
 
 ```bash
 git rev-parse HEAD
@@ -35,17 +43,10 @@ python -m pip install -r requirements-report.txt
 python scripts/solar_report_pipeline.py prepare
 ```
 
-- **Python 환경:** Python 3.11 이상에서 `requirements-report.txt`의 두 보고서용 패키지만 설치한다. 이미 설치돼 있으면 같은 Python으로 import와 버전을 확인한다. 시스템 Python 설치가 제한되면 기존 Python으로 별도 .venv를 만들고 그 Python을 모든 명령에 일관되게 사용한다(Windows: `.venv/Scripts/python.exe`, Linux/macOS: `.venv/bin/python`). 보고서 작성에 RDKit·CUDA·GNINA·Node.js 설치나 모델 재학습은 필요 없다.
-- **본문 작성 허용 조건:** 두 SHA가 일치하는 것을 직접 확인하고(기존 폴더의 HEAD만 확인하는 것은 불충분), prepare의 `report/work/run_source.json`에 최신 main SHA·코드 SHA·근거 확인 기록이 생성되며, 실제 로컬 clone의 `scripts/solar_report_pipeline.py`를 실행하여 종료 코드 0 및 `SOURCE_PACKET_READY_NOT_FINAL_REPORT 16 figures`를 확인하고, `report/work/evidence.json`, `report/work/evidence.md`, `report/work/solar_text.template.json`이 이번 실행에서 생성됐을 때만 다음 단계로 간다. 실제 명령·종료 코드·SHA를 실행 기록에 남긴다. prepare가 저장하는 `report/work/runtime.json`으로 Python 및 패키지 버전을 확인한다. 이미 이번 세션에서 최신 깨끗한 clone을 확보했다면 중복 clone 없이 해당 루트에서 같은 확인을 수행한다.
-- **그림은 자동 처리:** 공식 코드의 `FIGURES` 목록과 `prepare`로 생성된 evidence가 유일한 필수 삽입 목록이다. 16개 그림은 저장소에 이미 존재하는 실제 PNG이며, `build`가 clone에 있는 원본 파일을 직접 삽입한다. GitHub API, webfetch, raw URL로 그림을 일일이 찾거나 다운로드하지 않는다. 그림 경로 추측, 폴더 탐색으로 다른 그림 대체, 빈 그림·1바이트 placeholder 생성, 새로운 Node.js/docx 또는 Python DOCX 생성 코드 작성은 금지한다. 아래 연구 설명에 등장하는 보충 그림은 해석 근거이며 필수 자동 삽입 목록을 바꾸라는 뜻이 아니다.
-- **파일 무결성:** 저장소의 .gitattributes와 clone 옵션은 Windows의 LF/CRLF 자동 변환을 방지하여 원본 바이트 및 SHA256을 보존한다. 체크섬 불일치 시 파일을 삭제하거나 해시를 수정하기 전에 실제 경로·기대/실제 SHA256·줄바꿈 변환 여부를 확인한다. 기존 폴더를 보존하고 위 옵션으로 새 clone에서 prepare를 재시도한다. 정상 prepare에 전체 ZIP 복원은 필수 아님(원본 독립 검산 요청 또는 실제 복원이 필요한 경우만 별도 수행).
-- **실패 시:** clone/prepare가 실패하면 실제 오류와 작업 디렉터리·SHA·Python 환경을 확인하고 원인을 해결하여 같은 공식 명령을 다시 실행한다. 동일 원인의 재시도가 실패하거나 터미널/Git/Python을 사용할 수 없다면 해당 단계에서 중단하고 원인을 보고한다. 개별 다운로드나 별도 조립 방식으로 전환하거나 실패 상태의 DOCX를 완성본으로 제공하지 않는다. 이 기준은 reasoning 설정에 관계없이 적용한다.
-
-### 필수 실행 순서
-
-1. **환경 준비:** 위 실행 관문의 실제 clone 및 SHA 확인을 완료한다. Solar Pro4, Python 3.11 이상을 사용하며 OpenCode의 등록 스킬 경로는 `./skill`이다.
-2. **근거 확인:** 위 실행 관문의 prepare 명령으로 저장된 실험 근거 및 원본과 파생 자료의 일치 여부를 검사하고 보고서 입력 자료를 준비한다. 새 checkout에서 원본까지 독립 재현하는 경우에는 [원본 검산 절차](references/source_audit.md)의 전체 복원·검산을 수행하고 결과를 남긴다. 원본 복원과 전 모델 재학습·GPU 재도킹은 다르다. 원본 불일치나 필수 파일 누락은 원인을 확인하고 해결한 뒤 진행한다. prepare → 새 본문 작성 → build → verify는 생략할 수 없다. 오류 시 원인을 해결하고 같은 공식 절차를 재시도한다. Node docx 등 별도 생성 코드를 작성하여 우회하거나 그림을 생략하지 않는다.
-
+- Python 3.11 이상 및 requirements-report.txt만 필요하다. 설치된 패키지는 같은 Python의 import·버전으로 확인한다. 설치 제한 시 .venv를 사용하고 이후 모든 명령의 Python을 통일한다(Windows: `.venv/Scripts/python.exe`, Linux/macOS: `.venv/bin/python`). RDKit·CUDA·GNINA·Node.js 설치나 재학습은 불필요하다.
+- prepare 종료 코드 0 및 `SOURCE_PACKET_READY_NOT_FINAL_REPORT 16 figures`와 이번 실행의 `report/work/` 아래 `run_source.json`(main·코드·근거 확인), `evidence.json`, `evidence.md`, `solar_text.template.json`, `runtime.json`(Python·패키지 버전)을 확인한 뒤에만 본문 작성을 시작한다. 명령·종료 코드·SHA를 실행 기록에 남긴다. 기존 폴더의 HEAD 확인만으로는 불충분하다.
+- `.gitattributes`와 clone 옵션은 Windows LF/CRLF 자동 변환을 방지한다. 체크섬 불일치 시 원본을 삭제하거나 해시를 고치지 말고 실제 경로·기대/실제 SHA·줄바꿈을 확인한다. 기존 폴더를 보존하고 새 clone에서 prepare를 재시도한다. 정상 prepare에는 전체 ZIP 복원이 불필요하다. 원본 전체 독립 검산을 요청했거나 실제 복원이 필요한 경우에만 [원본 검산 절차](references/source_audit.md)로 복원·검산하며, 이는 전 모델 재학습·GPU 재도킹과 다르다.
+- 필수 그림은 공식 FIGURES와 prepare 근거의 원본 PNG 16개이며 build가 로컬 파일을 직접 삽입한다. 아래 보충 그림은 해석 근거이고 자동 목록을 변경하지 않는다. 원본 불일치·필수 파일 누락 시 해결 후 진행한다.
 
 3. **필수 열람:** 이 SKILL.md 전문, [필수 네 항목별 작성 기준](references/mandatory_sections.md), [표적 선정 근거](references/target_profile.md), [필수 상세 작성·검사 기준](references/required_detail.md), 생성된 `report/work/evidence.md` 및 거기 지정된 절별 원본·해석 근거를 모두 읽고 적용한다. 아래 상세 지침에서 연결하는 추가 근거도 실제로 확인한다. 이전 보고서 오류 점검은 `report/REPORT_REVISION_REVIEW_2026-12-13.md`, `report/REPORT_REVISION_REVIEW_2026-12-18.md`, 이 문서의 최종 체크리스트와 [18쪽 보고서 기반 최종 개선 기준](references/final_review.md)을 사용한다. `evidence.json`은 자동 추출한 표·그림·서지이므로 수동 수정하지 않는다.
 4. **본문 작성:** 이번 실행의 빈 `report/work/solar_text.template.json`의 8개 키와 구조를 사용하여 `report/work/solar_text.json`을 새로 작성한다. UTF-8 JSON으로 저장한다(Windows의 UTF-8/UTF-16 BOM도 읽을 수 있다). 각 값은 한국어 본문 문단의 배열이다(제목·번호·표/그림 캡션은 조립 코드가 삽입하므로 작성하지 않는다). 아래 세부 기준에 따라 충분한 설명과 해석을 작성한다. evidence.md의 절별 핵심 사실 검토를 기준으로 본문을 한 번 대조한다. 근거의 구조·구간·단위·분모를 유지한다. 근거 파일의 문장을 복사하지 말고 연구 사실·결과·해석만 본문에 작성한다. 작성·인용·검사 행위에 대한 안내와 매니페스트 성공 상태명은 감사에만 남긴다. 초안 전체를 독자 관점으로 재검토하여 final_review 역할 분담표에 맞춰 중복 상세와 표 수치 전사를 통합한다. 사실·결과·해석 이외의 작성 목표·금지 지시·보고서 검증/분량 안내는 감사에만 남긴다. 본문 약 15,500자는 권장 목표, 16,500자 초과는 중복·필수 내용 유지 검토 신호(자동 실패나 상한 아님; 자동 표·그림·서지 제외, 공백 포함). 절별 목표도 유연하게 배분한다. 실제 페이지 기준을 충족하고 중복이 없다면 글자 수만을 이유로 필수 설명을 축소·삭제하지 않는다. 표·그림의 핵심 결과와 구조 변화는 반드시 본문에서도 해석한다. 표·SMILES·그림·참고문헌은 원본에서 자동 삽입되므로 직접 다시 옮겨 적지 않는다. 검사 통과를 위해 SMILES의 입체표기(`[C@H]`, `[C@@H]`, `/`, `\`)나 원본 과학적 사실을 변경하지 않는다. 인용 검사는 숫자 대괄호만 대상으로 하며, 전체 해시 문자열은 본문 대신 감사 기록에 둔다. 본문에 정확한 ID, 필요한 수치, 그림·표 번호 및 실제 주장을 뒷받침하는 서지 번호를 연결한다. 특히 [11] NCI 치료 배경과 [15] RDKit을 혼동하지 않는다. 과거 초안, 기존 solar_text.json, 검사 전용 모의 문장을 재사용하지 않는다. 새 checkout에 기존 작업 폴더가 남아 있으면 덮어쓰거나 삭제하지 말고 별도 위치에 보존한 뒤 빈 작업 폴더에서 prepare를 실행한다. 이번 세션에서 작성한 새 본문을 사용한다.
