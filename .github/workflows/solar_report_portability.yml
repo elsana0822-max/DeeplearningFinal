@@ -1,0 +1,40 @@
+name: Solar report portability regression
+on:
+  push:
+    paths:
+      - '.gitattributes'
+      - '.github/workflows/solar_report_portability.yml'
+      - 'requirements-report.txt'
+      - 'scripts/solar_report_pipeline.py'
+      - 'skill/screening-report/**'
+      - 'experiment/**'
+      - 'report/figures*/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install report-only dependencies
+        run: python -m pip install -r requirements-report.txt
+      - name: Reproduce checkout with Windows line-ending conversion enabled
+        run: git -c core.autocrlf=true clone --no-local . portability-checkout
+      - name: Verify original archive bytes
+        working-directory: portability-checkout
+        run: python scripts/restore_and_verify.py
+      - name: Verify report tooling
+        working-directory: portability-checkout
+        run: python scripts/solar_report_pipeline.py selftest --work report/work/portability
+      - uses: actions/upload-artifact@v4
+        with:
+          name: solar-portability-${{ matrix.os }}-not-submission
+          path: portability-checkout/report/work/portability/selftest.json

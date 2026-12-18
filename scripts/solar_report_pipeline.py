@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Solar Pro4 본문 작성과 원본 기반 표/그림 조립을 분리한다. 실험 원본을 변경하지 않는다."""
-import argparse, csv, json, hashlib, re, shutil, sys, tempfile, tomllib
+import argparse, csv, json, hashlib, re, shutil, sys, tempfile, tomllib, platform, codecs
+from importlib.metadata import version
 from pathlib import Path
 from collections import Counter
 from zipfile import ZipFile
@@ -249,10 +250,24 @@ def make_bundle():
     return {"status":"SOURCE_PACKET_READY_NOT_FINAL_REPORT","slots":[{"key":k,"heading":h,"requirements":q,"sources":SLOT_SOURCES[k]} for k,h,q in SLOTS],"sources":{p:sha(path(p)) for p in sorted(files)},"tables":tables,"figures":figures,"references":refs,"candidate_smiles":{id:seeds[id]["canonical_smiles"] for id in IDS},"analogue_ids":sorted(analogue_ids)}
 def dump(p,obj):
     p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+def load_prose(p):
+    """Accept JSON written by Python, PowerShell UTF-8/BOM or UTF-16/BOM."""
+    require(p.is_file(),"새 본문 파일 없음: "+str(p))
+    raw=p.read_bytes()
+    encoding="utf-16" if raw.startswith((codecs.BOM_UTF16_LE,codecs.BOM_UTF16_BE)) else "utf-8-sig"
+    try:
+        obj=json.loads(raw.decode(encoding))
+    except (UnicodeError,json.JSONDecodeError) as exc:
+        raise ValueError("본문 JSON 인코딩/문법 오류 (UTF-8 권장): "+str(exc)) from exc
+    require(isinstance(obj,dict) and set(obj)=={k for k,h,q in SLOTS},"본문 JSON 절 키가 일치하지 않음")
+    for k,v in obj.items():
+        require(isinstance(v,list) and v and all(isinstance(x,str) and x.strip() for x in v),"본문은 빈 값 없는 문자열 문단 배열이어야 함: "+k)
+    return obj
 def prepare(work):
     require(not (work/"solar_text.json").exists(),"기존 본문 발견: 작업 폴더를 별도 보존하고 빈 작업 폴더에서 prepare를 실행한다.")
     b=make_bundle();work.mkdir(parents=True,exist_ok=True)
     dump(work/"evidence.json",b)
+    dump(work/"runtime.json",{"python":platform.python_version(),"system":platform.system(),"python_docx":version("python-docx"),"pillow":version("Pillow"),"status":"PREPARE_ONLY_NOT_REPORT"})
     text=["# 보고서 작성용 원본 근거 색인","절 제목·표·그림·서지는 자동 삽입한다. 본문 JSON에는 번호 없는 문단만 작성한다. 각 절의 표·그림은 핵심 결과를 해석하되 모든 값을 재나열하지 않는다. 각 절에서 지정한 참고문헌 번호를 해당 주장 뒤에 각각 [번호] 형식으로 연결한다."]
     for slot in b["slots"]:
         k=slot["key"];text+=["\n## "+slot["heading"],slot["requirements"]]
@@ -429,6 +444,12 @@ def selftest(work):
         bad_prose[slot].append(bad_text)
         content_results[check]=not prose_checks(bad_prose,len(b["references"]),b["analogue_ids"])[check]
         require(content_results[check],"본문 품질 회귀시험 실패: "+check)
+    encoding_results={}
+    encoding_fixture=work/"encoding_fixture_not_report.json"
+    for encoding in ["utf-8","utf-8-sig","utf-16"]:
+        encoding_fixture.write_bytes(json.dumps(f,ensure_ascii=False).encode(encoding))
+        encoding_results[encoding]=load_prose(encoding_fixture)==f
+        require(encoding_results[encoding],"본문 JSON 인코딩 회귀시험 실패: "+encoding)
     stale=work/"solar_text.json"
     dump(stale,f)
     try:
@@ -438,15 +459,15 @@ def selftest(work):
     else:
         raise ValueError("기존 본문 재사용 방지 시험 실패")
     require(json.loads(stale.read_text(encoding="utf-8"))==f,"기존 본문 보존 실패")
-    dump(work/"selftest.json",{"content_error_regressions_rejected":content_results,"stale_body_prepare_rejected_and_preserved":True,"missing_citation_checks":prose_checks(missing_cites,len(b["references"])),"bad_prose_checks":lint,"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
+    dump(work/"selftest.json",{"prose_encoding_roundtrip":encoding_results,"content_error_regressions_rejected":content_results,"stale_body_prepare_rejected_and_preserved":True,"missing_citation_checks":prose_checks(missing_cites,len(b["references"])),"bad_prose_checks":lint,"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
     print("PASS_TOOLING_ONLY",len(b["tables"]),"tables",len(b["figures"]),"figures",len(b["references"]),"references")
 def main():
-    p=argparse.ArgumentParser();p.add_argument("mode",choices=["prepare","build","verify","selftest"]);p.add_argument("--work",type=Path,default=ROOT/"report/work");p.add_argument("--docx",type=Path,default=ROOT/"report/final.docx");args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("mode",choices=["prepare","build","verify","selftest"]);p.add_argument("--work",type=Path,default=ROOT/"report/work");p.add_argument("--docx",type=Path,default=ROOT/"report/work/final.docx");args=p.parse_args()
     if args.mode=="selftest":selftest(args.work);return
     if args.mode=="prepare":
         b=prepare(args.work);print(b["status"],len(b["figures"]),"figures");return
     b=make_bundle();stored=json.loads((args.work/"evidence.json").read_text(encoding="utf-8"));require(b==stored,"근거 갱신됨: prepare 재실행 및 본문 검토 필요")
-    prose=json.loads((args.work/"solar_text.json").read_text(encoding="utf-8"))
+    prose=load_prose(args.work/"solar_text.json")
     if args.mode=="build":
         require(not args.docx.exists(),"기존 DOCX 보존: 새 --docx 경로 사용 또는 기존 파일을 백업")
         make_doc(b,prose,args.docx)

@@ -1,0 +1,4 @@
+# Only the dependencies needed to assemble and inspect the saved report evidence.
+# Chemistry, training, docking and full-source replay have separate requirements.
+python-docx==1.2.0
+Pillow>=10,<13
