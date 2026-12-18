@@ -237,6 +237,7 @@ def make_bundle():
 def dump(p,obj):
     p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 def prepare(work):
+    require(not (work/"solar_text.json").exists(),"기존 본문 발견: 작업 폴더를 별도 보존하고 빈 작업 폴더에서 prepare를 실행한다.")
     b=make_bundle();work.mkdir(parents=True,exist_ok=True)
     dump(work/"evidence.json",b)
     text=["# 보고서 작성용 원본 근거 색인","표·그림·서지는 자동 삽입한다. 다음 항목의 설명을 직접 작성한다. 각 절에서 지정한 참고문헌 번호를 해당 주장 뒤에 각각 [번호] 형식으로 연결한다."]
@@ -252,7 +253,7 @@ def prepare(work):
             if f["slot"]==k:text += ["그림: "+f["caption"]+" — "+f["path"]]
     text+=["\n## 공통 검토 근거(필수 네 항목 및 이전 오류 점검)",*["- "+p for p in [SOURCES[1],"report/REPORT_REVISION_REVIEW_2026-12-13.md","report/REPORT_REVISION_REVIEW_2026-12-18.md"]],"\n## 인용 서지",*[f"[{i}] {x}" for i,x in enumerate(b["references"],1)]]
     (work/"evidence.md").write_text("\n".join(text)+"\n",encoding="utf-8")
-    if not (work/"solar_text.json").exists():dump(work/"solar_text.template.json",{k:[] for k,h,q in SLOTS})
+    dump(work/"solar_text.template.json",{k:[] for k,h,q in SLOTS})
     return b
 def setfont(style,size):
     style.font.name="Malgun Gothic";style.font.size=Pt(size)
@@ -394,7 +395,16 @@ def selftest(work):
     bad_prose={k:list(v) for k,v in f.items()};bad_prose["leads"].append("실측 활성과 무관하다. CCHEMBL7312 "+ "a"*64)
     lint=prose_checks(bad_prose,len(b["references"]))
     require(not lint["예측 목적 부정 표현 없음"] and not lint["기존 명백한 오타 없음"] and not lint["전체 해시 및 커밋 문자열 없음"],"본문 오류 회귀시험 실패")
-    dump(work/"selftest.json",{"missing_citation_checks":prose_checks(missing_cites,len(b["references"])),"bad_prose_checks":lint,"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
+    stale=work/"solar_text.json"
+    dump(stale,f)
+    try:
+        prepare(work)
+    except ValueError as exc:
+        require("기존 본문 발견" in str(exc),"예상하지 않은 준비 실패: "+str(exc))
+    else:
+        raise ValueError("기존 본문 재사용 방지 시험 실패")
+    require(json.loads(stale.read_text(encoding="utf-8"))==f,"기존 본문 보존 실패")
+    dump(work/"selftest.json",{"stale_body_prepare_rejected_and_preserved":True,"missing_citation_checks":prose_checks(missing_cites,len(b["references"])),"bad_prose_checks":lint,"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
     print("PASS_TOOLING_ONLY",len(b["tables"]),"tables",len(b["figures"]),"figures",len(b["references"]),"references")
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=["prepare","build","verify","selftest"]);p.add_argument("--work",type=Path,default=ROOT/"report/work");p.add_argument("--docx",type=Path,default=ROOT/"report/final.docx");args=p.parse_args()
@@ -406,6 +416,6 @@ def main():
     if args.mode=="build":
         require(not args.docx.exists(),"기존 DOCX 보존: 새 --docx 경로 사용 또는 기존 파일을 백업")
         make_doc(b,prose,args.docx)
-    result=verify(b,args.docx,prose);dump(args.work/"docx_audit.json",result);print(json.dumps(result,ensure_ascii=False,indent=2))
+    result=verify(b,args.docx,prose);result["solar_text_sha256"]=sha(args.work/"solar_text.json");result["pipeline_sha256"]=sha(Path(__file__));result["skill_sha256"]=sha(ROOT/"skill/screening-report/SKILL.md");dump(args.work/"docx_audit.json",result);print(json.dumps(result,ensure_ascii=False,indent=2))
     if result["status"]=="FAIL":sys.exit(1)
 if __name__=="__main__":main()
