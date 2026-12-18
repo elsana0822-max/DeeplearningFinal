@@ -22,7 +22,7 @@ description: Solar Pro4가 이 스킬을 실행하여 실제 BRAF V600E 실험 �
 - **첫 실행:** 터미널/셸 도구로 새 작업 폴더에 저장소 전체를 clone하고 그 루트에서 작업한다. 아래 명령의 `DeeplearningFinal-clean`은 아직 없는 새 폴더 이름으로 바꿀 수 있다. 각각 실제 성공 여부를 확인한 뒤 다음 명령으로 진행한다. 다음 도구 호출도 반드시 같은 저장소 루트를 작업 디렉터리로 지정한다.
 
 ```bash
-git clone --branch main https://github.com/elsana0822-max/DeeplearningFinal.git DeeplearningFinal-clean
+git clone --config core.autocrlf=false --branch main https://github.com/elsana0822-max/DeeplearningFinal.git DeeplearningFinal-clean
 cd DeeplearningFinal-clean
 git rev-parse HEAD
 git ls-remote origin refs/heads/main
@@ -32,6 +32,7 @@ python scripts/solar_report_pipeline.py prepare
 
 - **본문 작성 허용 조건:** 두 SHA가 일치하고, 실제 로컬 clone의 `scripts/solar_report_pipeline.py`를 실행하여 종료 코드 0 및 `SOURCE_PACKET_READY_NOT_FINAL_REPORT 16 figures`를 확인하고, `report/work/evidence.json`, `report/work/evidence.md`, `report/work/solar_text.template.json`이 이번 실행에서 생성됐을 때만 다음 단계로 간다. 실제 명령·종료 코드·SHA를 실행 기록에 남긴다. 이미 이번 세션에서 최신 깨끗한 clone을 확보했다면 중복 clone 없이 해당 루트에서 같은 확인을 수행한다.
 - **그림은 자동 처리:** 공식 코드의 `FIGURES` 목록과 `prepare`로 생성된 evidence가 유일한 필수 삽입 목록이다. 16개 그림은 저장소에 이미 존재하는 실제 PNG이며, `build`가 clone에 있는 원본 파일을 직접 삽입한다. GitHub API, webfetch, raw URL로 그림을 일일이 찾거나 다운로드하지 않는다. 그림 경로 추측, 폴더 탐색으로 다른 그림 대체, 빈 그림·1바이트 placeholder 생성, 새로운 Node.js/docx 또는 Python DOCX 생성 코드 작성은 금지한다. 아래 연구 설명에 등장하는 보충 그림은 해석 근거이며 필수 자동 삽입 목록을 바꾸라는 뜻이 아니다.
+- **파일 무결성:** 저장소의 .gitattributes와 clone 옵션은 Windows의 LF/CRLF 자동 변환을 방지하여 원본 바이트 및 SHA256을 보존한다. 체크섬 불일치 시 파일을 삭제하거나 해시를 수정하기 전에 실제 경로·기대/실제 SHA256·줄바꿈 변환 여부를 확인한다. 기존 폴더를 보존하고 위 옵션으로 새 clone에서 prepare를 재시도한다. 정상 prepare에 전체 ZIP 복원은 필수 아님(원본 독립 검산 요청 또는 실제 복원이 필요한 경우만 별도 수행).
 - **실패 시:** clone/prepare가 실패하면 실제 오류와 작업 디렉터리·SHA·Python 환경을 확인하고 원인을 해결하여 같은 공식 명령을 다시 실행한다. 동일 원인의 재시도가 실패하거나 터미널/Git/Python을 사용할 수 없다면 해당 단계에서 중단하고 원인을 보고한다. 개별 다운로드나 별도 조립 방식으로 전환하거나 실패 상태의 DOCX를 완성본으로 제공하지 않는다. 이 기준은 reasoning 설정에 관계없이 적용한다.
 
 ### 필수 실행 순서

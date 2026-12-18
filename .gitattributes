@@ -1,0 +1,3 @@
+# Preserve exact committed bytes for evidence, manifests and original archives.
+# Git must not rewrite LF/CRLF on checkout or add, even on Windows.
+* -text
