@@ -1,4 +1,5 @@
 {
+  "stale_body_prepare_rejected_and_preserved": true,
   "missing_citation_checks": {
     "절별 필수 문헌 번호 인용": false,
     "본문 인용 번호 유효": true,
@@ -37,7 +38,7 @@
     },
     "tables": 13,
     "embedded_images": 16,
-    "docx_sha256": "7ea65f521658c50a5f994dec9ce5e97021b8399cfc8346ad84d0c70403b5cb8a",
+    "docx_sha256": "6964b7f2982cbb916fdb3e391af5d2d28dea8864c8de51ec5f2789833d13319e",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -67,7 +68,7 @@
     },
     "tables": 13,
     "embedded_images": 0,
-    "docx_sha256": "09a064c43c7793b95b0b1942f30a404117e27758c2679e0ca1614d2fd0df7a4b",
+    "docx_sha256": "0636f7943bbc181ac8075a00e3e3e6fa5b96c9b7773d25c09fc4141b74c7c513",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -97,7 +98,7 @@
     },
     "tables": 13,
     "embedded_images": 16,
-    "docx_sha256": "c0fa6f7c3d84f31b6b8e36f6cd63891c070b1fcbd277b2b8cc72dda806fdbed7",
+    "docx_sha256": "9dfdee227de2156be3676722624de72c50aa67495b1bb8d9566abf58be0ae4c0",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -127,7 +128,7 @@
     },
     "tables": 13,
     "embedded_images": 16,
-    "docx_sha256": "22663e9352f1a2afd3824f82dcd33d1a9a589680b235dd4dfcfa01782bef940e",
+    "docx_sha256": "09e4f01487613366a964ff65f1dcdae6719d1c6a8e89a4385091f2b253284c91",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -157,7 +158,7 @@
     },
     "tables": 13,
     "embedded_images": 16,
-    "docx_sha256": "365a138c29cc1f7367d22630899c5fea06089d35036b4f4e538ff6dd02e48665",
+    "docx_sha256": "2d7abb0cf7a0af43c36aea19b7cb126f638eb859fb7b4bcca50f18149ee42d14",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
