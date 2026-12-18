@@ -1,6 +1,6 @@
 ---
 name: screening-report
-description: Reproduce and verify the actual BRAF V600E drug-screening evidence and generate a concise, source-grounded Korean final report using Solar Pro4 only; stop instead of inventing missing results.
+description: 실제 BRAF V600E 약물 스크리닝 근거를 재현하고 검증하며, Solar Pro4만을 사용해 간결하고 출처에 근거한 한국어 최종 보고서를 생성한다. 누락된 결과를 지어내지 말고 중단한다.
 ---
 
 # BRAF V600E 심층학습 기말프로젝트 — Solar Pro4 최종 보고서 재생 스킬
@@ -163,13 +163,13 @@ description: Reproduce and verify the actual BRAF V600E drug-screening evidence 
 
 모든 분자는 시험관에서 확인된 BRAF 저해제라는 주장을 금지. 시험군 20개와 생성형 74/58개 세트는 출처와 선택 기준이 다르다. 생성형 prior의 성능을 다양한 구조 생성으로 설명하고 신규 화합물에 대한 BRAF 저해 활성·선택성·실험 안전성을 외삽 과장하지 않는다.
 
-## 2026-12-05 lead-seeded REINVENT4 Mol2Mol bonus — actually completed generation
+## 2026-12-05 최종 후보를 출발 구조로 사용한 REINVENT4 Mol2Mol 가산점 실험 — 실제 생성 완료
 
-**Course alignment:** The original prior RNN de-novo 74 molecules and train-only BRAF adapted RNN 58 molecules were exploratory structure generation, **NOT directly derived from the final two screened leads**. To follow the professor's REINVENT extension idea more directly, the project **actually ran official REINVENT4 Mol2Mol** using `CHEMBL7312` and `CHEMBL266979` from the exact 20-compound final scorecard as its two `Input_SMILES` seeds. Official pretrained Mol2Mol file from Zenodo 20701824: `pubchem_ecfp4_with_count_with_rank_reinvent4_dict_voc.prior`, SHA256 `3bdf03adb4e77f21a1d344adcb8b2e18f06004cf9b9f276e412c5a7c4468ea31`; REINVENT4 v4.8 git SHA `80a8d21aefd9c0d3ec806377522effb30cfca12a`. CPU, seed42, 48 requested/seed, multinomial, temp 1.0, randomized input SMILES.
+**교과목 요구사항과의 연계:** 기존 사전학습 RNN으로 처음부터 생성한 74개 분자와 BRAF 학습 세트만으로 전이학습한 RNN의 58개 분자는 탐색적 구조 생성 결과이며, **최종 스크리닝 후보 두 개에서 직접 파생된 구조가 아니다.** 교수님의 REINVENT 구조 확장 취지를 더욱 직접적으로 반영하기 위해, 본 프로젝트에서는 정확한 20개 화합물의 최종 점수표에서 `CHEMBL7312`와 `CHEMBL266979`를 두 개의 `Input_SMILES` 출발 구조로 사용하여 **공식 REINVENT4 Mol2Mol을 실제로 실행했다.** Zenodo 20701824의 공식 사전학습 Mol2Mol 파일: `pubchem_ecfp4_with_count_with_rank_reinvent4_dict_voc.prior`, SHA256 `3bdf03adb4e77f21a1d344adcb8b2e18f06004cf9b9f276e412c5a7c4468ea31`; REINVENT4 v4.8 git SHA `80a8d21aefd9c0d3ec806377522effb30cfca12a`. CPU, 난수 시드42, 출발 구조당48개 생성 요청, 다항분포 샘플링, 온도1.0, 입력 SMILES 무작위화.
 
-**Actual results:** 80 model output SMILES; RDKit validity, Ro5<=1, nonempty Murcko scaffold, similarity to own seed Morgan radius2/2048bits between **0.35 and <1**, max2/scaffold, exclude exact source SMILES from BRAF469, ChEMBL independent1200, prior RNN generated74, BRAF-TL RNN generated58, and two seed molecules, leaves **20 novel-within-project analogues from 14 scaffolds**: CHEMBL7312-origin 13, CHEMBL266979-origin 7. Thus 74 prior + 58 BRAF TL + 20 seed-directed analogues = **152 project-nonduplicated generated structures**, but not automatically 152 proven BRAF inhibitors or all-target-docked structures. The Mol2Mol mode is conditional generation and does not prove optimized BRAF activity or reinforcement learning. Model status `ACTUAL_REINVENT4_MOL2MOL_TWO_SELECTED_LEADS_GENERATION_ONLY`, `experiment/results/reinvent4_lead_mol2mol/mol2mol_generation_manifest.json`. Full inputs and raw outputs `seed_final_two_screening_leads.smi`, `raw_mol2mol_lead_analogues.csv`, `lead_seeded_analogue_candidates.csv`. Ready-to-use Korean text and cautions `docs/REINVENT4_LEAD_SEEDED_MOL2MOL_REPORT_EVIDENCE_2026-12-05.md`.
+**실제 결과:** 모델이 출력한 SMILES 80개에 RDKit 구조 유효성, Ro5 위반 1개 이하, 비어 있지 않은 Murcko 골격, 자기 출발 구조에 대한 Morgan 반경2/2048비트 유사도 **0.35 이상 1 미만**, 골격당 최대2개 조건을 적용하고, BRAF469개, ChEMBL 독립 라이브러리1200개, 사전학습 RNN 생성74개, BRAF 전이학습 RNN 생성58개 및 두 출발 분자와 SMILES가 정확히 일치하는 구조를 제외하여 **프로젝트 내에서 중복되지 않는 14개 골격의 유사체 20개**를 확보했다. CHEMBL7312 유래13개, CHEMBL266979 유래7개다. 따라서 사전학습 생성74개 + BRAF 전이학습 생성58개 + 출발 구조 기반 유사체20개 = **프로젝트 내 중복되지 않는 생성 구조152개**이나, 이를 BRAF 저해 활성이 입증된152개 분자 또는 모두 표적에 도킹한 구조로 자동 해석할 수는 없다. Mol2Mol 방식은 조건부 생성이며, 최적화된 BRAF 활성이나 강화학습 수행을 입증하지 않는다. 모델 상태 `ACTUAL_REINVENT4_MOL2MOL_TWO_SELECTED_LEADS_GENERATION_ONLY`, `experiment/results/reinvent4_lead_mol2mol/mol2mol_generation_manifest.json`. 전체 입력과 원본 출력 `seed_final_two_screening_leads.smi`, `raw_mol2mol_lead_analogues.csv`, `lead_seeded_analogue_candidates.csv`. 바로 활용할 수 있는 한국어 설명과 주의사항은 `docs/REINVENT4_LEAD_SEEDED_MOL2MOL_REPORT_EVIDENCE_2026-12-05.md`에 있다.
 
-**Verify each stage separately:** GNN/MLP and ADMET forecasts for all20 analogues require their own `generated_prediction_manifest.json` / `generated_ADMET_manifest.json` and exact ID/SMILES mapping. Actual docking is a later experiment: read `experiment/results/mol2mol_gnina_22/validation/audit.json` and report19 successfully docked analogues, one documented preparation failure, and two same-run seed controls. A missing prediction manifest does not establish that docking was never attempted; name the specific missing evidence and stop final report generation if required sources cannot be verified. Never invent the failed analogue's affinity or use the historic seed score in place of its new control score. Keep original screened leads and generated analogues distinct.
+**각 단계를 별도로 검증한다:** 전체 유사체20개의 GNN/MLP 및 ADMET 예측에는 각각의 `generated_prediction_manifest.json` / `generated_ADMET_manifest.json`과 정확한 ID/SMILES 대응이 필요하다. 실제 도킹은 후속 실험이다. `experiment/results/mol2mol_gnina_22/validation/audit.json`을 읽고 도킹에 성공한 유사체19개, 기록된 준비 실패1개, 동일 실행에서 평가한 출발 구조 대조군2개를 보고한다. 예측 매니페스트가 없다는 사실만으로 도킹을 시도하지 않았다고 판단할 수는 없다. 필요한 근거를 검증할 수 없으면 누락된 구체적인 증빙을 명시하고 최종 보고서 생성을 중단한다. 실패한 유사체의 친화도 점수를 지어내거나 과거 출발 구조 점수로 새 대조군 점수를 대신하지 않는다. 기존 스크리닝 후보와 생성 유사체를 구분한다.
 
 ## 보고서 서식·레이아웃·금지 문구 규칙
 
@@ -233,9 +233,9 @@ description: Reproduce and verify the actual BRAF V600E drug-screening evidence 
 9. 재생성 후 실제 DOCX 전 페이지 렌더링 검사, 그림 내용-캡션 대조, 원본 수치/ID 검산, PDF를 요청한 경우에만 DOCX/PDF 일치, 본문 글자 크기/페이지 수 확인을 별도로 기록한다. 기존 15쪽 파일은 검토 기준이며 수정 완료본이 아니다. Solar 한도 복구 후 독립 새 세션 재현 전에는 재현 완료를 주장하지 않는다.
 
 
-## 2026-12-14 verified update (supersedes older output instructions)
-- Final submission is DOCX only, body 11 pt, maximum 20 pages. PDF is optional, not required.
-- Solar Pro4 must author the revised report from this skill and actual evidence. Root generate_report.py, generate_report_v3.py and generate_report_pdf.py are historical draft builders, not the official regeneration entry point. Do not run them over the final report.
-- Fresh remote audit https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/49130116880 passed 82 original files, 114 integrity checks, 78 pre-Solar checks, 98 GNINA files/100 poses, 25 Mol2Mol checks. All 20 archive conflicts were semantically identical; exact bytes restored and prior bytes retained under report/refresh/previous_bytes.
-- Use report/figures/independent_screening_flow.png and its JSON provenance. Historical 3000 and 2541 counts are manifest evidence, not raw recounts; saved 1200 library verified. Do not claim full historical API replay.
-- First Solar draft exists; revised Solar DOCX and fresh Solar replay remain pending.
+## 2026-12-14 검증 완료 갱신 사항 (이전 출력 지침보다 우선)
+- 최종 제출 형식은 DOCX만 사용하며, 본문 11pt, 최대 20쪽이다. PDF는 선택 사항이며 필수가 아니다.
+- Solar Pro4가 이 스킬과 실제 근거를 바탕으로 수정 보고서를 작성해야 한다. 저장소 루트의 generate_report.py, generate_report_v3.py 및 generate_report_pdf.py는 과거 초안 생성 코드이며, 공식 재생성 실행 경로가 아니다. 이 코드들을 실행하여 최종 보고서를 덮어쓰지 않는다.
+- 새로운 원격 검산 https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/49130116880 에서 원본 파일82개, 무결성 검사114개, Solar 작성 전 검사78개, GNINA 파일98개/포즈100개, Mol2Mol 검사25개를 통과했다. 아카이브 충돌20건은 모두 내용상 동일했다. 원본 바이트를 정확히 복원했으며 이전 바이트는 report/refresh/previous_bytes에 보존했다.
+- report/figures/independent_screening_flow.png와 해당 그림의 출처를 기록한 JSON을 사용한다. 과거 3000개와 2541개라는 수치는 매니페스트 근거이며 원본 데이터를 다시 집계한 것이 아니다. 저장된 1200개 라이브러리는 검증됐다. 과거 API 수집 전체를 재현했다고 주장하지 않는다.
+- 첫 Solar 초안이 존재하며, 수정된 Solar DOCX 작성과 새로운 Solar 세션에서의 재현 시험은 아직 완료되지 않았다.
