@@ -7,6 +7,15 @@ description: Reproduce and verify the actual BRAF V600E drug-screening evidence 
 
 > **현재 유효 상태는 이 문서의 아래 내용 하나로 확정한다.** 초기 GNINA 실패·13/20 성공 및 12/2 인수인계 기록은 역사를 설명하는 자료이고 최종 상태를 덮어쓰지 않는다. 변경된 데이터가 있으면 반드시 재검산한 후 이 Skill을 갱신한다.
 
+## 2026-12-18 독립 검산 완료: 보고서에 반드시 사용할 추가 근거
+
+`experiment/report_evidence_2026-12-18/`의 [README](../../experiment/report_evidence_2026-12-18/README.md), `audit.json`, `independent_structure_audit.json`, `three_analogue_comparisons.csv`, `VERIFIED_REFERENCES.md`를 먼저 읽는다. 실제 검산 실행은 https://github.com/elsana0822-max/DeeplearningFinal/actions/runs/50258566981 이며 111개 검사 PASS, 실제 좌표 및 원본 예측 행 기반 그림 11개 확보(10개 신규 생성, 1개 원본 복사)다. 재생 코드는 `scripts/build_report_evidence_2026_12_18.py`이다. 재훈련/재도킹/임상 검증이 아니다.
+- 모델 평가: `figures/rf_gcn_measured_vs_predicted.png`, `figures/gcn_training_history.png`, `figures/esol_test_mae_baseline.png`, `figures/esol_test_scatter_original.png`, `figures/esol_training_history.png` 중 본문 목적에 맞는 그림을 선택한다. 동일 test45의 실제 예측 쌍과 지표를 읽는다.
+- 구조 및 도킹: `figures/reference_redocking_3d_pocket.png`, `figures/CHEMBL7312_3d_pocket.png`, `figures/CHEMBL266979_3d_pocket.png`를 활용한다. 공결정 5I4와 실제 rank1 좌표, 수용체 Cα trace/포켓 원자를 원래 좌표계에서 시각화한 것이며 단백질 표면·실측 결합 검증은 아니다.
+- 구조 확장: 각 `figures/M2M_*_seed_comparison.png`의 세 쌍 및 CSV와 RDKit 독립 구조 검산을 사용해 변화와 지표 상충을 설명한다.
+- 참고문헌: `VERIFIED_REFERENCES.md`에서 확인한 실제 제목·저자·DOI를 사용한다. 예전 잘못된 Schneider 제목이나 Bentley/MURKSO 인용을 복사하지 않는다.
+- 새 근거의 수치와 화학 구조는 해당 실험 폴더를 권위로 사용한다. 최종 DOCX 작성 전에 파일 존재 및 audit 상태/해시를 검증하며, 실제 그림을 삽입하고 캡션을 대조한다.
+
 ## 최우선 품질 게이트 — 2026-12-18 (이전 작성 지침보다 우선)
 
 작성 전에 다음 최신 검토 및 실험 해석 파일을 모두 실제로 읽고 연결된 원본 CSV/JSON/그림을 대조한다. 이 파일들은 제출 본문이 아니라 작성 근거다.
@@ -23,7 +32,7 @@ description: Reproduce and verify the actual BRAF V600E drug-screening evidence 
 
 이 Skill은 독립 실행 가능한 보고서 작성 지침이다. 사용자 프롬프트에 세부 조건이 없어도 아래 전체 절차를 수행한다. 계획·목차·기존 보고서 복사로 종료하지 않는다. 최신 지침이 과거 이력 및 예시보다 우선한다.
 
-1. **읽기:** 프로젝트 루트에서 이 SKILL.md 전체와 [필수 작성 계약](references/report_authoring_contract.md), [필수 항목](references/mandatory_sections.md), [표적 근거](references/target_profile.md), [최신 검토 명세](../../report/REPORT_REVISION_REVIEW_2026-12-13.md), [최신 상태](../../docs/RESUME_STATE_2026-12-14.json), [실행 안내](../../report/SOLAR_PRO4_EXECUTION_GUIDE.md)를 실제로 읽는다. 계약은 선택적 참고자료가 아니라 필수 규칙이다. 파일 경로는 저장소 루트 기준으로 해석한다.
+1. **읽기:** 프로젝트 루트에서 이 SKILL.md 전체와 [필수 작성 계약](references/report_authoring_contract.md), [필수 항목](references/mandatory_sections.md), [표적 근거](references/target_profile.md), [최신 검토 명세](../../report/REPORT_REVISION_REVIEW_2026-12-18.md), [최신 상태](../../docs/RESUME_STATE_2026-12-14.json), [실행 안내](../../report/SOLAR_PRO4_EXECUTION_GUIDE.md)를 실제로 읽는다. 계약은 선택적 참고자료가 아니라 필수 규칙이다. 파일 경로는 저장소 루트 기준으로 해석한다.
 2. **검산:** 아래 원본 복원·검산 순서를 실행한다. 원본 충돌 시 reconcile 스크립트의 의미 동일성 검증 및 백업 규칙을 따른다. 불일치 시 중단한다. 저장 PASS와 이번 실행 PASS를 구분한다. 전체 재학습/GPU 재도킹은 요구하지 않는다.
 3. **근거 매핑:** 네 필수 항목별 실제 CSV/JSON/SDF/그림 및 문헌을 확인하고 수치·단위·분모·ID를 대조한다. 기존 초안과 최신 14쪽 초안의 오류 목록을 수정 완료 체크리스트로 사용한다. 그림은 실제 이미지 내용까지 확인한다.
 4. **작성:** Solar Pro4가 새 한국어 본문을 작성한다. 기존 root 생성 스크립트는 이력이며 실행하여 본문을 대신하지 않는다. 모델 비교표에는 RF/GNN/MLP/ADMET/GNINA/REINVENT4의 입력·출력·선정 이유·보완 관계·자원·검증·한계를 포함한다. 후보 각각 3~5문장 구조 설명과 실제 2D/SMILES/지표 비교를 포함한다. 본문 11pt, 참고문헌 포함 최대20쪽, 12~15쪽 권장(강제 아님). DOCX만 필수. PDF 생성은 별도 요청 시에만 한다.
