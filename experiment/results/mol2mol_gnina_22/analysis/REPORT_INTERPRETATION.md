@@ -1,0 +1,6 @@
+# Same-run seed comparisons
+Source: integrated_20_analogue_scorecard.csv. Delta = analogue minus own seed; negative affinity delta and positive CNN pose delta are favorable numerical directions. Never reverse sign in captions.
+- M2M_CHEMBL7312_0001: retains cyclopentanecarboxylate and amino alcohol chain; replaces tert-butyl N-substituent with a methyl-bearing side chain containing an ether-linked triazole. Affinity delta -0.44050, CNN pose +0.02606, pIC50 -0.88996, logS +0.22354; hERG decreases but AMES/DILI/ClinTox increase.
+- M2M_CHEMBL266979_0002: retains cyclopentanone and hydroxyl groups; terminal methyl ester becomes carboxylic acid and side-chain double bond shifts one position toward ring. Affinity delta -0.09568, CNN pose +0.05967, pIC50 -0.04211, logS -0.10121; four toxicity scores decrease, BRENK increases to 2.
+- M2M_CHEMBL7312_0010: retains tert-butyl amino alcohol ester chain; replaces cyclopentane with seven-membered ring bearing two double bonds and furan substituent. Affinity delta -1.53378, CNN pose +0.03832, pIC50 -1.00332, logS -1.50541; hERG rises to 0.71717.
+These are connectivity observations from stored SMILES and numerical comparisons, not causal SAR. Verify drawings and CSV before writing. Three docking improvements and four joint GNN/logS improvements have zero overlap. Preserve failed preparation and rank1 exception.
