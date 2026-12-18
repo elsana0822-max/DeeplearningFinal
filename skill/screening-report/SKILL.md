@@ -25,13 +25,13 @@ description: Solar Pro4가 이 스킬을 실행하여 실제 BRAF V600E 실험 �
 
 ### 필수 실행 순서
 
-1. **최신 저장소 확보:** 터미널에서 아래 명령을 저장소 밖에서 실행한다. 충돌 없는 새 폴더를 생성하며 clone 실패 시 기존 폴더로 전환하지 않는다.
+1. **최신 저장소 확보:** 기존 복제본이 여러 개 있어도 탐색·비교·선택하지 않는다. 터미널에서 아래 명령을 저장소 밖에서 실행한다. 새 폴더에 clone하며 실패해도 기존 폴더로 전환하지 않는다.
 
 ```bash
 python -c "import pathlib,tempfile,subprocess; p=pathlib.Path(tempfile.mkdtemp(prefix='DeeplearningFinal-',dir=pathlib.Path.cwd())); subprocess.run(['git','clone','--config','core.autocrlf=false','--branch','main','https://github.com/elsana0822-max/DeeplearningFinal.git',str(p)],check=True); print('CHECKOUT_DIR='+str(p))"
 ```
 
-종료 코드 0 및 실제 `CHECKOUT_DIR` 확인 후 그 루트로 이동한다. 이번 세션에 이미 확보한 최신 깨끗한 clone은 중복 clone하지 않는다. 루트의 AGENTS.md와 이 SKILL.md를 로컬 파일로 다시 읽고 이후 모든 명령은 같은 루트에서 실행한다. 외부 설치·캐시·인수인계 ZIP으로 대체하지 않는다. OpenCode 등록 스킬 경로는 `./skill`이다.
+종료 코드 0인 이번 세션의 clone이 반환한 `CHECKOUT_DIR` 절대경로만 공식 작업 루트로 고정한다(같은 세션의 최신 깨끗한 clone은 재사용 가능). 경로가 불명확하면 clone 출력의 `CHECKOUT_DIR`을 다시 확인하고 다른 복제본을 찾지 않는다. 루트의 AGENTS.md와 이 SKILL.md를 로컬 파일로 다시 읽고 근거 열람·명령·산출물 생성은 이 루트 기준으로 처리한다. 다른 복제본·외부 설치·캐시·인수인계 ZIP과 혼용하지 않는다. OpenCode 등록 스킬 경로는 `./skill`이다.
 
 2. **근거 준비:** 아래 명령을 같은 루트에서 순서대로 실행한다. 두 SHA가 다르면 prepare 전 원인을 해결한다.
 
