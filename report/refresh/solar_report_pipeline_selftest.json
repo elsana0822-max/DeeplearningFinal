@@ -1,4 +1,9 @@
 {
+  "prose_encoding_roundtrip": {
+    "utf-8": true,
+    "utf-8-sig": true,
+    "utf-16": true
+  },
   "content_error_regressions_rejected": {
     "본문에 중복 제목·수동 캡션 없음": true,
     "완전히 동일한 본문 문단 반복 없음": true,
@@ -56,7 +61,7 @@
     },
     "tables": 13,
     "embedded_images": 16,
-    "docx_sha256": "fbaaf06ee369094035dd1f02a99fde9fa76cc66f07c89323a9c4f46c78299372",
+    "docx_sha256": "e39c99bca1e2362a71c9d50cdeb45bd78c4349a1b8b20c44c74735c5adf03999",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -90,7 +95,7 @@
     },
     "tables": 13,
     "embedded_images": 0,
-    "docx_sha256": "927a5f87b0e67173580ba65aafe8f2f514e8078a7fdbb81200f51f68ca76b02f",
+    "docx_sha256": "6c3379d0ff0935f89379120ba036250cc651c06b2d9b343ca93e1368d450b594",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -124,7 +129,7 @@
     },
     "tables": 13,
     "embedded_images": 16,
-    "docx_sha256": "700d356b4477ea3b7abf8ada491ab0d907d3817aaeb25b90dd37dd1889c53e47",
+    "docx_sha256": "f968fd91d5e44ba43da60a0ed6a7d88d958f04dc34fffb54bdd5f46fc79f4c10",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -158,7 +163,7 @@
     },
     "tables": 13,
     "embedded_images": 16,
-    "docx_sha256": "eb1aa42f864e4243b18390272c0c2a6cb01a523bf860b02cc8c3a492bbe0ad03",
+    "docx_sha256": "5cf45a68adc196d331b930c4885172adb51b3859fb66137883e1be14e9fc9de0",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -192,7 +197,7 @@
     },
     "tables": 13,
     "embedded_images": 16,
-    "docx_sha256": "cf006e4cf1b5588eccc8128dd18146a1ce4f5901f97368571de508668533d83f",
+    "docx_sha256": "d288a0c821656d5d6424f3713bf82f6075477c1f315219818dcbffd4a6c75d26",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
