@@ -67,7 +67,7 @@ SLOT_SOURCES={
  "data":[SOURCES[3],"docs/START_HERE_2026-12-02.md","docs/CODEX_STAGE1_REVIEW.md","experiment/screening/README.md",BASE+"library_manifest.json","experiment/source_codex37/audit_summary.json","experiment/source_codex37/filter_counts.csv","experiment/source_codex37/REPORT_INTERPRETATION.md","experiment/screening/independent_chembl/gnina_pilot/pilot_manifest.json"],
  "docking":[RES+"gnina_candidates_20/validated_retry_2026-12-05.json",SEL+"shortlist_manifest.json",SEL+"cutoff_sensitivity.csv"],
  "leads":[SEL+"structure_evidence/REPORT_INTERPRETATION.md",SEL+"structure_evidence/structure_details.json",NEW+"independent_structure_audit.json",SEL+"balanced_followup_shortlist.csv"],
- "generation":[SOURCES[4],R4+"lead_mol2mol/REPORT_INTERPRETATION.md",R4+"lead_mol2mol/current_evidence/audit.json",R4+"cpu/prior_provenance.json",R4+"lead_mol2mol/mol2mol_runtime.log",R4+"cpu/sampling.log",R4+"cpu/generation_qc_manifest.json",R4+"tl_cpu/generation_qc_manifest.json",R4+"lead_mol2mol/mol2mol_generation_manifest.json",R4+"tl_cpu/actual_tl_config.toml",R4+"tl_cpu/REPORT_INTERPRETATION.md"],
+ "generation":[SOURCES[4],R4+"lead_mol2mol/REPORT_INTERPRETATION.md",R4+"lead_mol2mol/current_evidence/audit.json",R4+"cpu/prior_provenance.json",R4+"lead_mol2mol/mol2mol_runtime.log",R4+"cpu/sampling.log",R4+"cpu/generation_qc_manifest.json",R4+"tl_cpu/generation_qc_manifest.json",R4+"lead_mol2mol/mol2mol_generation_manifest.json",R4+"lead_mol2mol/actual_mol2mol_sampling.toml",R4+"tl_cpu/actual_tl_config.toml",R4+"tl_cpu/REPORT_INTERPRETATION.md"],
  "analogues":[SOURCES[5],MOL+"REPORT_INTERPRETATION.md",MOL+"summary.json",NEW+"three_analogue_comparisons.csv",MOL+"integrated_20_analogue_scorecard.csv",RES+"mol2mol_gnina_22/final_original/candidate_results.csv",RES+"mol2mol_gnina_22/final_original/preparation/M2M_CHEMBL7312_0011.attempt001.json"],
  "conclusion":[NEW+"README.md",SOURCES[1],SOURCES[2],RES+"fresh_model_training_replay/REPORT_INTERPRETATION.md",RES+"fresh_model_training_replay/fresh_training_replay_manifest.json",NEW+"audit.json",SEL+"structure_evidence/REPORT_INTERPRETATION.md"]}
 def require(x,msg):
@@ -202,6 +202,7 @@ def make_bundle():
         ["ESOL 학습 평균 예측 기준 test MAE",number(m["metrics"]["test"]["train_mean_baseline_mae"])],
         ["ADMET-AI","104개 출력 열(52개 DrugBank percentile 포함); 독립 모델 104개가 아님"]])
     lc=lib["counts"]
+    mol_sampling=tomllib.loads(read(R4+"lead_mol2mol/actual_mol2mol_sampling.toml"))["parameters"]
     table("data","개발 데이터 및 독립 라이브러리 계보",["범위","단계","개수"],[
         ["개발","BRAF parent 활성 행",a["raw_activities"]],["개발","IC50 행",a["IC50_rows"]],
         ["개발","strict V600E 행 / assay / 문헌",f"{a['v600e_rows']} / {a['v600e_assays']} / {a['v600e_documents']}"],["개발","고유 구조",a["v600e_unique_rdkit_structures"]],
@@ -295,7 +296,7 @@ def make_bundle():
     for pp,meta in audit["source_hashes"].items():
         if pp in files and path(pp).is_file() and isinstance(meta,dict) and "sha256" in meta:
             require(sha(path(pp))==meta["sha256"],"독립 감사 이후 입력 변경: "+pp)
-    return {"status":"SOURCE_PACKET_READY_NOT_FINAL_REPORT","slots":[{"key":k,"heading":h,"requirements":q,"sources":SLOT_SOURCES[k]} for k,h,q in SLOTS],"sources":{p:sha(path(p)) for p in sorted(files)},"tables":tables,"figures":figures,"references":refs,"candidate_smiles":{id:seeds[id]["canonical_smiles"] for id in IDS},"analogue_ids":sorted(analogue_ids),"replay_mae":replay_mae,"generation_qc":generation_qc,"focused_review":focused_review,"analogue_prediction_ranges":delta_ranges,"analogue_preparation":{"failed_id":fail["compound_id"],"embed_attempts":len(fail["attempts"]),"stereo_counts":stereo_counts},"analogue_seed_map":analogue_seed_map,"core_coverage":{"assays":a["v600e_assays"],"documents":a["v600e_documents"],"prediction_up":pred_up,"solubility_up":logs_up,"prior_seed":prior["seed"],"mol2mol_seed":mol["seed"]},"source_identifiers":{"rnn_prior":"reinvent_pubchem.prior","mol2mol_prior":mol["prior"]["filename"],"uniprot":"P15056"}}
+    return {"status":"SOURCE_PACKET_READY_NOT_FINAL_REPORT","slots":[{"key":k,"heading":h,"requirements":q,"sources":SLOT_SOURCES[k]} for k,h,q in SLOTS],"sources":{p:sha(path(p)) for p in sorted(files)},"tables":tables,"figures":figures,"references":refs,"candidate_smiles":{id:seeds[id]["canonical_smiles"] for id in IDS},"analogue_ids":sorted(analogue_ids),"replay_mae":replay_mae,"generation_qc":generation_qc,"focused_review":focused_review,"analogue_prediction_ranges":delta_ranges,"analogue_preparation":{"failed_id":fail["compound_id"],"embed_attempts":len(fail["attempts"]),"stereo_counts":stereo_counts},"analogue_seed_map":analogue_seed_map,"method_evidence":{"filter_counts":{k:lc[k] for k in ("not_small_molecule","invalid_or_multicomponent_or_nonorganic","known_braf_tested_exclusion","ro5_gt_1","acyclic_without_murcko_scaffold")},"reinvent_version":pr["upstream_release_tag"],"mol_sampling":{k:mol_sampling[k] for k in ("sample_strategy","temperature","randomize_smiles")}},"core_coverage":{"assays":a["v600e_assays"],"documents":a["v600e_documents"],"prediction_up":pred_up,"solubility_up":logs_up,"prior_seed":prior["seed"],"mol2mol_seed":mol["seed"]},"source_identifiers":{"rnn_prior":"reinvent_pubchem.prior","mol2mol_prior":mol["prior"]["filename"],"uniprot":"P15056"}}
 def dump(p,obj):
     p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 def load_prose(p):
@@ -322,10 +323,16 @@ def prepare(work):
         text+=["필수 번호 인용: "+", ".join(f"[{i}]" for i in sorted(REQUIRED_CITATIONS.get(k,set()))),"필수 원본·해석 근거:",*["- "+p for p in slot["sources"]]]
         if k=="target":
             text+=["\n필수 생물학적 근거: 기존 BRAF 억제 치료의 획득 내성 보고(Nazarian [2])와 다른 구조 탐색의 필요성을 연결. 내성 극복을 입증한 것이 아니다."]
+        if k=="models":
+            text+=["\n모델 원저: RF [3], GCN [4], ESOL [5], ADMET-AI [6], GNINA [7], REINVENT4 [8]. 실제 프로젝트 실행·수치 [16]. ESOL 기반 logS의 BRAF 후보 적용은 분포 이동/외삽으로 개별 오차가 검증되지 않음."]
         if k=="data":
+            fc=b["method_evidence"]["filter_counts"]
+            text+=[f"\n원본 제외 항목별 대응: 비소분자 {fc['not_small_molecule']}, 구조 문제 {fc['invalid_or_multicomponent_or_nonorganic']}, 기존 BRAF 중복 {fc['known_braf_tested_exclusion']}, Ro5 위반 2개 이상 {fc['ro5_gt_1']}, 빈 골격 {fc['acyclic_without_murcko_scaffold']}. 25,898 → IC50 11,017 → strict 499는 개발 자료의 별도 단계. 독립 적격 2,541에서 Ro5 위반 수·ChEMBL ID 문자열 순 정렬 및 골격당 최대 2개/전체 최대 1,200개로 선택; 세부 제외 사유 분해 불가. 수치는 표 4에 보존하고 본문은 선정 방법과 의미 위주."]
             core=b["core_coverage"]
             text+=[f"\n필수 데이터 출처 해석: strict 499행의 {core['assays']}개 고유 assay 및 {core['documents']}개 고유 문헌은 측정 조건 이질성의 근거. 표 4 및 [16]."]
         if k=="generation":
+            m=b["method_evidence"]; ms=m["mol_sampling"]
+            text+=[f"\n실제 실행 설정: REINVENT4 {m['reinvent_version']}, Mol2Mol {ms['sample_strategy']} 다항분포 샘플링, temperature {ms['temperature']}, randomize_smiles={ms['randomize_smiles']}. [8] 원저, [16] 프로젝트 기록."]
             core=b["core_coverage"]
             text+=[f"\n실제 난수 seed: prior {core['prior_seed']}, Mol2Mol {core['mol2mol_seed']}; TL 설정은 표 11 및 실제 config. 152는 입체표기 합계, 150은 연결성 중복 제거 결과. 두 prior의 각각의 무결성 검증 수행 사실만 설명."]
             q=b["generation_qc"]
@@ -431,6 +438,9 @@ def repeated_sentence_candidates(prose):
     return repeated
 
 def explicit_instruction_leak(text):
+    # 실제 편집 행위의 노출만 검출. '대조하며/대조했다', 검증된 범위의 부정 등은 단독으로 차단하지 않는다.
+    if re.search(r"데이터\s*절에[^.!?。\n]{0,90}간결하게\s*포함한다|(?:표|그림)\s*\d+[^.!?。\n]{0,50}자동\s*삽입된다|실제\s*해시(?:\s*문자열)?\s*전체[^.!?。\n]{0,40}(?:저장소|감사)\s*기록에\s*둔다|(?:manifest|매니페스트)[^.!?。\n]{0,80}자동\s*추출된\s*값과\s*대조하여\s*보존|종합하여\s*결론을\s*맺으며|두\s*공식\s*prior[^.!?。\n]{0,100}출처와\s*함께\s*보고하며",text,re.I):
+        return True
     # 명시적인 편집/과제 지시만 차단; 방법의 실제 수행 및 과학적 부정은 정상.
     if re.search(r"각\s*모델의\s*입력과\s*출력[^.!?。\n]{0,90}함께\s*설명한다|세\s*유사체의\s*구조\s*변화와\s*지표\s*상충을\s*각각\s*설명한다|(?:실제\s*)?해시\s*(?:무결성\s*)?검증\s*사실[^.!?。\n]{0,30}기록에\s*둔다|결론에서도[^.!?。\n]{0,180}차이를\s*유지한다|교수(?:님)?이\s*지정한\s*(?:값|수)",text,re.I):
         return True
@@ -467,6 +477,16 @@ TOPIC_OWNERS=[
     ("후속 도킹 건수","analogues",r"(?=.*(?:19\s*개|19\s*행))(?=.*(?:105\s*개|105\s*pose|대조\s*2|2\s*개.*대조))","generation에는 평가 범위 요약, analogues에는 실패·분모·포즈 수와 해석"),
     ("실측과 예측의 공통 한계","conclusion",r"(?=.*(?:실측|실험적|생물학적))(?=.*(?:예측|도킹|계산))(?=.*(?:아니|않|못|검증))","모델별 고유 주의는 유지하고 동일 공통 한계 반복은 통합"),
 ]
+def explicit_instruction_locations(prose):
+    """한 문단 전체가 아닌 실제 걸린 문장을 표시하여 불필요한 어미 수정 반복을 줄인다."""
+    results=[]
+    for slot,vs in prose.items():
+        for i,v in enumerate(vs,1):
+            matches=[x.strip() for x in re.split(r"(?<=[.!?。])\s+|\n+",v) if explicit_instruction_leak(x)]
+            if matches:results.append({"slot":slot,"paragraph":i,"text":" ".join(matches),"matched_sentences":matches})
+            elif explicit_instruction_leak(v):results.append({"slot":slot,"paragraph":i,"text":v})
+    return results
+
 def topic_repetition_candidates(prose):
     results=[]
     for topic,owner,pattern,action in TOPIC_OWNERS:
@@ -566,6 +586,55 @@ def statement_mismatches(prose):
                     findings.append({"slot":slot,"paragraph":i,"facts":"초기 완화 자료 집계의 출처 [16]; Lipinski [10]은 Ro5의 근거."})
     return findings
 
+def linked_fact_issues(prose,b):
+    """원본 수치와 인접한 명시적 항목/문헌 연결만 차단. 표 수치 재전사는 요구하지 않는다."""
+    issues=[]
+    fc=b.get("method_evidence",{}).get("filter_counts",{})
+    labels={"not_small_molecule":r"비소분자|비[\s-]*소분자","invalid_or_multicomponent_or_nonorganic":r"구조\s*문제|유효하지\s*않은\s*구조|복합\s*구조","known_braf_tested_exclusion":r"(?:기존\s*)?BRAF\s*(?:측정\s*(?:구조|화합물)\s*)?중복","ro5_gt_1":r"Ro5\s*위반(?:\s*2개\s*이상|\s*1개\s*초과)?","acyclic_without_murcko_scaffold":r"빈\s*(?:Murcko\s*)?골격"}
+    for i,v in enumerate(prose.get("data",[]),1):
+        for key,label in labels.items():
+            if key not in fc:continue
+            for m in re.finditer(r"(?:"+label+r")\s*(?:[:=：]|는|은|이|가)?\s*(\d{1,3})\s*(?:개|건|행)(?!\d|\s*(?:이상|초과|이하|미만))",v,re.I):
+                if int(m[1])!=fc[key]:
+                    issues.append({"slot":"data","paragraph":i,"facts":f"제외 항목 원본 대응 오류: {m.group()} → {fc[key]} (library_manifest.json). 표 4의 값을 재전사하지 않고 필터 목적을 설명해도 된다."})
+        if re.search(r"binding\s*assay[^.!?。\n]{0,450}(?:조건|기준|필터)[^.!?。\n]{0,35}적용(?:하여|해)\s*IC50\s*11,?017\s*행",v,re.I):
+            issues.append({"slot":"data","paragraph":i,"facts":"IC50 11,017행은 endpoint 선별 직후. binding/confidence/구조/변이 필터는 이후 strict 499행을 확보한 단계."})
+    for slot in ("models","generation","docking"):
+        for i,v in enumerate(prose.get(slot,[]),1):
+            for sentence in re.split(r"(?<=[.!?。])\s+|\n+",v):
+                refs={int(n) for n in re.findall(r"\[(\d+)\]",sentence)}
+                if not refs:continue
+                model_patterns=[(r"ADMET-AI",6),(r"GNINA",7),(r"REINVENT4|Loeffler",8)]
+                mentioned={num for pat,num in model_patterns if re.search(pat,sentence,re.I)}
+                if len(mentioned)!=1:continue
+                expected=next(iter(mentioned))
+                # 방법 원저/모델 정의 문맥에 한정. 실험 결과에 [16]만 붙는 것은 정상.
+                if not re.search(r"발표|프레임워크|도구|플랫폼|모델이다|버전|원저|v\d",sentence,re.I):continue
+                wrong=refs&({6,7,8,9}-{expected})
+                # [9] Murcko는 실제 골격 관련 주장에서는 올바른 출처다.
+                if re.search(r"Murcko|골격|scaffold",sentence,re.I):wrong.discard(9)
+                if wrong:issues.append({"slot":slot,"paragraph":i,"facts":f"모델 원저 연결 오류: [{expected}]가 해당 모델 원저이며 {sorted(wrong)}는 다른 방법/모델의 출처. 실험 기록은 [16]."})
+    for i,v in enumerate(prose.get("analogues",[]),1):
+        if re.search(r"7\s*원소\s*탄산\s*고리|비방향족\s*7\s*원자\s*탄산\s*고리",v):
+            issues.append({"slot":"analogues","paragraph":i,"facts":"0010은 비방향족 7원자 탄소 고리(탄소환)이며 탄산고리가 아님. 독립 퓨란 연결 구조는 유지."})
+    return issues
+
+def method_coverage_issues(prose,b):
+    m=b.get("method_evidence")
+    if not m:return []
+    issues=[]
+    data=" ".join(prose.get("data",[])); models=" ".join(prose.get("models",[])); gen=" ".join(prose.get("generation",[]))
+    if not (re.search(r"정렬|오름차순|순서",data) and re.search(r"Ro5|Lipinski",data,re.I) and re.search(r"ChEMBL\s*(?:ID|식별자|번호)",data,re.I) and re.search(r"(?:골격|scaffold)(?:당|별|마다)[^.!?。\n]{0,30}(?:2\s*개|두\s*개|2\s*분자)",data,re.I)):
+        issues.append({"slot":"data","facts":"독립 2,541→1,200 선정 규칙: Ro5 위반 수 및 ChEMBL ID 문자열 정렬, 골격별 최대 2개. 표의 수치 전부 반복 불필요."})
+    if not any(re.search(r"ESOL|용해도|logS",v,re.I) and re.search(r"분포\s*(?:이동|차이|변화)|영역\s*(?:밖|외|차이)|외삽|domain\s*shift|out.of.domain",v,re.I) for v in prose.get("models",[])):
+        issues.append({"slot":"models","facts":"ESOL 용해도 자료에서 BRAF 후보에 적용할 때의 분포 이동/외삽 한계 및 개별 오차 미검증."})
+    if not re.search(r"(?<![\d.])"+re.escape(m["reinvent_version"].lstrip("v"))+r"(?![\d.])",gen,re.I):
+        issues.append({"slot":"generation","facts":"REINVENT4 실제 버전 "+m["reinvent_version"]+" 누락."})
+    ms=m["mol_sampling"]
+    if not (re.search(r"다항\s*분포|multinomial",gen,re.I) and re.search(r"(?:온도|temperature)\s*(?:는|=|:)?\s*1(?:[.]0)?(?![\d.])",gen,re.I) and re.search(r"SMILES[^.!?。\n]{0,30}(?:무작위|랜덤|randomiz)|(?:무작위|랜덤|randomiz)[^.!?。\n]{0,30}SMILES|randomize_smiles",gen,re.I)):
+        issues.append({"slot":"generation","facts":f"Mol2Mol 실제 설정: {ms['sample_strategy']} 다항분포, temperature {ms['temperature']}, 입력 SMILES 무작위화 {ms['randomize_smiles']} (actual_mol2mol_sampling.toml)."})
+    return issues
+
 def core_coverage_issues(prose,b):
     """핵심 사실의 명시적 누락을 확인한다. 표현의 다양성은 허용하고 의미는 별도 검토."""
     core=b.get("core_coverage")
@@ -588,7 +657,7 @@ def core_coverage_issues(prose,b):
 
 def detail_coverage_issues(prose,b):
     ids=b.get("source_identifiers",{})
-    issues=core_coverage_issues(prose,b)
+    issues=core_coverage_issues(prose,b)+method_coverage_issues(prose,b)
     for slot,key in (("target","uniprot"),("generation","rnn_prior"),("generation","mol2mol_prior")):
         value=ids.get(key)
         if value and value.lower() not in " ".join(prose.get(slot,[])).lower():
@@ -643,7 +712,7 @@ def redundant_catalog_issues(prose):
     analogues=" ".join(prose.get("analogues",[]))
     ids=("0001","0002","0010")
     for i,v in enumerate(prose.get("conclusion",[]),1):
-        if all(re.search(x,v,re.I) and re.search(x,models,re.I) for x in inputs) and all(re.search(x,v,re.I) for x in (r"\bRF\b|Random Forest",r"GCN|GNN",r"MLP|ESOL",r"ADMET",r"GNINA",r"REINVENT")):
+        if sum(bool(re.search(x,v,re.I) and re.search(x,models,re.I)) for x in inputs)>=2 and all(re.search(x,v,re.I) for x in (r"\bRF\b|Random Forest",r"GCN|GNN",r"MLP|ESOL",r"ADMET",r"GNINA",r"REINVENT")):
             issues.append({"slot":"conclusion","paragraph":i,"facts":"2절에 이미 설명된 여섯 모델의 입력·역할 상세 재소개. 종합 판단·재학습은 유지하며 해당 반복 문장만 압축."})
         if all(id_ in v and id_ in analogues for id_ in ids) and sum(bool(re.search(x,v,re.I) and re.search(x,analogues,re.I)) for x in (r"측쇄|치환",r"triazole|트리아졸",r"ester|에스터",r"furan|퓨란"))>=3:
             issues.append({"slot":"conclusion","paragraph":i,"facts":"5.2절에 이미 설명된 세 유사체의 개별 구조 변화 재소개. 구조 설명은 5.2절에 유지하며 결론은 상충의 종합 의미만 남김."})
@@ -702,6 +771,10 @@ def exhibit_reference_issues(prose,b):
                     # Allow sentences jointly discussing recognized and other exhibits; only disjoint sets fail.
                     if expected and numbers.isdisjoint(expected):
                         issues.append({"slot":slot,"paragraph":i,"facts":f"{kind} 주제와 참조 번호 불일치: {sorted(numbers)}; 해당 주제 {sorted(expected)}"})
+                if slot=="analogues" and refs["그림"] and ((re.search(r"동시\s*상승|ΔpIC50|ΔlogS|pIC50[^.!?。]{0,40}logS",sentence,re.I) and not re.search(r"도킹|rank[- ]?1|affinity|CNN\s*pose",sentence,re.I)) or (re.search(r"동시\s*상승|ΔpIC50|ΔlogS",v,re.I) and not re.search(r"도킹|rank[- ]?1|affinity|CNN\s*pose",v,re.I))):
+                    docking_delta={n for n,x in enumerate(items["그림"],1) if "mol2mol_rank1_docking_deltas" in x["path"]}
+                    if refs["그림"]<=docking_delta:
+                        issues.append({"slot":slot,"paragraph":i,"facts":"그림 15는 rank1 도킹 지표 변화량이며 GNN/logS 동시 예측 상승의 근거는 원본 비교 집계(표 12 및 [16])."})
                 if slot=="analogues" and refs["그림"] and len(active_ids)==1:
                     panel={n:next((id for id in ("0001","0002","0010") if re.search("_"+id+r"_seed_comparison",x["path"])),None) for n,x in enumerate(items["그림"],1)}
                     wrong_panels={n for n in refs["그림"] if panel.get(n) and panel[n] not in active_ids}
@@ -784,6 +857,9 @@ def review_items(prose,b):
     for item in citation_style_review(prose):
         review.append({**item,"source":"skill/screening-report/references/final_review.md","anchors":[],"missing_numeric_or_version_hints":[],"status":"REVIEW_MEANING_NOT_AUTOMATIC_FAILURE"})
     contextual=[
+        ("data",r"2,?541|1,?200","적격→최종 후보 정렬·골격당 최대 2개·전체 최대 1,200개. 3,000은 API·구조 처리 및 후속 계산 규모 설정. 표 4의 제외 수치는 항목별 의미와 함께 대조."),
+        ("analogues",r"0008","0008 rank1/pose2 예외는 표 12의 해당 행을 연결."),
+        ("docking",r"20\s*개|20\s*화합물","그림 7의 두 도킹 점수 비교를 실제 결과 해석 문장에 연결."),
         ("models",r"(?:\[\d+\]\s*){4,}","모델 원저 [3] RF, [4] GCN, [5] ESOL, [6] ADMET-AI, [7] GNINA, [8] REINVENT4를 해당 모델 설명에 배치; 단독 인용 묶음 제거. 실제 프로젝트 수치·실행 근거 [16]."),
         ("models",r"ADMET-AI","실제 ADMET-AI v2.0.1, BRAF 개발469 및 독립1200 예측 수행·104열/52 percentile은 [16] 근거. 모델 원저 [6]과 구분."),
         ("generation",r"prior|Mol2Mol","prior와 Mol2Mol 각각의 실제 seed 42 및 가중치 무결성 검증 사실을 간결히 명시; TL과 구분. 집계 152와 연결성 150 구분."),
@@ -854,7 +930,7 @@ def source_transcription_issues(prose,b):
             for pair in re.finditer(r"(?<![A-Za-z])(?:"+label+r")(?![A-Za-z])\s*(?:test\s*)?(?:MAE\s*)?[:：=]?\s*(0\.\d{4,})\s*(?:→|->|에서)\s*(0\.\d{4,})",v,re.I):
                 if any(abs(float(t)-values[stage])>0.5*10**(-len(t.split(".")[1]))+1e-12 for t,stage in zip(pair.groups(),("original","retrained"))):
                     issues.append({"slot":"conclusion","paragraph":i,"kind":"replay_mae_pair","model":model,"observed":pair.groups(),"expected":values,"source":"fresh_training_replay_manifest.json","action":"모델별 원래 test MAE → 재학습 test MAE 순서를 확인한다."})
-    return issues
+    return issues+linked_fact_issues(prose,b)
 
 def redundant_smiles_issues(prose,b):
     return [{"slot":slot,"paragraph":i,"facts":f"{id} 전체 원본 SMILES는 표 8에 이미 있음. 문자열만 제거하고 표 8 참조 및 정확한 구조 해석 유지."}
@@ -1034,6 +1110,9 @@ def selftest(work):
     f["target"].append("검사 전용 표적 "+b["source_identifiers"]["uniprot"])
     core=b["core_coverage"]
     f["target"].append("검사 전용: 기존 BRAF 억제 치료의 획득 내성이 보고되었다 [2].")
+    f["data"].append("검사 전용: Ro5 위반 수 및 ChEMBL ID 문자열 정렬, 골격당 최대 2개.")
+    f["models"].append("검사 전용: ESOL 용해도 예측은 BRAF 후보 적용 시 분포 이동.")
+    f["generation"].append("검사 전용: REINVENT4 "+b["method_evidence"]["reinvent_version"]+", Mol2Mol 다항분포 샘플링 온도 1.0, 입력 SMILES 무작위화.")
     f["data"].append(f"검사 전용: 고유 assay {core['assays']}개와 고유 문헌 {core['documents']}개 [16].")
     f["analogues"].append(f"검사 전용: pIC50 상승 {core['prediction_up']}행, logS 상승 {core['solubility_up']}행 [16].")
     f["generation"].append("검사 전용 가중치 "+b["source_identifiers"]["rnn_prior"]+" / "+b["source_identifiers"]["mol2mol_prior"]+". 각 해시 검증. prior/TL은 기존 BRAF 측정 스냅샷 전체 및 독립 1,200개와 중복 제외.")
@@ -1220,7 +1299,7 @@ def selftest(work):
         require(statement_mismatches({slot:[phrase]}),"Medium 내용 오류 미검출: "+phrase)
     for phrase in ["이 생성 결과 및 프로젝트 실험 집계는 [16]에 연결한다.","확인되지 않은 치환기 이름이나 결합 위치는 추정하지 않는다.","pose 2의 더 음수인 값을 rank1 값으로 바꾸어 보고하지 않는다."]:
         require(explicit_instruction_leak(phrase),"Medium 지시문 미검출: "+phrase)
-    require(not detail_coverage_issues(f,b) and len(detail_coverage_issues({},b))==15,"필수 식별자 검사 실패")
+    require(not detail_coverage_issues(f,b) and len(detail_coverage_issues({},b))==19,"필수 식별자 검사 실패")
     # 다음 Medium 21쪽 보고서의 결론·표적·포즈·상충 해석 및 누락/참조 회귀시험.
     for slot,phrase in [
         ("conclusion","엄격한 필터로 확보한 469개 BRAF V600E 활성 구조에서 RF·GCN·ESOL MLP를 학습·평가했고"),
@@ -1285,6 +1364,17 @@ def selftest(work):
     require(len(redundant_catalog_issues(overlap22))==2,"담당 절 상세 재소개 검출 실패")
     overlap22["conclusion"]=["여섯 계산 요소가 상호 보완되었으나, 세 유사체에서 활성 예측과 도킹 점수의 개선은 일치하지 않았다."]
     require(not redundant_catalog_issues(overlap22),"정상 결론 종합 차단")
+    require(not method_coverage_issues(f,b) and len(method_coverage_issues({},b))==4,"방법 세부 누락 회귀시험")
+    require(explicit_instruction_locations({"leads":["원본 실험 결과와 대조했다. 두 화합물의 ID는 표 8에 자동 삽입된다. 실제 약효를 검증했다는 뜻은 아니다."]})[0]["matched_sentences"]==["두 화합물의 ID는 표 8에 자동 삽입된다."],"지시문 위치 오판")
+    require(exhibit_reference_issues({"analogues":["GNN pIC50와 logS 동시 상승은 4행이다 (그림 15)."]},b),"예측·도킹 그림 혼동 미검출")
+    require(not exhibit_reference_issues({"analogues":["rank1 affinity 및 CNN pose의 변화량은 그림 15에 나타난다."]},b),"정상 도킹 그림 차단")
+    wrong8={"data":["비소분자 / 구조 문제 47개, BRAF 중복 134개, Ro5 위반 243개, 빈 골격 29개를 제외했다.","binding assay 조건을 적용하여 IC50 11,017행을 선택했다."],"models":["GNINA는 도킹 도구이다[8].","ADMET-AI는 추론 플랫폼이다[6][7].","REINVENT4는 Loeffler 등이 발표한 분자 생성 프레임워크이다[9]."],"analogues":["0010은 비방향족 7원소 탄산고리다."]}
+    require(len(linked_fact_issues(wrong8,b))==7,"8번 보고서 원본 연결 오류 미검출")
+    require(not linked_fact_issues({"data":["비소분자 47개, 구조 문제 134개, BRAF 중복 6개, Ro5 위반 2개 이상 243개, 빈 골격 29개를 제외했다."],"models":["GNINA는 도킹 도구이다[7].","ADMET-AI는 추론 플랫폼이다[6].","REINVENT4는 분자 생성 프레임워크이다[8]."],"analogues":["0010은 비방향족 7원자 탄소 고리다."]},b),"정상 원본 연결 차단")
+    for sentence in ["원본 실험 결과와 대조하며 분석하였다.","실제 약효를 검증했다는 뜻은 아니다."]:
+        require(not explicit_instruction_leak(sentence),"정상 문장 과잉 차단")
+    for sentence in ["데이터 절에 각각의 규모와 목적을 간결하게 포함한다.","두 화합물의 ID는 표 8에 자동 삽입된다.","실제 해시 문자열 전체는 저장소 기록에 둔다."]:
+        require(explicit_instruction_leak(sentence),"8번 보고서 지시문 검출 실패")
     # 올바른 부정 표현 및 정상 입체표기는 차단하지 않는다.
     good_prose={k:list(v) for k,v in f.items()}
     good_prose["analogues"].append("M2M_CHEMBL7312_0010은 융합 벤조퓨란이나 벤젠 고리가 아니다.")
@@ -1360,7 +1450,7 @@ def selftest(work):
     else:
         raise ValueError("기존 본문 재사용 방지 시험 실패")
     require(json.loads(stale.read_text(encoding="utf-8"))==f,"기존 본문 보존 실패")
-    dump(work/"selftest.json",{"prose_encoding_roundtrip":encoding_results,"content_error_regressions_rejected":content_results,"correct_structure_prose_accepted":True,"wrong_sidechain_interval_rejected":True,"explicit_instruction_leak_rejected":True,"review_items_nonblocking":True,"body_budget_and_instruction_regressions":True,"body_budget_nonblocking":True,"renderer_specific_page_limits":True,"pdf_page_limit_and_byte_preservation":True,"latest_report_error_regressions":True,"max_report_content_and_instruction_regressions":True,"topic_overlap_review_nonblocking":True,"latest_max_consistency_instruction_overlap_regressions":True,"latest_21page_statement_and_overlap_regressions":True,"source_transcription_and_meta_regressions":True,"latest_24page_coverage_and_meta_regressions":True,"latest_medium_content_reference_regressions":True,"latest_medium_21page_content_citation_regressions":True,"latest_medium_structure_reference_and_superscript_regressions":True,"latest_medium_22page_coverage_and_compression_regressions":True,"stale_main_sha_rejected":True,"missing_replay_rejected":True,"stale_body_prepare_rejected_and_preserved":True,"missing_citation_checks":prose_checks(missing_cites,len(b["references"])),"bad_prose_checks":lint,"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
+    dump(work/"selftest.json",{"prose_encoding_roundtrip":encoding_results,"content_error_regressions_rejected":content_results,"correct_structure_prose_accepted":True,"wrong_sidechain_interval_rejected":True,"explicit_instruction_leak_rejected":True,"review_items_nonblocking":True,"body_budget_and_instruction_regressions":True,"body_budget_nonblocking":True,"renderer_specific_page_limits":True,"pdf_page_limit_and_byte_preservation":True,"latest_report_error_regressions":True,"max_report_content_and_instruction_regressions":True,"topic_overlap_review_nonblocking":True,"latest_max_consistency_instruction_overlap_regressions":True,"latest_21page_statement_and_overlap_regressions":True,"source_transcription_and_meta_regressions":True,"latest_24page_coverage_and_meta_regressions":True,"latest_medium_content_reference_regressions":True,"latest_medium_21page_content_citation_regressions":True,"latest_medium_structure_reference_and_superscript_regressions":True,"latest_medium_22page_coverage_and_compression_regressions":True,"report8_linked_facts_and_methods_regressions":True,"stale_main_sha_rejected":True,"missing_replay_rejected":True,"stale_body_prepare_rejected_and_preserved":True,"missing_citation_checks":prose_checks(missing_cites,len(b["references"])),"bad_prose_checks":lint,"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
     print("PASS_TOOLING_ONLY",len(b["tables"]),"tables",len(b["figures"]),"figures",len(b["references"]),"references")
 def page_status(renderer,pages):
     if not isinstance(pages,int) or pages<1:return "UNVERIFIED"
@@ -1464,7 +1554,7 @@ def main():
         checks=prose_checks(prose,len(b["references"]),b["analogue_ids"],b)
         # UTF-8 파일은 실제 명칭을 보존하고, 콘솔에서는 코드로 실패 항목을 확인할 수 있다.
         codes={name:f"PROSE_{i:02d}" for i,name in enumerate(checks,1)}
-        dump(args.work/"prose_audit.json",{"checks":[{"code":codes[name],"name":name,"pass":ok} for name,ok in checks.items()],"budget":prose_budget(prose),"repeated_sentences":repeated_sentence_candidates(prose),"topic_repetition_candidates":topic_repetition_candidates(prose),"explicit_instruction_locations":[{"slot":k,"paragraph":i,"text":v} for k,vs in prose.items() for i,v in enumerate(vs,1) if explicit_instruction_leak(v)],"source_transcription_issues":source_transcription_issues(prose,b),"generation_coverage_issues":generation_coverage_issues(prose,b),"statement_mismatches":statement_mismatches(prose),"exhibit_reference_issues":exhibit_reference_issues(prose,b),"detail_coverage_issues":detail_coverage_issues(prose,b),"exhibit_coverage_issues":exhibit_coverage_issues(prose,b),"citation_style_review":citation_style_review(prose),"redundant_smiles_issues":redundant_smiles_issues(prose,b),"redundant_catalog_issues":redundant_catalog_issues(prose),"review_items":review_items(prose,b)})
+        dump(args.work/"prose_audit.json",{"checks":[{"code":codes[name],"name":name,"pass":ok} for name,ok in checks.items()],"budget":prose_budget(prose),"repeated_sentences":repeated_sentence_candidates(prose),"topic_repetition_candidates":topic_repetition_candidates(prose),"explicit_instruction_locations":explicit_instruction_locations(prose),"source_transcription_issues":source_transcription_issues(prose,b),"generation_coverage_issues":generation_coverage_issues(prose,b),"statement_mismatches":statement_mismatches(prose),"exhibit_reference_issues":exhibit_reference_issues(prose,b),"detail_coverage_issues":detail_coverage_issues(prose,b),"exhibit_coverage_issues":exhibit_coverage_issues(prose,b),"citation_style_review":citation_style_review(prose),"redundant_smiles_issues":redundant_smiles_issues(prose,b),"redundant_catalog_issues":redundant_catalog_issues(prose),"review_items":review_items(prose,b)})
         failed_codes=[codes[name] for name,ok in checks.items() if not ok]
         require(not failed_codes,"PROSE_CHECK_FAILED: "+", ".join(failed_codes)+"; read report/work/prose_audit.json (UTF-8), correct solar_text.json and retry build.")
         require(not args.docx.exists(),"기존 DOCX 보존: 새 --docx 경로 사용 또는 기존 파일을 백업")
