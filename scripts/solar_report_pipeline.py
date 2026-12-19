@@ -692,6 +692,8 @@ def source_scope_coverage_issues(prose,b):
                     prior_ok=True
                 for hit in hits:
                     before=sentence[:hit.start()]
+                    # TL에서 사용한 prior 가중치 언급은 prior 샘플링 실행의 seed가 아니다.
+                    if re.search(r"(?:전이\s*학습|\bTL\b)[^.!?。\n]{0,100}prior\s*가중치",before,re.I) and not re.search(r"prior[^.!?。\n]{0,25}(?:샘플링|sampling|생성)",before,re.I):continue
                     models=list(re.finditer(r"(?P<prior>prior|사전\s*학습\s*(?:RNN|생성))|(?P<other>전이\s*학습|\bTL\b|Mol2Mol)",before,re.I))
                     if models and models[-1].lastgroup=="prior":prior_ok=True
                     if not models and not re.search(r"전이\s*학습|\bTL\b|Mol2Mol",sentence,re.I):prior_ok=True
@@ -1478,6 +1480,7 @@ def selftest(work):
     require(not statement_mismatches({"data":["분자 구조는 모델 입력이며 실측 pIC50는 학습 목표값이다. 변이 주석은 선별 조건이다."]}),"정상 입력/목표 설명 차단")
     require(not source_scope_coverage_issues(f,b) and len(source_scope_coverage_issues({},b))==2,"ADMET 범위·prior seed 누락 회귀시험")
     require(source_scope_coverage_issues({"generation":["PubChem prior 가중치를 전이학습했다. TL seed 42, Mol2Mol seed 42."]},b),"TL seed가 prior를 잘못 대체")
+    require(any(x["slot"]=="generation" for x in source_scope_coverage_issues({"generation":["BRAF V600E train-only 전이학습은 PubChem RNN prior 가중치를 293개 SMILES로 2 epochs, batch 32, seed 42로 추가 학습하였다."]},b)),"TL 가중치 설명의 seed를 prior 샘플링으로 잘못 판정")
     require(b["method_evidence"]["rank1_extrema"]["affinity"]["id"].endswith("_0010") and b["method_evidence"]["rank1_extrema"]["cnn_pose"]["id"].endswith("_0002") and b["method_evidence"]["rank1_extrema"]["n"]==19,"전체 도킹 성공 집합 최대 개선 검산 실패")
     for sentence in ["CH(OH)의 탄소를 CH2 메틸렌으로 기술하지 않으며, 아민은 질소 작용기다.","실제 SHA-256 해시 문자열은 보고서 본문이 아닌 저장소 기록에 보존한다.","prior 74개와 TL 58개까지 모두 GNINA 도킹을 수행했다고 쓰지 않는다.","본문에서 pose 2의 더 음수인 affinity로 대체하지 않는다."]:
         require(explicit_instruction_leak(sentence),"최신 지시문 미검출: "+sentence)
