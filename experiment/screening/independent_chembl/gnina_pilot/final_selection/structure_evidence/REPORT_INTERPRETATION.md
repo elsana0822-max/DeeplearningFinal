@@ -19,7 +19,7 @@ Derived from structure_details.json and balanced_followup_shortlist.csv; not new
 - Read structure_descriptors.csv for formula, HBD/HBA and stereochemistry; read shortlist CSV for MW, logP, Ro5, GNN pIC50, MLP logS, AMES, hERG, DILI, ClinTox, QED, PAINS, BRENK, rank1 affinity, CNN pose and CNNaffinity. Include all in compact comparison (CNNaffinity optional). Compare both 2D drawings with prose. No causal SAR or measured toxicity claims.
 - Sensitivity: use cutoff_sensitivity.csv in parent folder. Strict/basic/relaxed 조건에서 각각 1/2/3개 통과한다. CHEMBL266979는 세 조건 모두 통과하고 CHEMBL7312는 기본·완화에서만 통과한다. 따라서 후보별 임계값 민감도가 다르다.
 
-- 후보의 역할과 방향: CHEMBL7312의 QED 0.7179는 CHEMBL266979의 0.3981보다 **높고**, AMES·hERG·DILI·ClinTox 예측 점수는 각각 더 낮다. CHEMBL7312는 물성·ADMET·구조 경고의 상대적 균형을 고려한 우선 검토 후보, CHEMBL266979는 CHEMBL7312보다 rank1 affinity가 더 음수(수치상 낮음)이고 CNN pose 점수는 더 높으며, 기하학적 포켓 접촉도 상대적으로 유리한 구조 기반 대안이다. QED가 높다는 사실은 실측 안전성이나 약효를 증명하지 않는다. 정확한 수치와 방향은 balanced_followup_shortlist.csv를 비교한다. 결론에서도 두 역할을 구별한다.
+- 후보의 역할과 방향: CHEMBL7312의 QED 0.7179는 CHEMBL266979의 0.3981보다 **높고**, AMES·hERG·DILI·ClinTox 예측 점수는 각각 더 낮다. CHEMBL7312는 물성·ADMET·구조 경고의 상대적 균형을 고려한 우선 검토 후보, CHEMBL266979는 CHEMBL7312보다 rank1 affinity가 더 음수(수치상 낮음)이고 CNN pose 점수는 더 높으며, 기하학적 포켓 접촉도 상대적으로 유리한 구조 기반 대안이다. QED는 독성 분류점수가 아닌 약물유사성 지표이다. 266979의 네 독성 양성 예측점수는 7312보다 높지만 QED는 낮다. 두 방향을 하나의 비교 문장으로 묶어 모두 높다고 해석하면 안 된다. 높은 QED는 실측 안전성이나 약효를 증명하지 않는다. 정확한 수치와 방향은 balanced_followup_shortlist.csv를 비교한다. 결론에서도 두 역할을 구별한다.
 
 ## 구조와 접촉 설명의 정확한 단위
 - CHEMBL7312의 에스터 산소에서 아민까지는 O–CH2–CH(OH)–CH2–NH 순서이다. CH(OH)는 메틴기(수소 1개)이고 양옆 CH2는 메틸렌이다. 아민은 질소에 연결된 작용기이지 메틸렌 자체가 아니다. CHEMBL266979의 원자 23은 에스터 카보닐 탄소, 24는 이중결합 산소(C23=O24)이다. 본문에 번호를 나열할 필요는 없다.
