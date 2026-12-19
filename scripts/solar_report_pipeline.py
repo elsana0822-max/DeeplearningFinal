@@ -842,21 +842,23 @@ def source_scope_coverage_issues(prose,b):
     stages={"prior":core.get("prior_seed"),"tl":core.get("tl_seed"),"mol":core.get("mol2mol_seed")}
     stages={k:v for k,v in stages.items() if v is not None}
     seen={k:set() for k in stages}
-    seed_pattern=r"(?:\bseed\b|난수\s*(?:시드|seed)?|시드)\s*(?:는|은|을|=|:)?\s*(\d+)(?!\d|\.\d)|(?<![\d.])(\d+)\s*(?:의\s*)?(?:난수\s*)?(?:seed|시드)\b"
+    seed_pattern=r"(?:(?<![A-Za-z])seed(?![A-Za-z])|난수\s*(?:시드|seed)?|시드)\s*(?:는|은|을|=|:)?\s*(\d+)(?!\d|\.\d)|(?<![\d.])(\d+)\s*(?:의\s*)?(?:난수\s*)?(?:seed|시드)\b"
     for paragraph in prose.get("generation",[]):
         previous=set()
         for sentence in re.split(r"(?<=[.!?。])\s+|[;；]\s*|\n+",paragraph):
             mol=bool(re.search(r"Mol2Mol",sentence,re.I))
-            tl=bool(re.search(r"전이\s*학습|\bTL\b|train[- ]only|에폭|epochs?|batch|배치",sentence,re.I))
-            prior=bool(re.search(r"\bprior\b|사전\s*학습\s*(?:RNN|생성)|비조건부\s*(?:샘플링|생성)",sentence,re.I))
+            tl=bool(re.search(r"전이\s*학습|(?<![A-Za-z])TL(?![A-Za-z])|train[- ]only|에폭|epochs?|batch|배치",sentence,re.I))
+            prior=bool(re.search(r"(?<![A-Za-z])prior(?![A-Za-z])|사전\s*학습\s*(?:RNN|생성)|비조건부\s*(?:샘플링|생성)",sentence,re.I))
             # A prior weight mentioned in TL or Mol2Mol is not a prior sampling event.
             named=({"mol"} if mol else set())|({"tl"} if tl else set())
             if prior and not named:named.add("prior")
-            common=bool(re.search(r"(?:세|3\s*개)\s*(?:생성\s*)?실험[^。!?\n]{0,40}(?:공통|모두|각각|동일)|(?:공통|모두|각각)[^。!?\n]{0,30}(?:난수|seed|시드)",sentence,re.I))
-            explicit_prior_sampling=bool(re.search(r"prior\s*(?:의\s*)?(?:샘플링|sampling|비조건부\s*생성)|비조건부\s*(?:RNN\s*)?(?:샘플링|생성)",sentence,re.I))
-            if common and ((mol and tl and explicit_prior_sampling) or re.search(r"(?:세|3\s*개)\s*(?:생성\s*)?실험",sentence)):
+            common=bool(re.search(r"공통|모두|각각|동일(?:한\s*난수|한\s*seed|하게)|같은\s*(?:난수|seed|시드)",sentence,re.I))
+            explicit_prior_sampling=bool(re.search(r"prior\s*(?:의\s*)?(?:샘플링|sampling|비조건부\s*생성)|비조건부\s*(?:RNN\s*)?(?:샘플링|생성)|prior\s*(?:와|과|및|·|,)",sentence,re.I))
+            if common and re.search(r"(?:세|3\s*개)\s*(?:생성\s*)?실험",sentence):
                 named=set(stages)
-            elif len(named)>1:
+            elif common and (tl or mol) and explicit_prior_sampling:
+                named.add("prior")
+            elif len(named)>1 and not common:
                 # Multiple stages without an explicit common RNG statement need separate attribution.
                 named=set()
             if named:previous=named
@@ -1239,8 +1241,10 @@ def independent_audit_outcome(prose,b=None):
             if not re.search(count,sentence):continue
             if re.search(r"일부\s*통과|통과하지\s*않|미통과|실패|미완료",sentence,re.I):continue
             if passed==total and re.search(r"통과|PASS|모두\s*성공|전부\s*성공",sentence,re.I):
-                partial=re.search(r"(?<!\d)(\d+)\s*(?:개|건)?\s*(?:중|/)\s*(\d+)\s*(?:개|건)?",sentence)
+                partial=re.search(r"(?<!\d)(\d+)\s*(?:개|건)?(?:\s*(?:독립|파생\s*근거|검산|감사|검사|항목)){0,4}\s*(?:중|/)\s*(\d+)\s*(?:개|건)?",sentence)
                 if partial and any(int(v)!=total for v in partial.groups()):continue
+                outcome=re.search(r"(?<!\d)(\d+)\s*(?:개|건|항목)?\s*(?:모두\s*)?(?:통과|PASS)",sentence,re.I)
+                if outcome and int(outcome.group(1))!=total:continue
                 return True
     return False
 
@@ -1542,6 +1546,8 @@ def selftest(work):
     require(not any(x["slot"]=="generation" for x in source_scope_coverage_issues({"generation":["세 생성 실험 모두 공통 seed 42를 사용했다."]},b)),"명시적 공통 seed 과잉 차단")
     require(any("ADMET-AI 실제 추론 환경" in x["facts"] for x in source_scope_coverage_issues({"models":["GCN 학습과 ADMET 추론은 Colab·호스팅 CPU, GNINA 도킹은 Colab GPU, REINVENT4는 GitHub 호스팅 CPU에서 수행되었다."]},b)),"REINVENT CPU를 ADMET CPU로 오인")
     require(not independent_audit_outcome({"conclusion":["111건 독립 검산 중 110건 통과했다."]},b),"부분 통과를 전체 통과로 오인")
+    require(not independent_audit_outcome({"conclusion":["111건 독립 검산에서 109건 통과했다."]},b),"부분 통과 수 연결 실패")
+    require(not any(x["slot"]=="generation" for x in source_scope_coverage_issues({"generation":["prior와 TL은 공통 seed 42를 사용했다. Mol2Mol 난수 seed 42."]},b)),"두 실험의 명시적 공통 seed 차단")
     require(not independent_audit_outcome({"conclusion":["strict 필터를 통과한 개발 469개. 111건 독립 검산은 저장 자료를 대조한 검사이다."]},b),"필터 통과를 독립 검산 통과로 오인")
     require(independent_audit_outcome({"conclusion":["111건 독립 검산을 모두 통과했다 [16]."]},b),"정상 검산 통과 차단")
     for slot,sentence in [("models","입력은 원자 특징과 결합 특징으로 구성된다."),("models","RL, 임상 검증이나 생성물의 신규 도킹을 수행하지 않았다."),("generation","성공하는 19개 유사체와 같은 실행의 seed 대조 2개를 실제 GNINA 도킹에 투입하였다."),("conclusion","개선 지표가 서로 독립적인 신호임을 보여준다.")]:
