@@ -31,6 +31,7 @@
   "latest_24page_coverage_and_meta_regressions": true,
   "latest_medium_content_reference_regressions": true,
   "latest_medium_21page_content_citation_regressions": true,
+  "latest_medium_structure_reference_and_superscript_regressions": true,
   "stale_main_sha_rejected": true,
   "missing_replay_rejected": true,
   "stale_body_prepare_rejected_and_preserved": true,
@@ -56,7 +57,8 @@
     "Mol2Mol 제외 및 전체 생성 집계 기재": true,
     "필수 표적 및 생성 가중치 식별자 기재": true,
     "그림·표 참조 번호 및 명백한 주제 일치": true,
-    "관련 절의 핵심 그림·표 본문 참조": true
+    "관련 절의 핵심 그림·표 본문 참조": true,
+    "확실한 자동 표 중복 전사 없음": true
   },
   "bad_prose_checks": {
     "아미노 알코올·활성 데이터·RDKit 인용 명백한 오기 없음": true,
@@ -80,7 +82,8 @@
     "Mol2Mol 제외 및 전체 생성 집계 기재": true,
     "필수 표적 및 생성 가중치 식별자 기재": true,
     "그림·표 참조 번호 및 명백한 주제 일치": true,
-    "관련 절의 핵심 그림·표 본문 참조": true
+    "관련 절의 핵심 그림·표 본문 참조": true,
+    "확실한 자동 표 중복 전사 없음": true
   },
   "status": "PASS_TOOLING_ONLY",
   "correct_fixture": {
@@ -117,13 +120,15 @@
       "필수 표적 및 생성 가중치 식별자 기재": true,
       "그림·표 참조 번호 및 명백한 주제 일치": true,
       "관련 절의 핵심 그림·표 본문 참조": true,
+      "확실한 자동 표 중복 전사 없음": true,
+      "본문 인용 번호만 위첨자 적용": true,
       "실제 본문 글자 크기 11pt": true,
       "자리표시자 및 개인 절대경로 없음": true,
       "자동 검사 대상 출처 해시 유지": true
     },
     "tables": 13,
     "embedded_images": 16,
-    "docx_sha256": "d854f56cbb1d02b04ccf4aa778653b912372eac40333832d51dd1e3d9bb3be7c",
+    "docx_sha256": "2ba70eddba7cc5fba286599cf2824498fd42f5fd4413732861da2585d9408e38",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -164,13 +169,15 @@
       "필수 표적 및 생성 가중치 식별자 기재": true,
       "그림·표 참조 번호 및 명백한 주제 일치": true,
       "관련 절의 핵심 그림·표 본문 참조": true,
+      "확실한 자동 표 중복 전사 없음": true,
+      "본문 인용 번호만 위첨자 적용": true,
       "실제 본문 글자 크기 11pt": true,
       "자리표시자 및 개인 절대경로 없음": true,
       "자동 검사 대상 출처 해시 유지": true
     },
     "tables": 13,
     "embedded_images": 0,
-    "docx_sha256": "604108d969bf489a3bd792712a0005eef667649b06ae7977a0fada6df250cf2d",
+    "docx_sha256": "d662c918a49a41041f27678831ff16d448fb06cb2df38a4c128e4e3336e6301f",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -211,13 +218,15 @@
       "필수 표적 및 생성 가중치 식별자 기재": true,
       "그림·표 참조 번호 및 명백한 주제 일치": true,
       "관련 절의 핵심 그림·표 본문 참조": true,
+      "확실한 자동 표 중복 전사 없음": true,
+      "본문 인용 번호만 위첨자 적용": true,
       "실제 본문 글자 크기 11pt": true,
       "자리표시자 및 개인 절대경로 없음": true,
       "자동 검사 대상 출처 해시 유지": true
     },
     "tables": 13,
     "embedded_images": 16,
-    "docx_sha256": "333813e612aa7e992f589571ffe1eb5f46f7727c38b75e58ab754638661bf8c5",
+    "docx_sha256": "6fb78e6662d566266a74e30693d5c6aa29208f9f42ed39d926cdbed352104d7d",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -258,13 +267,15 @@
       "필수 표적 및 생성 가중치 식별자 기재": true,
       "그림·표 참조 번호 및 명백한 주제 일치": true,
       "관련 절의 핵심 그림·표 본문 참조": true,
+      "확실한 자동 표 중복 전사 없음": true,
+      "본문 인용 번호만 위첨자 적용": true,
       "실제 본문 글자 크기 11pt": true,
       "자리표시자 및 개인 절대경로 없음": true,
       "자동 검사 대상 출처 해시 유지": true
     },
     "tables": 13,
     "embedded_images": 16,
-    "docx_sha256": "5de710169631f78596cecd84cfe5fcc05e100e19cffe268e7704d0674dc17c92",
+    "docx_sha256": "5e8fb791d61c94fcbd515a428297f757f0355a83b98b39c27228e33c9a7166b8",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -305,13 +316,15 @@
       "필수 표적 및 생성 가중치 식별자 기재": true,
       "그림·표 참조 번호 및 명백한 주제 일치": true,
       "관련 절의 핵심 그림·표 본문 참조": true,
+      "확실한 자동 표 중복 전사 없음": true,
+      "본문 인용 번호만 위첨자 적용": true,
       "실제 본문 글자 크기 11pt": true,
       "자리표시자 및 개인 절대경로 없음": true,
       "자동 검사 대상 출처 해시 유지": true
     },
     "tables": 13,
     "embedded_images": 16,
-    "docx_sha256": "9fca4ec8466581d0c34b0542ab6c797a336427d2f2753c8c124800436af5fe80",
+    "docx_sha256": "258374ce25a5456a0ac1e854d46455e9b3beb8c843690739ea36a4d47265b6ac",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
