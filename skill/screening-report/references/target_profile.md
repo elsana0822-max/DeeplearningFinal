@@ -12,7 +12,7 @@
 |---|---|
 | 질병 범위 | BRAF V600E 변이 양성 흑색종 |
 | 단백질 | 인간 serine/threonine-protein kinase BRAF, UniProt P15056(본문 단백질 식별 근거 [12]) |
-| 활성 자료의 parent ID | CHEMBL5145. ID 자체가 V600E 특이적이라는 뜻은 아님 |
+| 활성 자료의 parent 표적 ID | CHEMBL5145 [14]. 화합물 ID가 아니며 V600E 특이적 ID도 아님 |
 | 구조 | PDB7P3V, X선2.37Å, BRAF V600E와5I4의 복합체 |
 | 사용 사슬·리간드 | auth chain B,5I4, auth seq ID801 |
 | 구조 논문 | Schneider et al., J. Med. Chem.65 (2022),1552–1566; DOI10.1021/acs.jmedchem.1c01354 |
@@ -33,3 +33,5 @@ RCSB는7P3V를 BRAF V600E 억제제 복합체로 기록하고2.37Å X선 구조�
 - [UniProt P15056](https://www.uniprot.org/uniprotkb/P15056/entry): 단백질 식별자. 웹의 JavaScript 표시가 되지 않으면 원본 구조 감사의 UniProt 매핑과 저장 자료를 확인한다.
 
 변이 표적을 연구 대상으로 골랐다는 것과 후보가 wild-type BRAF·다른 kinase보다 V600E에 선택적임을 검증했다는 것은 다른 주장이다. 본 프로젝트는 그러한 비교 실험을 수행하지 않았다. 보고서 질문은 **서로 다른 모델의 예측과 실제 도킹 근거를 이용해 추가 검토할 구조를 추릴 수 있는가**로 한정한다.
+
+사슬별 잔기 수·구조 비교는 RCSB PDB [13] 및 프로젝트 구조 감사 [16]의 근거이고, UniProt [12]는 인간 BRAF 단백질 식별 근거이다.

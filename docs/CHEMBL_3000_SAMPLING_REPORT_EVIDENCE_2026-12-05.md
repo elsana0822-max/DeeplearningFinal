@@ -65,3 +65,6 @@
 > 명시된 분자 종류가 Small molecule 이외인 경우를 제외하되, 종류 정보가 없는 레코드에는 후속 구조 검사를 적용하였다. RDKit 구조 유효성, 기존 BRAF 측정 스냅샷과의 ID·canonical 구조 중복, Lipinski Ro5 위반 수 및 Murcko scaffold 존재 여부를 확인하여 2,541개를 남겼다. 이후 Ro5 위반 수와 ChEMBL ID 문자열 순서로 정렬하고 scaffold당 최대 2개 및 전체 1,200개 상한을 적용하여 912개 scaffold를 포함한 후속 예측 입력을 구성하였다. 최종 입력에 포함되지 않은 1,341개에 대해서는 scaffold 정원과 전체 상한의 기여를 따로 집계하지 않았다. 최종 1,200개 입력과 집계·출처 정보는 보존했으나 당시 API 원본 3,000행 전체를 저장하지 않아, 실시간 API 변경 이후 원본 수집의 완전한 재현은 보장하지 못한다. 이후 20개 구조의 GNINA 결과와 모델별 예측을 종합하여 두 우선 검토 후보를 선정했으며, 결론은 제한된 입력 집합의 탐색 결과로 해석한다. 선택 편향, 수집 원본 보존의 한계 및 모델 외삽 위험을 후속 연구에서 검토해야 한다.
 
 **증빙 링크/경로:** `src/build_candidate_library.py`, `.github/workflows/build_independent_library.yml`, `experiment/screening/independent_chembl/library_manifest.json`, `experiment/screening/independent_chembl/candidate_library.csv`, `experiment/screening/independent_chembl/library_funnel.png`, `experiment/screening/independent_chembl/gnina_pilot/pilot_manifest.json`.
+
+### 도킹 대상 선택 단계의 별도 근거
+`experiment/screening/independent_chembl/gnina_pilot/pilot_manifest.json`의 12/4/4 선정은 GNN 활성 우선, ESOL 용해도 우선, 무작위 골격 다양성 대조군이다. 마지막 4개는 `RANDOM_SCAFFOLD_DIVERSE_CONTROL`(seed 42, 유사도 제한 적용)이며 Murcko 다양성 상위 4개로 순위화한 결과가 아니다. 최초 API 3,000건 추출에 난수 seed를 썼다는 뜻도 아니다.

@@ -108,7 +108,7 @@ python scripts/solar_report_pipeline.py pagecheck --docx report/work/final.docx 
 
 위 표의 `final_selection/`은 `experiment/screening/independent_chembl/gnina_pilot/final_selection/`을 뜻한다. 구조 설명 자료는 실제 원본 SMILES에서 생성된 검산 자료를 사용한다. 원본 복원·검산 때는 `python scripts/build_final_candidate_structure_evidence.py`로 재생한다. 후보 구조를 보고 검증되지 않은 결합기전·구조활성관계·신규성을 만들어내지 않는다.
 
-보고서 생성 후 **`report/work/REPORT_COVERAGE_AUDIT.md`**에 네 항목의 실제 절·페이지·그림/표 번호·근거 경로를 기록한다. 아직 생성하지 않은 보고서에 대해 PASS나 페이지 번호를 미리 채우지 않는다. 본문 11pt·전체 20쪽 이내·Solar Pro4 작성과 새 세션 재생 여부도 실제 확인 범위대로 기록한다. 파일 해시 검사 PASS만으로 이 네 항목의 설명 품질이나 보고서 재현성이 검증됐다고 쓰지 않는다.
+보고서 생성 후 **`report/work/REPORT_COVERAGE_AUDIT.md`**에 네 항목의 실제 절·페이지·그림/표 번호·근거 경로를 기록한다. 본문에서 그림·표를 참조할 때는 `evidence.md`의 전역 번호·제목과 실제 대상을 대조하며, 원본 식별자·임상/실험 근거 인용은 절별 `required_detail.md`를 따른다. 아직 생성하지 않은 보고서에 대해 PASS나 페이지 번호를 미리 채우지 않는다. 본문 11pt·전체 20쪽 이내·Solar Pro4 작성과 새 세션 재생 여부도 실제 확인 범위대로 기록한다. 파일 해시 검사 PASS만으로 이 네 항목의 설명 품질이나 보고서 재현성이 검증됐다고 쓰지 않는다.
 
 ## 재개 후 우선 확인할 현재 근거
 

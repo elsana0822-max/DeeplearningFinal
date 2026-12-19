@@ -30,3 +30,5 @@ These are connectivity observations from stored SMILES and numerical comparisons
 
 ## 구조 명칭의 검산 근거
 0001과 0010은 아미노 알코올(amine + alcohol) 측쇄를 유지한다. 아미노산 구조라는 명칭은 부정확하다. 0001의 새 N-치환 측쇄에는 메틸기와 에터로 연결된 트리아졸이 있다. 원본 SMILES/구조 비교 그림을 통해 에터 연결 및 유지 골격을 확인하고, 변경 구조와 실제 지표의 상충을 함께 해석한다.
+
+- 실제 후속 도킹 비교 분모는 성공한 **19행(17개 연결성)**이며, 생성 전체 20행(18개 연결성)과 다르다. ADMET-AI 양성 예측점수의 감소 방향은 AMES·hERG·DILI·ClinTox 각각에 대해 서술하며 전체 ADMET 출력의 일률적인 개선으로 확대하지 않는다.

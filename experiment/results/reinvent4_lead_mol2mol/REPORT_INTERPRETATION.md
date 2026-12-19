@@ -13,3 +13,5 @@
 - 후속 평가 범위와 자기 seed 비교는 별도 분석 근거(../mol2mol_gnina_22/analysis/REPORT_INTERPRETATION.md)를 사용한다.
 
 - 각 생성 집합의 QC 제외 집계는 해당 집합의 원본 manifest에서 별도로 확인한다. `../reinvent4_cpu/generation_qc_manifest.json`의 prior 91→74: 제외 17행 = Ro5 위반 1개 초과 8 + 빈 Murcko 골격 7 + 골격 정원 초과 1 + 유효하지 않거나 부적합한 구조 1. 별도 TL 77→58의 제외 19행은 Ro5 위반 1개 초과 18 + 빈 골격 1이다(../reinvent4_tl_cpu/generation_qc_manifest.json). 따라서 18/1은 prior가 아닌 TL 결과이다. Mol2Mol 제외 수와도 혼합하지 않는다. 자동 표의 prior/TL 제외 개수는 본문에서 모두 재나열할 필요가 없다. Mol2Mol 제외 12/48 및 전체 입체표기 152/연결성 150은 자동 표에 없는 핵심 집계이므로 evidence.md에서 추출된 원값을 본문에서 한 번 밝힌다. 생성 실험 자체의 기록은 [16], 방법의 원저는 [8]이다.
+
+- 모델 계열은 두 가지(RNN prior와 TL, 별도 Transformer Mol2Mol)이며 생성 실험의 목적은 세 가지다. TL의 샘플 QC에서도 기존 BRAF 측정 스냅샷 전체와 독립 1,200개 canonical SMILES 중복을 제외했다(prior와 각각 적용). Mol2Mol의 469개 기준과는 별개이다. 두 공식 prior 파일의 정확한 이름·출처·별도 해시 검증 기록은 위 원본에 근거한다.
