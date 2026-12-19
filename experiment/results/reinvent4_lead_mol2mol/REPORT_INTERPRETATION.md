@@ -17,3 +17,5 @@
 - 모델 계열은 두 가지(RNN prior와 TL, 별도 Transformer Mol2Mol)이며 생성 실험의 목적은 세 가지다. TL의 샘플 QC에서도 기존 BRAF 측정 스냅샷 전체와 독립 1,200개 canonical SMILES 중복을 제외했다(prior와 각각 적용). Mol2Mol의 469개 기준과는 별개이다. 두 공식 prior 파일의 정확한 이름·출처·별도 해시 검증 기록은 위 원본에 근거한다.
 
 - 가중치 근거: RNN prior 원본 검증은 `../reinvent4_cpu/prior_provenance.json`, Mol2Mol prior 원본 검증은 `mol2mol_generation_manifest.json`에 각각 기록되어 있다. 보고서에서 두 가중치의 별도 파일과 해시 무결성 검증 사실을 구분하며 실제 해시 문자열 자체는 저장소 기록에 둔다.
+
+- 총 입체표기 포함 구조 152개만 prior 74 + TL 58 + Mol2Mol 20의 합이다. 연결성 기준 150개는 입체표기 제거 후 전체 중복 연결성을 집계한 별도 값이다. 사전학습 RNN 구조 예시 그림은 전체 생성 수를 증명하는 자료가 아니다.

@@ -34,3 +34,5 @@ These are connectivity observations from stored SMILES and numerical comparisons
 - 실제 후속 도킹 비교 분모는 성공한 **19행(17개 연결성)**이며, 생성 전체 20행(18개 연결성)과 다르다. ADMET-AI 양성 예측점수의 감소 방향은 AMES·hERG·DILI·ClinTox 각각에 대해 서술하며 전체 ADMET 출력의 일률적인 개선으로 확대하지 않는다.
 
 - 0001의 예측 logS는 증가(+0.22354), 0002와 0010은 감소한다. 세 유사체에서 pIC50은 모두 감소했지만 용해도까지 모두 감소했다고 일반화할 수 없다. 0010은 hERG뿐 아니라 AMES·DILI·ClinTox도 양성 예측점수가 증가했다(세 유사체 변화량 원본 CSV). 동시 예측 상승 4행의 범위와 0015/0016의 동일 연결성·동일 예측값은 위 집계를 유지한다.
+
+- 구조 및 비교 자료의 대응: 0001·0010은 CHEMBL7312 유래, 0002는 CHEMBL266979 유래이다(원본 scorecard seed_chembl_id). 각각 자신의 seed_comparison 그림만 해당 구조 비교에 사용한다. 세 사례 공동 수치·상충은 three_analogue_comparisons.csv 및 mol2mol_rank1_docking_deltas / mol2mol_three_docking_improved_tradeoffs 그림으로 설명한다. 0008의 rank1/최소 affinity 예외는 후속 도킹 비교 표가 근거이다. 0011의 원래 입체표기 보존 ETKDGv3 6회 실패 및 성공 유사체 19행의 입체중심 분포는 별도 집계에서 자동 추출한다.
