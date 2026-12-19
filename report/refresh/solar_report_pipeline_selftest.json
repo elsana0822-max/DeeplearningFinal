@@ -40,6 +40,7 @@
   "protected_interpretation_and_rank1_regressions": true,
   "source_fact_contract_coverage_regressions": true,
   "fact_contract_build_gate_regression": true,
+  "report8_stage_seed_audit_and_semantics_regression": true,
   "figure_layout_preservation_regression": true,
   "stale_main_sha_rejected": true,
   "missing_replay_rejected": true,
@@ -278,7 +279,7 @@
         }
       ]
     },
-    "docx_sha256": "1eabf7be574540a28c02506e1c785670f1c82db9eb44f18ba276b000b7df9c0d",
+    "docx_sha256": "88b88bc2f5ce19554356d766b949e0dadbdde86c7fdfbc8e7839dddb5750b4ef",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -335,7 +336,7 @@
       "pass": false,
       "figures": []
     },
-    "docx_sha256": "b619926007fa0c751f7664602c4ad677124a5dfee9cf0812c458ebb59cd563e6",
+    "docx_sha256": "6a2b1865c81dcb96891efb49c4cead365d327e42774b7fca188cb04e91a599d2",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -521,7 +522,7 @@
         }
       ]
     },
-    "docx_sha256": "b208974670874498647725816141be9238310a652406d66350932cd844635353",
+    "docx_sha256": "fc780dae7ee5bd6fabf5165bade69cab1629add1e8efafa1fbab5c284b94ee79",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -707,7 +708,7 @@
         }
       ]
     },
-    "docx_sha256": "aaae4faba484c86dfbbfba8b4293a6dfe0cc57294058ef5eb9dbcbb1fbda71a6",
+    "docx_sha256": "c763985edf16bb0e5897ef62825ff6c68c3d11e9ae6c3005961b9dde7bd7acd6",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -893,7 +894,7 @@
         }
       ]
     },
-    "docx_sha256": "22fefed3dd1651305bb4abdbc6d046ddbc216aa45f1cfddab5238c8ad28284c7",
+    "docx_sha256": "3e5bbb28f48c247ecbe72ae1b289ea6993d5365711b552930e2ba89a384243aa",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
