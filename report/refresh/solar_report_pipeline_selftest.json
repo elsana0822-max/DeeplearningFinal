@@ -26,6 +26,7 @@
   "max_report_content_and_instruction_regressions": true,
   "topic_overlap_review_nonblocking": true,
   "latest_max_consistency_instruction_overlap_regressions": true,
+  "latest_21page_statement_and_overlap_regressions": true,
   "stale_main_sha_rejected": true,
   "missing_replay_rejected": true,
   "stale_body_prepare_rejected_and_preserved": true,
@@ -45,7 +46,8 @@
     "전체 해시 및 커밋 문자열 없음": true,
     "기존 명백한 오타 없음": true,
     "예측 목적 부정 표현 없음": true,
-    "명백한 보고서 작성 지시문 노출 없음": true
+    "명백한 보고서 작성 지시문 노출 없음": true,
+    "직접 비교·생성 순서·인용 명백한 오기 없음": true
   },
   "bad_prose_checks": {
     "아미노 알코올·활성 데이터·RDKit 인용 명백한 오기 없음": true,
@@ -63,7 +65,8 @@
     "전체 해시 및 커밋 문자열 없음": false,
     "기존 명백한 오타 없음": false,
     "예측 목적 부정 표현 없음": false,
-    "명백한 보고서 작성 지시문 노출 없음": true
+    "명백한 보고서 작성 지시문 노출 없음": true,
+    "직접 비교·생성 순서·인용 명백한 오기 없음": true
   },
   "status": "PASS_TOOLING_ONLY",
   "correct_fixture": {
@@ -94,13 +97,14 @@
       "기존 명백한 오타 없음": true,
       "예측 목적 부정 표현 없음": true,
       "명백한 보고서 작성 지시문 노출 없음": true,
+      "직접 비교·생성 순서·인용 명백한 오기 없음": true,
       "실제 본문 글자 크기 11pt": true,
       "자리표시자 및 개인 절대경로 없음": true,
       "자동 검사 대상 출처 해시 유지": true
     },
     "tables": 13,
     "embedded_images": 16,
-    "docx_sha256": "96ae76f0ac57e4d22eb2aa1a861ab71fe34e7d21436968b78a79b00b63167fc7",
+    "docx_sha256": "1a6b0f4e862410078c2ae07738bef4e2d1d74d4ac17509ebc589fda922ae1e5e",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -135,13 +139,14 @@
       "기존 명백한 오타 없음": true,
       "예측 목적 부정 표현 없음": true,
       "명백한 보고서 작성 지시문 노출 없음": true,
+      "직접 비교·생성 순서·인용 명백한 오기 없음": true,
       "실제 본문 글자 크기 11pt": true,
       "자리표시자 및 개인 절대경로 없음": true,
       "자동 검사 대상 출처 해시 유지": true
     },
     "tables": 13,
     "embedded_images": 0,
-    "docx_sha256": "7de02d51821894ac4ce7891b8716976992a4a5a0eb93036d32d68351a5be682f",
+    "docx_sha256": "a2f885c8c7c934fd2d30e931c089df81b82a1cd288433f0964ab8d2c9ee84d13",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -176,13 +181,14 @@
       "기존 명백한 오타 없음": true,
       "예측 목적 부정 표현 없음": true,
       "명백한 보고서 작성 지시문 노출 없음": true,
+      "직접 비교·생성 순서·인용 명백한 오기 없음": true,
       "실제 본문 글자 크기 11pt": true,
       "자리표시자 및 개인 절대경로 없음": true,
       "자동 검사 대상 출처 해시 유지": true
     },
     "tables": 13,
     "embedded_images": 16,
-    "docx_sha256": "c76147ddfe90aee2d6bf7af4b69f5dd189144100871846ca3f4bfe1d388418c7",
+    "docx_sha256": "bc6b3f5f57f483f25375c62c839b2c17e8843426c70f0c945338a3043ed04ebf",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -217,13 +223,14 @@
       "기존 명백한 오타 없음": true,
       "예측 목적 부정 표현 없음": true,
       "명백한 보고서 작성 지시문 노출 없음": true,
+      "직접 비교·생성 순서·인용 명백한 오기 없음": true,
       "실제 본문 글자 크기 11pt": true,
       "자리표시자 및 개인 절대경로 없음": true,
       "자동 검사 대상 출처 해시 유지": true
     },
     "tables": 13,
     "embedded_images": 16,
-    "docx_sha256": "b81449ab2bdb24560c397cf034467221285cc4f39e1f4f02e6a0d653dc9e4755",
+    "docx_sha256": "0ecf80c0c45e220fdd7b5eae92752f9215ad0db67958870c83fd2b3fc94904f1",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -258,13 +265,14 @@
       "기존 명백한 오타 없음": true,
       "예측 목적 부정 표현 없음": true,
       "명백한 보고서 작성 지시문 노출 없음": true,
+      "직접 비교·생성 순서·인용 명백한 오기 없음": true,
       "실제 본문 글자 크기 11pt": true,
       "자리표시자 및 개인 절대경로 없음": true,
       "자동 검사 대상 출처 해시 유지": true
     },
     "tables": 13,
     "embedded_images": 16,
-    "docx_sha256": "00eec2c801817dd272e76ffbee28c9b945c4bdc3e44d349213b285707de3eb18",
+    "docx_sha256": "0985a7827aee3f61b1d89a25ed790f111f5b9d18ec308dfccb2f5f770f4780dd",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
