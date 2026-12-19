@@ -39,6 +39,8 @@
   "latest_report_stage_scope_and_repetition_regressions": true,
   "protected_interpretation_and_rank1_regressions": true,
   "source_fact_contract_coverage_regressions": true,
+  "fact_contract_build_gate_regression": true,
+  "figure_layout_preservation_regression": true,
   "stale_main_sha_rejected": true,
   "missing_replay_rejected": true,
   "stale_body_prepare_rejected_and_preserved": true,
@@ -66,7 +68,8 @@
     "그림·표 참조 번호 및 명백한 주제 일치": true,
     "관련 절의 핵심 그림·표 본문 참조": true,
     "확실한 자동 표 중복 전사 없음": true,
-    "결론의 명백한 상세 재소개 없음": true
+    "결론의 명백한 상세 재소개 없음": true,
+    "원본 사실 카드 필수 본문 단서 누락 없음": true
   },
   "bad_prose_checks": {
     "아미노 알코올·활성 데이터·RDKit 인용 명백한 오기 없음": true,
@@ -92,7 +95,8 @@
     "그림·표 참조 번호 및 명백한 주제 일치": true,
     "관련 절의 핵심 그림·표 본문 참조": true,
     "확실한 자동 표 중복 전사 없음": true,
-    "결론의 명백한 상세 재소개 없음": true
+    "결론의 명백한 상세 재소개 없음": true,
+    "원본 사실 카드 필수 본문 단서 누락 없음": true
   },
   "status": "PASS_TOOLING_ONLY",
   "correct_fixture": {
@@ -101,6 +105,7 @@
       "원본 표 전체 및 순서 일치": true,
       "최종 후보 ID-SMILES 정확 일치": true,
       "모든 필수 그림 실제 삽입·순서·바이트 일치": true,
+      "그림 표시 크기·원본 비율 보존": true,
       "검증 서지 전부 정확 일치": true,
       "그림 캡션 정확 일치": true,
       "표 제목 정확 일치": true,
@@ -131,6 +136,7 @@
       "관련 절의 핵심 그림·표 본문 참조": true,
       "확실한 자동 표 중복 전사 없음": true,
       "결론의 명백한 상세 재소개 없음": true,
+      "원본 사실 카드 필수 본문 단서 누락 없음": true,
       "본문 인용 번호만 위첨자 적용": true,
       "실제 본문 글자 크기 11pt": true,
       "자리표시자 및 개인 절대경로 없음": true,
@@ -138,7 +144,141 @@
     },
     "tables": 13,
     "embedded_images": 16,
-    "docx_sha256": "989b67ad9326ad2b5e2c756d40274878d2a8bd498d54dc4426694c480ecc7b31",
+    "figure_layout": {
+      "policy": "source_figure_compact_v1",
+      "pass": true,
+      "figures": [
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/rf_gcn_measured_vs_predicted.png",
+          "width_mm": 147.64,
+          "height_mm": 81.18,
+          "actual_width_mm": 147.64,
+          "actual_height_mm": 81.18,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/esol_test_scatter_original.png",
+          "width_mm": 93.88,
+          "height_mm": 78.23,
+          "actual_width_mm": 93.88,
+          "actual_height_mm": 78.23,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/esol_test_mae_baseline.png",
+          "width_mm": 122.97,
+          "height_mm": 75.56,
+          "actual_width_mm": 122.97,
+          "actual_height_mm": 75.56,
+          "pass": true
+        },
+        {
+          "path": "experiment/figures/chembl_strict_filter_funnel.png",
+          "width_mm": 133.35,
+          "height_mm": 77.34,
+          "actual_width_mm": 133.35,
+          "actual_height_mm": 77.34,
+          "pass": true
+        },
+        {
+          "path": "report/figures/independent_screening_flow.png",
+          "width_mm": 138.11,
+          "height_mm": 69.06,
+          "actual_width_mm": 138.11,
+          "actual_height_mm": 69.06,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/reference_redocking_3d_pocket.png",
+          "width_mm": 79.18,
+          "height_mm": 82.68,
+          "actual_width_mm": 79.18,
+          "actual_height_mm": 82.68,
+          "pass": true
+        },
+        {
+          "path": "experiment/screening/independent_chembl/gnina_pilot/final_selection/gnina_two_score_comparison.png",
+          "width_mm": 123.26,
+          "height_mm": 82.68,
+          "actual_width_mm": 123.26,
+          "actual_height_mm": 82.68,
+          "pass": true
+        },
+        {
+          "path": "experiment/screening/independent_chembl/gnina_pilot/final_selection/priority_2D_structures.png",
+          "width_mm": 158.75,
+          "height_mm": 48.25,
+          "actual_width_mm": 158.75,
+          "actual_height_mm": 48.25,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/CHEMBL7312_3d_pocket.png",
+          "width_mm": 79.65,
+          "height_mm": 82.68,
+          "actual_width_mm": 79.65,
+          "actual_height_mm": 82.68,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/CHEMBL266979_3d_pocket.png",
+          "width_mm": 79.65,
+          "height_mm": 82.68,
+          "actual_width_mm": 79.65,
+          "actual_height_mm": 82.68,
+          "pass": true
+        },
+        {
+          "path": "report/figures_split/reinvent4_eight_diverse_generated_2D_wide_4x2.png",
+          "width_mm": 158.75,
+          "height_mm": 51.51,
+          "actual_width_mm": 158.75,
+          "actual_height_mm": 51.51,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/M2M_CHEMBL7312_0001_seed_comparison.png",
+          "width_mm": 158.75,
+          "height_mm": 49.98,
+          "actual_width_mm": 158.75,
+          "actual_height_mm": 49.98,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/M2M_CHEMBL266979_0002_seed_comparison.png",
+          "width_mm": 158.75,
+          "height_mm": 49.98,
+          "actual_width_mm": 158.75,
+          "actual_height_mm": 49.98,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/M2M_CHEMBL7312_0010_seed_comparison.png",
+          "width_mm": 158.75,
+          "height_mm": 49.98,
+          "actual_width_mm": 158.75,
+          "actual_height_mm": 49.98,
+          "pass": true
+        },
+        {
+          "path": "experiment/results/mol2mol_gnina_22/analysis/figures/mol2mol_rank1_docking_deltas.png",
+          "width_mm": 107.26,
+          "height_mm": 88.9,
+          "actual_width_mm": 107.26,
+          "actual_height_mm": 88.9,
+          "pass": true
+        },
+        {
+          "path": "experiment/results/mol2mol_gnina_22/analysis/figures/mol2mol_three_docking_improved_tradeoffs.png",
+          "width_mm": 158.75,
+          "height_mm": 83.04,
+          "actual_width_mm": 158.75,
+          "actual_height_mm": 83.04,
+          "pass": true
+        }
+      ]
+    },
+    "docx_sha256": "1eabf7be574540a28c02506e1c785670f1c82db9eb44f18ba276b000b7df9c0d",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -151,6 +291,7 @@
       "원본 표 전체 및 순서 일치": false,
       "최종 후보 ID-SMILES 정확 일치": false,
       "모든 필수 그림 실제 삽입·순서·바이트 일치": false,
+      "그림 표시 크기·원본 비율 보존": false,
       "검증 서지 전부 정확 일치": true,
       "그림 캡션 정확 일치": true,
       "표 제목 정확 일치": true,
@@ -181,6 +322,7 @@
       "관련 절의 핵심 그림·표 본문 참조": true,
       "확실한 자동 표 중복 전사 없음": true,
       "결론의 명백한 상세 재소개 없음": true,
+      "원본 사실 카드 필수 본문 단서 누락 없음": true,
       "본문 인용 번호만 위첨자 적용": true,
       "실제 본문 글자 크기 11pt": true,
       "자리표시자 및 개인 절대경로 없음": true,
@@ -188,7 +330,12 @@
     },
     "tables": 13,
     "embedded_images": 0,
-    "docx_sha256": "24b091344fc6e16ee77faf620492d873fd3d490b62cbd72f4b3926177b5526f5",
+    "figure_layout": {
+      "policy": "source_figure_compact_v1",
+      "pass": false,
+      "figures": []
+    },
+    "docx_sha256": "b619926007fa0c751f7664602c4ad677124a5dfee9cf0812c458ebb59cd563e6",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -201,6 +348,7 @@
       "원본 표 전체 및 순서 일치": true,
       "최종 후보 ID-SMILES 정확 일치": true,
       "모든 필수 그림 실제 삽입·순서·바이트 일치": true,
+      "그림 표시 크기·원본 비율 보존": true,
       "검증 서지 전부 정확 일치": false,
       "그림 캡션 정확 일치": true,
       "표 제목 정확 일치": true,
@@ -231,6 +379,7 @@
       "관련 절의 핵심 그림·표 본문 참조": true,
       "확실한 자동 표 중복 전사 없음": true,
       "결론의 명백한 상세 재소개 없음": true,
+      "원본 사실 카드 필수 본문 단서 누락 없음": true,
       "본문 인용 번호만 위첨자 적용": true,
       "실제 본문 글자 크기 11pt": true,
       "자리표시자 및 개인 절대경로 없음": true,
@@ -238,7 +387,141 @@
     },
     "tables": 13,
     "embedded_images": 16,
-    "docx_sha256": "f8c3bc5562f51be05b347a171310b70eac3e2572769eb146035473bc1a234286",
+    "figure_layout": {
+      "policy": "source_figure_compact_v1",
+      "pass": true,
+      "figures": [
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/rf_gcn_measured_vs_predicted.png",
+          "width_mm": 147.64,
+          "height_mm": 81.18,
+          "actual_width_mm": 147.64,
+          "actual_height_mm": 81.18,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/esol_test_scatter_original.png",
+          "width_mm": 93.88,
+          "height_mm": 78.23,
+          "actual_width_mm": 93.88,
+          "actual_height_mm": 78.23,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/esol_test_mae_baseline.png",
+          "width_mm": 122.97,
+          "height_mm": 75.56,
+          "actual_width_mm": 122.97,
+          "actual_height_mm": 75.56,
+          "pass": true
+        },
+        {
+          "path": "experiment/figures/chembl_strict_filter_funnel.png",
+          "width_mm": 133.35,
+          "height_mm": 77.34,
+          "actual_width_mm": 133.35,
+          "actual_height_mm": 77.34,
+          "pass": true
+        },
+        {
+          "path": "report/figures/independent_screening_flow.png",
+          "width_mm": 138.11,
+          "height_mm": 69.06,
+          "actual_width_mm": 138.11,
+          "actual_height_mm": 69.06,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/reference_redocking_3d_pocket.png",
+          "width_mm": 79.18,
+          "height_mm": 82.68,
+          "actual_width_mm": 79.18,
+          "actual_height_mm": 82.68,
+          "pass": true
+        },
+        {
+          "path": "experiment/screening/independent_chembl/gnina_pilot/final_selection/gnina_two_score_comparison.png",
+          "width_mm": 123.26,
+          "height_mm": 82.68,
+          "actual_width_mm": 123.26,
+          "actual_height_mm": 82.68,
+          "pass": true
+        },
+        {
+          "path": "experiment/screening/independent_chembl/gnina_pilot/final_selection/priority_2D_structures.png",
+          "width_mm": 158.75,
+          "height_mm": 48.25,
+          "actual_width_mm": 158.75,
+          "actual_height_mm": 48.25,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/CHEMBL7312_3d_pocket.png",
+          "width_mm": 79.65,
+          "height_mm": 82.68,
+          "actual_width_mm": 79.65,
+          "actual_height_mm": 82.68,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/CHEMBL266979_3d_pocket.png",
+          "width_mm": 79.65,
+          "height_mm": 82.68,
+          "actual_width_mm": 79.65,
+          "actual_height_mm": 82.68,
+          "pass": true
+        },
+        {
+          "path": "report/figures_split/reinvent4_eight_diverse_generated_2D_wide_4x2.png",
+          "width_mm": 158.75,
+          "height_mm": 51.51,
+          "actual_width_mm": 158.75,
+          "actual_height_mm": 51.51,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/M2M_CHEMBL7312_0001_seed_comparison.png",
+          "width_mm": 158.75,
+          "height_mm": 49.98,
+          "actual_width_mm": 158.75,
+          "actual_height_mm": 49.98,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/M2M_CHEMBL266979_0002_seed_comparison.png",
+          "width_mm": 158.75,
+          "height_mm": 49.98,
+          "actual_width_mm": 158.75,
+          "actual_height_mm": 49.98,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/M2M_CHEMBL7312_0010_seed_comparison.png",
+          "width_mm": 158.75,
+          "height_mm": 49.98,
+          "actual_width_mm": 158.75,
+          "actual_height_mm": 49.98,
+          "pass": true
+        },
+        {
+          "path": "experiment/results/mol2mol_gnina_22/analysis/figures/mol2mol_rank1_docking_deltas.png",
+          "width_mm": 107.26,
+          "height_mm": 88.9,
+          "actual_width_mm": 107.26,
+          "actual_height_mm": 88.9,
+          "pass": true
+        },
+        {
+          "path": "experiment/results/mol2mol_gnina_22/analysis/figures/mol2mol_three_docking_improved_tradeoffs.png",
+          "width_mm": 158.75,
+          "height_mm": 83.04,
+          "actual_width_mm": 158.75,
+          "actual_height_mm": 83.04,
+          "pass": true
+        }
+      ]
+    },
+    "docx_sha256": "b208974670874498647725816141be9238310a652406d66350932cd844635353",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -251,6 +534,7 @@
       "원본 표 전체 및 순서 일치": true,
       "최종 후보 ID-SMILES 정확 일치": true,
       "모든 필수 그림 실제 삽입·순서·바이트 일치": true,
+      "그림 표시 크기·원본 비율 보존": true,
       "검증 서지 전부 정확 일치": true,
       "그림 캡션 정확 일치": false,
       "표 제목 정확 일치": true,
@@ -281,6 +565,7 @@
       "관련 절의 핵심 그림·표 본문 참조": true,
       "확실한 자동 표 중복 전사 없음": true,
       "결론의 명백한 상세 재소개 없음": true,
+      "원본 사실 카드 필수 본문 단서 누락 없음": true,
       "본문 인용 번호만 위첨자 적용": true,
       "실제 본문 글자 크기 11pt": true,
       "자리표시자 및 개인 절대경로 없음": true,
@@ -288,7 +573,141 @@
     },
     "tables": 13,
     "embedded_images": 16,
-    "docx_sha256": "7c4042ad23d15e8278a3e848c6886e62cfc944ffaf1f4f10601842463a156dee",
+    "figure_layout": {
+      "policy": "source_figure_compact_v1",
+      "pass": true,
+      "figures": [
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/rf_gcn_measured_vs_predicted.png",
+          "width_mm": 147.64,
+          "height_mm": 81.18,
+          "actual_width_mm": 147.64,
+          "actual_height_mm": 81.18,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/esol_test_scatter_original.png",
+          "width_mm": 93.88,
+          "height_mm": 78.23,
+          "actual_width_mm": 93.88,
+          "actual_height_mm": 78.23,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/esol_test_mae_baseline.png",
+          "width_mm": 122.97,
+          "height_mm": 75.56,
+          "actual_width_mm": 122.97,
+          "actual_height_mm": 75.56,
+          "pass": true
+        },
+        {
+          "path": "experiment/figures/chembl_strict_filter_funnel.png",
+          "width_mm": 133.35,
+          "height_mm": 77.34,
+          "actual_width_mm": 133.35,
+          "actual_height_mm": 77.34,
+          "pass": true
+        },
+        {
+          "path": "report/figures/independent_screening_flow.png",
+          "width_mm": 138.11,
+          "height_mm": 69.06,
+          "actual_width_mm": 138.11,
+          "actual_height_mm": 69.06,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/reference_redocking_3d_pocket.png",
+          "width_mm": 79.18,
+          "height_mm": 82.68,
+          "actual_width_mm": 79.18,
+          "actual_height_mm": 82.68,
+          "pass": true
+        },
+        {
+          "path": "experiment/screening/independent_chembl/gnina_pilot/final_selection/gnina_two_score_comparison.png",
+          "width_mm": 123.26,
+          "height_mm": 82.68,
+          "actual_width_mm": 123.26,
+          "actual_height_mm": 82.68,
+          "pass": true
+        },
+        {
+          "path": "experiment/screening/independent_chembl/gnina_pilot/final_selection/priority_2D_structures.png",
+          "width_mm": 158.75,
+          "height_mm": 48.25,
+          "actual_width_mm": 158.75,
+          "actual_height_mm": 48.25,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/CHEMBL7312_3d_pocket.png",
+          "width_mm": 79.65,
+          "height_mm": 82.68,
+          "actual_width_mm": 79.65,
+          "actual_height_mm": 82.68,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/CHEMBL266979_3d_pocket.png",
+          "width_mm": 79.65,
+          "height_mm": 82.68,
+          "actual_width_mm": 79.65,
+          "actual_height_mm": 82.68,
+          "pass": true
+        },
+        {
+          "path": "report/figures_split/reinvent4_eight_diverse_generated_2D_wide_4x2.png",
+          "width_mm": 158.75,
+          "height_mm": 51.51,
+          "actual_width_mm": 158.75,
+          "actual_height_mm": 51.51,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/M2M_CHEMBL7312_0001_seed_comparison.png",
+          "width_mm": 158.75,
+          "height_mm": 49.98,
+          "actual_width_mm": 158.75,
+          "actual_height_mm": 49.98,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/M2M_CHEMBL266979_0002_seed_comparison.png",
+          "width_mm": 158.75,
+          "height_mm": 49.98,
+          "actual_width_mm": 158.75,
+          "actual_height_mm": 49.98,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/M2M_CHEMBL7312_0010_seed_comparison.png",
+          "width_mm": 158.75,
+          "height_mm": 49.98,
+          "actual_width_mm": 158.75,
+          "actual_height_mm": 49.98,
+          "pass": true
+        },
+        {
+          "path": "experiment/results/mol2mol_gnina_22/analysis/figures/mol2mol_rank1_docking_deltas.png",
+          "width_mm": 107.26,
+          "height_mm": 88.9,
+          "actual_width_mm": 107.26,
+          "actual_height_mm": 88.9,
+          "pass": true
+        },
+        {
+          "path": "experiment/results/mol2mol_gnina_22/analysis/figures/mol2mol_three_docking_improved_tradeoffs.png",
+          "width_mm": 158.75,
+          "height_mm": 83.04,
+          "actual_width_mm": 158.75,
+          "actual_height_mm": 83.04,
+          "pass": true
+        }
+      ]
+    },
+    "docx_sha256": "aaae4faba484c86dfbbfba8b4293a6dfe0cc57294058ef5eb9dbcbb1fbda71a6",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -301,6 +720,7 @@
       "원본 표 전체 및 순서 일치": false,
       "최종 후보 ID-SMILES 정확 일치": true,
       "모든 필수 그림 실제 삽입·순서·바이트 일치": true,
+      "그림 표시 크기·원본 비율 보존": true,
       "검증 서지 전부 정확 일치": true,
       "그림 캡션 정확 일치": true,
       "표 제목 정확 일치": true,
@@ -331,6 +751,7 @@
       "관련 절의 핵심 그림·표 본문 참조": true,
       "확실한 자동 표 중복 전사 없음": true,
       "결론의 명백한 상세 재소개 없음": true,
+      "원본 사실 카드 필수 본문 단서 누락 없음": true,
       "본문 인용 번호만 위첨자 적용": true,
       "실제 본문 글자 크기 11pt": true,
       "자리표시자 및 개인 절대경로 없음": true,
@@ -338,7 +759,141 @@
     },
     "tables": 13,
     "embedded_images": 16,
-    "docx_sha256": "295ad0a52da2b2c89bb4989b7bd6af7fc1b833210eb14fa32852de8c7355ce09",
+    "figure_layout": {
+      "policy": "source_figure_compact_v1",
+      "pass": true,
+      "figures": [
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/rf_gcn_measured_vs_predicted.png",
+          "width_mm": 147.64,
+          "height_mm": 81.18,
+          "actual_width_mm": 147.64,
+          "actual_height_mm": 81.18,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/esol_test_scatter_original.png",
+          "width_mm": 93.88,
+          "height_mm": 78.23,
+          "actual_width_mm": 93.88,
+          "actual_height_mm": 78.23,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/esol_test_mae_baseline.png",
+          "width_mm": 122.97,
+          "height_mm": 75.56,
+          "actual_width_mm": 122.97,
+          "actual_height_mm": 75.56,
+          "pass": true
+        },
+        {
+          "path": "experiment/figures/chembl_strict_filter_funnel.png",
+          "width_mm": 133.35,
+          "height_mm": 77.34,
+          "actual_width_mm": 133.35,
+          "actual_height_mm": 77.34,
+          "pass": true
+        },
+        {
+          "path": "report/figures/independent_screening_flow.png",
+          "width_mm": 138.11,
+          "height_mm": 69.06,
+          "actual_width_mm": 138.11,
+          "actual_height_mm": 69.06,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/reference_redocking_3d_pocket.png",
+          "width_mm": 79.18,
+          "height_mm": 82.68,
+          "actual_width_mm": 79.18,
+          "actual_height_mm": 82.68,
+          "pass": true
+        },
+        {
+          "path": "experiment/screening/independent_chembl/gnina_pilot/final_selection/gnina_two_score_comparison.png",
+          "width_mm": 123.26,
+          "height_mm": 82.68,
+          "actual_width_mm": 123.26,
+          "actual_height_mm": 82.68,
+          "pass": true
+        },
+        {
+          "path": "experiment/screening/independent_chembl/gnina_pilot/final_selection/priority_2D_structures.png",
+          "width_mm": 158.75,
+          "height_mm": 48.25,
+          "actual_width_mm": 158.75,
+          "actual_height_mm": 48.25,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/CHEMBL7312_3d_pocket.png",
+          "width_mm": 79.65,
+          "height_mm": 82.68,
+          "actual_width_mm": 79.65,
+          "actual_height_mm": 82.68,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/CHEMBL266979_3d_pocket.png",
+          "width_mm": 79.65,
+          "height_mm": 82.68,
+          "actual_width_mm": 79.65,
+          "actual_height_mm": 82.68,
+          "pass": true
+        },
+        {
+          "path": "report/figures_split/reinvent4_eight_diverse_generated_2D_wide_4x2.png",
+          "width_mm": 158.75,
+          "height_mm": 51.51,
+          "actual_width_mm": 158.75,
+          "actual_height_mm": 51.51,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/M2M_CHEMBL7312_0001_seed_comparison.png",
+          "width_mm": 158.75,
+          "height_mm": 49.98,
+          "actual_width_mm": 158.75,
+          "actual_height_mm": 49.98,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/M2M_CHEMBL266979_0002_seed_comparison.png",
+          "width_mm": 158.75,
+          "height_mm": 49.98,
+          "actual_width_mm": 158.75,
+          "actual_height_mm": 49.98,
+          "pass": true
+        },
+        {
+          "path": "experiment/report_evidence_2026-12-18/figures/M2M_CHEMBL7312_0010_seed_comparison.png",
+          "width_mm": 158.75,
+          "height_mm": 49.98,
+          "actual_width_mm": 158.75,
+          "actual_height_mm": 49.98,
+          "pass": true
+        },
+        {
+          "path": "experiment/results/mol2mol_gnina_22/analysis/figures/mol2mol_rank1_docking_deltas.png",
+          "width_mm": 107.26,
+          "height_mm": 88.9,
+          "actual_width_mm": 107.26,
+          "actual_height_mm": 88.9,
+          "pass": true
+        },
+        {
+          "path": "experiment/results/mol2mol_gnina_22/analysis/figures/mol2mol_three_docking_improved_tradeoffs.png",
+          "width_mm": 158.75,
+          "height_mm": 83.04,
+          "actual_width_mm": 158.75,
+          "actual_height_mm": 83.04,
+          "pass": true
+        }
+      ]
+    },
+    "docx_sha256": "22fefed3dd1651305bb4abdbc6d046ddbc216aa45f1cfddab5238c8ad28284c7",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
