@@ -19,3 +19,5 @@
 - 가중치 근거: RNN prior 원본 검증은 `../reinvent4_cpu/prior_provenance.json`, Mol2Mol prior 원본 검증은 `mol2mol_generation_manifest.json`에 각각 기록되어 있다. 보고서에서 두 가중치의 별도 파일과 해시 무결성 검증 사실을 구분하며 실제 해시 문자열 자체는 저장소 기록에 둔다.
 
 - 총 입체표기 포함 구조 152개만 prior 74 + TL 58 + Mol2Mol 20의 합이다. 연결성 기준 150개는 입체표기 제거 후 전체 중복 연결성을 집계한 별도 값이다. 사전학습 RNN 구조 예시 그림은 전체 생성 수를 증명하는 자료가 아니다.
+
+- 실제 sampling manifest의 prior seed와 Mol2Mol seed는 각각 42이다. TL seed도 42이나 별도 학습 실험이다. 입체표기 152는 세 집합의 합(74+58+20), 연결성 150은 중복 제거한 전체 연결성의 개수이다. 각각의 가중치 무결성을 원본 검증 기록으로 확인했다는 사실만 기술한다.
