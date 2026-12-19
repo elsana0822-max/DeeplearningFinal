@@ -147,7 +147,7 @@ def make_bundle():
     logs_up=sum(float(x["delta_predicted_logS"])>0 for x in analogue_rows)
     require(pred_up==current_counts["higher_predicted_GNN_records"] and logs_up==current_counts["higher_predicted_logS_records"],"유사체 개별 예측 상승 행 검산 불일치")
     both_rows=[x for x in analogue_rows if x["both_predictions_higher_than_own_seed"].lower()=="true"]
-    delta_ranges={k:(min(float(x[k]) for x in both_rows),max(float(x[k]) for x in both_rows)) for k in ["delta_predicted_GNN_pIC50","delta_predicted_logS"]}
+    delta_ranges={k:[min(float(x[k]) for x in both_rows),max(float(x[k]) for x in both_rows)] for k in ["delta_predicted_GNN_pIC50","delta_predicted_logS"]}
     # 실제 원자·결합 기록에서 구간별 CH2 수를 확인한다. 새 화학 계산이 아니다.
     detail=J(SEL+"structure_evidence/structure_details.json")
     ester_lead=next(x for x in detail["structures"] if x["molecule_chembl_id"]==IDS[1])
@@ -299,6 +299,15 @@ def make_bundle():
     return {"status":"SOURCE_PACKET_READY_NOT_FINAL_REPORT","slots":[{"key":k,"heading":h,"requirements":q,"sources":SLOT_SOURCES[k]} for k,h,q in SLOTS],"sources":{p:sha(path(p)) for p in sorted(files)},"tables":tables,"figures":figures,"references":refs,"candidate_smiles":{id:seeds[id]["canonical_smiles"] for id in IDS},"analogue_ids":sorted(analogue_ids),"replay_mae":replay_mae,"generation_qc":generation_qc,"focused_review":focused_review,"analogue_prediction_ranges":delta_ranges,"analogue_preparation":{"failed_id":fail["compound_id"],"embed_attempts":len(fail["attempts"]),"stereo_counts":stereo_counts},"analogue_seed_map":analogue_seed_map,"method_evidence":{"filter_counts":{k:lc[k] for k in ("not_small_molecule","invalid_or_multicomponent_or_nonorganic","known_braf_tested_exclusion","ro5_gt_1","acyclic_without_murcko_scaffold")},"reinvent_version":pr["upstream_release_tag"],"mol_sampling":{k:mol_sampling[k] for k in ("sample_strategy","temperature","randomize_smiles")}},"core_coverage":{"assays":a["v600e_assays"],"documents":a["v600e_documents"],"prediction_up":pred_up,"solubility_up":logs_up,"prior_seed":prior["seed"],"mol2mol_seed":mol["seed"]},"source_identifiers":{"rnn_prior":"reinvent_pubchem.prior","mol2mol_prior":mol["prior"]["filename"],"uniprot":"P15056"}}
 def dump(p,obj):
     p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+def load_prepared_bundle(work):
+    """Recompute the official bundle and compare it with its JSON round-trip."""
+    b=make_bundle()
+    stored=json.loads((work/"evidence.json").read_text(encoding="utf-8"))
+    require(isinstance(stored,dict),"EVIDENCE_INVALID: evidence.json must contain an object")
+    changed=sorted(k for k in b.keys()|stored.keys() if k not in b or k not in stored or b[k]!=stored[k])
+    require(not changed,"EVIDENCE_CHANGED: 근거 갱신됨: "+", ".join(changed)+"; 원본 보존 후 새 prepare 및 본문 검토 필요")
+    return b
+
 def load_prose(p):
     """Accept JSON written by Python, PowerShell UTF-8/BOM or UTF-16/BOM."""
     require(p.is_file(),"새 본문 파일 없음: "+str(p))
@@ -1105,7 +1114,23 @@ def verify(b,out,prose=None):
     checks["자동 검사 대상 출처 해시 유지"]=all(sha(path(p))==v for p,v in b["sources"].items())
     return {"status":"PASS_AUTOMATED_ASSETS_ONLY" if all(checks.values()) else "FAIL","checks":checks,"tables":len(actual),"embedded_images":len(hashes),"docx_sha256":sha(out),"manual_remaining":["본문의 과학적 의미·지시문 노출·인용 문맥 검토","실제 렌더링 20쪽 이하 및 모든 페이지 가독성","새 Solar 세션 재현"]}
 def selftest(work):
-    b=prepare(work); f={k:["검사 전용 모의 본문("+k+"). 실제 제출 문장이나 실험 해석이 아니다. "+ " ".join(f"[{i}]" for i in sorted(REQUIRED_CITATIONS.get(k,set())))] for k,h,q in SLOTS}
+    b=prepare(work)
+    # Exercise the same on-disk comparison as build/verify in a separate Python process.
+    # This catches tuple-to-list JSON conversion that in-memory selftests missed.
+    subprocess.run([sys.executable,"-c",
+        "import runpy,sys; from pathlib import Path; m=runpy.run_path(sys.argv[1]); m['load_prepared_bundle'](Path(sys.argv[2]))",
+        str(Path(__file__).resolve()),str(work.resolve())],check=True)
+    saved=work/"evidence.json"
+    original=saved.read_bytes()
+    try:
+        altered=json.loads(original)
+        altered["figures"][0]["sha256"]="0"*64
+        dump(saved,altered)
+        try: load_prepared_bundle(work)
+        except ValueError as exc: require("EVIDENCE_CHANGED" in str(exc) and "figures" in str(exc),"예상하지 않은 근거 비교 오류: "+str(exc))
+        else: raise ValueError("변경 근거 거부 시험 실패")
+    finally: saved.write_bytes(original)
+    f={k:["검사 전용 모의 본문("+k+"). 실제 제출 문장이나 실험 해석이 아니다. "+ " ".join(f"[{i}]" for i in sorted(REQUIRED_CITATIONS.get(k,set())))] for k,h,q in SLOTS}
     q=b["generation_qc"]
     f["target"].append("검사 전용 표적 "+b["source_identifiers"]["uniprot"])
     core=b["core_coverage"]
@@ -1450,7 +1475,7 @@ def selftest(work):
     else:
         raise ValueError("기존 본문 재사용 방지 시험 실패")
     require(json.loads(stale.read_text(encoding="utf-8"))==f,"기존 본문 보존 실패")
-    dump(work/"selftest.json",{"prose_encoding_roundtrip":encoding_results,"content_error_regressions_rejected":content_results,"correct_structure_prose_accepted":True,"wrong_sidechain_interval_rejected":True,"explicit_instruction_leak_rejected":True,"review_items_nonblocking":True,"body_budget_and_instruction_regressions":True,"body_budget_nonblocking":True,"renderer_specific_page_limits":True,"pdf_page_limit_and_byte_preservation":True,"latest_report_error_regressions":True,"max_report_content_and_instruction_regressions":True,"topic_overlap_review_nonblocking":True,"latest_max_consistency_instruction_overlap_regressions":True,"latest_21page_statement_and_overlap_regressions":True,"source_transcription_and_meta_regressions":True,"latest_24page_coverage_and_meta_regressions":True,"latest_medium_content_reference_regressions":True,"latest_medium_21page_content_citation_regressions":True,"latest_medium_structure_reference_and_superscript_regressions":True,"latest_medium_22page_coverage_and_compression_regressions":True,"report8_linked_facts_and_methods_regressions":True,"stale_main_sha_rejected":True,"missing_replay_rejected":True,"stale_body_prepare_rejected_and_preserved":True,"missing_citation_checks":prose_checks(missing_cites,len(b["references"])),"bad_prose_checks":lint,"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
+    dump(work/"selftest.json",{"separate_process_evidence_roundtrip":True,"changed_evidence_rejected":True,"prose_encoding_roundtrip":encoding_results,"content_error_regressions_rejected":content_results,"correct_structure_prose_accepted":True,"wrong_sidechain_interval_rejected":True,"explicit_instruction_leak_rejected":True,"review_items_nonblocking":True,"body_budget_and_instruction_regressions":True,"body_budget_nonblocking":True,"renderer_specific_page_limits":True,"pdf_page_limit_and_byte_preservation":True,"latest_report_error_regressions":True,"max_report_content_and_instruction_regressions":True,"topic_overlap_review_nonblocking":True,"latest_max_consistency_instruction_overlap_regressions":True,"latest_21page_statement_and_overlap_regressions":True,"source_transcription_and_meta_regressions":True,"latest_24page_coverage_and_meta_regressions":True,"latest_medium_content_reference_regressions":True,"latest_medium_21page_content_citation_regressions":True,"latest_medium_structure_reference_and_superscript_regressions":True,"latest_medium_22page_coverage_and_compression_regressions":True,"report8_linked_facts_and_methods_regressions":True,"stale_main_sha_rejected":True,"missing_replay_rejected":True,"stale_body_prepare_rejected_and_preserved":True,"missing_citation_checks":prose_checks(missing_cites,len(b["references"])),"bad_prose_checks":lint,"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
     print("PASS_TOOLING_ONLY",len(b["tables"]),"tables",len(b["figures"]),"figures",len(b["references"]),"references")
 def page_status(renderer,pages):
     if not isinstance(pages,int) or pages<1:return "UNVERIFIED"
@@ -1541,7 +1566,7 @@ def main():
         require(source_state(b)==state,"SOURCE_CHANGED: prepare 도중 근거 변경")
         dump(args.work/"run_source.json",{**state,"verified_main_sha":remote,"status":"CURRENT_MAIN_AT_PREPARE_NOT_FINAL_REPORT"})
         print(b["status"],len(b["figures"]),"figures");return
-    b=make_bundle();stored=json.loads((args.work/"evidence.json").read_text(encoding="utf-8"));require(b==stored,"근거 갱신됨: prepare 재실행 및 본문 검토 필요")
+    b=load_prepared_bundle(args.work)
     record=validate_run_source(args.work,b)
     prose=load_prose(args.work/"solar_text.json")
     if args.mode=="pagecheck":
