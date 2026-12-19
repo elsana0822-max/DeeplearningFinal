@@ -68,3 +68,5 @@
 
 ### 도킹 대상 선택 단계의 별도 근거
 `experiment/screening/independent_chembl/gnina_pilot/pilot_manifest.json`의 12/4/4 선정은 GNN 활성 우선, ESOL 용해도 우선, 무작위 골격 다양성 대조군이다. 마지막 4개는 `RANDOM_SCAFFOLD_DIVERSE_CONTROL`(seed 42, 유사도 제한 적용)이며 Murcko 다양성 상위 4개로 순위화한 결과가 아니다. 최초 API 3,000건 추출에 난수 seed를 썼다는 뜻도 아니다.
+
+- CHEMBL5145는 기존 BRAF 활성 개발 자료를 수집할 때 사용한 parent **표적 ID**이다. 독립 라이브러리 1,200개는 저장된 BRAF 측정 스냅샷을 제외하여 구성했으며 이들에 CHEMBL5145 활성 측정값 또는 parent 표적 ID를 부여하지 않았다. BRAF는 스크리닝의 연구 표적이며 독립 후보의 실측 활성 표적 주석과는 다르다.
