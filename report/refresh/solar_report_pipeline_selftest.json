@@ -33,6 +33,7 @@
   "latest_medium_21page_content_citation_regressions": true,
   "latest_medium_structure_reference_and_superscript_regressions": true,
   "latest_medium_22page_coverage_and_compression_regressions": true,
+  "report8_linked_facts_and_methods_regressions": true,
   "stale_main_sha_rejected": true,
   "missing_replay_rejected": true,
   "stale_body_prepare_rejected_and_preserved": true,
@@ -132,7 +133,7 @@
     },
     "tables": 13,
     "embedded_images": 16,
-    "docx_sha256": "936717099a96cb36317e8f9f40ae005d2216f5c033302fa339f382cae9b18dcc",
+    "docx_sha256": "09896c8c09eaffceea5dcdc08ca07a8aea35560e8dad2b879dfd1c39ceb3199b",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -182,7 +183,7 @@
     },
     "tables": 13,
     "embedded_images": 0,
-    "docx_sha256": "ddb836df4a2d02ee063b9754e027c0c2934d0e3c32766c957d51de7ff78e6b53",
+    "docx_sha256": "002d2469a66979f7420588b7bb7980b337e324fa0b20c78040b034e36b868cbd",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -232,7 +233,7 @@
     },
     "tables": 13,
     "embedded_images": 16,
-    "docx_sha256": "621e5990c5250c9b448f3b0a80a7be0a56af45f75868d295255050a2f3285743",
+    "docx_sha256": "9a55fc7a53fee9ee4edb0879364542f0c49566ddbf9855481488b4df1e17f3fe",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -282,7 +283,7 @@
     },
     "tables": 13,
     "embedded_images": 16,
-    "docx_sha256": "fbcda5ae50d2fcdc8f1af726a1b15afe9b86e5546c3ae0399d1c3e782ca411e3",
+    "docx_sha256": "5534af5463d1cd7d2285b6e8b1ae9523b8792aa17e3e4c4749293b9a02a5e34e",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -332,7 +333,7 @@
     },
     "tables": 13,
     "embedded_images": 16,
-    "docx_sha256": "f7bdf559b77c86c8a930f92913f3b56d886a91cec449bb2b07e702f2c264db49",
+    "docx_sha256": "d3e61654b6cd88ae97ef63a83026738c9d13dff9676d89c3b2db5b0a2e799613",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
