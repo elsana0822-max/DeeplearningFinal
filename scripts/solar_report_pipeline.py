@@ -516,7 +516,7 @@ def detail_coverage_issues(prose,b):
             issues.append({"slot":slot,"facts":"필수 원본 식별자 누락: "+value})
     if ids:
         # Shared prior/TL QC statements accepted; do not require a particular sentence form.
-        scopes=[v for v in prose.get("generation",[]) if re.search(r"전이\s*학습|\bTL\b",v,re.I) and re.search(r"BRAF",v,re.I) and re.search(r"1,?200",v) and re.search(r"스냅샷|측정|기존\s*BRAF",v,re.I) and re.search(r"중복|제외",v)]
+        scopes=[v for v in prose.get("generation",[]) if re.search(r"전이\s*학습|(?<![A-Za-z])TL(?![A-Za-z])",v,re.I) and re.search(r"BRAF",v,re.I) and re.search(r"1,?200",v) and re.search(r"스냅샷|측정|기존\s*BRAF",v,re.I) and re.search(r"중복|제외",v)]
         if not scopes:
             issues.append({"slot":"generation","facts":"TL의 기존 BRAF 측정 스냅샷 전체 및 독립 1,200개 중복 제외 범위 누락."})
     return issues
