@@ -26,6 +26,7 @@
   "submission_format_page_gate_regression": true,
   "latest_24page_admet_joint_prediction_and_instruction_regressions": true,
   "latest_22page_input_label_pilot_and_selection_regressions": true,
+  "latest_22page_frequency_filter_scope_prediction_and_data_coverage": true,
   "pdf_page_limit_and_byte_preservation": true,
   "latest_report_error_regressions": true,
   "max_report_content_and_instruction_regressions": true,
@@ -285,7 +286,7 @@
         }
       ]
     },
-    "docx_sha256": "60ded3a7d7818b6029770a3de2559ba5995465cee1956c5e825af4a80b8527db",
+    "docx_sha256": "3ea2082e2728626811a7635b5809ae969323b24443f1af6cbbc025c2f87f48d4",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -342,7 +343,7 @@
       "pass": false,
       "figures": []
     },
-    "docx_sha256": "4f72c7e401e13092efa41a61be9e62dd447c23a31def92f4f9fce1c6cd0551c6",
+    "docx_sha256": "7a492a72434e47384c4189e736344a56d375b5c43826302b654f7553436613f6",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -528,7 +529,7 @@
         }
       ]
     },
-    "docx_sha256": "31dd91d13f5042dc4cc417e29dde659c3cdf51738dc918e7fbe748c05362aa21",
+    "docx_sha256": "4fb0d162d3cffd9c47ddcae3a6a46aa3dab8195a477a03f14447e952bde1f4c5",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -714,7 +715,7 @@
         }
       ]
     },
-    "docx_sha256": "e897f680315fe41985ae6d0228cf1892a282014638315a9633f242a8967bfa38",
+    "docx_sha256": "3592d6b9c64f5ee89a56201cd801ba3faa212b3d7e79f33d27c5a7d8ed61ab71",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -900,7 +901,7 @@
         }
       ]
     },
-    "docx_sha256": "89c27a74cdf04a575038090c60e9d151e45fb2f31251d5ffb59fd2c508e32dc1",
+    "docx_sha256": "04d8f0ae8b2f7a7a34968d9ad1da6e10ffcfc1152b5203de50c5114d06b5eb14",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
