@@ -599,6 +599,8 @@ def repeated_sentence_candidates(prose):
 
 def explicit_instruction_leak(text):
     # Actual editorial statements in the 23-page report. Normal research past-tense/limitations remain valid.
+    if re.search(r"evidence(?:\.md)?(?:의|\s*에\s*있는)[^.!?。\n]{0,70}한\s*문장에\s*기재한다|두\s*방향을\s*하나의\s*비교\s*문장으로\s*묶어[^.!?。\n]{0,45}해석하면\s*안\s*된다|자료\s*역할\s*구분은\s*방법[·ㆍ/–—-]결과[·ㆍ/–—-]결론\s*모두에서\s*유지한다",text,re.I):
+        return True
     if re.search(r"세부\s*제외\s*사유를[^.!?。\n]{0,45}분해하지\s*않는다|두\s*방향을\s*하나로\s*묶어[^.!?。\n]{0,45}해석해서는\s*안\s*된다|모든\s*절에서[^.!?。\n]{0,40}일관되게\s*유지되어야\s*한다|보고서\s*본문에서[^.!?。\n]{0,45}언급하되|해시\s*문자열\s*전체는[^.!?。\n]{0,35}저장소에\s*둔다|그림만으로\s*대체하지\s*않는다|(?:이\s*)?해석은\s*압축\s*후에도\s*유지한다|(?:best[- ]?affinity|rank[- ]?1)\s*값으로\s*바꾸어\s*보고하지\s*않는다|(?:표|그림)\s*\d+[^.!?。\n]{0,65}자동\s*삽입된\s*원본\s*자료|(?:실패와\s*예외|예외와\s*실패)[^.!?。\n]{0,30}그대로\s*보고하며|모든\s*이중결합이\s*없다는\s*서술은\s*부정확하다",text,re.I):
         return True
     if re.search(r"각\s*모델은[^!?\n]{0,100}입력[^!?\n]{0,100}선정\s*이유[^!?\n]{0,100}설명한다|각\s*집합의[^!?\n]{0,70}데이터\s*절에서\s*구별한다|(?:각\s*유사체마다|세\s*유사체의)[^!?\n]{0,100}한\s*문단에[^!?\n]{0,100}(?:설명|묶어)|(?:처음|최초)\s*472[^!?\n]{0,80}188[^!?\n]{0,35}혼합하지\s*않는다|도킹[^!?\n]{0,60}analogues\s*절에서\s*상세히\s*설명한다",text,re.I):
@@ -741,6 +743,10 @@ def statement_mismatches(prose):
         ("generation",r"RNN\s*prior는[^.!?。\n]{0,100}공식\s*원저[^.!?。\n]{0,65}SHA256[^.!?。\n]{0,100}Mol2Mol\s*prior\s*파일로\s*확인","RNN/Mol2Mol 가중치 및 해시 검증 출처 구분 오류."),
         ("data",r"2,?921,?148\s*개(?:였으나|이다|로|이며)?\s*\[9\]|(?:Lipinski\s*)?Ro5(?:\s*위반\s*수)?\s*\[14\]|Murcko\s*scaffold(?:\s*존재)?\s*\[10\]","인용 대상 확인: 프로젝트 집계 [16], Ro5 [10], Murcko [9]."),
     ]
+    rules.extend([
+        ("models",r"양성\s*(?:예측)?점수[^.!?。\n]{0,100}감소는\s*흡수\s*(?:쪽\s*)?방향","ADMET-AI 양성 클래스의 의미는 endpoint별로 다르다. 독성 양성 점수 감소를 흡수 방향으로 해석하지 않는다."),
+        ("conclusion",r"GNN\s*(?:예측\s*)?pIC50\s*동시\s*상승\s*4\s*행","동시 상승 4행은 GNN 예측 pIC50와 MLP 예측 logS가 함께 상승한 행이다. 두 지표를 모두 명시한다."),
+    ])
     rules.extend([
         ("models",r"별도(?:의)?\s*생성\s*모델\s*학습(?:이나|과| 및)\s*강화\s*학습[^.!?。\n]{0,25}(?:수행|실시)하지(?:는)?\s*않","RNN TL의 실제 가중치 학습을 부정하지 않는다. 별도 Transformer 학습·강화학습은 미실시."),
         ("models",r"(?:노트북|16\s*GB)[^.!?。\n]{0,55}(?:환경)?에서는?\s*(?:실행되지\s*않는다|실행할\s*수\s*없다)","실제 GNINA 실행은 호스팅 GPU; 로컬 미실행과 실행 불가능은 다르다."),
@@ -2347,6 +2353,18 @@ def selftest(work):
     require(not prose_checks({"models":["CND pose"]},len(b["references"]))["기존 명백한 오타 없음"],"CNN pose 오타 미검출")
     require(not explicit_instruction_leak("실제 결합 에너지를 입증한 것은 아니다."),"정상 과학 한계 차단")
     require(page_status("Microsoft Word",20)=="PASS_WORD_PAGE_COUNT_ONLY" and page_status("Microsoft Word",21)=="REVISION_REQUIRED" and page_status("LibreOffice",17)=="PASS_COMPATIBILITY_MARGIN_ONLY" and page_status("LibreOffice",18)=="REVISION_REQUIRED" and page_status(None,None)=="UNVERIFIED","렌더러별 페이지 판정 회귀시험 실패")
+    # Regression: a 19-page compatibility PDF cannot silently pass a DOCX submission.
+    mixed={"status":"REVISION_REQUIRED","pdf":{"status":"PASS_PDF_PAGE_COUNT_ONLY"}}
+    require(not submission_page_pass(mixed) and submission_page_pass(mixed,True),"DOCX/PDF 분리 페이지 관문 실패")
+    require(not submission_page_pass({"status":"UNVERIFIED","pdf":{"status":"PASS_PDF_PAGE_COUNT_ONLY"}}),"Word 미확인 DOCX 통과")
+    for ds in ("PASS_WORD_PAGE_COUNT_ONLY","PASS_COMPATIBILITY_MARGIN_ONLY"):
+        require(submission_page_pass({"status":ds}) and submission_page_pass({"status":ds,"pdf":{"status":"PASS_PDF_PAGE_COUNT_ONLY"}}),"정상 페이지 통과 차단")
+        require(not submission_page_pass({"status":ds,"pdf":{"status":"REVISION_REQUIRED"}}),"초과 PDF 통과")
+    require(statement_mismatches({"models":["양성 점수의 증가는 유해 방향을, 감소는 흡수 쪽 방향을 뜻할 수 있다."]}),"ADMET 방향 오류 미검출")
+    require(statement_mismatches({"conclusion":["GNN pIC50 동시 상승 4행과 도킹 두 방향 동시 개선 3행의 교집합은 0이다."]}),"동시 상승 지표 누락 미검출")
+    require(not statement_mismatches({"conclusion":["GNN 예측 pIC50와 MLP 예측 logS 동시 상승 4행과 도킹 두 방향 동시 개선 3행의 교집합은 0이다."]}),"정상 동시 상승 설명 차단")
+    require(not statement_mismatches({"models":["독성 양성 예측점수의 감소는 해당 독성 클래스에 대한 낮은 예측점수를 의미하며 흡수와는 별개이다."]}),"정상 ADMET 해석 차단")
+    require(explicit_instruction_leak("Mol2Mol 제외 개수는 evidence의 필수 원본 집계로 한 문장에 기재한다."),"실제 작성 지시문 미검출")
     from pypdf import PdfWriter
     for n in [20,21]:
         raw=work/f"render_fixture_{n}.pdf";saved=work/f"retained_fixture_{n}.pdf"
@@ -2382,12 +2400,19 @@ def selftest(work):
     else:
         raise ValueError("기존 본문 재사용 방지 시험 실패")
     require(json.loads(stale.read_text(encoding="utf-8"))==f,"기존 본문 보존 실패")
-    dump(work/"selftest.json",{"separate_process_evidence_roundtrip":True,"changed_evidence_rejected":True,"prose_encoding_roundtrip":encoding_results,"content_error_regressions_rejected":content_results,"correct_structure_prose_accepted":True,"wrong_sidechain_interval_rejected":True,"explicit_instruction_leak_rejected":True,"review_items_nonblocking":True,"body_budget_and_instruction_regressions":True,"body_budget_nonblocking":True,"renderer_specific_page_limits":True,"pdf_page_limit_and_byte_preservation":True,"latest_report_error_regressions":True,"max_report_content_and_instruction_regressions":True,"topic_overlap_review_nonblocking":True,"latest_max_consistency_instruction_overlap_regressions":True,"latest_21page_statement_and_overlap_regressions":True,"source_transcription_and_meta_regressions":True,"latest_24page_coverage_and_meta_regressions":True,"latest_medium_content_reference_regressions":True,"latest_medium_21page_content_citation_regressions":True,"latest_medium_structure_reference_and_superscript_regressions":True,"latest_medium_22page_coverage_and_compression_regressions":True,"report8_linked_facts_and_methods_regressions":True,"latest_report_stage_scope_and_repetition_regressions":True,"protected_interpretation_and_rank1_regressions":True,"source_fact_contract_coverage_regressions":True,"latest_20page_source_link_regressions":True,"latest_19page_structure_and_model_source_regressions":True,"latest_23page_source_method_id_and_compression_regressions":True,"fact_contract_build_gate_regression":True,"report8_stage_seed_audit_and_semantics_regression":True,"figure_layout_preservation_regression":True,"stale_main_sha_rejected":True,"missing_replay_rejected":True,"stale_body_prepare_rejected_and_preserved":True,"missing_citation_checks":prose_checks(missing_cites,len(b["references"])),"bad_prose_checks":lint,"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
+    dump(work/"selftest.json",{"separate_process_evidence_roundtrip":True,"changed_evidence_rejected":True,"prose_encoding_roundtrip":encoding_results,"content_error_regressions_rejected":content_results,"correct_structure_prose_accepted":True,"wrong_sidechain_interval_rejected":True,"explicit_instruction_leak_rejected":True,"review_items_nonblocking":True,"body_budget_and_instruction_regressions":True,"body_budget_nonblocking":True,"renderer_specific_page_limits":True,"submission_format_page_gate_regression":True,"latest_24page_admet_joint_prediction_and_instruction_regressions":True,"pdf_page_limit_and_byte_preservation":True,"latest_report_error_regressions":True,"max_report_content_and_instruction_regressions":True,"topic_overlap_review_nonblocking":True,"latest_max_consistency_instruction_overlap_regressions":True,"latest_21page_statement_and_overlap_regressions":True,"source_transcription_and_meta_regressions":True,"latest_24page_coverage_and_meta_regressions":True,"latest_medium_content_reference_regressions":True,"latest_medium_21page_content_citation_regressions":True,"latest_medium_structure_reference_and_superscript_regressions":True,"latest_medium_22page_coverage_and_compression_regressions":True,"report8_linked_facts_and_methods_regressions":True,"latest_report_stage_scope_and_repetition_regressions":True,"protected_interpretation_and_rank1_regressions":True,"source_fact_contract_coverage_regressions":True,"latest_20page_source_link_regressions":True,"latest_19page_structure_and_model_source_regressions":True,"latest_23page_source_method_id_and_compression_regressions":True,"fact_contract_build_gate_regression":True,"report8_stage_seed_audit_and_semantics_regression":True,"figure_layout_preservation_regression":True,"stale_main_sha_rejected":True,"missing_replay_rejected":True,"stale_body_prepare_rejected_and_preserved":True,"missing_citation_checks":prose_checks(missing_cites,len(b["references"])),"bad_prose_checks":lint,"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
     print("PASS_TOOLING_ONLY",len(b["tables"]),"tables",len(b["figures"]),"figures",len(b["references"]),"references")
 def page_status(renderer,pages):
     if not isinstance(pages,int) or pages<1:return "UNVERIFIED"
     if renderer=="Microsoft Word":return "PASS_WORD_PAGE_COUNT_ONLY" if pages<=20 else "REVISION_REQUIRED"
     return "PASS_COMPATIBILITY_MARGIN_ONLY" if pages<=17 else "REVISION_REQUIRED"
+
+def submission_page_pass(result,pdf_only=False):
+    """Default submission is DOCX; when PDF is also requested both must pass."""
+    docx_ok=result["status"] in {"PASS_WORD_PAGE_COUNT_ONLY","PASS_COMPATIBILITY_MARGIN_ONLY"}
+    pdf=result.get("pdf")
+    pdf_ok=pdf is not None and pdf["status"]=="PASS_PDF_PAGE_COUNT_ONLY"
+    return pdf_ok if pdf_only else docx_ok and (pdf is None or pdf_ok)
 
 def pdf_pages(pdf):
     from pypdf import PdfReader
@@ -2412,7 +2437,7 @@ def publish_pdf(rendered,destination,renderer,docx_digest):
         result.update({"pdf_sha256":sha(destination),"file_name":destination.name})
     return result
 
-def pagecheck(work,out,pdf_out=None):
+def pagecheck(work,out,pdf_out=None,pdf_only=False):
     # 기존 DOCX 페이지 판정과 PDF 자체의 페이지 판정은 분리한다.
     audit=json.loads((work/"docx_audit.json").read_text(encoding="utf-8"))
     digest=sha(out)
@@ -2454,13 +2479,18 @@ def pagecheck(work,out,pdf_out=None):
     if not renderer:detail.append("No measured page count obtained. No DOCX page-count pass may be claimed.")
     result={"status":page_status(renderer,pages),"renderer":renderer,"pages":pages,"limit":20 if renderer=="Microsoft Word" else 17 if renderer else None,"docx_sha256":digest,"details":detail,"manual_visual_review_required":True,"word_page_count_verified":renderer=="Microsoft Word" and pages is not None}
     if pdf_out:result["pdf"]=pdf_result
+    result["submission_format"]="PDF_ONLY" if pdf_only else "DOCX_AND_PDF" if pdf_out else "DOCX"
+    result["submission_page_gate"]="PASS" if submission_page_pass(result,pdf_only) else "NOT_PASSED"
+    if result["submission_page_gate"]=="NOT_PASSED":
+        result["revision_guidance"]="제출 형식 페이지 판정 실패. 같은 실행의 근거·본문을 유지하고 prose_audit.json의 budget, repeated_sentences, topic_repetition_candidates를 확인한다. 담당 절의 고유 사실·구조·해석은 보존하며 중복 문장과 표 수치 재나열만 통합한다. 새 DOCX/PDF 경로로 build→verify→pagecheck를 다시 실행한다. 검사 코드 또는 원본을 변경하지 않는다."
     require(sha(out)==digest,"PAGECHECK: DOCX bytes changed")
     dump(work/"page_audit.json",result)
     return result
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument("mode",choices=["prepare","build","verify","selftest","pagecheck"]);p.add_argument("--work",type=Path,default=ROOT/"report/work");p.add_argument("--docx",type=Path,default=ROOT/"report/work/final.docx");p.add_argument("--pdf",type=Path,help="pagecheck only: save exact verified PDF render");args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("mode",choices=["prepare","build","verify","selftest","pagecheck"]);p.add_argument("--work",type=Path,default=ROOT/"report/work");p.add_argument("--docx",type=Path,default=ROOT/"report/work/final.docx");p.add_argument("--pdf",type=Path,help="pagecheck only: save exact verified PDF render");p.add_argument("--pdf-only",action="store_true",help="pagecheck with --pdf: use only when PDF is the requested submission format");args=p.parse_args()
     require(args.pdf is None or args.mode=="pagecheck","--pdf is only valid with pagecheck")
+    require(not args.pdf_only or (args.mode=="pagecheck" and args.pdf is not None),"--pdf-only requires pagecheck --pdf")
     if args.mode=="selftest":selftest(args.work);return
     if args.mode=="prepare":
         # 최신 remote main을 먼저 확인한다. 새 audit-only 커밋이 생겨도 이 실행의 검증된 SHA는 고정한다.
@@ -2477,10 +2507,8 @@ def main():
     record=validate_run_source(args.work,b)
     prose=load_prose(args.work/"solar_text.json")
     if args.mode=="pagecheck":
-        result=pagecheck(args.work,args.docx,args.pdf);print(json.dumps(result,ensure_ascii=True,indent=2))
-        if args.pdf:
-            if result["pdf"]["status"]!="PASS_PDF_PAGE_COUNT_ONLY":sys.exit(1)
-        elif result["status"] in {"REVISION_REQUIRED","UNVERIFIED"}:sys.exit(1)
+        result=pagecheck(args.work,args.docx,args.pdf,args.pdf_only);print(json.dumps(result,ensure_ascii=True,indent=2))
+        if result["submission_page_gate"]!="PASS":sys.exit(1)
         return
     if args.mode=="build":
         checks=prose_checks(prose,len(b["references"]),b["analogue_ids"],b)
