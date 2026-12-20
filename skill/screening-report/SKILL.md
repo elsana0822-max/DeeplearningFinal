@@ -93,7 +93,7 @@ python scripts/solar_report_pipeline.py pagecheck --docx report/work/final.docx 
 - `experiment/results/mol2mol_gnina_22/analysis/REPORT_INTERPRETATION.md`
 - `experiment/results/solubility_mlp/REPORT_INTERPRETATION.md`
 
-수치의 권위는 원본 실험 CSV/JSON 및 검산 결과에 있다. 해석 파일과 불일치하면 원본을 확인하고 중단/갱신한다. 화학 구조 설명은 원본 SMILES, atom/bond JSON, 실제 2D 그림과 세 방향 대조한다. 그림 캡션의 delta 정의와 부호는 분석 CSV와 대조한다. 독립 스크리닝 흐름도는 `report/figures/independent_screening_flow.png` 및 JSON을 사용한다. 모든 그림 경로를 실제 확인하고 누락 표시나 로컬 절대경로가 본문에 남으면 완료 금지. 모델별 실제 평가와 최종 후보의 선정 지표를 빠짐없이 압축 제시한다. 유사체 구조 변화와 지표 상충을 원본과 연결한다.
+수치의 권위는 원본 실험 CSV/JSON 및 검산 결과에 있다. 해석 파일과 불일치하면 원본을 확인하고 중단/갱신한다. 화학 구조 설명은 원본 SMILES, atom/bond JSON, 실제 2D 그림과 세 방향 대조한다. 그림 캡션의 delta 정의와 부호는 분석 CSV와 대조한다. 독립 스크리닝 흐름도는 `report/figures/independent_screening_flow.png` 및 JSON을 사용한다. 모든 그림 경로를 실제 확인하고 누락 표시나 로컬 절대경로가 본문에 남으면 완료 금지. 모델별 실제 평가와 최종 후보의 선정 지표를 빠짐없이 압축 제시한다. 절별 사실 카드의 유사체 ID별 유지·변경 구조, 모델별 학습 집합, 지표·분모를 해당 원본과 대조한다. 누락/모순 감사의 위치만 수정하고 기존 필수 사실을 재검사한다.
 
 작성 지시문을 보고서 본문에 복사하지 않는다. 문헌은 실제 원전의 저자·제목·연도·DOI를 확인하고 확인 불가 서지는 만들지 않는다. 실제 좌표 기반 도킹 그림과 모델 평가 그림을 우선 활용하며, 미생성 그림을 존재한다고 쓰지 않는다. DOCX 렌더링 후 표 행 분리, 머리글, 캡션, 그림 크기, 본문 11pt 및 20쪽 제한을 검사한다. 최신 검토 14항목 각각의 근거·실제 페이지·판정을 coverage audit에 남긴다. 미완료 항목을 숨기거나 최종 PASS로 처리하지 않는다. 기존 보고서와 실험 원본은 보존한다.
 
