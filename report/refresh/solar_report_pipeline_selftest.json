@@ -25,6 +25,7 @@
   "renderer_specific_page_limits": true,
   "submission_format_page_gate_regression": true,
   "latest_24page_admet_joint_prediction_and_instruction_regressions": true,
+  "latest_22page_input_label_pilot_and_selection_regressions": true,
   "pdf_page_limit_and_byte_preservation": true,
   "latest_report_error_regressions": true,
   "max_report_content_and_instruction_regressions": true,
@@ -284,7 +285,7 @@
         }
       ]
     },
-    "docx_sha256": "65cb784489f769ae65bca1cc7b37472bc129cdb8402e08bf9987d25a2a0aede2",
+    "docx_sha256": "60ded3a7d7818b6029770a3de2559ba5995465cee1956c5e825af4a80b8527db",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -341,7 +342,7 @@
       "pass": false,
       "figures": []
     },
-    "docx_sha256": "ef5a65bd6ada22916a5365b8b0d566fc411f464f09a5ba5b14da18cf6d8b5c70",
+    "docx_sha256": "4f72c7e401e13092efa41a61be9e62dd447c23a31def92f4f9fce1c6cd0551c6",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -527,7 +528,7 @@
         }
       ]
     },
-    "docx_sha256": "8cbae07288ae4eaac9911e10444d0b9321f398b8c19b110754308726265eeb24",
+    "docx_sha256": "31dd91d13f5042dc4cc417e29dde659c3cdf51738dc918e7fbe748c05362aa21",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -713,7 +714,7 @@
         }
       ]
     },
-    "docx_sha256": "0eb5e009775bb451a4774e764e4b1bcfc6a7871db907da7d748335b324ec6a53",
+    "docx_sha256": "e897f680315fe41985ae6d0228cf1892a282014638315a9633f242a8967bfa38",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -899,7 +900,7 @@
         }
       ]
     },
-    "docx_sha256": "1955693e110e96f4332edf0749ce8efe69fb48f870d17706bf4d336113d7feb6",
+    "docx_sha256": "89c27a74cdf04a575038090c60e9d151e45fb2f31251d5ffb59fd2c508e32dc1",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
