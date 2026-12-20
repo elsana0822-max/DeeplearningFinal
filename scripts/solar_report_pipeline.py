@@ -93,6 +93,14 @@ def make_fact_contract(lib,pilot,admet,c,cmp,s,aa,tl,mol,seeds,contacts):
         {"molecule_API_total":m["total_molecules_reported"],"sampled":lib["counts"]["api_molecule_records"],"historical_BRAF_activity_rows":m["known_braf_source_activity_rows"]},
         "전체 API 분자 레코드 수와 BRAF 활성 측정 행은 다른 모집단. 고정 offset 표본은 전체 대표 표본이 아님.",
         [("API 분자 모집단",near(num(m["total_molecules_reported"]),r"분자|molecule")),("활성 행",near(num(m["known_braf_source_activity_rows"]),r"활성|activity"))])
+    add("DATA_PRELIMINARY_AND_STRICT","data","experiment/source_codex37/REPORT_INTERPRETATION.md",
+        {"relaxed_rows":3528,"relaxed_structures":2755,"retrospective_structures":3365,"retrospective_scaffolds":2616,"binding_assay":"B","confidence":9},
+        "완화 V600E 예비 자료 3528행/2755구조, 기존 BRAF 측정 구조의 후향적 RDKit 시범군 3365구조/2616골격은 strict 개발469 및 독립1200과 다른 집합. strict 필터는 인간 binding assay(B), confidence 9, single protein, 정확한 등호 농도, 유효 단일 구조·중복 제외·structured V600E 근거 등으로 비교 불가능한 기록을 줄인다.",
+        [("완화 예비 행",num(3528)),("완화 예비 구조",num(2755)),("기존 시범 구조",num(3365)),("기존 시범 골격",num(2616)),
+         ("binding assay",r"binding\s*assay|결합\s*(?:assay|분석|시험)"),
+         ("confidence 9",r"(?:confidence|신뢰도|신뢰\s*점수)\s*(?:score|점수)?\s*(?:=|:|가|는|은)?\s*9(?!\d)"),
+         ("단일 단백질",r"single[- ]protein|단일\s*단백질"),
+         ("정확한 등호",r"등호|equality|정확한\s*관계|\(=\)")])
     strata=pilot["strata"]
     gnn,esol,control=[strata[k] for k in ("TOP_PREDICTED_GNN_ACTIVITY_EXPLORATORY","TOP_PREDICTED_ESOL_LOGS_EXPLORATORY","RANDOM_SCAFFOLD_DIVERSE_CONTROL")]
     add("DATA_PILOT","data",[BASE+"gnina_pilot/pilot_manifest.json","src/select_gnina_pilot.py"],
@@ -469,7 +477,7 @@ def prepare(work):
     b=make_bundle();work.mkdir(parents=True,exist_ok=True)
     dump(work/"evidence.json",b)
     dump(work/"runtime.json",{"python":platform.python_version(),"system":platform.system(),"python_docx":version("python-docx"),"pillow":version("Pillow"),"status":"PREPARE_ONLY_NOT_REPORT"})
-    text=["# 보고서 작성용 원본 근거 색인 (작성용 자료, 제출 본문 아님)",f"본문 목표 약 {BODY_TARGET}자, {BODY_REVIEW_THRESHOLD}자 초과 시 중복·필수 내용 유지 검토(자동 실패 아님; 자동 삽입 표·그림·서지 제외). 글자 수 자체로 내용 삭제 금지. Word 20쪽 이하를 최종 기준으로 삼는다. 근거 문서 전체를 본문으로 전사하지 말고 각 사실을 담당 절에서 한 번 설명한다.","절 제목·표·그림·서지는 자동 삽입한다. 본문 JSON에는 번호 없는 문단만 작성한다. 각 절의 표·그림은 핵심 결과를 해석하되 모든 값을 재나열하지 않는다. 각 절에서 지정한 참고문헌 번호를 해당 주장 뒤에 각각 [번호] 형식으로 연결한다. [11] NCI의 흑색종 치료, [15] RDKit, [16] 프로젝트 자체 수치·실험. 번호 사용 여부뿐 아니라 주장과 서지의 의미 일치가 필요하다. 본문 JSON은 숫자 대괄호 [1] [13]을 유지한다. DOCX 조립에서 본문 인용 번호만 자동 위첨자 처리한다(서지 목록은 일반 글자). 같은 근거의 연속 주장은 묶되 필요한 인용은 보존한다. 자료가 있는 각 절의 핵심 그림과 표는 각각 한 번 이상 기존 해석 문장에 전역 번호를 연결한다(별도 반복 문장 금지)."]
+    text=["# 보고서 작성용 원본 근거 색인 (작성용 자료, 제출 본문 아님)","글자 수는 감사용 정보이며 압축 목표가 아니다. 실제 제출 형식 페이지 초과 시에만 최대 두 번 중복을 정리하고 필수 연구 내용은 유지한다. 렌더링 실패 시 검증 DOCX를 보존하고 종료한다. 근거 문서 전체를 본문으로 전사하지 말고 각 사실을 담당 절에서 한 번 설명한다.","절 제목·표·그림·서지는 자동 삽입한다. 본문 JSON에는 번호 없는 문단만 작성한다. 각 절의 표·그림은 핵심 결과를 해석하되 모든 값을 재나열하지 않는다. 각 절에서 지정한 참고문헌 번호를 해당 주장 뒤에 각각 [번호] 형식으로 연결한다. [11] NCI의 흑색종 치료, [15] RDKit, [16] 프로젝트 자체 수치·실험. 번호 사용 여부뿐 아니라 주장과 서지의 의미 일치가 필요하다. 본문 JSON은 숫자 대괄호 [1] [13]을 유지한다. DOCX 조립에서 본문 인용 번호만 자동 위첨자 처리한다(서지 목록은 일반 글자). 같은 근거의 연속 주장은 묶되 필요한 인용은 보존한다. 자료가 있는 각 절의 핵심 그림과 표는 각각 한 번 이상 기존 해석 문장에 전역 번호를 연결한다(별도 반복 문장 금지)."]
     for slot in b["slots"]:
         k=slot["key"];text+=["\n## "+slot["heading"],"작성·검토 지침(본문에 인용하지 않음): "+slot["requirements"],f"본문 권장 분량: 약 {SECTION_TARGETS[k]}자(절별 강제 상한 아님)."]
         text+=["필수 번호 인용: "+", ".join(f"[{i}]" for i in sorted(REQUIRED_CITATIONS.get(k,set()))),"필수 원본·해석 근거:",*["- "+p for p in slot["sources"]]]
@@ -748,6 +756,12 @@ def statement_mismatches(prose):
         ("models",r"(?:RF\s*[·ㆍ/및과와\s]+(?:GCN|GNN)의\s*입력(?:값)?은)[^.!?。\n]{0,100}(?:구조\s*표현|fingerprint|그래프)[^.!?。\n]{0,80}실측\s*pIC50(?:이며|이다|이고|을\s*포함)","RF 입력은 Morgan fingerprint, GCN 입력은 분자 그래프; 실측 pIC50는 지도학습 목표값이며 변이 주석은 데이터 선별 조건이다."),
         ("data",r"도킹\s*대상\s*선정(?:은|이)[^.!?。\n]{0,50}GNN\s*[·ㆍ/,및과와\s]+MLP\s*[·ㆍ/,및과와\s]+ADMET\s*[·ㆍ/,및과와\s]+도킹\s*점수[^.!?。\n]{0,20}(?:이루어지지\s*않|사용하지\s*않)","도킹 전 20개는 GNN 활성 상위 12, MLP 용해도 상위 4, 무작위 골격 다양성 대조 4. ADMET/도킹 점수는 그 사전 선택에 쓰지 않았다."),
         ("conclusion",r"REINVENT4의\s*7\s*개\s*탐색적\s*선정\s*기준","7개 탐색적 기준은 도킹 후 다중 지표로 최종 후보를 선정하는 프로젝트 기준이지 REINVENT4 생성 규칙이 아니다."),
+    ])
+    rules.extend([
+        ("target",r"BRAF\s*V600E\s*변이(?:는|가|의)?[^.!?。\n]{0,60}(?:전체\s*)?흑색종(?:의|에서|환자(?:의|에서)?)[^.!?。\n]{0,30}(?:약\s*)?(?:절반|50\s*%)(?:에서|에|를|가|이다|이며)", "전체 BRAF 변이와 V600E 변이의 빈도를 혼동하지 않는다. 본 연구에서 정량 발생률은 근거 범위 밖이다."),
+        ("target",r"BRAF\s*(?:저해\s*)?활성(?:을|은|를)?\s*예측(?:하거나|하지)[^.!?。\n]{0,25}(?:않으며|않는다|않았다)", "GNN은 BRAF pIC50를 실제로 예측했다. 실측 활성·약효를 입증하지 않았다는 한계와 구분한다."),
+        ("data",r"(?:Lipinski\s*(?:Rule\s*of\s*(?:Five|5))?\s*|Ro5\s*)위반\s*2\s*개\s*초과", "독립 라이브러리에서 Ro5 위반 2개 이상 243개 제외(허용 최대 1개)."),
+        ("analogues",r"동시\s*(?:유리한|개선된|향상된)\s*두\s*지표(?:에서|의)[^.!?。\n]{0,65}CNN\s*affinity[^.!?。\n]{0,30}13\s*(?:개|행)", "CNNaffinity 상승 13행/12연결성은 성공 유사체 전체 19행 기준, affinity와 CNN pose 동시 개선은 3행."),
     ])
     rules.extend([
         ("models",r"양성\s*(?:예측)?점수[^.!?。\n]{0,100}감소는\s*흡수\s*(?:쪽\s*)?방향","ADMET-AI 양성 클래스의 의미는 endpoint별로 다르다. 독성 양성 점수 감소를 흡수 방향으로 해석하지 않는다."),
@@ -1922,7 +1936,8 @@ def selftest(work):
     ])
     ledger_fixture={
         "data":["ChEMBL molecule API의 전체 분자 레코드는 2,921,148개이고 BRAF 활성 기록은 25,898행이었다.",
-                "개발 strict469 골격을 제외한 적격 1197개(910개 골격)에서 GNN pIC50 상위 12개, 추가 logS 상위 4개, 무작위 대조 4개를 서로 다른 20개 골격으로 선정했다. Morgan 유사도 0.6 이하, 난수 seed 42를 적용했다."],
+                "개발 strict469 골격을 제외한 적격 1197개(910개 골격)에서 GNN pIC50 상위 12개, 추가 logS 상위 4개, 무작위 대조 4개를 서로 다른 20개 골격으로 선정했다. Morgan 유사도 0.6 이하, 난수 seed 42를 적용했다.",
+                "완화 예비 자료 3,528행/2,755구조와 기존 측정 후향 시범군 3,365구조/2,616골격은 독립 후보와 별개이다. strict는 binding assay(B), confidence 9, single protein, 정확한 등호(=) 및 중복·유효구조·V600E 확인을 적용했다."],
         "models":["ADMET-AI 2.0.1로 예측했다."],
         "leads":["CHEMBL7312의 예측 logS는 더 높다. 높은 pIC50 예측과 낮은 Morgan 유사도는 외삽 불확실성을 시사한다. 두 후보의 단백질 접촉과 5I4 공통 잔기를 비교했다."],
         "generation":["Mol2Mol의 난수 seed는 42였다."],
@@ -2363,6 +2378,11 @@ def selftest(work):
     mixed={"status":"REVISION_REQUIRED","pdf":{"status":"PASS_PDF_PAGE_COUNT_ONLY"}}
     require(not submission_page_pass(mixed) and submission_page_pass(mixed,True),"DOCX/PDF 분리 페이지 관문 실패")
     require(not submission_page_pass({"status":"UNVERIFIED","pdf":{"status":"PASS_PDF_PAGE_COUNT_ONLY"}}),"Word 미확인 DOCX 통과")
+    require(not measured_submission_over_limit({"renderer":"LibreOffice","pages":18,"status":"REVISION_REQUIRED"}),"호환 안전 목표를 실제 초과로 오판")
+    require(not measured_submission_over_limit({"pages":None,"status":"UNVERIFIED"}),"미검증 상태를 실제 초과로 오판")
+    require(measured_submission_over_limit({"pages":21,"status":"REVISION_REQUIRED"}),"실측 21쪽 초과 미검출")
+    require(not measured_submission_over_limit({"pages":22,"pdf":{"status":"PASS_PDF_PAGE_COUNT_ONLY"}},True),"PDF 통과 후 DOCX 기준으로 압축")
+    require(measured_submission_over_limit({"pages":18,"pdf":{"status":"REVISION_REQUIRED"}},True),"실측 PDF 초과 미검출")
     for ds in ("PASS_WORD_PAGE_COUNT_ONLY","PASS_COMPATIBILITY_MARGIN_ONLY"):
         require(submission_page_pass({"status":ds}) and submission_page_pass({"status":ds,"pdf":{"status":"PASS_PDF_PAGE_COUNT_ONLY"}}),"정상 페이지 통과 차단")
         require(not submission_page_pass({"status":ds,"pdf":{"status":"REVISION_REQUIRED"}}),"초과 PDF 통과")
@@ -2372,6 +2392,14 @@ def selftest(work):
         ("conclusion","REINVENT4의 7개 탐색적 선정 기준은 임상 판정선이 아니다.","도킹 후 최종 우선 후보를 선정한 7개 탐색적 다중 지표 기준은 임상 판정선이 아니다."),
     ]:
         require(statement_mismatches({slot:[bad]}),"최신 세 학문적 오류 미검출: "+slot)
+        require(not statement_mismatches({slot:[good_text]}),"정상 설명 차단: "+slot)
+    for slot,bad,good_text in [
+        ("target","BRAF V600E 변이는 전체 흑색종의 약 절반에서 검출되며 MAPK 경로를 활성화한다.","BRAF V600E는 대표적인 활성화 변이로 MAPK 경로를 활성화한다."),
+        ("target","신규 화합물의 BRAF 저해 활성을 예측하거나 주장하지 않으며 탐색한다.","BRAF 저해 활성을 예측하되 실제 약효를 입증하지 않았다."),
+        ("data","Lipinski Rule of Five 위반 2개 초과 243개를 제외했다.","Ro5 위반 2개 이상인 243개를 제외했다."),
+        ("analogues","동시 유리한 두 지표에서 rank1 CNNaffinity가 더 높은 행은 13개이다.","성공 19행 전체에서 CNNaffinity가 상승한 13행과 두 도킹 지표 동시 개선 3행은 다른 집계이다."),
+    ]:
+        require(statement_mismatches({slot:[bad]}),"최신 보고서 오류 미검출: "+slot)
         require(not statement_mismatches({slot:[good_text]}),"정상 설명 차단: "+slot)
     require(statement_mismatches({"models":["양성 점수의 증가는 유해 방향을, 감소는 흡수 쪽 방향을 뜻할 수 있다."]}),"ADMET 방향 오류 미검출")
     require(statement_mismatches({"conclusion":["GNN pIC50 동시 상승 4행과 도킹 두 방향 동시 개선 3행의 교집합은 0이다."]}),"동시 상승 지표 누락 미검출")
@@ -2413,7 +2441,7 @@ def selftest(work):
     else:
         raise ValueError("기존 본문 재사용 방지 시험 실패")
     require(json.loads(stale.read_text(encoding="utf-8"))==f,"기존 본문 보존 실패")
-    dump(work/"selftest.json",{"separate_process_evidence_roundtrip":True,"changed_evidence_rejected":True,"prose_encoding_roundtrip":encoding_results,"content_error_regressions_rejected":content_results,"correct_structure_prose_accepted":True,"wrong_sidechain_interval_rejected":True,"explicit_instruction_leak_rejected":True,"review_items_nonblocking":True,"body_budget_and_instruction_regressions":True,"body_budget_nonblocking":True,"renderer_specific_page_limits":True,"submission_format_page_gate_regression":True,"latest_24page_admet_joint_prediction_and_instruction_regressions":True,"latest_22page_input_label_pilot_and_selection_regressions":True,"pdf_page_limit_and_byte_preservation":True,"latest_report_error_regressions":True,"max_report_content_and_instruction_regressions":True,"topic_overlap_review_nonblocking":True,"latest_max_consistency_instruction_overlap_regressions":True,"latest_21page_statement_and_overlap_regressions":True,"source_transcription_and_meta_regressions":True,"latest_24page_coverage_and_meta_regressions":True,"latest_medium_content_reference_regressions":True,"latest_medium_21page_content_citation_regressions":True,"latest_medium_structure_reference_and_superscript_regressions":True,"latest_medium_22page_coverage_and_compression_regressions":True,"report8_linked_facts_and_methods_regressions":True,"latest_report_stage_scope_and_repetition_regressions":True,"protected_interpretation_and_rank1_regressions":True,"source_fact_contract_coverage_regressions":True,"latest_20page_source_link_regressions":True,"latest_19page_structure_and_model_source_regressions":True,"latest_23page_source_method_id_and_compression_regressions":True,"fact_contract_build_gate_regression":True,"report8_stage_seed_audit_and_semantics_regression":True,"figure_layout_preservation_regression":True,"stale_main_sha_rejected":True,"missing_replay_rejected":True,"stale_body_prepare_rejected_and_preserved":True,"missing_citation_checks":prose_checks(missing_cites,len(b["references"])),"bad_prose_checks":lint,"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
+    dump(work/"selftest.json",{"separate_process_evidence_roundtrip":True,"changed_evidence_rejected":True,"prose_encoding_roundtrip":encoding_results,"content_error_regressions_rejected":content_results,"correct_structure_prose_accepted":True,"wrong_sidechain_interval_rejected":True,"explicit_instruction_leak_rejected":True,"review_items_nonblocking":True,"body_budget_and_instruction_regressions":True,"body_budget_nonblocking":True,"renderer_specific_page_limits":True,"submission_format_page_gate_regression":True,"latest_24page_admet_joint_prediction_and_instruction_regressions":True,"latest_22page_input_label_pilot_and_selection_regressions":True,"latest_22page_frequency_filter_scope_prediction_and_data_coverage":True,"pdf_page_limit_and_byte_preservation":True,"latest_report_error_regressions":True,"max_report_content_and_instruction_regressions":True,"topic_overlap_review_nonblocking":True,"latest_max_consistency_instruction_overlap_regressions":True,"latest_21page_statement_and_overlap_regressions":True,"source_transcription_and_meta_regressions":True,"latest_24page_coverage_and_meta_regressions":True,"latest_medium_content_reference_regressions":True,"latest_medium_21page_content_citation_regressions":True,"latest_medium_structure_reference_and_superscript_regressions":True,"latest_medium_22page_coverage_and_compression_regressions":True,"report8_linked_facts_and_methods_regressions":True,"latest_report_stage_scope_and_repetition_regressions":True,"protected_interpretation_and_rank1_regressions":True,"source_fact_contract_coverage_regressions":True,"latest_20page_source_link_regressions":True,"latest_19page_structure_and_model_source_regressions":True,"latest_23page_source_method_id_and_compression_regressions":True,"fact_contract_build_gate_regression":True,"report8_stage_seed_audit_and_semantics_regression":True,"figure_layout_preservation_regression":True,"stale_main_sha_rejected":True,"missing_replay_rejected":True,"stale_body_prepare_rejected_and_preserved":True,"missing_citation_checks":prose_checks(missing_cites,len(b["references"])),"bad_prose_checks":lint,"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
     print("PASS_TOOLING_ONLY",len(b["tables"]),"tables",len(b["figures"]),"figures",len(b["references"]),"references")
 def page_status(renderer,pages):
     if not isinstance(pages,int) or pages<1:return "UNVERIFIED"
@@ -2449,6 +2477,12 @@ def publish_pdf(rendered,destination,renderer,docx_digest):
         require(sha(destination)==sha(rendered),"PDF copy hash mismatch")
         result.update({"pdf_sha256":sha(destination),"file_name":destination.name})
     return result
+
+def measured_submission_over_limit(result,pdf_only=False):
+    # Compatibility 18–20 pages are unsafe for a DOCX claim, not a measured >20 overflow.
+    pages=result.get("pages")
+    return ((not pdf_only and isinstance(pages,int) and pages>20)
+            or result.get("pdf",{}).get("status")=="REVISION_REQUIRED")
 
 def pagecheck(work,out,pdf_out=None,pdf_only=False):
     # 기존 DOCX 페이지 판정과 PDF 자체의 페이지 판정은 분리한다.
@@ -2506,10 +2540,10 @@ def pagecheck(work,out,pdf_out=None,pdf_only=False):
     if pdf_out:result["pdf"]=pdf_result
     result["submission_format"]="PDF_ONLY" if pdf_only else "DOCX_AND_PDF" if pdf_out else "DOCX"
     result["submission_page_gate"]="PASS" if submission_page_pass(result,pdf_only) else "NOT_PASSED"
-    if result["submission_page_gate"]=="NOT_PASSED" and not ((not pdf_only and result["status"]=="REVISION_REQUIRED") or (pdf_out and result["pdf"]["status"]=="REVISION_REQUIRED")):
-        result["revision_guidance"]="렌더러 미확인/변환 실패: 분량을 추정해 본문을 줄이지 않는다. 검증된 DOCX를 보존하고 실제 오류와 미검증 상태를 안내한다. 정상 렌더러에서 동일 DOCX로 재검사한다."
+    if result["submission_page_gate"]=="NOT_PASSED" and not measured_submission_over_limit(result,pdf_only):
+        result["revision_guidance"]="렌더러 미확인/변환 실패 또는 호환 렌더러 18–20쪽 안전 목표 미충족: 실제 20쪽 초과가 확인되지 않았으므로 본문을 줄이지 않는다. 검증된 DOCX를 보존하고 실제 오류와 미검증 상태를 안내한다. 정상 렌더러에서 동일 DOCX로 재검사한다."
     elif result["submission_page_gate"]=="NOT_PASSED":
-        result["revision_guidance"]="제출 형식 페이지 판정 실패. 같은 실행의 근거·본문을 유지하고 prose_audit.json의 budget, repeated_sentences, topic_repetition_candidates를 확인한다. 담당 절의 고유 사실·구조·해석은 보존하며 중복 문장과 표 수치 재나열만 통합한다. 새 DOCX/PDF 경로로 build→verify→pagecheck를 다시 실행한다. 검사 코드 또는 원본을 변경하지 않는다."
+        result["revision_guidance"]="제출 형식 페이지 판정 실패. 실제 제출 형식 초과인 경우에만 최대 2회 중복을 정리한다. 글자 수·budget은 참고 정보이며 압축 조건이 아니다. 같은 근거·본문과 repeated_sentences, topic_repetition_candidates를 확인한다. 담당 절의 고유 사실·구조·해석은 보존하며 중복 문장과 표 수치 재나열만 통합한다. 새 DOCX/PDF 경로로 build→verify→pagecheck를 실행한다. 2회 후 또는 고유 내용 삭제 없이 더 줄일 수 없으면 검증된 DOCX와 미통과 사유를 보존·안내하고 종료한다. 검사 코드 또는 원본을 변경하지 않는다."
     require(sha(out)==digest,"PAGECHECK: DOCX bytes changed")
     dump(work/"page_audit.json",result)
     return result
