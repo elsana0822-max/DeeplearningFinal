@@ -87,7 +87,7 @@ def make_fact_contract(lib,pilot,admet,c,cmp,s,aa,tl,mol,seeds,contacts):
     def num(n):
         return r"(?<![\d.])"+re.escape(str(n))+r"(?!\d|\.\d)"
     def near(a,b,n=65):
-        return rf"(?:(?:{a})[^。!?\n]{{0,{n}}}(?:{b})|(?:{b})[^。!?\n]{{0,{n}}}(?:{a}))"
+        return rf"(?:(?:{a})[^!?\n]{{0,{n}}}(?:{b})|(?:{b})[^!?\n]{{0,{n}}}(?:{a}))"
     m=lib["source_metadata"]
     add("DATA_API","data",BASE+"library_manifest.json",
         {"molecule_API_total":m["total_molecules_reported"],"sampled":lib["counts"]["api_molecule_records"],"historical_BRAF_activity_rows":m["known_braf_source_activity_rows"]},
@@ -98,7 +98,7 @@ def make_fact_contract(lib,pilot,admet,c,cmp,s,aa,tl,mol,seeds,contacts):
     add("DATA_PILOT","data",[BASE+"gnina_pilot/pilot_manifest.json","src/select_gnina_pilot.py"],
         {"eligible":pilot["eligible_n"],"eligible_scaffolds":pilot["eligible_scaffolds"],"GNN":gnn,"additional_MLP":esol,"random_control":control,"distinct_pilot_scaffolds":pilot["pilot_scaffolds"],"seed":pilot["seed"],"max_similarity":pilot["similarity_threshold"],"similarity_reference":"candidate vs strict469 (max Morgan molecular similarity)","distinct_scaffold_per_pilot":1},
         "독립 라이브러리 1,200개는 Ro5 위반 수 우선, ID 문자열 순 정렬 및 골격당 최대 2개. 별도 도킹 적격 기준은 개발 strict469의 관찰 골격 제외, 후보 분자와 strict469 분자 간 최대 Morgan 유사도 상한 0.6, Ro5 위반 ≤1과 비어 있지 않은 골격. 이후 GNN 12 + 기존 선택과 다른 골격의 logS 상위 4 + 무작위 골격 다양성 대조 4; 최종 20개 서로 다른 골격. 12의 부분집합이 아님. 도킹·ADMET 점수로 선정하지 않았음.",
-        [("적격 분모",num(pilot["eligible_n"])),("적격 골격",near(num(pilot["eligible_scaffolds"]),r"골격|scaffold")),("최종 서로 다른 골격",rf"(?:서로\s*다른|고유|비중복|상이한)[^。!?\n]{{0,10}}{num(pilot['pilot_scaffolds'])}\s*(?:개|종)?[^。!?\n]{{0,16}}(?:골격|scaffold)|(?:골격|scaffold)[^。!?\n]{{0,35}}(?:서로\s*다른|고유|비중복|상이한)[^。!?\n]{{0,10}}{num(pilot['pilot_scaffolds'])}|{num(pilot['pilot_scaffolds'])}\s*(?:개|종)[^。!?\n]{{0,18}}(?:서로\s*다른|고유|비중복|상이한)[^。!?\n]{{0,18}}(?:골격|scaffold)"),("개발 골격 제외",r"(?:개발|학습|strict\s*469|기존\s*BRAF)[^。!?\n]{0,60}(?:골격|scaffold)[^。!?\n]{0,40}(?:제외|비중복|겹치지|미관찰|관찰되지|새로운)|(?:골격|scaffold)[^。!?\n]{0,45}(?:개발|학습|strict\s*469)[^。!?\n]{0,40}(?:제외|비중복|겹치지|미관찰|관찰되지)"),("선정 유사도 상한",near(num(pilot["similarity_threshold"]),r"유사도|Tanimoto|Morgan")),("무작위 난수",near(num(pilot["seed"]),r"seed|시드|난수")),("GNN층",near(r"GNN|pIC50",num(gnn))),("별도 용해도층",near(r"MLP|logS|용해도",num(esol))),("무작위 층",near(r"무작위|random",num(control))),("비중복 골격",r"(?:서로\s*다른|중복\s*(?:없|제외)|별도|추가|미선택|겹치지|선택되지)[^。.!?\n]{0,80}(?:골격|scaffold|4\s*개)|(?:골격|scaffold)[^。.!?\n]{0,60}(?:중복\s*(?:없|제외)|서로\s*다른|20\s*종|20\s*개|겹치지)")])
+        [("적격 분모",num(pilot["eligible_n"])),("적격 골격",near(num(pilot["eligible_scaffolds"]),r"골격|scaffold")),("최종 서로 다른 골격",rf"(?:서로\s*다른|고유|비중복|상이한)[^!?\n]{{0,10}}{num(pilot['pilot_scaffolds'])}\s*(?:개|종)?[^!?\n]{{0,16}}(?:골격|scaffold)|(?:골격|scaffold)[^!?\n]{{0,35}}(?:서로\s*다른|고유|비중복|상이한)[^!?\n]{{0,10}}{num(pilot['pilot_scaffolds'])}|{num(pilot['pilot_scaffolds'])}\s*(?:개|종)[^!?\n]{{0,18}}(?:서로\s*다른|고유|비중복|상이한)[^!?\n]{{0,18}}(?:골격|scaffold)"),("개발 골격 제외",r"(?:개발|학습|strict\s*469|기존\s*BRAF)[^!?\n]{0,60}(?:골격|scaffold)[^!?\n]{0,40}(?:제외|비중복|겹치지|미관찰|관찰되지|새로운)|(?:골격|scaffold)[^!?\n]{0,45}(?:개발|학습|strict\s*469)[^!?\n]{0,40}(?:제외|비중복|겹치지|미관찰|관찰되지)"),("선정 유사도 상한",near(num(pilot["similarity_threshold"]),r"유사도|Tanimoto|Morgan")),("무작위 난수",near(num(pilot["seed"]),r"seed|시드|난수")),("GNN층",near(r"GNN|pIC50",num(gnn))),("별도 용해도층",near(r"MLP|logS|용해도",num(esol))),("무작위 층",near(r"무작위|random",num(control))),("비중복 골격",r"(?:서로\s*다른|중복\s*(?:없|제외)|별도|추가|미선택|겹치지|선택되지)[^。.!?\n]{0,80}(?:골격|scaffold|4\s*개)|(?:골격|scaffold)[^。.!?\n]{0,60}(?:중복\s*(?:없|제외)|서로\s*다른|20\s*종|20\s*개|겹치지)")])
     add("MODEL_ADMET","models",BASE+"predictions/admet_ai/admet_candidate_manifest.json",
         {"version":admet["admet_ai_version"],"columns":admet["admet_property_columns"],"percentiles":sum(k.endswith("_drugbank_approved_percentile") for k in admet["admet_property_names"])},
         "104 출력 열 중 52는 DrugBank 승인약 백분위. 양성 점수는 실측 독성이나 확정 안전성이 아님.",
@@ -141,7 +141,7 @@ def make_fact_contract(lib,pilot,admet,c,cmp,s,aa,tl,mol,seeds,contacts):
     add("LEAD_CONTACTS","leads",SEL+"gnina_top1_contact_geometry.csv",
         {id:{"contacts":contacts[id]["protein_residue_contacts_within_4A"],"shared_5I4":contacts[id]["shared_native_contact_residues"]} for id in IDS},
         "후보–단백질 4 Å 접촉 11/15와 5I4 접촉 집합의 공통 잔기 9/14. 기하학적 포즈 근거이지 결합력·수소결합 입증 아님.",
-        [("접촉 근거",r"접촉|contact"),("공통 잔기",r"(?:공통|공유|겹치|교집합|shared)[^。!?\n]{0,45}(?:접촉|잔기|residue)")])
+        [("접촉 근거",r"접촉|contact"),("공통 잔기",r"(?:공통|공유|겹치|교집합|shared)[^!?\n]{0,45}(?:접촉|잔기|residue)")])
     add("ANA_STRUCTURES","analogues",[NEW+"three_analogue_comparisons.csv",MOL+"REPORT_INTERPRETATION.md"],{x["generated_id"]:{"seed":x["seed_chembl_id"],"smiles":x["canonical_isomeric_smiles"]} for x in aa},
         "0001·0002·0010 각각의 원본 구조/seed, 작용기 및 지표 상충을 연결. 세 구조 그림 및 표13 대조. 추정한 결합기전·SAR 금지.")
     add("ANA_DIRECTION","analogues",NEW+"three_analogue_comparisons.csv",
@@ -601,11 +601,11 @@ def explicit_instruction_leak(text):
     # Actual editorial statements in the 23-page report. Normal research past-tense/limitations remain valid.
     if re.search(r"세부\s*제외\s*사유를[^.!?。\n]{0,45}분해하지\s*않는다|두\s*방향을\s*하나로\s*묶어[^.!?。\n]{0,45}해석해서는\s*안\s*된다|모든\s*절에서[^.!?。\n]{0,40}일관되게\s*유지되어야\s*한다|보고서\s*본문에서[^.!?。\n]{0,45}언급하되|해시\s*문자열\s*전체는[^.!?。\n]{0,35}저장소에\s*둔다|그림만으로\s*대체하지\s*않는다|(?:이\s*)?해석은\s*압축\s*후에도\s*유지한다|(?:best[- ]?affinity|rank[- ]?1)\s*값으로\s*바꾸어\s*보고하지\s*않는다|(?:표|그림)\s*\d+[^.!?。\n]{0,65}자동\s*삽입된\s*원본\s*자료|(?:실패와\s*예외|예외와\s*실패)[^.!?。\n]{0,30}그대로\s*보고하며|모든\s*이중결합이\s*없다는\s*서술은\s*부정확하다",text,re.I):
         return True
-    if re.search(r"각\s*모델은[^。!?\n]{0,100}입력[^。!?\n]{0,100}선정\s*이유[^。!?\n]{0,100}설명한다|각\s*집합의[^。!?\n]{0,70}데이터\s*절에서\s*구별한다|(?:각\s*유사체마다|세\s*유사체의)[^。!?\n]{0,100}한\s*문단에[^。!?\n]{0,100}(?:설명|묶어)|(?:처음|최초)\s*472[^。!?\n]{0,80}188[^。!?\n]{0,35}혼합하지\s*않는다|도킹[^。!?\n]{0,60}analogues\s*절에서\s*상세히\s*설명한다",text,re.I):
+    if re.search(r"각\s*모델은[^!?\n]{0,100}입력[^!?\n]{0,100}선정\s*이유[^!?\n]{0,100}설명한다|각\s*집합의[^!?\n]{0,70}데이터\s*절에서\s*구별한다|(?:각\s*유사체마다|세\s*유사체의)[^!?\n]{0,100}한\s*문단에[^!?\n]{0,100}(?:설명|묶어)|(?:처음|최초)\s*472[^!?\n]{0,80}188[^!?\n]{0,35}혼합하지\s*않는다|도킹[^!?\n]{0,60}analogues\s*절에서\s*상세히\s*설명한다",text,re.I):
         return True
-    if re.search(r"각\s*절에서[^。!?\n]{0,65}(?:구별|구분)하여\s*설명한다|(?:표|그림)\s*\d+에\s*자동\s*삽입되며|실패\s*행과\s*점수\s*공란을\s*그대로\s*유지하며|prior\s*QC의\s*배제\s*대상으로\s*소급하지\s*않는다",text,re.I):
+    if re.search(r"각\s*절에서[^!?\n]{0,65}(?:구별|구분)하여\s*설명한다|(?:표|그림)\s*\d+에\s*자동\s*삽입되며|실패\s*행과\s*점수\s*공란을\s*그대로\s*유지하며|prior\s*QC의\s*배제\s*대상으로\s*소급하지\s*않는다",text,re.I):
         return True
-    if re.search(r"(?:실제\s*버전|실행\s*버전)[^。!?\n]{0,55}(?:manifest|매니페스트)에서\s*확인한다|보고서\s*전반에서[^。!?\n]{0,55}유지한다|자동\s*표\s*\d+에\s*보존|입증된\s*사실로\s*쓰지\s*않는다",text,re.I):
+    if re.search(r"(?:실제\s*버전|실행\s*버전)[^!?\n]{0,55}(?:manifest|매니페스트)에서\s*확인한다|보고서\s*전반에서[^!?\n]{0,55}유지한다|자동\s*표\s*\d+에\s*보존|입증된\s*사실로\s*쓰지\s*않는다",text,re.I):
         return True
     if re.search(r"낮은\s*성능을\s*가리지\s*않|재계산(?:하였|했)다고\s*서술하지\s*않|각\s*집합의\s*목적[^.!?。]{0,55}본문에서\s*간단히\s*구별|각각의\s*구조\s*변화와\s*지표\s*상충[^.!?。]{0,65}연결하여\s*설명한다|각각에\s*대해\s*구체적으로\s*서술하며",text,re.I):
         return True
@@ -773,19 +773,19 @@ def statement_mismatches(prose):
         ("generation",r"연결성\s*기준\s*150\s*개(?:이다|였다|로\s*집계되었다)\s*[.。]\s*이는(?![^.!?。\n]{0,55}입체표기)[^.!?。\n]{0,100}(?:74\s*(?:개)?\s*\+|단순\s*합)[^.!?。\n]{0,80}(?:합|일치)","152만 입체표기 집계의 합. 150은 연결성 기준 중복 제거 후 집계; 지시어의 대상을 명시."),
     ])
     rules.extend([
-        ("models",r"원자\s*특징(?:과|및|·)\s*결합\s*특징(?:으로\s*구성(?:된다|되며|되어|되었)|을\s*입력으로\s*사용(?:한다|하며|했다|하였다)|\s*벡터를\s*입력)|(?:결합\s*(?:종류|차수|특징)\s*벡터|edge_attr)[^。!?\n]{0,40}(?:입력으로\s*사용|직접\s*입력|입력하였다)","실제 GCN notebook은 7개 원자 특징과 edge_index 연결만 사용; 별도 결합 특징 벡터 없음."),
-        ("models",r"임상\s*검증(?:이나|과|및)\s*생성물의\s*(?:신규\s*)?도킹(?:을|은)?\s*수행하지\s*않|(?:모든|세)\s*생성\s*(?:실험|집합|결과|물)[^。!?\n]{0,50}(?:신규\s*도킹|GNINA\s*도킹)[^。!?\n]{0,20}(?:미실시|수행하지\s*않|실시하지\s*않)","prior/TL은 GNINA 미실시지만 Mol2Mol 22 입력에서 21 성공. 전체 생성물 미도킹이 아님."),
-        ("generation",r"성공(?:하는|한)\s*19\s*개\s*유사체[^。!?\n]{0,60}(?:대조\s*2\s*개|2\s*개[^。!?\n]{0,12}대조)[^。!?\n]{0,30}(?:도킹에\s*투입|입력)","Mol2Mol 도킹 입력은 20 유사체+2 대조; 19는 성공 유사체 수."),
-        ("analogues",r"(?:서로\s*)?(?:통계적으로\s*)?독립적(?:인|으로)\s*(?:신호|지표|나타날)[^。!?\n]{0,30}(?:보여|입증|증명|확인)","교집합 0은 동시 개선 불일치이며 통계적 독립성을 검증한 것이 아님."),
-        ("conclusion",r"(?:서로\s*)?(?:통계적으로\s*)?독립적(?:인|으로)\s*(?:신호|지표|나타날)[^。!?\n]{0,30}(?:보여|입증|증명|확인)","교집합 0만으로 통계적 독립을 단정하지 않는다."),
+        ("models",r"원자\s*특징(?:과|및|·)\s*결합\s*특징(?:으로\s*구성(?:된다|되며|되어|되었)|을\s*입력으로\s*사용(?:한다|하며|했다|하였다)|\s*벡터를\s*입력)|(?:결합\s*(?:종류|차수|특징)\s*벡터|edge_attr)[^!?\n]{0,40}(?:입력으로\s*사용|직접\s*입력|입력하였다)","실제 GCN notebook은 7개 원자 특징과 edge_index 연결만 사용; 별도 결합 특징 벡터 없음."),
+        ("models",r"임상\s*검증(?:이나|과|및)\s*생성물의\s*(?:신규\s*)?도킹(?:을|은)?\s*수행하지\s*않|(?:모든|세)\s*생성\s*(?:실험|집합|결과|물)[^!?\n]{0,50}(?:신규\s*도킹|GNINA\s*도킹)[^!?\n]{0,20}(?:미실시|수행하지\s*않|실시하지\s*않)","prior/TL은 GNINA 미실시지만 Mol2Mol 22 입력에서 21 성공. 전체 생성물 미도킹이 아님."),
+        ("generation",r"성공(?:하는|한)\s*19\s*개\s*유사체[^!?\n]{0,60}(?:대조\s*2\s*개|2\s*개[^!?\n]{0,12}대조)[^!?\n]{0,30}(?:도킹에\s*투입|입력)","Mol2Mol 도킹 입력은 20 유사체+2 대조; 19는 성공 유사체 수."),
+        ("analogues",r"(?:서로\s*)?(?:통계적으로\s*)?독립적(?:인|으로)\s*(?:신호|지표|나타날)[^!?\n]{0,30}(?:보여|입증|증명|확인)","교집합 0은 동시 개선 불일치이며 통계적 독립성을 검증한 것이 아님."),
+        ("conclusion",r"(?:서로\s*)?(?:통계적으로\s*)?독립적(?:인|으로)\s*(?:신호|지표|나타날)[^!?\n]{0,30}(?:보여|입증|증명|확인)","교집합 0만으로 통계적 독립을 단정하지 않는다."),
     ])
     for slot in ("models","generation"):
         rules.append((slot,r"서로\s*다른\s*목적과\s*아키텍처를\s*가진\s*(?:세|3개)\s*생성\s*실험|(?:세|3개)\s*생성\s*실험[^.!?。\n]{0,55}(?:이들은\s*)?목적과\s*아키텍처가\s*서로\s*다르다","prior/TL 동일 RNN, Mol2Mol Transformer: 세 실험, 두 아키텍처 계열."))
     for slot in ("data","conclusion"):
-        rules.append((slot,r"(?:GNN|pIC50)[^。!?\n]{0,40}12\s*개[^。!?\n]{0,25}(?:그\s*중|중에서|내에서)[^。!?\n]{0,50}(?:logS|MLP|용해도)[^。!?\n]{0,25}4\s*개","12개 GNN 군과 추가 4개 용해도 군은 분리된 선정층."))
+        rules.append((slot,r"(?:GNN|pIC50)[^!?\n]{0,40}12\s*개[^!?\n]{0,25}(?:그\s*중|중에서|내에서)[^!?\n]{0,50}(?:logS|MLP|용해도)[^!?\n]{0,25}4\s*개","12개 GNN 군과 추가 4개 용해도 군은 분리된 선정층."))
         rules.append((slot,r"2,?921,?148\s*(?:개|건|행)?\s*(?:의\s*)?(?:활성\s*(?:레코드|데이터|행|기록)|activity\s*records?)","API 전체 수는 분자 레코드이지 활성 레코드가 아님."))
     for slot in ("docking","analogues","conclusion"):
-        rules.append((slot,r"rank[- ]?1\s*(?:affinity|친화도)(?:는|란|가|은)?\s*(?:각\s*분자별\s*)?(?:최소|최저|가장\s*낮은)\s*(?:경험적\s*)?(?:affinity|친화도|결합\s*에너지)[^。!?\n]{0,35}(?:점수|이다|이며|의미)(?![^。!?\n]{0,20}(?:아니|않))","rank1은 CNN pose 순위의 affinity, 최소 affinity일 필요 없음."))
+        rules.append((slot,r"rank[- ]?1\s*(?:affinity|친화도)(?:는|란|가|은)?\s*(?:각\s*분자별\s*)?(?:최소|최저|가장\s*낮은)\s*(?:경험적\s*)?(?:affinity|친화도|결합\s*에너지)[^!?\n]{0,35}(?:점수|이다|이며|의미)(?![^!?\n]{0,20}(?:아니|않))","rank1은 CNN pose 순위의 affinity, 최소 affinity일 필요 없음."))
     rules.append(("analogues",r"(?:전체|총)\s*21\s*(?:개|건|행)(?:의)?\s*(?:입력|도킹\s*입력)|(?:전체|총)\s*(?:도킹\s*)?입력(?:은|이|으로)?\s*21\s*(?:개|건|행)","입력 22, 성공 21."))
     findings=[]
     for slot,pattern,fact in rules:
@@ -895,7 +895,7 @@ def source_scope_coverage_issues(prose,b):
         if not any(re.search(r"ADMET",v,re.I) and re.search(r"(?<!\d)"+n1+r"(?!\d)",v) and re.search(r"(?<!\d)"+n2[:-3]+r",?"+n2[-3:]+r"(?!\d)",v) and re.search(r"개발|학습\s*자료|strict|BRAF",v,re.I) and re.search(r"독립|라이브러리|스크리닝",v,re.I) for v in prose.get("models",[])):
             issues.append({"slot":"models","facts":f"ADMET-AI의 실제 개발 {n1}개와 독립 {n2}개 추론 범위 누락. 두 데이터 집합을 모델 정의와 함께 간략히 기재."})
     core=b.get("core_coverage",{})
-    host_gap=r"(?:(?!REINVENT|GNINA|GCN|GNN|Mol2Mol)[^。!?\n]){0,100}"
+    host_gap=r"(?:(?!REINVENT|GNINA|GCN|GNN|Mol2Mol)[^!?\n]){0,100}"
     if scope and not any(re.search(r"ADMET"+host_gap+r"GitHub"+host_gap+r"CPU|GitHub"+host_gap+r"CPU"+host_gap+r"ADMET",v,re.I) for v in prose.get("models",[])):
         issues.append({"slot":"models","facts":"ADMET-AI 실제 추론 환경 GitHub Actions 호스팅 CPU를 GCN/Colab 및 GNINA GPU와 구분."})
     stages={"prior":core.get("prior_seed"),"tl":core.get("tl_seed"),"mol":core.get("mol2mol_seed")}
@@ -1511,7 +1511,7 @@ def science_source_issues(prose,b):
                     if re.search(r"(?:도킹\s*(?:전|후보|시범군|대상)|선정\s*시)[^.!?。]{0,45}(?:scaffold|골격)\s*당\s*최대\s*2\s*개",sent,re.I) and not re.search(r"1,?200|라이브러리|아니|않|달리",sent):
                         add(slot,i,"pilot_scaffold_quota","도킹 대상 20개는 골격당 1개; 골격당 최대 2개는 1,200개 라이브러리 구성","select_gnina_pilot.py; build_candidate_library.py")
             if slot in ("docking","analogues"):
-                if re.search(r"(?:더\s*음수|음수\s*방향)[^。!?\n]{0,95}(?:즉\s*)?(?:수치상\s*)?더\s*낮은\s*친화도",v,re.I):
+                if re.search(r"(?:더\s*음수|음수\s*방향)[^!?\n]{0,95}(?:즉\s*)?(?:수치상\s*)?더\s*낮은\s*친화도",v,re.I):
                     add(slot,i,"affinity_direction_meaning","더 음수인 경험적 affinity 계산 점수는 계산상 유리한 방향; 실측 친화도 감소나 실제 결합력의 증명 아님","REPORT_INTERPRETATION.md; GNINA output")
             if slot in ("models","conclusion"):
                 for sent in re.split(r"(?<=[.!?。])\s+|\n+",v):
