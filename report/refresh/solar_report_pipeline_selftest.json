@@ -40,6 +40,7 @@
   "protected_interpretation_and_rank1_regressions": true,
   "source_fact_contract_coverage_regressions": true,
   "latest_20page_source_link_regressions": true,
+  "latest_19page_structure_and_model_source_regressions": true,
   "fact_contract_build_gate_regression": true,
   "report8_stage_seed_audit_and_semantics_regression": true,
   "figure_layout_preservation_regression": true,
@@ -280,7 +281,7 @@
         }
       ]
     },
-    "docx_sha256": "df501ede5b766c90f6e9db52197af60bce312289fb6a8b94be92105278a26883",
+    "docx_sha256": "ed89e4bb71f9cc09c5505ce90fc7a83472ec56c8d96ce498600d9a83161b1002",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -337,7 +338,7 @@
       "pass": false,
       "figures": []
     },
-    "docx_sha256": "d0ddffc8e166daf0651b68d0fcdb9499dd87f3d292acc66b0f6b3a9b842ae157",
+    "docx_sha256": "782277597855dd9c6612ee6a2ac361680cdd783998a9767f0ee2a84e2a116578",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -523,7 +524,7 @@
         }
       ]
     },
-    "docx_sha256": "cdea7d452ab8a1266df1dc5e20aac9b662bbde816feadfae782a9da8ec64d62a",
+    "docx_sha256": "9c2357d07b25e32f9bde31978a80216b598719f1b80a0c497b2898529d315bff",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -709,7 +710,7 @@
         }
       ]
     },
-    "docx_sha256": "beb04991a1cdf4a961c56e15e889729b73991379677e83c08b8f1fc790dd94e8",
+    "docx_sha256": "700325578fdd43497c42088c9b5f10e7abadc3b27cef6b2f9390fd21d7dcbc0c",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -895,7 +896,7 @@
         }
       ]
     },
-    "docx_sha256": "7833b95379aad7754b82804a0fe7a3231b8972b225e3e09a0294789bda2f71f8",
+    "docx_sha256": "18bd6272543ec594bab5627db8c4684c01997a06bc4873a6e2fe05d6acb9b0d7",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
