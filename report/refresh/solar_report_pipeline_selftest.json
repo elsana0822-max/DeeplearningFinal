@@ -27,6 +27,7 @@
   "latest_24page_admet_joint_prediction_and_instruction_regressions": true,
   "latest_22page_input_label_pilot_and_selection_regressions": true,
   "latest_22page_frequency_filter_scope_prediction_and_data_coverage": true,
+  "latest_decimal_extrema_and_candidate_comparison_regression": true,
   "pdf_page_limit_and_byte_preservation": true,
   "latest_report_error_regressions": true,
   "max_report_content_and_instruction_regressions": true,
@@ -286,7 +287,7 @@
         }
       ]
     },
-    "docx_sha256": "3ea2082e2728626811a7635b5809ae969323b24443f1af6cbbc025c2f87f48d4",
+    "docx_sha256": "ab7e653dfc4c65bdd8310b46986df93ed515c6af64c59874cbb73a501666e52b",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -343,7 +344,7 @@
       "pass": false,
       "figures": []
     },
-    "docx_sha256": "7a492a72434e47384c4189e736344a56d375b5c43826302b654f7553436613f6",
+    "docx_sha256": "914a359359c1a89f61418ea0524ee1acbfbe1d3dcad9743905a7416dae00a099",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -529,7 +530,7 @@
         }
       ]
     },
-    "docx_sha256": "4fb0d162d3cffd9c47ddcae3a6a46aa3dab8195a477a03f14447e952bde1f4c5",
+    "docx_sha256": "fc8f3af42609d6198cfda11ab507286c7f2dc58f0e80da974a57d7fbd241ece1",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -715,7 +716,7 @@
         }
       ]
     },
-    "docx_sha256": "3592d6b9c64f5ee89a56201cd801ba3faa212b3d7e79f33d27c5a7d8ed61ab71",
+    "docx_sha256": "cdc4088767f32047b9e0290bf5fb69d0ae60ba8bf8fc51be594a764f166107cc",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -901,7 +902,7 @@
         }
       ]
     },
-    "docx_sha256": "04d8f0ae8b2f7a7a34968d9ad1da6e10ffcfc1152b5203de50c5114d06b5eb14",
+    "docx_sha256": "2aea08575123c8aa97dfb7f38229713d32cb446b70c35a9410746f82d1a49514",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
