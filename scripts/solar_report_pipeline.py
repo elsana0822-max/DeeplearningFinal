@@ -764,6 +764,12 @@ def statement_mismatches(prose):
         ("analogues",r"동시\s*(?:유리한|개선된|향상된)\s*두\s*지표(?:에서|의)[^.!?。\n]{0,65}CNN\s*affinity[^.!?。\n]{0,30}13\s*(?:개|행)", "CNNaffinity 상승 13행/12연결성은 성공 유사체 전체 19행 기준, affinity와 CNN pose 동시 개선은 3행."),
     ])
     rules.extend([
+        ("leads",r"(?<!\d)(?:CHEMBL)?(7312|266979)\s*(?:가|이|은|는)\s*(?:CHEMBL)?\1\s*보다\s*(?:더\s*)?(?:높|낮)", "같은 후보를 자기 자신과 높고 낮게 비교할 수 없다. CHEMBL7312와 CHEMBL266979의 원본 지표 방향 대조."),
+        ("analogues",r"(?:Δ\s*결합\s*에너지|(?:rank[- ]?1|최소)\s*결합\s*에너지(?:가|는|은)?\s*[+−-]?\d|결합\s*에너지\s*[+−-]\d)", "GNINA rank1/최저 affinity 및 변화량은 경험적 도킹 점수이며 실측 결합 에너지가 아니다."),
+    ])
+    for slot in ("generation","analogues","conclusion"):
+        rules.append((slot,r"19\s*개\s*유사체\s*(?:와|및|과|\+)\s*(?:동일\s*실행(?:의)?\s*)?대조\s*2\s*개[^.!?。\n]{0,55}(?:GNINA(?:로|에)?\s*)?(?:실제\s*)?도킹(?:에\s*투입|하여|했다|하였다)[^.!?。\n]{0,40}(?:21\s*개\s*성공|준비\s*실패)", "Mol2Mol 입력은 유사체 20개+대조 2개=22개, 성공은 19+2=21, 준비 실패 1. 성공 수를 입력으로 표현하지 않는다."))
+    rules.extend([
         ("models",r"양성\s*(?:예측)?점수[^.!?。\n]{0,100}감소는\s*흡수\s*(?:쪽\s*)?방향","ADMET-AI 양성 클래스의 의미는 endpoint별로 다르다. 독성 양성 점수 감소를 흡수 방향으로 해석하지 않는다."),
         ("conclusion",r"GNN\s*(?:예측\s*)?pIC50\s*동시\s*상승\s*4\s*행","동시 상승 4행은 GNN 예측 pIC50와 MLP 예측 logS가 함께 상승한 행이다. 두 지표를 모두 명시한다."),
     ])
@@ -1606,8 +1612,8 @@ def science_coverage_issues(prose,b):
     for metric,pat in (("affinity",r"(?<!CNN\s)(?<!CNN)affinity|친화도"),("cnn_pose",r"CNN\s*(?:pose|포즈)")):
         expected=ex[metric]["id"].rsplit("_",1)[-1]
         if not any(re.search(r"(?:"+pat+r")[^.!?。]{0,30}"+mx+r"|"+mx+r"[^.!?。]{0,25}(?:"+pat+r")",v,re.I) for v in chunks[expected]):
-            # Metric-first comparison: "CNN pose 상승 최대는 0002".
-            if not any(re.search(r"(?:(?:"+pat+r")[^.!?。]{0,35}"+mx+r"|"+mx+r"[^.!?。]{0,15}(?:"+pat+r"))[^.!?。]{0,22}(?:M2M_CHEMBL\d+_)?"+expected+r"(?!\d)",v,re.I) for v in prose.get("analogues",[])):
+            # Metric-first comparison: mask decimal dots only in this matching copy; sentence boundaries and ID-local checks remain unchanged.
+            if not any(re.search(r"(?:(?:"+pat+r")[^.!?。]{0,35}"+mx+r"|"+mx+r"[^.!?。]{0,15}(?:"+pat+r"))[^.!?。]{0,22}(?:M2M_CHEMBL\d+_)?"+expected+r"(?!\d)",re.sub(r"(?<=\d)\.(?=\d)","·",v),re.I) for v in prose.get("analogues",[])):
                 fail("analogues",f"전체 성공 {ex['n']}행의 {metric} 최대 개선은 {ex[metric]['id']}. 해당 ID와 지표의 최대 방향을 직접 연결.")
     n=sc["mol2mol_predictions"]
     if not any(re.search(r"Mol2Mol|유사체",v,re.I) and re.search(rf"(?<!\d){n}\s*(?:개|행|건)",v) and all(re.search(pattern,v,re.I) for pattern in (r"GNN|GCN|pIC50",r"MLP|ESOL|logS",r"ADMET",r"추론|예측|평가|완료")) for paragraph in prose.get("generation",[])+prose.get("analogues",[]) for v in re.split(r"(?<=[.!?。])\s+|\n+",paragraph)):
@@ -2401,6 +2407,22 @@ def selftest(work):
     ]:
         require(statement_mismatches({slot:[bad]}),"최신 보고서 오류 미검출: "+slot)
         require(not statement_mismatches({slot:[good_text]}),"정상 설명 차단: "+slot)
+    for slot,bad,good_text in [
+        ("leads","7312가 7312보다 높은 값이다.","CHEMBL7312가 CHEMBL266979보다 높은 logS를 보였다."),
+        ("generation","19개 유사체와 동일 실행의 대조 2개를 GNINA 도킹에 투입하여 21개 성공, 준비 실패 1개를 얻었다.","유사체 20개와 대조 2개를 입력하여 19개 유사체와 대조 2개가 도킹에 성공했다."),
+        ("analogues","rank-1 결합 에너지가 +6.64231이고 Δ결합에너지는 계산값이다.","rank-1 affinity가 +6.64231이고 실제 결합 에너지가 아니다."),
+    ]:
+        require(statement_mismatches({slot:[bad]}),"최신 보고서 비교·분모·점수 오기 미검출: "+slot)
+        require(not statement_mismatches({slot:[good_text]}),"정상 비교·분모·점수 설명 차단: "+slot)
+    # Replace the fixture's extrema statement with decimal-first natural wording.
+    decimal_test={k:list(v) for k,v in f.items()}
+    decimal_test["analogues"]=[v for v in decimal_test["analogues"] if not ("affinity 개선이 가장 크고" in v and "CNN pose 상승이 가장 크다" in v)]
+    decimal_test["analogues"].append("전체 성공 19행 중 rank-1 affinity −1.5338 kcal/mol의 최대 개선은 M2M_CHEMBL7312_0010에서 나타났다. CNN pose +0.0597의 최대 상승은 M2M_CHEMBL266979_0002에서 나타났다.")
+    extrema_errors=lambda body:[x for x in science_coverage_issues(body,b) if "최대 개선은" in x["facts"]]
+    require(not extrema_errors(decimal_test),"정상 소수점 포함 최대 개선 설명 차단")
+    wrong_decimal={k:list(v) for k,v in decimal_test.items()}
+    wrong_decimal["analogues"][-1]=wrong_decimal["analogues"][-1].replace("최대 개선은 M2M_CHEMBL7312_0010","최대 개선은 M2M_CHEMBL266979_0002")
+    require(any("affinity 최대 개선" in x["facts"] for x in extrema_errors(wrong_decimal)),"소수점 허용 후 잘못된 최대 개선 ID 미검출")
     require(statement_mismatches({"models":["양성 점수의 증가는 유해 방향을, 감소는 흡수 쪽 방향을 뜻할 수 있다."]}),"ADMET 방향 오류 미검출")
     require(statement_mismatches({"conclusion":["GNN pIC50 동시 상승 4행과 도킹 두 방향 동시 개선 3행의 교집합은 0이다."]}),"동시 상승 지표 누락 미검출")
     require(not statement_mismatches({"conclusion":["GNN 예측 pIC50와 MLP 예측 logS 동시 상승 4행과 도킹 두 방향 동시 개선 3행의 교집합은 0이다."]}),"정상 동시 상승 설명 차단")
@@ -2441,7 +2463,7 @@ def selftest(work):
     else:
         raise ValueError("기존 본문 재사용 방지 시험 실패")
     require(json.loads(stale.read_text(encoding="utf-8"))==f,"기존 본문 보존 실패")
-    dump(work/"selftest.json",{"separate_process_evidence_roundtrip":True,"changed_evidence_rejected":True,"prose_encoding_roundtrip":encoding_results,"content_error_regressions_rejected":content_results,"correct_structure_prose_accepted":True,"wrong_sidechain_interval_rejected":True,"explicit_instruction_leak_rejected":True,"review_items_nonblocking":True,"body_budget_and_instruction_regressions":True,"body_budget_nonblocking":True,"renderer_specific_page_limits":True,"submission_format_page_gate_regression":True,"latest_24page_admet_joint_prediction_and_instruction_regressions":True,"latest_22page_input_label_pilot_and_selection_regressions":True,"latest_22page_frequency_filter_scope_prediction_and_data_coverage":True,"pdf_page_limit_and_byte_preservation":True,"latest_report_error_regressions":True,"max_report_content_and_instruction_regressions":True,"topic_overlap_review_nonblocking":True,"latest_max_consistency_instruction_overlap_regressions":True,"latest_21page_statement_and_overlap_regressions":True,"source_transcription_and_meta_regressions":True,"latest_24page_coverage_and_meta_regressions":True,"latest_medium_content_reference_regressions":True,"latest_medium_21page_content_citation_regressions":True,"latest_medium_structure_reference_and_superscript_regressions":True,"latest_medium_22page_coverage_and_compression_regressions":True,"report8_linked_facts_and_methods_regressions":True,"latest_report_stage_scope_and_repetition_regressions":True,"protected_interpretation_and_rank1_regressions":True,"source_fact_contract_coverage_regressions":True,"latest_20page_source_link_regressions":True,"latest_19page_structure_and_model_source_regressions":True,"latest_23page_source_method_id_and_compression_regressions":True,"fact_contract_build_gate_regression":True,"report8_stage_seed_audit_and_semantics_regression":True,"figure_layout_preservation_regression":True,"stale_main_sha_rejected":True,"missing_replay_rejected":True,"stale_body_prepare_rejected_and_preserved":True,"missing_citation_checks":prose_checks(missing_cites,len(b["references"])),"bad_prose_checks":lint,"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
+    dump(work/"selftest.json",{"separate_process_evidence_roundtrip":True,"changed_evidence_rejected":True,"prose_encoding_roundtrip":encoding_results,"content_error_regressions_rejected":content_results,"correct_structure_prose_accepted":True,"wrong_sidechain_interval_rejected":True,"explicit_instruction_leak_rejected":True,"review_items_nonblocking":True,"body_budget_and_instruction_regressions":True,"body_budget_nonblocking":True,"renderer_specific_page_limits":True,"submission_format_page_gate_regression":True,"latest_24page_admet_joint_prediction_and_instruction_regressions":True,"latest_22page_input_label_pilot_and_selection_regressions":True,"latest_22page_frequency_filter_scope_prediction_and_data_coverage":True,"latest_decimal_extrema_and_candidate_comparison_regression":True,"pdf_page_limit_and_byte_preservation":True,"latest_report_error_regressions":True,"max_report_content_and_instruction_regressions":True,"topic_overlap_review_nonblocking":True,"latest_max_consistency_instruction_overlap_regressions":True,"latest_21page_statement_and_overlap_regressions":True,"source_transcription_and_meta_regressions":True,"latest_24page_coverage_and_meta_regressions":True,"latest_medium_content_reference_regressions":True,"latest_medium_21page_content_citation_regressions":True,"latest_medium_structure_reference_and_superscript_regressions":True,"latest_medium_22page_coverage_and_compression_regressions":True,"report8_linked_facts_and_methods_regressions":True,"latest_report_stage_scope_and_repetition_regressions":True,"protected_interpretation_and_rank1_regressions":True,"source_fact_contract_coverage_regressions":True,"latest_20page_source_link_regressions":True,"latest_19page_structure_and_model_source_regressions":True,"latest_23page_source_method_id_and_compression_regressions":True,"fact_contract_build_gate_regression":True,"report8_stage_seed_audit_and_semantics_regression":True,"figure_layout_preservation_regression":True,"stale_main_sha_rejected":True,"missing_replay_rejected":True,"stale_body_prepare_rejected_and_preserved":True,"missing_citation_checks":prose_checks(missing_cites,len(b["references"])),"bad_prose_checks":lint,"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
     print("PASS_TOOLING_ONLY",len(b["tables"]),"tables",len(b["figures"]),"figures",len(b["references"]),"references")
 def page_status(renderer,pages):
     if not isinstance(pages,int) or pages<1:return "UNVERIFIED"
