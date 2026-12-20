@@ -23,6 +23,8 @@
   "body_budget_and_instruction_regressions": true,
   "body_budget_nonblocking": true,
   "renderer_specific_page_limits": true,
+  "submission_format_page_gate_regression": true,
+  "latest_24page_admet_joint_prediction_and_instruction_regressions": true,
   "pdf_page_limit_and_byte_preservation": true,
   "latest_report_error_regressions": true,
   "max_report_content_and_instruction_regressions": true,
@@ -282,7 +284,7 @@
         }
       ]
     },
-    "docx_sha256": "8ef9db9a7035e203ec2d0c559988e542ab1fcc52e79c952c48f954899f895da4",
+    "docx_sha256": "65cb784489f769ae65bca1cc7b37472bc129cdb8402e08bf9987d25a2a0aede2",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -339,7 +341,7 @@
       "pass": false,
       "figures": []
     },
-    "docx_sha256": "840e2862ea3cb6b37853eca5ca15e0998ddc305014848a2b32dffbbcc95aff3d",
+    "docx_sha256": "ef5a65bd6ada22916a5365b8b0d566fc411f464f09a5ba5b14da18cf6d8b5c70",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -525,7 +527,7 @@
         }
       ]
     },
-    "docx_sha256": "0e1b4cb47544a0e2704c37ff2d64c890ff4acaacf603efacc4449856b4b34fa8",
+    "docx_sha256": "8cbae07288ae4eaac9911e10444d0b9321f398b8c19b110754308726265eeb24",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -711,7 +713,7 @@
         }
       ]
     },
-    "docx_sha256": "02228839d83e68b002013ae28f508dde5084446fe8e28a6687ebc629db03cabd",
+    "docx_sha256": "0eb5e009775bb451a4774e764e4b1bcfc6a7871db907da7d748335b324ec6a53",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -897,7 +899,7 @@
         }
       ]
     },
-    "docx_sha256": "5464190ff995b2f31d40064abe76d37f723ea870fa4a99765895863e305e39fb",
+    "docx_sha256": "1955693e110e96f4332edf0749ce8efe69fb48f870d17706bf4d336113d7feb6",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
