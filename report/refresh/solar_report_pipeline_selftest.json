@@ -41,6 +41,7 @@
   "source_fact_contract_coverage_regressions": true,
   "latest_20page_source_link_regressions": true,
   "latest_19page_structure_and_model_source_regressions": true,
+  "latest_23page_source_method_id_and_compression_regressions": true,
   "fact_contract_build_gate_regression": true,
   "report8_stage_seed_audit_and_semantics_regression": true,
   "figure_layout_preservation_regression": true,
@@ -281,7 +282,7 @@
         }
       ]
     },
-    "docx_sha256": "ed89e4bb71f9cc09c5505ce90fc7a83472ec56c8d96ce498600d9a83161b1002",
+    "docx_sha256": "290dfef7f40fad0fcde6f3972913390b26c32e0a1e273b96b94a09dd8407258b",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -338,7 +339,7 @@
       "pass": false,
       "figures": []
     },
-    "docx_sha256": "782277597855dd9c6612ee6a2ac361680cdd783998a9767f0ee2a84e2a116578",
+    "docx_sha256": "f10d0ea96fca40e4224d4825013e1fd37af4e8423c47f0420213b1a316f6e614",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -524,7 +525,7 @@
         }
       ]
     },
-    "docx_sha256": "9c2357d07b25e32f9bde31978a80216b598719f1b80a0c497b2898529d315bff",
+    "docx_sha256": "36d841f3caf0899154c427468daecd61f8547aaef84fc14ac337e9ad196554fa",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -710,7 +711,7 @@
         }
       ]
     },
-    "docx_sha256": "700325578fdd43497c42088c9b5f10e7abadc3b27cef6b2f9390fd21d7dcbc0c",
+    "docx_sha256": "87cfa2e9b93e4e87a251d1fd490de6b4e47e54fb449fdf5bbf0c7258ad11bec2",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
@@ -896,7 +897,7 @@
         }
       ]
     },
-    "docx_sha256": "18bd6272543ec594bab5627db8c4684c01997a06bc4873a6e2fe05d6acb9b0d7",
+    "docx_sha256": "392c1f0bd6ff0f23596bfab6954dff0501ab412d9c037f64b6df798cf69f15f8",
     "manual_remaining": [
       "본문의 과학적 의미·지시문 노출·인용 문맥 검토",
       "실제 렌더링 20쪽 이하 및 모든 페이지 가독성",
