@@ -534,6 +534,7 @@ def source_state(b):
     git_run("diff","--quiet","HEAD","--",*paths)
     return {"head_sha":git_run("rev-parse","HEAD"),"pipeline_sha256":sha(Path(__file__)),
             "skill_sha256":sha(ROOT/"skill/screening-report/SKILL.md"),
+            "word_page_gate_sha256":sha(ROOT/"scripts/word_page_gate.ps1"),
             "source_hash_count":len(paths),"evidence_sha256":hashlib.sha256(json.dumps(b,sort_keys=True,ensure_ascii=False).encode("utf-8")).hexdigest()}
 
 def check_latest_main(state, remote):
@@ -743,6 +744,11 @@ def statement_mismatches(prose):
         ("generation",r"RNN\s*prior는[^.!?。\n]{0,100}공식\s*원저[^.!?。\n]{0,65}SHA256[^.!?。\n]{0,100}Mol2Mol\s*prior\s*파일로\s*확인","RNN/Mol2Mol 가중치 및 해시 검증 출처 구분 오류."),
         ("data",r"2,?921,?148\s*개(?:였으나|이다|로|이며)?\s*\[9\]|(?:Lipinski\s*)?Ro5(?:\s*위반\s*수)?\s*\[14\]|Murcko\s*scaffold(?:\s*존재)?\s*\[10\]","인용 대상 확인: 프로젝트 집계 [16], Ro5 [10], Murcko [9]."),
     ]
+    rules.extend([
+        ("models",r"(?:RF\s*[·ㆍ/및과와\s]+(?:GCN|GNN)의\s*입력(?:값)?은)[^.!?。\n]{0,100}(?:구조\s*표현|fingerprint|그래프)[^.!?。\n]{0,80}실측\s*pIC50(?:이며|이다|이고|을\s*포함)","RF 입력은 Morgan fingerprint, GCN 입력은 분자 그래프; 실측 pIC50는 지도학습 목표값이며 변이 주석은 데이터 선별 조건이다."),
+        ("data",r"도킹\s*대상\s*선정(?:은|이)[^.!?。\n]{0,50}GNN\s*[·ㆍ/,및과와\s]+MLP\s*[·ㆍ/,및과와\s]+ADMET\s*[·ㆍ/,및과와\s]+도킹\s*점수[^.!?。\n]{0,20}(?:이루어지지\s*않|사용하지\s*않)","도킹 전 20개는 GNN 활성 상위 12, MLP 용해도 상위 4, 무작위 골격 다양성 대조 4. ADMET/도킹 점수는 그 사전 선택에 쓰지 않았다."),
+        ("conclusion",r"REINVENT4의\s*7\s*개\s*탐색적\s*선정\s*기준","7개 탐색적 기준은 도킹 후 다중 지표로 최종 후보를 선정하는 프로젝트 기준이지 REINVENT4 생성 규칙이 아니다."),
+    ])
     rules.extend([
         ("models",r"양성\s*(?:예측)?점수[^.!?。\n]{0,100}감소는\s*흡수\s*(?:쪽\s*)?방향","ADMET-AI 양성 클래스의 의미는 endpoint별로 다르다. 독성 양성 점수 감소를 흡수 방향으로 해석하지 않는다."),
         ("conclusion",r"GNN\s*(?:예측\s*)?pIC50\s*동시\s*상승\s*4\s*행","동시 상승 4행은 GNN 예측 pIC50와 MLP 예측 logS가 함께 상승한 행이다. 두 지표를 모두 명시한다."),
@@ -2360,6 +2366,13 @@ def selftest(work):
     for ds in ("PASS_WORD_PAGE_COUNT_ONLY","PASS_COMPATIBILITY_MARGIN_ONLY"):
         require(submission_page_pass({"status":ds}) and submission_page_pass({"status":ds,"pdf":{"status":"PASS_PDF_PAGE_COUNT_ONLY"}}),"정상 페이지 통과 차단")
         require(not submission_page_pass({"status":ds,"pdf":{"status":"REVISION_REQUIRED"}}),"초과 PDF 통과")
+    for slot,bad,good_text in [
+        ("models","RF·GCN의 입력은 화합물 구조 표현과 변이 주석을 검토한 실측 pIC50이며, 유전체 자료가 아니다.","RF는 fingerprint, GCN은 분자 그래프를 입력으로 사용하고 실측 pIC50를 지도학습 목표값으로 사용하였다."),
+        ("data","도킹 대상 선정은 GNN·MLP·ADMET·도킹 점수로 이루어지지 않았다.","도킹 전 대상은 GNN·MLP 예측과 골격 다양성 대조군으로 선정하였고 ADMET·도킹 점수는 이 단계에 사용하지 않았다."),
+        ("conclusion","REINVENT4의 7개 탐색적 선정 기준은 임상 판정선이 아니다.","도킹 후 최종 우선 후보를 선정한 7개 탐색적 다중 지표 기준은 임상 판정선이 아니다."),
+    ]:
+        require(statement_mismatches({slot:[bad]}),"최신 세 학문적 오류 미검출: "+slot)
+        require(not statement_mismatches({slot:[good_text]}),"정상 설명 차단: "+slot)
     require(statement_mismatches({"models":["양성 점수의 증가는 유해 방향을, 감소는 흡수 쪽 방향을 뜻할 수 있다."]}),"ADMET 방향 오류 미검출")
     require(statement_mismatches({"conclusion":["GNN pIC50 동시 상승 4행과 도킹 두 방향 동시 개선 3행의 교집합은 0이다."]}),"동시 상승 지표 누락 미검출")
     require(not statement_mismatches({"conclusion":["GNN 예측 pIC50와 MLP 예측 logS 동시 상승 4행과 도킹 두 방향 동시 개선 3행의 교집합은 0이다."]}),"정상 동시 상승 설명 차단")
@@ -2400,7 +2413,7 @@ def selftest(work):
     else:
         raise ValueError("기존 본문 재사용 방지 시험 실패")
     require(json.loads(stale.read_text(encoding="utf-8"))==f,"기존 본문 보존 실패")
-    dump(work/"selftest.json",{"separate_process_evidence_roundtrip":True,"changed_evidence_rejected":True,"prose_encoding_roundtrip":encoding_results,"content_error_regressions_rejected":content_results,"correct_structure_prose_accepted":True,"wrong_sidechain_interval_rejected":True,"explicit_instruction_leak_rejected":True,"review_items_nonblocking":True,"body_budget_and_instruction_regressions":True,"body_budget_nonblocking":True,"renderer_specific_page_limits":True,"submission_format_page_gate_regression":True,"latest_24page_admet_joint_prediction_and_instruction_regressions":True,"pdf_page_limit_and_byte_preservation":True,"latest_report_error_regressions":True,"max_report_content_and_instruction_regressions":True,"topic_overlap_review_nonblocking":True,"latest_max_consistency_instruction_overlap_regressions":True,"latest_21page_statement_and_overlap_regressions":True,"source_transcription_and_meta_regressions":True,"latest_24page_coverage_and_meta_regressions":True,"latest_medium_content_reference_regressions":True,"latest_medium_21page_content_citation_regressions":True,"latest_medium_structure_reference_and_superscript_regressions":True,"latest_medium_22page_coverage_and_compression_regressions":True,"report8_linked_facts_and_methods_regressions":True,"latest_report_stage_scope_and_repetition_regressions":True,"protected_interpretation_and_rank1_regressions":True,"source_fact_contract_coverage_regressions":True,"latest_20page_source_link_regressions":True,"latest_19page_structure_and_model_source_regressions":True,"latest_23page_source_method_id_and_compression_regressions":True,"fact_contract_build_gate_regression":True,"report8_stage_seed_audit_and_semantics_regression":True,"figure_layout_preservation_regression":True,"stale_main_sha_rejected":True,"missing_replay_rejected":True,"stale_body_prepare_rejected_and_preserved":True,"missing_citation_checks":prose_checks(missing_cites,len(b["references"])),"bad_prose_checks":lint,"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
+    dump(work/"selftest.json",{"separate_process_evidence_roundtrip":True,"changed_evidence_rejected":True,"prose_encoding_roundtrip":encoding_results,"content_error_regressions_rejected":content_results,"correct_structure_prose_accepted":True,"wrong_sidechain_interval_rejected":True,"explicit_instruction_leak_rejected":True,"review_items_nonblocking":True,"body_budget_and_instruction_regressions":True,"body_budget_nonblocking":True,"renderer_specific_page_limits":True,"submission_format_page_gate_regression":True,"latest_24page_admet_joint_prediction_and_instruction_regressions":True,"latest_22page_input_label_pilot_and_selection_regressions":True,"pdf_page_limit_and_byte_preservation":True,"latest_report_error_regressions":True,"max_report_content_and_instruction_regressions":True,"topic_overlap_review_nonblocking":True,"latest_max_consistency_instruction_overlap_regressions":True,"latest_21page_statement_and_overlap_regressions":True,"source_transcription_and_meta_regressions":True,"latest_24page_coverage_and_meta_regressions":True,"latest_medium_content_reference_regressions":True,"latest_medium_21page_content_citation_regressions":True,"latest_medium_structure_reference_and_superscript_regressions":True,"latest_medium_22page_coverage_and_compression_regressions":True,"report8_linked_facts_and_methods_regressions":True,"latest_report_stage_scope_and_repetition_regressions":True,"protected_interpretation_and_rank1_regressions":True,"source_fact_contract_coverage_regressions":True,"latest_20page_source_link_regressions":True,"latest_19page_structure_and_model_source_regressions":True,"latest_23page_source_method_id_and_compression_regressions":True,"fact_contract_build_gate_regression":True,"report8_stage_seed_audit_and_semantics_regression":True,"figure_layout_preservation_regression":True,"stale_main_sha_rejected":True,"missing_replay_rejected":True,"stale_body_prepare_rejected_and_preserved":True,"missing_citation_checks":prose_checks(missing_cites,len(b["references"])),"bad_prose_checks":lint,"status":"PASS_TOOLING_ONLY","correct_fixture":good,"wrong_smiles_missing_figures":failed,"wrong_bibliography":bf,"wrong_caption":cf,"wrong_value":nf,"not_solar_report":True})
     print("PASS_TOOLING_ONLY",len(b["tables"]),"tables",len(b["figures"]),"figures",len(b["references"]),"references")
 def page_status(renderer,pages):
     if not isinstance(pages,int) or pages<1:return "UNVERIFIED"
@@ -2450,16 +2463,28 @@ def pagecheck(work,out,pdf_out=None,pdf_only=False):
     with tempfile.TemporaryDirectory(prefix="solar-pagecheck-") as tmp:
         folder=Path(tmp);profile=folder/"profile";word_pdf=folder/"word-render.pdf"
         if platform.system()=="Windows":
-            shell=shutil.which("powershell.exe") or shutil.which("powershell")
-            if shell:
-                command="$ErrorActionPreference='Stop'; $w=$null; $d=$null; try { $w=New-Object -ComObject Word.Application; $w.Visible=$false; $w.DisplayAlerts=0; $w.AutomationSecurity=3; $d=$w.Documents.Open($env:SOLAR_PAGECHECK_DOCX,$false,$true); $d.Repaginate(); Write-Output ('PAGECOUNT='+$d.ComputeStatistics(2)); Write-Output ('WORD_VERSION='+$w.Version); if($env:SOLAR_PAGECHECK_PDF){try{$d.ExportAsFixedFormat($env:SOLAR_PAGECHECK_PDF,17)}catch{Write-Output 'PDF_EXPORT_FAILED'}} } finally { if($d){$d.Close(0)}; if($w){$w.Quit(0)} }"
+            shell=shutil.which("powershell.exe") or shutil.which("powershell") or shutil.which("pwsh")
+            word_script=ROOT/"scripts/word_page_gate.ps1"
+            if shell and word_script.is_file():
                 try:
-                    result=subprocess.run([shell,"-NoProfile","-NonInteractive","-Command",command],env={**os.environ,"SOLAR_PAGECHECK_DOCX":str(out),"SOLAR_PAGECHECK_PDF":str(word_pdf) if pdf_out else ""},capture_output=True,text=True,errors="replace",timeout=90,check=True)
-                    match=re.search(r"PAGECOUNT=(\d+)",result.stdout)
-                    if match:renderer="Microsoft Word";pages=int(match.group(1));detail.append(result.stdout.strip())
-                    if pdf_out and word_pdf.is_file() and "PDF_EXPORT_FAILED" not in result.stdout:
+                    command=[shell,"-NoProfile","-NonInteractive","-File",str(word_script),"-Docx",str(out)]
+                    if pdf_out:command.extend(["-Pdf",str(word_pdf)])
+                    result=subprocess.run(command,capture_output=True,text=True,encoding="utf-8",errors="replace",timeout=240,check=False)
+                    require(result.returncode==0,"Word gate exit "+str(result.returncode)+": "+(result.stderr.strip() or result.stdout.strip()))
+                    word=json.loads(result.stdout.strip())
+                    require(word.get("docx_sha256")==digest and sha(out)==digest,"Word DOCX hash mismatch")
+                    count=word.get("pages")
+                    require(type(count) is int and count>0,"Invalid Word page count")
+                    renderer="Microsoft Word";pages=count
+                    detail.append("WORD_VERSION="+str(word.get("version"))+"; PAGECOUNT="+str(count))
+                    if word.get("pdf_error"):detail.append("Word PDF export unavailable: "+str(word["pdf_error"]))
+                    if pdf_out and word.get("pdf_exported") and word_pdf.is_file():
+                        measured=pdf_pages(word_pdf)
+                        require(measured==count,"Word page count differs from exported PDF ("+str(count)+" vs "+str(measured)+")")
                         pdf_result=publish_pdf(word_pdf,pdf_out,"Microsoft Word",digest)
                 except (OSError,ValueError,ImportError,subprocess.SubprocessError) as exc:detail.append("Word page count/PDF unavailable: "+str(exc))
+            elif not shell:detail.append("PowerShell not found; Word COM not attempted")
+            else:detail.append("Word page gate script missing")
         if pages is None or (pdf_out and pdf_result["status"]=="UNVERIFIED"):
             lo=shutil.which("soffice") or shutil.which("libreoffice")
             if not lo and platform.system()=="Windows":
@@ -2481,7 +2506,9 @@ def pagecheck(work,out,pdf_out=None,pdf_only=False):
     if pdf_out:result["pdf"]=pdf_result
     result["submission_format"]="PDF_ONLY" if pdf_only else "DOCX_AND_PDF" if pdf_out else "DOCX"
     result["submission_page_gate"]="PASS" if submission_page_pass(result,pdf_only) else "NOT_PASSED"
-    if result["submission_page_gate"]=="NOT_PASSED":
+    if result["submission_page_gate"]=="NOT_PASSED" and not ((not pdf_only and result["status"]=="REVISION_REQUIRED") or (pdf_out and result["pdf"]["status"]=="REVISION_REQUIRED")):
+        result["revision_guidance"]="렌더러 미확인/변환 실패: 분량을 추정해 본문을 줄이지 않는다. 검증된 DOCX를 보존하고 실제 오류와 미검증 상태를 안내한다. 정상 렌더러에서 동일 DOCX로 재검사한다."
+    elif result["submission_page_gate"]=="NOT_PASSED":
         result["revision_guidance"]="제출 형식 페이지 판정 실패. 같은 실행의 근거·본문을 유지하고 prose_audit.json의 budget, repeated_sentences, topic_repetition_candidates를 확인한다. 담당 절의 고유 사실·구조·해석은 보존하며 중복 문장과 표 수치 재나열만 통합한다. 새 DOCX/PDF 경로로 build→verify→pagecheck를 다시 실행한다. 검사 코드 또는 원본을 변경하지 않는다."
     require(sha(out)==digest,"PAGECHECK: DOCX bytes changed")
     dump(work/"page_audit.json",result)
