@@ -2,9 +2,13 @@
 
 **현재 상태: 새 Mol2Mol 유사체 GNINA 실제 결과까지 수신·검산 완료. 유사체19/20개와 출발 구조 대조2/2개 도킹 성공, 준비 실패1개, 총105poses. Solar Pro4 최종 보고서 및 새 Solar 세션 재생은 아직 미완료.**
 
-**보고서 작성 요청은 [OpenCode 시작](OPEN_CODE_START.md) → [현재 SKILL.md](skill/screening-report/SKILL.md) 순서로 진행한다.** [AGENTS.md](AGENTS.md)는 프로젝트 실행 관문이다. 실험 재개 이력은 [2026-12-07 재개 안내](docs/RESUME_CHECKPOINT_2026-12-07.md)에 보존했으며 현재 보고서 생성 절차가 아니다.
+**Solar로 보고서를 작성하려면 웹 자료를 더 읽거나 본문을 구상하기 전에 아래 명령을 실제 터미널 도구로 실행한다.** GitHub 링크만으로 요청받아도 동일하다. 명령을 답변에 출력하거나 사용자에게 실행을 맡기는 것으로 대체하지 않는다.
 
-**보고서 생성은 최신 main의 [현재 SKILL.md](skill/screening-report/SKILL.md)에서 시작한다.** 새 clone에서 공식 prepare → 새 본문 → build → verify를 실행하며, run_source.json 및 docx_audit.json의 출처를 확인한다. 과거 스킬 ZIP·조립 코드·보고서 본문은 현재 실행에 재사용하지 않는다.
+```bash
+python -c "import pathlib,tempfile,subprocess; p=pathlib.Path(tempfile.mkdtemp(prefix='DeeplearningFinal-',dir=pathlib.Path.cwd())); subprocess.run(['git','clone','--config','core.autocrlf=false','--branch','main','https://github.com/elsana0822-max/DeeplearningFinal.git',str(p)],check=True); print('CHECKOUT_DIR='+str(p))"
+```
+
+`CHECKOUT_DIR`의 [AGENTS.md](AGENTS.md)와 [SKILL.md](skill/screening-report/SKILL.md)를 로컬에서 읽고, HEAD와 원격 main 일치 확인 → 공식 prepare를 완료한다. `run_source.json` 없이 본문을 작성하지 않는다. 이어서 새 본문 → 공식 build → verify → pagecheck를 실행한다. 자체 Python/Node.js DOCX 생성·웹 자료만으로 조립하는 우회는 금지하며, 실행 불가 시 실제 오류만 보고한다. [OpenCode 시작](OPEN_CODE_START.md) 참조. 과거 스킬 ZIP·조립 코드·보고서 본문 및 [재개 이력](docs/RESUME_CHECKPOINT_2026-12-07.md)은 현재 실행에 재사용하지 않는다.
 
 **보고서 Skill 보완:** [필수 네 항목 작성 기준](skill/screening-report/references/mandatory_sections.md)에 질병·타겟 선정 이유, 모델 선정 이유, 최종 후보 구조 설명, 구조 탐색 확장 방법을 명시했다. [실제 두 구조의 검산 근거](experiment/screening/independent_chembl/gnina_pilot/final_selection/structure_evidence/)와 연결하며, 최종 보고서 작성 후에는 실제 절·페이지·그림별 충족 여부를 확인한다. [인수인계 ZIP](handoff/README.md)은 날짜가 고정된 과거 스냅샷이며 최신 Skill/조립 코드의 출처가 아니다. 현재 보고서는 반드시 main에서 새로 clone한다.
 

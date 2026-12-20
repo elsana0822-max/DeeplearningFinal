@@ -7,7 +7,13 @@ description: Solar Pro4가 이 스킬을 실행하여 실제 BRAF V600E 실험 �
 
 ## 0. 실행 요청을 받으면 반드시 이 순서로 수행
 
-**이 Skill은 참고 자료가 아니라 실행 절차다. GitHub 링크만 받은 경우에도 첫 작업은 터미널에서 최신 저장소를 확보하고 prepare를 실행하는 것이다. 웹에서 Skill을 읽는 것만으로는 실행한 것이 아니다.** 목차·본문·이미지 처리보다 먼저 아래 단계 1~2를 수행한다. 사용자에게 작성 방식 선택을 되묻지 않는다.
+**보고서 생성 요청은 실제 터미널 실행 요청이다. GitHub 링크로 이 문서를 처음 읽었다면 다음 행동은 아래 clone 명령의 터미널 도구 호출이다.** 웹 열람은 시작 지침 확인용이며, 최신 로컬 checkout과 prepare 성공 기록을 얻기 전에는 목차·본문·DOCX 코드 작성이나 추가 실험 자료 웹 열람을 시작하지 않는다. CLI 명령을 채팅에 나열하거나 사용자에게 대신 실행하라고 요청하는 것으로 대체하지 않는다. 사용자에게 작성 방식 선택을 되묻지 않는다.
+
+```bash
+python -c "import pathlib,tempfile,subprocess; p=pathlib.Path(tempfile.mkdtemp(prefix='DeeplearningFinal-',dir=pathlib.Path.cwd())); subprocess.run(['git','clone','--config','core.autocrlf=false','--branch','main','https://github.com/elsana0822-max/DeeplearningFinal.git',str(p)],check=True); print('CHECKOUT_DIR='+str(p))"
+```
+
+clone의 실제 종료 코드와 `CHECKOUT_DIR`을 확보한 뒤 단계 1~2를 완료한다. **`run_source.json`이 없으면 아직 본문 작성 단계가 아니다.** 도구 호출이 실행되지 않고 문자열로만 표시되면 실행 성공으로 간주하지 않는다. 도구를 사용할 수 없으면 막힌 단계와 실제 사유만 보고하고 대체 DOCX를 생성하지 않는다.
 
 | 관문 | 다음 단계로 진행할 실제 조건 |
 |---|---|
@@ -17,7 +23,7 @@ description: Solar Pro4가 이 스킬을 실행하여 실제 BRAF V600E 실험 �
 | 5. build → verify | 공식 코드로 생성, verify 종료 코드 0 및 docx_audit.json의 PASS_AUTOMATED_ASSETS_ONLY(표 13개·그림 16개·서지 16건) |
 | 6~7. pagecheck·전달 | 전달 파일 SHA-256 = docx_audit.json, 실행 출처 = run_source.json; 실제 페이지·가독성·과학적 내용 별도 검토 |
 
-**하나라도 생략하거나 실패했다면 해당 단계에서 원인을 해결한다.** 같은 원인의 재시도도 실패하거나 터미널/Git/Python을 사용할 수 없다면 중단 사유를 보고한다. 별도 Node.js/Python DOCX 생성 코드, 그림의 개별 다운로드·경로 추측·대체·placeholder, 구버전 코드/본문/감사 기록으로 우회하지 않는다. 검사를 통과시키려고 실험 원본·검증 코드를 바꾸지 않는다. verify 미실행·실패 DOCX 또는 필수 자산 누락 파일을 완성본으로 제공하지 않는다. 렌더링 UNVERIFIED는 페이지 통과가 아니다. 이 조건은 reasoning 설정에 관계없이 적용한다.
+**하나라도 생략하거나 실패했다면 해당 단계에서 원인을 해결한다.** 같은 원인의 재시도도 실패하거나 터미널/Git/Python을 사용할 수 없다면 중단 사유를 보고한다. 별도 Node.js/Python DOCX 생성 코드, 그림의 개별 다운로드·경로 추측·대체·placeholder, 구버전 코드/본문/감사 기록으로 우회하지 않는다. 검사를 통과시키려고 실험 원본·검증 코드를 바꾸지 않는다. verify 미실행·실패 DOCX 또는 필수 자산 누락 파일을 초안·완성본 어느 형태로도 전달하지 않는다. 우회 작업을 이미 시작했다면 그 작업을 중단하고 공식 시작 단계로 복귀한다. 렌더링 UNVERIFIED는 페이지 통과가 아니다. 이 조건은 reasoning 설정에 관계없이 적용한다.
 
 - **역할:** Solar가 새 학술 본문·해석·결론을 직접 작성한다. 실험 원본 및 연결된 해석 근거가 사실의 권위이며, 원본 표·SMILES·그림·서지 삽입과 자동 검사는 오직 `scripts/solar_report_pipeline.py`가 담당한다. `report/history/`와 루트의 `generate_report*.py`는 과거 기록이다.
 - **품질:** 필수 네 항목과 실제 실험·선정 이유·방법·결과·한계를 보존한다. 정확성과 충실도가 간결성보다 우선한다. ChEMBL 도킹 20개 성공, Mol2Mol 유사체 19개·대조 2개 성공이 최신 결과다. 초기 실패 및 이전 준비 상태와 구분한다.
@@ -25,11 +31,7 @@ description: Solar Pro4가 이 스킬을 실행하여 실제 BRAF V600E 실험 �
 
 ### 필수 실행 순서
 
-1. **최신 저장소 확보:** 기존 복제본이 여러 개 있어도 탐색·비교·선택하지 않는다. 터미널에서 아래 명령을 저장소 밖에서 실행한다. 새 폴더에 clone하며 실패해도 기존 폴더로 전환하지 않는다.
-
-```bash
-python -c "import pathlib,tempfile,subprocess; p=pathlib.Path(tempfile.mkdtemp(prefix='DeeplearningFinal-',dir=pathlib.Path.cwd())); subprocess.run(['git','clone','--config','core.autocrlf=false','--branch','main','https://github.com/elsana0822-max/DeeplearningFinal.git',str(p)],check=True); print('CHECKOUT_DIR='+str(p))"
-```
+1. **최신 저장소 확보:** 기존 복제본이 여러 개 있어도 탐색·비교·선택하지 않는다. 위 시작 명령을 저장소 밖에서 실행한다. 새 폴더에 clone하며 실패해도 기존 폴더로 전환하지 않는다.
 
 종료 코드 0인 이번 세션의 clone이 반환한 `CHECKOUT_DIR` 절대경로만 공식 작업 루트로 고정한다(같은 세션의 최신 깨끗한 clone은 재사용 가능). 경로가 불명확하면 clone 출력의 `CHECKOUT_DIR`을 다시 확인하고 다른 복제본을 찾지 않는다. 루트의 AGENTS.md와 이 SKILL.md를 로컬 파일로 다시 읽고 근거 열람·명령·산출물 생성은 이 루트 기준으로 처리한다. 다른 복제본·외부 설치·캐시·인수인계 ZIP과 혼용하지 않는다. OpenCode 등록 스킬 경로는 `./skill`이다.
 
